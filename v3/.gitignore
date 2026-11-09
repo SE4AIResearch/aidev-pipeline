@@ -1,0 +1,17 @@
+# big or private files stay on your computer
+*.parquet
+pipeline/data/
+pipeline/tools/
+stats/*.jsonl
+stats/v3_full.json
+.venv/
+__pycache__/
+.ghtoken
+.DS_Store
+.gitattributes
+aidev_logo.png
+data_table.md
+stats/v3_labels.csv
+stats/v3_labels_v2.csv
+stats/v3_final_labels.csv
+stats/v3_final_labels_v2.csv
