@@ -33,5 +33,3 @@ Every table counts distinct repositories.
 ## Run
     cd pipeline && ~/venv-aidev/bin/python3 6_ui.py
     bash sql/run_all.sh        # needs the sqlite3 command (built into macOS)
-
-Note: the working database (pipeline/data/refminer_v3.db, 563 MB) is too large for git and is shared on the drive. RefactoringMiner 3.1.6 is downloaded separately into pipeline/tools/RefactoringMiner.
