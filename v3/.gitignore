@@ -21,3 +21,10 @@ pipeline/tools/RefactoringMiner/
 __pycache__/
 .DS_Store
 sql/output/
+
+pipeline/data/*
+!pipeline/data/stats.json
+pipeline/tools/RefactoringMiner/
+__pycache__/
+.DS_Store
+sql/output/
