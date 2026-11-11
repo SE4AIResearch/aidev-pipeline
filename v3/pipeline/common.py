@@ -9,9 +9,11 @@ DATA = Path(os.environ.get("V3_DATA", ROOT / "data"))
 DB_PATH = DATA / "refminer_v3.db"
 RAW = DATA / "raw"                 # one RefactoringMiner JSON per pull request
 RUNS = DATA / "runs"               # one status file per shard (safe for parallel jobs)
-LANGUAGES = ["Java", "Kotlin", "Python", "JavaScript"]
+LANGUAGES = ["Java", "Kotlin", "Python", "TypeScript", "JavaScript", "C", "C++"]
 EXT_LANGUAGE = {".java": "Java", ".kt": "Kotlin", ".kts": "Kotlin", ".py": "Python",
-                ".js": "JavaScript", ".jsx": "JavaScript", ".mjs": "JavaScript", ".cjs": "JavaScript"}
+                ".js": "JavaScript", ".jsx": "JavaScript", ".mjs": "JavaScript", ".cjs": "JavaScript",
+                ".ts": "TypeScript", ".tsx": "TypeScript", ".mts": "TypeScript", ".cts": "TypeScript",
+                ".c": "C", ".h": "C", ".cpp": "C++", ".cc": "C++", ".cxx": "C++", ".hpp": "C++", ".hh": "C++", ".hxx": "C++"}
 PR_URL = re.compile(r"github\.com/([^/]+/[^/]+)/pull/(\d+)")
 VERSION = ROOT.parent.name if re.fullmatch(r"v\d+", ROOT.parent.name) else "v3"   # v3, v4, v5: the folder the pipeline sits in
 
@@ -31,6 +33,8 @@ CREATE TABLE IF NOT EXISTS pull_requests (
   state          TEXT,
   created_at     TEXT,
   merged_at      TEXT,
+  merge_status   TEXT,                  -- merged | unmerged (current status, taken from GitHub)
+  merge_source   TEXT,                  -- github | aidev (not re-checked)
   label_source   TEXT,                  -- api | text | dataset_commits | unavailable
   selected       INTEGER NOT NULL DEFAULT 0,   -- 1 = RefactoringMiner runs on it (pure, merged, target language)
   status         TEXT DEFAULT 'not analysed',  -- ok | skipped | timeout | error | not run | not analysed

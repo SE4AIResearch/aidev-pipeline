@@ -4,7 +4,7 @@
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
   var fresh = function () { return { label: [], agent: [], language: [], status: [], type: [], min: '', strict: false, offset: 0, sel: null }; };
   var state = fresh();
-  var LABEL = { pure_agent: 'Pure agent', pure_human: 'Pure human', hybrid: 'Hybrid', automation_nonai: 'Automation (non-AI)', no_commits: 'No commits', deleted: 'Deleted / private' };
+  var LABEL = { pure_agent: 'Pure agent', pure_human: 'Pure human', hybrid: 'Hybrid', unclassifiable: 'Unclassifiable (bots only)', automation_nonai: 'Automation (non-AI)', no_commits: 'No commits', deleted: 'Deleted / private' };
   var AGENT = { '(human table)': 'Human table' };
   var timer = null, seq = 0;
   var fmt = function (n) { return Number(n || 0).toLocaleString(); };
@@ -129,36 +129,102 @@
     });
   }
 
-  function table(box, title, cols, rows, totalRow, cap) {
-    box.replaceChildren(); if (title) box.append(el('h2', '', title));
-    var t = el('table'); var h = el('tr'); cols.forEach(function (x) { h.append(el('th', '', x)); }); t.append(h);
-    rows.concat(totalRow ? [totalRow] : []).forEach(function (r, i) {
-      var tr = el('tr', totalRow && i === rows.length ? 'tot' : ''); r.forEach(function (x) { tr.append(el('td', '', typeof x === 'number' ? fmt(x) : x)); }); t.append(tr);
+  function bars(rows, opt) {            // rows: [{label, a, b, note}] horizontal paired bars
+    var box = el('div', 'bars'), max = opt.max || 100;
+    rows.forEach(function (r) {
+      var row = el('div', 'brow'); row.append(el('div', 'bl', r.label));
+      var col = el('div', 'bcol');
+      [['a', r.a], ['h', r.b]].forEach(function (x) {
+        if (x[1] === null || x[1] === undefined) return;
+        var line = el('div', 'bline'), track = el('div', 'btrack'), fill = el('div', 'bfill ' + x[0]);
+        fill.style.width = Math.max(x[1] / max * 100, 0.8) + '%'; track.append(fill);
+        line.append(track, el('span', 'bv', opt.fmt(x[1]))); col.append(line);
+      });
+      row.append(col); if (r.note) row.append(el('div', 'bn', r.note)); box.append(row);
     });
-    box.append(t); if (cap) box.append(el('div', 'cap', cap));
+    return box;
   }
+  function dashCard(title, sub) { var c = el('section', 'dcard'); c.append(el('h3', '', title)); if (sub) c.append(el('p', 'dsub', sub)); return c; }
+  function legendKey() { var k = el('div', 'chkey'); k.append(el('span', 'k a', 'Pure agent'), el('span', 'k h', 'Pure human')); return k; }
+
+  var dashLoaded = false, stLoaded = false, STATS = null;
+  function getStats() { return STATS ? Promise.resolve(STATS) : fetch('/api/stats').then(function (r) { return r.json(); }).then(function (d) { STATS = d; return d; }); }
 
   function showResults() {
-    fetch('/api/results').then(function (r) { return r.json(); }).then(function (d) {
-      header(d.meta);
-      var cols = ['Agent table'].concat(d.labels.map(function (l) { return LABEL[l]; })).concat(['Total']);
-      var sums = d.labels.map(function () { return 0; });
-      var rows = d.table.map(function (r) { r.counts.forEach(function (n, i) { sums[i] += n; });
-        return [AGENT[r.agent] || r.agent].concat(r.counts).concat([r.counts.reduce(function (a, b) { return a + b; }, 0)]); });
-      var all = sums.reduce(function (a, b) { return a + b; }, 0);
-      table($('#split'), 'Dataset split (all pull requests)', cols, rows, ['Total'].concat(sums).concat([all]),
-        'Pure agent: an AI-agent account opened the PR and made every commit. Pure human: human opener and commits, no AI signature. Hybrid: anything else with human and AI involvement. Automation: non-AI bots such as dependabot.');
-      var rc = ['Group', 'In v3', 'Merged', 'Selected', 'Analysed OK', 'Skipped', 'Failed', 'Waiting', 'Refactorings'];
-      var rr = d.run.map(function (r) { return [LABEL[r.label], r.total, r.merged, r.selected, r.ok, r.skipped, r.failed, r.waiting, r.refactorings]; });
-      table($('#runtab'), 'RefactoringMiner run', rc, rr, null, 'Selected = merged PRs in Java, Kotlin, Python or JavaScript repositories. Skipped = more than 50 commits. Waiting = not run yet.');
+    if (dashLoaded) return;
+    getStats().then(function (d) {
+      var x = d.dash, box = $('#dash'); box.replaceChildren();
+      if (!x || x.error || !x.split) { box.append(el('div', 'empty', 'No statistics found yet. Put stats.json in the data folder.')); return; }
+      dashLoaded = true; $('#total-main').textContent = fmt(x.total.prs) + ' PRs in v3'; $('#total-sub').textContent = fmt(x.total.repos) + ' repositories';
+      var agent = x.split.filter(function (r) { return r.name === 'Pure agent'; })[0], human = x.split.filter(function (r) { return r.name === 'Pure human'; })[0];
+      var all = x.share[0];
+      var kp = el('div', 'kpis');
+      [['Pull requests in v3', fmt(x.total.prs), fmt(x.total.repos) + ' repositories'], ['Pure agent', fmt(agent.n), fmt(agent.repos) + ' repositories'],
+       ['Pure human', fmt(human.n), fmt(human.repos) + ' repositories'], ['Selected for RefactoringMiner', fmt(x.selected.prs), fmt(x.selected.repos) + ' repositories'],
+       ['Analysed', fmt(x.analysed.agent + x.analysed.human), fmt(x.analysed.agent) + ' agent · ' + fmt(x.analysed.human) + ' human']].forEach(function (k) {
+        var c = el('div', 'kpi'); c.append(el('div', 'kl', k[0]), el('div', 'kv', k[1]), el('div', 'ks', k[2])); kp.append(c); });
+      box.append(kp);
+      var hl = el('section', 'dcard headline'); hl.append(el('div', 'hl-k', 'Main finding'),
+        el('div', 'hl-v', all.agent.toFixed(1) + '% of agent PRs vs ' + all.human.toFixed(1) + '% of human PRs contain a refactoring'),
+        el('div', 'dsub', 'Agents refactor less often than humans at PR level (p < 0.001, Cliff’s δ −0.202) and at commit level (' + x.commits.agent.toFixed(1) + '% vs ' + x.commits.human.toFixed(1) + '% of commits).'));
+      box.append(hl);
+      var grid = el('div', 'dgrid');
+      var c1 = dashCard('Who wrote the pull requests', 'All ' + fmt(x.total.prs) + ' PRs, by commit author');
+      var mx = Math.max.apply(null, x.split.map(function (r) { return r.n; }));
+      var sp = el('div', 'bars');
+      x.split.forEach(function (r) { var row = el('div', 'brow wide'); row.append(el('div', 'bl', r.name));
+        var line = el('div', 'bline'), tr = el('div', 'btrack'), f = el('div', 'bfill n'); f.style.width = Math.max(r.n / mx * 100, 0.8) + '%'; tr.append(f);
+        line.append(tr, el('span', 'bv', fmt(r.n) + ' · ' + r.pct + '%')); row.append(line); sp.append(row); });
+      c1.append(sp); grid.append(c1);
+      var c2 = dashCard('From selection to analysis', 'PRs selected for RefactoringMiner and how many were analysed');
+      [['Pure agent', x.funnel.agent], ['Pure human', x.funnel.human]].forEach(function (f) {
+        var tot = f[1].selected, row = el('div', 'fun'); row.append(el('div', 'bl', f[0] + ' · ' + fmt(tot) + ' selected'));
+        var track = el('div', 'ftrack'), ok = el('div', 'fok'), miss = el('div', 'fmiss');
+        ok.style.width = (100 * f[1].analysed / tot) + '%'; miss.style.width = (100 * f[1].missed / tot) + '%'; track.append(ok, miss);
+        row.append(track, el('div', 'bn', fmt(f[1].analysed) + ' analysed · ' + fmt(f[1].missed) + ' without results (over 50 commits, timeouts or errors)')); c2.append(row); });
+      grid.append(c2); box.append(grid);
+      var c3 = dashCard('Share of PRs with at least one refactoring', 'Analysed PRs only, by merge status and language'); c3.append(legendKey());
+      c3.append(bars(x.share.map(function (r) { return { label: r.group, a: r.agent, b: r.human, note: 'n = ' + fmt(r.an) + ' agent · ' + fmt(r.hn) + ' human' }; }),
+        { max: 100, fmt: function (v) { return v.toFixed(1) + '%'; } })); box.append(c3);
+      var mm = Math.max.apply(null, x.share.map(function (r) { return Math.max(r.amean, r.hmean); }));
+      var c4 = dashCard('Refactorings per pull request', 'Mean number of refactorings per analysed PR'); c4.append(legendKey());
+      c4.append(bars(x.share.map(function (r) { return { label: r.group, a: r.amean, b: r.hmean }; }), { max: mm, fmt: function (v) { return v.toFixed(2); } })); box.append(c4);
+      var go = el('a', 'btn primary gobtn', 'See all 12 tables →'); go.href = '#stats'; box.append(go);
+    });
+  }
+
+  function showStats() {
+    if (stLoaded) return;
+    getStats().then(function (d) {
+      if (!d.tables || !d.tables.length) { $('#sttables').replaceChildren(el('div', 'empty', 'No statistics found yet. Put stats.json in the data folder.')); return; }
+      stLoaded = true;
+      var jump = $('#stjump'), box = $('#sttables'); jump.replaceChildren(); box.replaceChildren();
+      var byN = {}; d.tables.forEach(function (t) { byN[t.n] = t; });
+      d.sections.forEach(function (sec) {
+        var head = el('div', 'sechead'); head.id = 'sec' + sec.id; head.append(el('span', 'secid', sec.id), el('h2', '', sec.title)); box.append(head);
+        sec.tables.forEach(function (n) {
+          var t = byN[n]; if (!t) return;
+          var a = el('a', '', 'Table ' + n); a.href = '#stats'; a.onclick = function (e) { e.preventDefault(); document.getElementById('st' + n).scrollIntoView({ behavior: 'smooth', block: 'start' }); }; jump.append(a);
+          var c = el('section', 'tcard'); c.id = 'st' + n;
+          var h = el('div', 'thead'); h.append(el('span', 'tnum', 'Table ' + n), el('h3', '', t.title)); c.append(h);
+          var wrap = el('div', 'twrap'), tb = el('table', 'ttab'), hr = el('tr');
+          t.cols.forEach(function (x, i) { hr.append(el('th', i ? 'num' : '', x)); }); tb.append(hr);
+          t.rows.forEach(function (r, i) {
+            var cls = (t.bold.indexOf(i) >= 0 ? 'tot' : '') + ((t.subs || []).indexOf(i) >= 0 ? ' sub' : ''), tr = el('tr', cls.trim());
+            r.forEach(function (v, j) { var s = v === null || v === undefined ? '–' : typeof v === 'number' ? fmt(v) : v; tr.append(el('td', j ? 'num' : '', s)); }); tb.append(tr); });
+          wrap.append(tb); c.append(wrap); if (t.note) c.append(el('p', 'tnote', t.note)); box.append(c);
+        });
+      });
     });
   }
 
   function view() {
-    var rv = location.hash === '#results';
-    document.body.classList.toggle('rv', rv); $('#view-results').hidden = !rv; $('#view-browse').hidden = rv;
-    $('#nav-results').classList.toggle('on', rv); $('#nav-browse').classList.toggle('on', !rv);
-    if (rv) showResults(); else run();
+    var h = location.hash, rv = h === '#results', sv = h === '#stats', bv = !rv && !sv;
+    document.body.classList.toggle('rv', !bv);
+    $('#view-results').hidden = !rv; $('#view-stats').hidden = !sv; $('#view-browse').hidden = !bv;
+    $('#nav-results').classList.toggle('on', rv); $('#nav-stats').classList.toggle('on', sv); $('#nav-browse').classList.toggle('on', bv);
+    if (rv) showResults(); else if (sv) showStats(); else run();
+    window.scrollTo(0, 0);
   }
 
   function reset() { state = fresh(); $('#f-strict').checked = false; $('#q').value = '';

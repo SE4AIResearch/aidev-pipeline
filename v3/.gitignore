@@ -15,3 +15,9 @@ stats/v3_labels.csv
 stats/v3_labels_v2.csv
 stats/v3_final_labels.csv
 stats/v3_final_labels_v2.csv
+pipeline/data/*
+!pipeline/data/stats.json
+pipeline/tools/RefactoringMiner/
+__pycache__/
+.DS_Store
+sql/output/

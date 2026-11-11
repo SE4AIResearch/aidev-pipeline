@@ -89,9 +89,10 @@ def api_language(con, repo, token):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--v3-dir", default=str(V_DIR), help="folder with the AIDev parquet files")
-    ap.add_argument("--labels", default=str(V_DIR / "stats" / f"{V_DIR.name}_final_labels_v3.csv" if V_DIR.name != "v3" else V_DIR / "stats" / "v3_final_labels_v3.csv"))
+    ap.add_argument("--labels", default=str(V_DIR / "stats" / "v3_classified_merge.csv"))
     ap.add_argument("--languages", default=",".join(LANGUAGES))
-    ap.add_argument("--include-unmerged", action="store_true", help="also analyse PRs that were not merged (default: merged only)")
+    ap.add_argument("--merged-only", action="store_true", help="analyse only merged PRs (default: merged and unmerged)")
+    ap.add_argument("--include-inferred", action="store_true", help="also take PRs whose label is only inferred (default: verified labels only)")
     ap.add_argument("--per-cell", type=int, help="pilot: at most N PRs per label x language, one per repository")
     ap.add_argument("--api-languages", action="store_true", help="ask the GitHub API for repositories without a language in AIDev")
     ap.add_argument("--seed", type=int, default=42)
@@ -100,6 +101,14 @@ def main():
 
     print("Labels:", a.labels)
     lab = pd.read_csv(a.labels, encoding="utf-8-sig", dtype={"pr_id": "int64"})
+    if "category" in lab.columns:        # new classification: commit-based labels, merge status taken from GitHub
+        lab = lab.rename(columns={"category": "label", "agent_dataset": "group", "confidence": "source"})
+        lab["human_cotrailer"] = lab["human_cotrailer"].map({1: "yes", 0: "no"})
+        lab["verified"] = lab["source"].astype(str).str.startswith("verified")
+    else:
+        lab["verified"] = True
+        lab["merge_status"] = None
+        lab["merge_source"] = None
     print("  " + ", ".join(f"{k}: {v:,}" for k, v in lab["label"].value_counts().items()))
     print("Pull request tables:")
     files = find_pr_tables(a.v3_dir)
@@ -119,8 +128,15 @@ def main():
     df.loc[miss, "language"] = df.loc[miss, "repo"].map(by_name)
     con = connect()
     con.execute("CREATE TABLE IF NOT EXISTS repo_language_cache (repo TEXT PRIMARY KEY, language TEXT)")
+    for col in ("merge_status TEXT", "merge_source TEXT"):      # databases made by the older version
+        try:
+            con.execute(f"ALTER TABLE pull_requests ADD COLUMN {col}")
+        except Exception:
+            pass
     pure = df["label"].isin(["pure_agent", "pure_human"])
-    cand = pure & df["merged_at"].notna() if not a.include_unmerged else pure
+    cand = pure & (df["verified"] | a.include_inferred)
+    if a.merged_only:
+        cand = cand & (df["merge_status"] == "merged")
     miss = df["language"].isna() & cand
     print(f"  pure PRs in repositories without a language in AIDev: {df.loc[miss, 'repo'].nunique():,} repositories ({int(miss.sum()):,} PRs)")
     if a.api_languages and miss.any():
@@ -128,8 +144,8 @@ def main():
         for repo in df.loc[miss, "repo"].unique():
             df.loc[df["repo"] == repo, "language"] = api_language(con, repo, token)
     sel = cand & df["language"].isin(langs)
-    print(f"  pure agent + pure human: {int(pure.sum()):,}   merged: {int((pure & df['merged_at'].notna()).sum()):,}   "
-          f"selected for RefactoringMiner (merged, {', '.join(langs)}): {int(sel.sum()):,}")
+    print(f"  pure agent + pure human: {int(pure.sum()):,}   merged (GitHub): {int((pure & (df['merge_status'] == 'merged')).sum()):,}   "
+          f"selected for RefactoringMiner ({'merged only' if a.merged_only else 'merged and unmerged'}, verified labels, {', '.join(langs)}): {int(sel.sum()):,}")
     if a.per_cell:
         pick = df[sel].sample(frac=1, random_state=a.seed).drop_duplicates(["label", "language", "repo"])
         pick = pick.groupby(["label", "language"], group_keys=False).head(a.per_cell)
@@ -141,18 +157,18 @@ def main():
     df["cot"] = df["human_cotrailer"].map({"yes": 1, "no": 0}) if "human_cotrailer" in df.columns else None
     df["status"] = df["selected"].map({1: "not run", 0: "not analysed"})
     df["pr_url"] = df["html_url"]
-    for c in ("title", "state", "created_at", "merged_at", "source", "pr_url"):
+    for c in ("title", "state", "created_at", "merged_at", "source", "pr_url", "merge_status", "merge_source"):
         if c not in df.columns:
             df[c] = None
     cols = ["pr_id", "label", "author_type", "agent", "cot", "repo", "pr_number", "pr_url", "language", "title", "state",
-            "created_at", "merged_at", "source", "selected", "status"]
+            "created_at", "merged_at", "merge_status", "merge_source", "source", "selected", "status"]
     for c in ("created_at", "merged_at"):
         df[c] = df[c].map(lambda v: None if v is None or v != v else str(v))
     out = df[cols].astype(object).where(df[cols].notna(), None)
     rows = [(int(r[0]), VERSION, *r[1:]) for r in out.itertuples(index=False, name=None)]
     con.execute("DELETE FROM pull_requests")
     con.executemany("""INSERT INTO pull_requests (pr_id, version, label, author_type, agent, human_cotrailer, repo, pr_number, pr_url,
-                       language, title, state, created_at, merged_at, label_source, selected, status) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""", rows)
+                       language, title, state, created_at, merged_at, merge_status, merge_source, label_source, selected, status) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""", rows)
     con.commit()
     print(f"\nStored {len(rows):,} pull requests ({int(df['selected'].sum()):,} selected for RefactoringMiner).")
     print("Selected PRs (label x language):")

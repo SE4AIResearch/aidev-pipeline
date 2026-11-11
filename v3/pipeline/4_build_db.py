@@ -29,7 +29,7 @@ def load_file(con, pr_id, path):
         for r in c.get("refactorings", []):
             lf, ll = first_loc(r.get("leftSideLocations"))
             rf, rl = first_loc(r.get("rightSideLocations"))
-            if file_language(rf or lf) is None:          # keep Java, Kotlin, Python, JavaScript files only
+            if file_language(rf or lf) is None:          # keep files of the supported languages only
                 EXCLUDED[0] += 1
                 continue
             refs.append((r, lf, ll, rf, rl))
@@ -80,7 +80,7 @@ def main():
     con.commit()
     counts = {s: n for s, n in con.execute("SELECT status, COUNT(*) FROM runs GROUP BY 1")}
     print(f"Runs: {counts}")
-    print(f"Left out {EXCLUDED[0]:,} refactorings in files of other languages (TypeScript, C#, ...)")
+    print(f"Left out {EXCLUDED[0]:,} refactorings in files of other languages (C#, Go, ...)")
     print(f"Loaded {total:,} refactorings from {files:,} PRs into {con.execute('PRAGMA database_list').fetchone()[2]}")
 
 

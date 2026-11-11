@@ -11,7 +11,7 @@
   <header class="top">
     <div class="wrap bar">
       <div class="brand"><span class="logo" aria-hidden="true">&#9670;</span> AIDev v3 <span class="sub">Refactorings</span></div>
-      <nav class="nav" aria-label="Sections"><a href="#browse" id="nav-browse" class="on">Browse</a><a href="#results" id="nav-results">Results</a></nav>
+      <nav class="nav" aria-label="Sections"><a href="#browse" id="nav-browse" class="on">Browse</a><a href="#results" id="nav-results">Results</a><a href="#stats" id="nav-stats">Statistics</a></nav>
       <div class="total"><div id="total-main"></div><div id="total-sub"></div></div>
     </div>
   </header>
@@ -47,7 +47,7 @@
     <div class="main" id="view-browse">
       <section class="hero">
         <h1>Refactorings in pure agent and pure human PRs</h1>
-        <p>RefactoringMiner 3.1.6 on AIDev v3 &middot; Java, Kotlin, Python, JavaScript. Search a repository, a file or a description.</p>
+        <p>RefactoringMiner 3.1.6 on AIDev v3 &middot; Java, Kotlin, Python, TypeScript, JavaScript, C, C++. Search a repository, a file or a description.</p>
         <form id="form" class="searchbar" role="search" autocomplete="off">
           <input id="q" type="search" placeholder="e.g. extract method, utils.py, owner/repo" aria-label="Search" autofocus>
           <button type="submit">Search</button>
@@ -69,10 +69,16 @@
   </main>
 
   <main class="wrap resview" id="view-results" hidden>
-    <section class="hero"><h1>Results: the whole v3 dataset</h1>
-      <p>Every pull request of AIDev v3, split by agent table and label. RefactoringMiner runs on the pure agent and pure human PRs only.</p></section>
-    <section class="statbox" id="split" aria-label="Dataset split"></section>
-    <section class="statbox" id="runtab" aria-label="RefactoringMiner run"></section>
+    <section class="hero"><h1>Results</h1>
+      <p>Do AI coding agents refactor as often as humans? RefactoringMiner 3.1.6 on pure agent and pure human pull requests of AIDev v3.</p></section>
+    <div id="dash"></div>
+  </main>
+
+  <main class="wrap resview" id="view-stats" hidden>
+    <section class="hero"><h1>Statistics</h1>
+      <p>The twelve tables of the study, from the dataset split to the RefactoringMiner results. Every table also counts distinct repositories.</p></section>
+    <nav class="stjump" id="stjump" aria-label="Jump to a table"></nav>
+    <div id="sttables"></div>
   </main>
   <footer class="wrap foot">Runs on your computer. Labels follow the project definitions (pure agent / pure human). Data: AIDev v3, refactorings by RefactoringMiner.</footer>
   <script src="/static/app.js"></script>
