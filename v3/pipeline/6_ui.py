@@ -2,6 +2,7 @@
    python3 6_ui.py   then open http://127.0.0.1:8001"""
 import argparse
 import json
+import os
 import math
 import sqlite3
 import sys
@@ -292,7 +293,7 @@ def make_dash(tables):
 
 def stats(db):
     """The twelve tables. Uses data/stats.json when it exists (the locked study numbers), otherwise computes them from the database."""
-    f = Path(db).parent / "stats.json"
+    f = next((c for c in (Path(db).parent / "stats.json", ROOT / "data" / "stats.json") if c.exists()), Path(db).parent / "stats.json")
     if f.exists():
         key = ("file", f.stat().st_mtime)
         if _STATS.get("key") != key:
@@ -539,14 +540,15 @@ def make_handler(db):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--port", type=int, default=8001)
+    ap.add_argument("--host", default=os.environ.get("HOST", "127.0.0.1"), help="use 0.0.0.0 when hosting online")
+    ap.add_argument("--port", type=int, default=int(os.environ.get("PORT", 8001)))
     ap.add_argument("--db", default=str(DB_PATH))
     ap.add_argument("--no-browser", action="store_true")
     a = ap.parse_args()
     if not Path(a.db).exists():
         sys.exit("No database yet. Run steps 1 and 4 first (python3 1_select.py, python3 4_build_db.py).")
-    srv = ThreadingHTTPServer(("127.0.0.1", a.port), make_handler(a.db))
-    url = f"http://127.0.0.1:{a.port}"
+    srv = ThreadingHTTPServer((a.host, a.port), make_handler(a.db))
+    url = f"http://127.0.0.1:{a.port}" if a.host in ("127.0.0.1", "localhost") else f"http://{a.host}:{a.port}"
     print(f"Results browser running at {url}  (Ctrl+C to stop)")
     threading.Thread(target=lambda: search({"limit": "15"}, a.db), daemon=True).start()     # warm the default page
     if not a.no_browser:
