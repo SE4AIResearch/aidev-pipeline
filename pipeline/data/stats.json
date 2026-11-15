@@ -1,0 +1,1081 @@
+[
+ {
+  "n": 1,
+  "title": "v3 Dataset split (classification)",
+  "cols": [
+   "Group",
+   "PRs",
+   "% of total",
+   "Merged",
+   "Unmerged",
+   "Repositories"
+  ],
+  "rows": [
+   [
+    "Agent",
+    "59,382",
+    "6.3%",
+    "34,804",
+    "24,578",
+    "16,376"
+   ],
+   [
+    "Human",
+    "6,618",
+    "0.7%",
+    "5,207",
+    "1,411",
+    "818"
+   ],
+   [
+    "Hybrid (human + agent)",
+    "561,324",
+    "59.8%",
+    "487,499",
+    "73,825",
+    "74,498"
+   ],
+   [
+    "Unclassified",
+    "312,085",
+    "33.2%",
+    "270,300",
+    "41,785",
+    "34,076"
+   ],
+   [
+    "Total",
+    "939,409",
+    "100%",
+    "797,810",
+    "141,599",
+    "116,425"
+   ]
+  ],
+  "bold": [
+   4
+  ],
+  "subs": [],
+  "note": "Of 939,409 PRs, 6.3% are Agent: an agent opened the PR and every commit is primary-authored by that agent. 0.7% are Human (the dataset's Human label). 59.8% are Hybrid, mixing human and agent contributions, and 33.2% are Unclassified because the evidence is not sufficient (247,121 PRs could not be found on GitHub; 62,340 are agent-labelled by the dataset without commit-level AI evidence). The repository total is smaller than the sum of the rows, because a repository can hold PRs from several groups."
+ },
+ {
+  "n": 2,
+  "title": "Human PRs",
+  "cols": [
+   "Language",
+   "PRs",
+   "% of Human",
+   "Merged",
+   "Unmerged",
+   "% merged",
+   "Repositories"
+  ],
+  "rows": [
+   [
+    "TypeScript",
+    "2,408",
+    "36.4%",
+    "1,934",
+    "474",
+    "80.3%",
+    "221"
+   ],
+   [
+    "Python",
+    "1,423",
+    "21.5%",
+    "1,076",
+    "347",
+    "75.6%",
+    "164"
+   ],
+   [
+    "C#",
+    "554",
+    "8.4%",
+    "473",
+    "81",
+    "85.4%",
+    "77"
+   ],
+   [
+    "Rust",
+    "439",
+    "6.6%",
+    "349",
+    "90",
+    "79.5%",
+    "47"
+   ],
+   [
+    "Go",
+    "345",
+    "5.2%",
+    "254",
+    "91",
+    "73.6%",
+    "70"
+   ],
+   [
+    "Ruby",
+    "264",
+    "4.0%",
+    "202",
+    "62",
+    "76.5%",
+    "9"
+   ],
+   [
+    "JavaScript",
+    "230",
+    "3.5%",
+    "174",
+    "56",
+    "75.7%",
+    "33"
+   ],
+   [
+    "All other languages",
+    "955",
+    "14.4%",
+    "745",
+    "210",
+    "78.0%",
+    "197"
+   ],
+   [
+    "Total",
+    "6,618",
+    "100%",
+    "5,207",
+    "1,411",
+    "78.7%",
+    "818"
+   ]
+  ],
+  "bold": [
+   8
+  ],
+  "subs": [],
+  "note": "The 6,618 Human PRs come from 818 repositories. TypeScript and Python make up 57.9% of the PRs, and 78.7% were merged. “All other languages” includes Java (170 PRs), C++ (124), C (92) and 53 PRs with no repository language."
+ },
+ {
+  "n": 3,
+  "title": "Human PRs by commit",
+  "cols": [
+   "PR size",
+   "PRs",
+   "% of PRs",
+   "Repositories"
+  ],
+  "rows": [
+   [
+    "1 commit",
+    "41",
+    "1.1%",
+    "17"
+   ],
+   [
+    "2–5 commits",
+    "2,802",
+    "72.8%",
+    "428"
+   ],
+   [
+    "6–20 commits",
+    "744",
+    "19.3%",
+    "202"
+   ],
+   [
+    "21–50 commits",
+    "255",
+    "6.6%",
+    "95"
+   ],
+   [
+    "Not in a size bucket",
+    "7",
+    "0.2%",
+    "7"
+   ],
+   [
+    "Total PRs",
+    "3,849",
+    "100%",
+    "479"
+   ],
+   [
+    "Commit measure",
+    "Value",
+    "",
+    "Repositories"
+   ],
+   [
+    "Total commits",
+    "24,705",
+    "",
+    "479"
+   ],
+   [
+    "Commits per PR (mean)",
+    "6.4",
+    "",
+    "–"
+   ]
+  ],
+  "bold": [
+   5
+  ],
+  "subs": [
+   6
+  ],
+  "note": "Analysed Human PRs are mostly small: 72.8% have 2–5 commits and only 6.6% have 21–50. The 3,849 PRs hold 24,705 commits, 6.4 per PR, and come from 479 repositories; a repository can appear in several size rows. This covers only the PRs RefactoringMiner analysed and that have commit data, and PRs above 50 commits were skipped, so real PRs are larger."
+ },
+ {
+  "n": 4,
+  "title": "Human PRs (merged vs unmerged)",
+  "cols": [
+   "Status",
+   "PRs",
+   "%",
+   "Repositories",
+   "Status from GitHub re-check",
+   "Status from AIDev (not re-checked)"
+  ],
+  "rows": [
+   [
+    "Merged",
+    "5,207",
+    "78.7%",
+    "699",
+    "5,033",
+    "174"
+   ],
+   [
+    "Unmerged",
+    "1,411",
+    "21.3%",
+    "416",
+    "1,369",
+    "42"
+   ],
+   [
+    "Total",
+    "6,618",
+    "100%",
+    "818",
+    "6,402",
+    "216"
+   ]
+  ],
+  "bold": [
+   2
+  ],
+  "subs": [],
+  "note": "78.7% of Human PRs were merged. Merged and unmerged PRs come from 699 and 416 of the 818 repositories; a repository can have both. For 6,402 of the 6,618 PRs, merge status comes from the GitHub re-check; the other 216 keep AIDev’s own status."
+ },
+ {
+  "n": 5,
+  "title": "Agent PRs",
+  "cols": [
+   "Language",
+   "PRs",
+   "% of Agent",
+   "Merged",
+   "Unmerged",
+   "% merged",
+   "Repositories"
+  ],
+  "rows": [
+   [
+    "TypeScript",
+    "17,201",
+    "29.0%",
+    "10,783",
+    "6,418",
+    "62.7%",
+    "3,279"
+   ],
+   [
+    "Python",
+    "10,106",
+    "17.0%",
+    "6,312",
+    "3,794",
+    "62.5%",
+    "2,546"
+   ],
+   [
+    "JavaScript",
+    "5,950",
+    "10.0%",
+    "3,767",
+    "2,183",
+    "63.3%",
+    "1,838"
+   ],
+   [
+    "(unknown)",
+    "3,809",
+    "6.4%",
+    "946",
+    "2,863",
+    "24.8%",
+    "2,051"
+   ],
+   [
+    "C#",
+    "3,464",
+    "5.8%",
+    "1,966",
+    "1,498",
+    "56.8%",
+    "855"
+   ],
+   [
+    "HTML",
+    "3,117",
+    "5.2%",
+    "1,976",
+    "1,141",
+    "63.4%",
+    "992"
+   ],
+   [
+    "Go",
+    "2,214",
+    "3.7%",
+    "1,169",
+    "1,045",
+    "52.8%",
+    "659"
+   ],
+   [
+    "Java",
+    "1,566",
+    "2.6%",
+    "757",
+    "809",
+    "48.3%",
+    "525"
+   ],
+   [
+    "Rust",
+    "1,463",
+    "2.5%",
+    "880",
+    "583",
+    "60.2%",
+    "367"
+   ],
+   [
+    "C++",
+    "1,374",
+    "2.3%",
+    "791",
+    "583",
+    "57.6%",
+    "347"
+   ],
+   [
+    "All other languages",
+    "9,118",
+    "15.4%",
+    "5,457",
+    "3,661",
+    "59.8%",
+    "2,917"
+   ],
+   [
+    "Total",
+    "59,382",
+    "100%",
+    "34,804",
+    "24,578",
+    "58.6%",
+    "16,376"
+   ]
+  ],
+  "bold": [
+   11
+  ],
+  "subs": [],
+  "note": "The 59,382 Agent PRs come from 16,376 repositories. TypeScript and Python account for 46.0% of the PRs, and 58.6% were merged overall. “(unknown)” means AIDev has no repository language for the PR; only 24.8% of those were merged."
+ },
+ {
+  "n": 6,
+  "title": "Agent PRs by commit",
+  "cols": [
+   "PR size",
+   "PRs",
+   "% of PRs",
+   "Repositories"
+  ],
+  "rows": [
+   [
+    "1 commit",
+    "751",
+    "2.1%",
+    "598"
+   ],
+   [
+    "2–5 commits",
+    "29,157",
+    "81.0%",
+    "7,846"
+   ],
+   [
+    "6–20 commits",
+    "5,232",
+    "14.5%",
+    "2,118"
+   ],
+   [
+    "21–50 commits",
+    "808",
+    "2.2%",
+    "378"
+   ],
+   [
+    "Not in a size bucket",
+    "59",
+    "0.2%",
+    "29"
+   ],
+   [
+    "Total PRs",
+    "36,007",
+    "100%",
+    "8,789"
+   ],
+   [
+    "Commit measure",
+    "Value",
+    "",
+    "Repositories"
+   ],
+   [
+    "Total commits",
+    "162,198",
+    "",
+    "8,789"
+   ],
+   [
+    "Commits per PR (mean)",
+    "4.5",
+    "",
+    "–"
+   ]
+  ],
+  "bold": [
+   5
+  ],
+  "subs": [
+   6
+  ],
+  "note": "Agent PRs are small: 81.0% have 2–5 commits. The 36,007 analysed PRs hold 162,198 commits, 4.5 per PR, against 6.4 for Human PRs, and come from 8,789 repositories. Only PRs RefactoringMiner analysed are covered, and PRs above 50 commits were skipped."
+ },
+ {
+  "n": 7,
+  "title": "Agent PRs (merged vs unmerged)",
+  "cols": [
+   "Status",
+   "PRs",
+   "%",
+   "Repositories",
+   "Status from GitHub re-check",
+   "Status from AIDev (not re-checked)"
+  ],
+  "rows": [
+   [
+    "Merged",
+    "34,804",
+    "58.6%",
+    "8,737",
+    "34,803",
+    "1"
+   ],
+   [
+    "Unmerged",
+    "24,578",
+    "41.4%",
+    "10,893",
+    "24,578",
+    "0"
+   ],
+   [
+    "Total",
+    "59,382",
+    "100%",
+    "16,376",
+    "59,381",
+    "1"
+   ]
+  ],
+  "bold": [
+   2
+  ],
+  "subs": [],
+  "note": "58.6% of Agent PRs were merged, against 78.7% of Human PRs. Merged and unmerged PRs come from 8,737 and 10,893 of the 16,376 repositories; a repository can have both. 59,381 of the 59,382 PRs have a GitHub re-checked status."
+ },
+ {
+  "n": 8,
+  "title": "Agent and Human PRs by language",
+  "cols": [
+   "Language",
+   "Agent",
+   "Human",
+   "Total",
+   "Repositories"
+  ],
+  "rows": [
+   [
+    "TypeScript",
+    "17,201",
+    "2,408",
+    "19,609",
+    "3,392"
+   ],
+   [
+    "Python",
+    "10,106",
+    "1,423",
+    "11,529",
+    "2,666"
+   ],
+   [
+    "JavaScript",
+    "5,950",
+    "230",
+    "6,180",
+    "1,858"
+   ],
+   [
+    "(unknown)",
+    "3,809",
+    "53",
+    "3,862",
+    "2,055"
+   ],
+   [
+    "C#",
+    "3,464",
+    "554",
+    "4,018",
+    "872"
+   ],
+   [
+    "HTML",
+    "3,117",
+    "38",
+    "3,155",
+    "998"
+   ],
+   [
+    "Go",
+    "2,214",
+    "345",
+    "2,559",
+    "702"
+   ],
+   [
+    "Java",
+    "1,566",
+    "170",
+    "1,736",
+    "543"
+   ],
+   [
+    "Rust",
+    "1,463",
+    "439",
+    "1,902",
+    "398"
+   ],
+   [
+    "C++",
+    "1,374",
+    "124",
+    "1,498",
+    "375"
+   ],
+   [
+    "C",
+    "661",
+    "92",
+    "753",
+    "230"
+   ],
+   [
+    "All other languages",
+    "8,457",
+    "742",
+    "9,199",
+    "2,776"
+   ],
+   [
+    "Total",
+    "59,382",
+    "6,618",
+    "66,000",
+    "16,865"
+   ]
+  ],
+  "bold": [
+   12
+  ],
+  "subs": [],
+  "note": "Agent PRs outnumber Human PRs 9 to 1 overall, and the 66,000 PRs come from 16,865 repositories. The ratio is 26 to 1 in JavaScript and 82 to 1 in HTML, so Human samples are thin in some languages. The table lists the ten languages with most Agent PRs, plus C."
+ },
+ {
+  "n": 9,
+  "title": "PRs selected for RefactoringMiner (41,904), by language",
+  "cols": [
+   "Language",
+   "Agent",
+   "Human",
+   "Total",
+   "Repositories"
+  ],
+  "rows": [
+   [
+    "TypeScript",
+    "17,201",
+    "2,408",
+    "19,609",
+    "3,392"
+   ],
+   [
+    "Python",
+    "10,106",
+    "1,423",
+    "11,529",
+    "2,666"
+   ],
+   [
+    "JavaScript",
+    "5,950",
+    "230",
+    "6,180",
+    "1,858"
+   ],
+   [
+    "Java",
+    "1,566",
+    "170",
+    "1,736",
+    "543"
+   ],
+   [
+    "C++",
+    "1,374",
+    "124",
+    "1,498",
+    "375"
+   ],
+   [
+    "C",
+    "661",
+    "92",
+    "753",
+    "230"
+   ],
+   [
+    "Kotlin",
+    "584",
+    "15",
+    "599",
+    "208"
+   ],
+   [
+    "Total",
+    "37,442",
+    "4,462",
+    "41,904",
+    "9,272"
+   ]
+  ],
+  "bold": [
+   7
+  ],
+  "subs": [],
+  "note": "RefactoringMiner was run on 41,904 PRs from 9,272 repositories: Agent PRs with complete GitHub evidence and Human PRs, in the seven supported languages. TypeScript and Python make up 74% of the selection. Hybrid and Unclassified PRs are not analysed."
+ },
+ {
+  "n": 10,
+  "title": "RefactoringMiner results, Human",
+  "cols": [
+   "Group",
+   "PRs / commits",
+   "Repositories",
+   "% with ≥1 refactoring",
+   "Mean refactorings"
+  ],
+  "rows": [
+   [
+    "Selected for RM (Table 9)",
+    "4,462",
+    "509",
+    "–",
+    "–"
+   ],
+   [
+    "Not analysed (no RM results)",
+    "− 613",
+    "138",
+    "–",
+    "–"
+   ],
+   [
+    "Analysed Human PRs",
+    "3,849",
+    "479",
+    "51.2%",
+    "15.21"
+   ],
+   [
+    "Merged",
+    "3,044",
+    "402",
+    "51.4%",
+    "14.74"
+   ],
+   [
+    "Unmerged",
+    "805",
+    "248",
+    "50.4%",
+    "16.99"
+   ],
+   [
+    "Java",
+    "143",
+    "24",
+    "65.0%",
+    "18.59"
+   ],
+   [
+    "Kotlin (small n)",
+    "15",
+    "8",
+    "40.0%",
+    "13.00"
+   ],
+   [
+    "Python",
+    "1,271",
+    "156",
+    "50.0%",
+    "21.30"
+   ],
+   [
+    "TypeScript",
+    "2,049",
+    "207",
+    "52.6%",
+    "12.81"
+   ],
+   [
+    "JavaScript",
+    "186",
+    "32",
+    "43.5%",
+    "4.72"
+   ],
+   [
+    "C",
+    "83",
+    "19",
+    "39.8%",
+    "3.37"
+   ],
+   [
+    "C++",
+    "102",
+    "33",
+    "42.2%",
+    "12.00"
+   ],
+   [
+    "All commits (mean per commit)",
+    "24,705",
+    "479",
+    "20.6%",
+    "2.37"
+   ]
+  ],
+  "bold": [
+   2,
+   12
+  ],
+  "subs": [],
+  "note": "51.2% of analysed Human PRs contain a refactoring (mean 15.21 per PR). At commit level, 20.6% of commits do. The 613 selected PRs without results are skipped (over 50 commits), timeouts, errors or unreadable result files. Repository counts do not subtract: one repository can have both analysed and unanalysed PRs."
+ },
+ {
+  "n": 11,
+  "title": "RefactoringMiner results, Agent",
+  "cols": [
+   "Group",
+   "PRs / commits",
+   "Repositories",
+   "% with ≥1 refactoring",
+   "Mean refactorings"
+  ],
+  "rows": [
+   [
+    "Selected for RM (Table 9)",
+    "37,442",
+    "8,955",
+    "–",
+    "–"
+   ],
+   [
+    "Not analysed (no RM results)",
+    "− 1,435",
+    "498",
+    "–",
+    "–"
+   ],
+   [
+    "Analysed Agent PRs",
+    "36,007",
+    "8,789",
+    "38.8%",
+    "5.52"
+   ],
+   [
+    "Merged",
+    "22,339",
+    "5,232",
+    "36.3%",
+    "4.27"
+   ],
+   [
+    "Unmerged",
+    "13,668",
+    "5,528",
+    "42.7%",
+    "7.57"
+   ],
+   [
+    "Java",
+    "1,472",
+    "517",
+    "41.7%",
+    "12.60"
+   ],
+   [
+    "Kotlin",
+    "571",
+    "198",
+    "45.2%",
+    "7.24"
+   ],
+   [
+    "Python",
+    "9,916",
+    "2,520",
+    "40.3%",
+    "5.56"
+   ],
+   [
+    "TypeScript",
+    "16,428",
+    "3,213",
+    "40.9%",
+    "5.66"
+   ],
+   [
+    "JavaScript",
+    "5,656",
+    "1,789",
+    "29.5%",
+    "2.95"
+   ],
+   [
+    "C",
+    "638",
+    "211",
+    "28.4%",
+    "3.53"
+   ],
+   [
+    "C++",
+    "1,326",
+    "341",
+    "38.8%",
+    "6.88"
+   ],
+   [
+    "All commits (mean per commit)",
+    "162,198",
+    "8,789",
+    "16.7%",
+    "1.23"
+   ]
+  ],
+  "bold": [
+   2,
+   12
+  ],
+  "subs": [],
+  "note": "38.8% of analysed Agent PRs contain a refactoring (mean 5.52 per PR). Unmerged Agent PRs contain refactorings more often than merged ones (42.7% vs 36.3%). At commit level, 16.7% of commits contain a refactoring. The 1,435 selected PRs without results are skipped (over 50 commits), timeouts, errors or unreadable result files."
+ },
+ {
+  "n": 12,
+  "title": "RefactoringMiner results, combined (Agent vs Human)",
+  "cols": [
+   "Group",
+   "Agent n",
+   "Human n",
+   "Agent repos",
+   "Human repos",
+   "Agent % ≥1",
+   "Human % ≥1",
+   "Gap (pp)",
+   "Agent mean",
+   "Human mean"
+  ],
+  "rows": [
+   [
+    "All PRs",
+    "36,007",
+    "3,849",
+    "8,789",
+    "479",
+    "38.8%",
+    "51.2%",
+    "−12.4",
+    "5.52",
+    "15.21"
+   ],
+   [
+    "Merged",
+    "22,339",
+    "3,044",
+    "5,232",
+    "402",
+    "36.3%",
+    "51.4%",
+    "−15.1",
+    "4.27",
+    "14.74"
+   ],
+   [
+    "Unmerged",
+    "13,668",
+    "805",
+    "5,528",
+    "248",
+    "42.7%",
+    "50.4%",
+    "−7.7",
+    "7.57",
+    "16.99"
+   ],
+   [
+    "Java",
+    "1,472",
+    "143",
+    "517",
+    "24",
+    "41.7%",
+    "65.0%",
+    "−23.3",
+    "12.60",
+    "18.59"
+   ],
+   [
+    "Kotlin (small n)",
+    "571",
+    "15",
+    "198",
+    "8",
+    "45.2%",
+    "40.0%",
+    "+5.2",
+    "7.24",
+    "13.00"
+   ],
+   [
+    "Python",
+    "9,916",
+    "1,271",
+    "2,520",
+    "156",
+    "40.3%",
+    "50.0%",
+    "−9.7",
+    "5.56",
+    "21.30"
+   ],
+   [
+    "TypeScript",
+    "16,428",
+    "2,049",
+    "3,213",
+    "207",
+    "40.9%",
+    "52.6%",
+    "−11.7",
+    "5.66",
+    "12.81"
+   ],
+   [
+    "JavaScript",
+    "5,656",
+    "186",
+    "1,789",
+    "32",
+    "29.5%",
+    "43.5%",
+    "−14.0",
+    "2.95",
+    "4.72"
+   ],
+   [
+    "C",
+    "638",
+    "83",
+    "211",
+    "19",
+    "28.4%",
+    "39.8%",
+    "−11.4",
+    "3.53",
+    "3.37"
+   ],
+   [
+    "C++",
+    "1,326",
+    "102",
+    "341",
+    "33",
+    "38.8%",
+    "42.2%",
+    "−3.4",
+    "6.88",
+    "12.00"
+   ],
+   [
+    "All commits",
+    "162,198",
+    "24,705",
+    "8,789",
+    "479",
+    "16.7%",
+    "20.6%",
+    "−3.9",
+    "1.23",
+    "2.37"
+   ]
+  ],
+  "bold": [
+   0,
+   10
+  ],
+  "subs": [],
+  "note": "Agent PRs contain refactorings less often than Human PRs: 38.8% vs 51.2% (gap −12.4 pp), and 16.7% vs 20.6% of commits. The gap is largest in Java (−23.3 pp). Kotlin is the only language where agents are higher, but it has only 15 Human PRs. The last row is commit level; all other rows are PR level. No significance tests are reported."
+ }
+]

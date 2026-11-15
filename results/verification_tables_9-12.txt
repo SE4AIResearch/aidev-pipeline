@@ -1,0 +1,13 @@
+SANITY
+  selected recomputed 41,904 | selected=1 flags in database 41,904 | IDENTICAL
+  selected PRs with status ok but no commit rows (unreadable result file etc.): 5  ids: [3235755333, 2810989155, 3071857281, 2912604789, 2910058942]
+  commit rows belonging to PRs that are not selected (should not be counted): 0 commits
+
+TABLES
+  table 9: PASS  (8 rows)
+  table 10: PASS  (13 rows)
+  table 11: PASS  (13 rows)
+  table 12: PASS  (11 rows)
+
+Cells compared: 235
+ALL PASS: every cell of Tables 9-12 matches an independent recomputation

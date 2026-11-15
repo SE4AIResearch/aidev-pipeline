@@ -1,0 +1,14 @@
+Group,PRs / commits,Repositories,% with >=1 refactoring,Mean refactorings
+Selected for RM (Table 9),37442,8955,,
+Not analysed (no RM results),-1435,498,,
+Analysed agent PRs,36007,8789,38.8,5.52
+Merged,22339,5232,36.3,4.27
+Unmerged,13668,5528,42.7,7.57
+Java,1472,517,41.7,12.6
+Kotlin,571,198,45.2,7.24
+Python,9916,2520,40.3,5.56
+TypeScript,16428,3213,40.9,5.66
+JavaScript,5656,1789,29.5,2.95
+C,638,211,28.4,3.53
+C++,1326,341,38.8,6.88
+All commits (mean per commit),162198,8789,16.7,1.23

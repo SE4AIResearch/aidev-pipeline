@@ -1,0 +1,19 @@
+SANITY
+  rows in classification file: 939,409
+  distinct pr_id: 939,409
+  PRs missing from the database: 0
+  repo from github_url differs from database repo: 0
+  PRs with no repo parsed from the URL: 0
+
+TABLES
+  table 1: PASS  (5 rows)
+  table 2: PASS  (9 rows)
+  table 3: PASS  (8 rows)
+  table 4: PASS  (3 rows)
+  table 5: PASS  (12 rows)
+  table 6: PASS  (8 rows)
+  table 7: PASS  (3 rows)
+  table 8: PASS  (13 rows)
+
+Cells compared: 275
+ALL PASS: every cell of Tables 1-8 matches an independent recomputation
