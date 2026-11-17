@@ -317,6 +317,7 @@ def make_handler(db):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--port", type=int, default=8001)
+    ap.add_argument("--host", default=None, help="address to listen on (hosting: 0.0.0.0)")
     ap.add_argument("--db", default=str(DB_PATH))
     ap.add_argument("--no-browser", action="store_true")
     a = ap.parse_args()
@@ -324,13 +325,13 @@ def main():
         print("No database found: starting in statistics-only mode (Results and Statistics work; Browse is empty).")
         create_db(a.db).close()                    # creates an empty database so the page still loads
     hosted = "PORT" in os.environ                   # hosting platforms (e.g. Render) set PORT
-    host = os.environ.get("HOST", "0.0.0.0" if hosted else "127.0.0.1")
+    host = a.host or os.environ.get("HOST", "0.0.0.0" if hosted else "127.0.0.1")
     port = int(os.environ.get("PORT", a.port))
     srv = ThreadingHTTPServer((host, port), make_handler(a.db))
     url = f"http://{host if host != '0.0.0.0' else '127.0.0.1'}:{port}"
     print(f"Results browser running at {url}  (Ctrl+C to stop)")
     threading.Thread(target=lambda: search({"limit": "15"}, a.db), daemon=True).start()     # warm the default page
-    if not a.no_browser and not hosted:
+    if not a.no_browser and not hosted and host == "127.0.0.1":
         threading.Timer(0.6, lambda: webbrowser.open(url)).start()
     try:
         srv.serve_forever()
