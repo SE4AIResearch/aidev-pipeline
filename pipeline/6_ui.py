@@ -233,7 +233,8 @@ def make_dash(tables):
 
 def stats(db):
     """The twelve study tables, read from data/stats.json (the verified numbers)."""
-    f = Path(db).parent / "stats.json"
+    cands = [Path(db).parent / "stats.json", ROOT / "data" / "stats.json"]     # next to the database, then the repo's data folder
+    f = next((c for c in cands if c.exists()), cands[0])
     if f.exists():
         key = ("file", f.stat().st_mtime)
         if _STATS.get("key") != key:
@@ -242,6 +243,7 @@ def stats(db):
             val["sections"] = [dict(id=i, title=t, tables=ns) for i, t, ns in SECTIONS]
             val["dash"] = make_dash(val["tables"])
             val["source"] = "stats.json"
+            val["path"] = str(f)
             _STATS.update(key=key, val=val)
         return _STATS["val"]
     return dict(tables=[], sections=[], dash=dict(error="stats.json not found"), source="missing")
