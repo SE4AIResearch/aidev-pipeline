@@ -7,7 +7,8 @@
   var LABEL = { pure_agent: 'Agent', pure_human: 'Human', hybrid: 'Hybrid', unclassified: 'Unclassified' };
   var AGENT = { '(human table)': 'Human table' };
   var timer = null, seq = 0;
-  var fmt = function (n) { return Number(n || 0).toLocaleString(); };
+  var STATUS = { 'ok': 'Analysed', 'not analysed': 'Not selected', 'partial': 'Partial', 'timeout': 'Timeout', 'error': 'Error', 'skipped': 'Skipped (over 50 commits)' };
+  var fmt = function (n) { return Number(n || 0).toLocaleString('en-US'); };
 
   function params() {
     var p = new URLSearchParams();
@@ -51,7 +52,7 @@
     meta.append(badge(who, r.label === 'pure_agent' ? 'agent' : r.label === 'pure_human' ? 'human' : ''));
     if (r.language) meta.append(badge(r.language, 'cat'));
     if (r.status === 'ok') { meta.append(badge(r.n_ref + ' refactoring' + (r.n_ref === 1 ? '' : 's'), r.n_ref ? 'good' : '')); meta.append(badge(r.n_commits + ' commit' + (r.n_commits === 1 ? '' : 's'))); }
-    else meta.append(badge(r.status, r.status === 'not analysed' ? '' : 'warn'));
+    else meta.append(badge(STATUS[r.status] || r.status, r.status === 'not analysed' ? '' : 'warn'));
     if (r.cotrailer) meta.append(badge('human co-author trailer'));
     c.append(meta);
     if (r.top && r.top.length) c.append(el('div', 'snip', r.top.map(function (t) { return t[0] + (t[1] > 1 ? ' ×' + t[1] : ''); }).join(' · ')));
@@ -69,7 +70,7 @@
     facet('#f-label-list', 'label', d.facets.label, function (n) { return LABEL[n] || n; });
     facet('#f-agent-list', 'agent', d.facets.agent, function (n) { return AGENT[n] || n; });
     facet('#f-language-list', 'language', d.facets.language);
-    facet('#f-status-list', 'status', d.facets.status);
+    facet('#f-status-list', 'status', d.facets.status, function (n) { return STATUS[n] || n; });
     facet('#f-type-list', 'type', d.facets.type, null, $('#find-type'));
     var n = state.label.length + state.agent.length + state.language.length + state.status.length + state.type.length + (state.min ? 1 : 0);
     var sn = $('#side-n'); sn.textContent = n; sn.classList.toggle('on', n > 0);
@@ -155,17 +156,12 @@
       if (!x || x.error || !x.split) { box.append(el('div', 'empty', 'No statistics found yet. Put stats.json in the data folder.')); return; }
       dashLoaded = true; $('#total-main').textContent = fmt(x.total.prs) + ' PRs in v3'; $('#total-sub').textContent = fmt(x.total.repos) + ' repositories';
       var agent = x.split.filter(function (r) { return r.name === 'Agent'; })[0], human = x.split.filter(function (r) { return r.name === 'Human'; })[0];
-      var all = x.share[0];
       var kp = el('div', 'kpis');
       [['Pull requests in v3', fmt(x.total.prs), fmt(x.total.repos) + ' repositories'], ['Agent', fmt(agent.n), fmt(agent.repos) + ' repositories'],
        ['Human', fmt(human.n), fmt(human.repos) + ' repositories'], ['Selected for RefactoringMiner', fmt(x.selected.prs), fmt(x.selected.repos) + ' repositories'],
        ['Analysed', fmt(x.analysed.agent + x.analysed.human), fmt(x.analysed.agent) + ' agent · ' + fmt(x.analysed.human) + ' human']].forEach(function (k) {
         var c = el('div', 'kpi'); c.append(el('div', 'kl', k[0]), el('div', 'kv', k[1]), el('div', 'ks', k[2])); kp.append(c); });
       box.append(kp);
-      var hl = el('section', 'dcard headline'); hl.append(el('div', 'hl-k', 'Main finding'),
-        el('div', 'hl-v', all.agent.toFixed(1) + '% of agent PRs vs ' + all.human.toFixed(1) + '% of human PRs contain a refactoring'),
-        el('div', 'dsub', 'Agent PRs contain a refactoring less often than Human PRs, and so do their commits (' + x.commits.agent.toFixed(1) + '% vs ' + x.commits.human.toFixed(1) + '% of commits).'));
-      box.append(hl);
       var grid = el('div', 'dgrid');
       var c1 = dashCard('Who wrote the pull requests', 'All ' + fmt(x.total.prs) + ' PRs, by commit author');
       var mx = Math.max.apply(null, x.split.map(function (r) { return r.n; }));
@@ -181,14 +177,25 @@
         ok.style.width = (100 * f[1].analysed / tot) + '%'; miss.style.width = (100 * f[1].missed / tot) + '%'; track.append(ok, miss);
         row.append(track, el('div', 'bn', fmt(f[1].analysed) + ' analysed · ' + fmt(f[1].missed) + ' without results (over 50 commits, timeouts or errors)')); c2.append(row); });
       grid.append(c2); box.append(grid);
-      var c3 = dashCard('Share of PRs with at least one refactoring', 'Analysed PRs only, by merge status and language'); c3.append(legendKey());
-      c3.append(bars(x.share.map(function (r) { return { label: r.group, a: r.agent, b: r.human, note: 'n = ' + fmt(r.an) + ' agent · ' + fmt(r.hn) + ' human' }; }),
-        { max: 100, fmt: function (v) { return v.toFixed(1) + '%'; } })); box.append(c3);
-      var mm = Math.max.apply(null, x.share.map(function (r) { return Math.max(r.amean, r.hmean); }));
-      var c4 = dashCard('Refactorings per pull request', 'Mean number of refactorings per analysed PR'); c4.append(legendKey());
-      c4.append(bars(x.share.map(function (r) { return { label: r.group, a: r.amean, b: r.hmean }; }), { max: mm, fmt: function (v) { return v.toFixed(2); } })); box.append(c4);
       var go = el('a', 'btn primary gobtn', 'See all 12 tables →'); go.href = '#stats'; box.append(go);
     });
+  }
+
+  // Tables 10-12 hold 7 languages x top 10: show one language at a time (first language by default) instead of the whole long table.
+  function langTable(c, t) {
+    var langs = []; t.rows.forEach(function (r) { if (r[0] !== 'All languages' && langs.indexOf(r[0]) < 0) langs.push(r[0]); });
+    var bar = el('div', 'langbar'), lab = el('label', 'langlbl', 'Language'), sel = el('select', 'langsel'); sel.setAttribute('aria-label', 'Language for Table ' + t.n);
+    langs.forEach(function (l) { var o = el('option', '', l); o.value = l; sel.append(o); }); lab.append(sel); bar.append(lab);
+    var info = el('div', 'langinfo'), wrap = el('div', 'twrap'); c.append(bar, info, wrap);
+    function draw() {
+      var rows = t.rows.filter(function (r) { return r[0] === sel.value; }); info.replaceChildren(); wrap.replaceChildren(); if (!rows.length) return;
+      [['Total PRs', rows[0][1]], ['Total commits', rows[0][2]]].forEach(function (k) { var b = el('span', 'lchip'); b.append(el('span', 'lk', k[0]), el('b', '', k[1])); info.append(b); });
+      var tb = el('table', 'ttab'), hr = el('tr');
+      ['#', 'Refactoring type', 'Count', '% of refactorings'].forEach(function (x, i) { hr.append(el('th', i > 1 ? 'num' : '', x)); }); tb.append(hr);
+      rows.forEach(function (r) { var tr = el('tr'); [r[3], r[4], r[5], r[6]].forEach(function (v, j) { tr.append(el('td', j > 1 ? 'num' : '', v)); }); tb.append(tr); });
+      wrap.append(tb);
+    }
+    sel.onchange = draw; draw();
   }
 
   function showStats() {
@@ -205,6 +212,7 @@
           var a = el('a', '', 'Table ' + n); a.href = '#stats'; a.onclick = function (e) { e.preventDefault(); document.getElementById('st' + n).scrollIntoView({ behavior: 'smooth', block: 'start' }); }; jump.append(a);
           var c = el('section', 'tcard'); c.id = 'st' + n;
           var h = el('div', 'thead'); h.append(el('span', 'tnum', 'Table ' + n), el('h3', '', t.title)); c.append(h);
+          if ((n === 10 || n === 11 || n === 12) && t.cols[0] === 'Language') { langTable(c, t); if (t.note) c.append(el('p', 'tnote', t.note)); box.append(c); return; }
           var wrap = el('div', 'twrap'), tb = el('table', 'ttab'), hr = el('tr');
           t.cols.forEach(function (x, i) { hr.append(el('th', i ? 'num' : '', x)); }); tb.append(hr);
           t.rows.forEach(function (r, i) {

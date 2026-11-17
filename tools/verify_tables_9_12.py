@@ -1,39 +1,79 @@
 """Independent check of Tables 9-12: recomputes every cell with pandas from the classification file, runs/commits of the
-database (read-only) and the selection rule, then compares with the CSVs written by build_tables_v5.py.
+database (read-only) and the selection rule, then compares with the CSVs written by build_tables.py.
   python3 verify_tables_9_12.py --labels ~/labels_v4_work/v3_classified_merge.csv --db ~/aidev-v3-pipeline/data/refminer_v3.db --tables-dir ~/labels_v4_work/tables_v5_final
 """
-import argparse, csv, glob, sqlite3, sys
+import argparse, csv, glob, json, sqlite3, sys
 import pandas as pd
 
 LANGS = ['Java', 'Kotlin', 'Python', 'TypeScript', 'JavaScript', 'C', 'C++']
 ap = argparse.ArgumentParser()
 ap.add_argument('--labels', required=True); ap.add_argument('--db', required=True); ap.add_argument('--tables-dir', required=True)
+ap.add_argument('--manifest', required=True, help='manifest.json written by build_snapshot.py (conflict policy, snapshot id)')
+ap.add_argument('--rm-commits', required=True, help='v3_rm_commits.csv.gz of the same classification run')
 a = ap.parse_args()
 FAILS = []; CELLS = [0]
-
-lab = pd.read_csv(a.labels, encoding='utf-8-sig', dtype={'pr_id': 'int64'},
-                  usecols=lambda c: c in ('pr_id', 'github_url', 'category', 'merge_status', 'evidence_source', 'completeness'))
+man = json.load(open(a.manifest))
+NEEDED = ('pr_id', 'github_url', 'category', 'subtype', 'merge_status', 'evidence_source', 'completeness', 'snapshot_consistent', 'schema_version', 'head_oid', 'base_oid', 'collected_at',
+          'rm_measurement', 'n_rm_eligible', 'classification_version')
+lab = pd.read_csv(a.labels, encoding='utf-8-sig', dtype={'pr_id': 'int64', 'schema_version': 'string', 'snapshot_consistent': 'string'}, usecols=lambda c: c in NEEDED)
 con = sqlite3.connect(f'file:{a.db}?mode=ro', uri=True)
-pr = pd.read_sql_query('SELECT pr_id, language, selected AS sel_db FROM pull_requests', con)
+pr = pd.read_sql_query('SELECT pr_id, language, selected AS sel_db, snapshot_id AS snap_db, label AS label_db FROM pull_requests', con)
 runs = pd.read_sql_query('SELECT pr_id, status FROM runs', con)
 com = pd.read_sql_query('SELECT pr_id, COUNT(*) AS nc, SUM(n_refactorings) AS nref, SUM(n_refactorings > 0) AS cw FROM commits GROUP BY pr_id', con)
+dbcommits = pd.read_sql_query('SELECT pr_id, sha FROM commits', con)
+refs = pd.read_sql_query('SELECT pr_id, type FROM refactorings', con)
 con.close()
 df = lab.merge(pr, on='pr_id', how='left').merge(runs.drop_duplicates('pr_id'), on='pr_id', how='left').merge(com, on='pr_id', how='left')
 df['repo'] = df.github_url.str.extract(r'github\.com/([^/]+/[^/]+)/pull/')[0]
+df['canon'] = df.github_url.str.extract(r'github\.com/([^/]+/[^/]+)/pull/(\d+)').apply(lambda r: f'{r[0].lower()}#{r[1]}', axis=1)
 df['merged'] = df.merge_status.astype(str).str.lower().eq('merged')
-agent_ok = (df.category == 'agent') & (df.evidence_source == 'github_graphql') & (df.completeness == 'complete')
-df['grp'] = None; df.loc[agent_ok, 'grp'] = 'agent'; df.loc[df.category == 'human', 'grp'] = 'human'
-df['selected'] = df.grp.notna() & df.language.isin(LANGS)
+
+# ---- selection, derived row by row with plain Python (independent of build_snapshot.py's vectorised code)
+def cohort(r):
+    if r.category == 'agent' and r.subtype == 'agent_primary_authored': return 'agent'
+    if r.category == 'human': return 'human'
+    return None
+def gate(r):
+    if pd.isna(r.grp) or r.language not in LANGS: return False
+    if not (r.evidence_source == 'github_graphql' and r.completeness == 'complete' and str(r.snapshot_consistent) == '1' and str(r.schema_version) == '2'): return False
+    if pd.isna(r.head_oid) or pd.isna(r.base_oid) or pd.isna(r.collected_at): return False
+    return r.rm_measurement == 'eligible'
+df['grp'] = df.apply(cohort, axis=1)
+df['pass_gate'] = df.apply(gate, axis=1)
+both = df[df.category.isin(['agent', 'human'])].groupby('canon').category.agg(lambda c: set(c) >= {'agent', 'human'})
+conf_keys = set(both[both].index)
+if len(conf_keys) != man['counts']['cross_cohort_conflict_prs']: FAILS.append(f'cross-cohort conflicts: recomputed {len(conf_keys)}, manifest says {man["counts"]["cross_cohort_conflict_prs"]}')
+df['in_conflict'] = df.canon.isin(conf_keys)
+if man['conflict_policy'] != 'exclude' and conf_keys: FAILS.append('conflicts exist but the snapshot was not built with --conflicts exclude')
+ok = df[df.pass_gate & ~df.in_conflict].sort_values('pr_id')
+keep = ok.drop_duplicates(['canon', 'grp'], keep='first')
+df['selected'] = df.pr_id.isin(keep.pr_id)
+df.loc[~df.selected, 'grp'] = df.loc[~df.selected, 'grp']      # cohort kept for reporting only
 
 print('SANITY')
 print(f'  selected recomputed {int(df.selected.sum()):,} | selected=1 flags in database {int((df.sel_db == 1).sum()):,} | '
       f'{"IDENTICAL" if set(df[df.selected].pr_id) == set(df[df.sel_db == 1].pr_id) else "DIFFERENT"}')
 if set(df[df.selected].pr_id) != set(df[df.sel_db == 1].pr_id): FAILS.append('selection differs from the selected=1 flags')
+print(f'  cross-cohort conflicts (canonical PRs in both Agent and Human source records): {len(conf_keys):,} | policy: {man["conflict_policy"]}')
+if df[df.selected].canon.duplicated().any(): FAILS.append('the same canonical PR is selected twice')
+if df.snap_db.nunique() != 1 or df.snap_db.iloc[0] != man['snapshot_id']: FAILS.append('the database rows do not all carry the manifest snapshot id (mixed snapshot)')
+if (df.classification_version != man['classification_version']).any(): FAILS.append('classification_version differs from the manifest')
+rm = pd.read_csv(a.rm_commits, dtype={'pr_id': 'int64'}); rm = rm[rm.pr_id.isin(df[df.selected].pr_id)]
+exp_n = rm.groupby('pr_id').oid.nunique()
+if not (df[df.selected].set_index('pr_id').n_rm_eligible.astype(int) == exp_n.reindex(df[df.selected].pr_id).fillna(0).astype(int).values).all(): FAILS.append('n_rm_eligible != measurement rows for some selected PR')
 ok_no_commits = df[df.selected & (df.status == 'ok') & df.nc.isna()]
-print(f'  selected PRs with status ok but no commit rows (unreadable result file etc.): {len(ok_no_commits)}  ids: {list(ok_no_commits.pr_id)[:10]}')
-print(f'  commit rows belonging to PRs that are not selected (should not be counted): {int(df[~df.selected].nc.sum() or 0):,} commits')
-
-an = df[df.selected & (df.status == 'ok') & df.nc.notna()].copy()    # analysed = selected, ok, has commit rows
+print(f'  selected PRs with status ok but no commit rows: {len(ok_no_commits)}')
+if len(ok_no_commits): FAILS.append('selected PRs with status ok but no commit rows')
+print(f'  commit rows belonging to PRs that are not selected: {int(df[~df.selected].nc.sum() or 0):,}')
+if int(df[~df.selected].nc.sum() or 0): FAILS.append('commit rows for non-selected PRs')
+# every loaded commit must belong to the measurement set (merge commits can never appear)
+loaded = set(map(tuple, dbcommits.itertuples(index=False, name=None))); expect = set(map(tuple, rm.rename(columns={'oid': 'sha'})[['pr_id', 'sha']].itertuples(index=False, name=None)))
+if loaded - expect: FAILS.append(f'{len(loaded - expect):,} loaded commits are not in the measurement set')
+# analysed = selected, status ok, and EVERY expected commit loaded
+df['n_expected'] = df.pr_id.map(exp_n)
+an = df[df.selected & (df.status == 'ok') & df.nc.notna() & (df.nc == df.n_expected)].copy()
+print(f'  analysed PRs {len(an):,} | status ok but commit rows != expected: {int((df.selected & (df.status == "ok") & df.nc.notna() & (df.nc != df.n_expected)).sum()):,}')
+if (df.selected & (df.status == 'ok') & df.nc.notna() & (df.nc != df.n_expected)).any(): FAILS.append('status ok but not every measurement commit was loaded')
 
 def load(n):
     f = glob.glob(f'{a.tables_dir}/table_{n:02d}_*.csv')
@@ -79,40 +119,32 @@ def t9():
     rows.append(['Total', int((s.grp == 'agent').sum()), int((s.grp == 'human').sum()), len(s), s.repo.nunique()])
     compare(9, rows, [0, 0, 0, 0], ordered=False)
 
-# ---- Tables 10 / 11
-def rm_table(n, g, name):
-    s = df[df.selected & (df.grp == g)]; a_ = an[an.grp == g]
-    notan = s[~s.pr_id.isin(a_.pr_id)]
-    rows = [['Selected for RM (Table 9)', len(s), s.repo.nunique(), None, None],
-            ['Not analysed (no RM results)', -len(notan), notan.repo.nunique(), None, None]]
-    def line(label, t): return [label, len(t), t.repo.nunique(), pct(t), mean(t)]
-    rows.append(line(f'Analysed {name} PRs', a_))
-    rows.append(line('Merged', a_[a_.merged])); rows.append(line('Unmerged', a_[~a_.merged]))
-    for l in LANGS: rows.append(line(l, a_[a_.language == l]))
-    rows.append(['All commits (mean per commit)', int(a_.nc.sum()), a_.repo.nunique(),
-                 100.0 * float(a_.cw.sum()) / float(a_.nc.sum()), float(a_.nref.sum()) / float(a_.nc.sum())])
-    rows = [[r[0], r[1], r[2], r[3], r[4]] for r in rows]
-    # languages/merge with no analysed PRs come out empty in the table: SQL prints the count 0 and empty %, mean
-    compare(n, rows, [0, 0, 0.0501, 0.0051])
-
-# ---- Table 12
-def t12():
-    A = an[an.grp == 'agent']; H = an[an.grp == 'human']
-    def row(label, a_, h_):
-        ap_, hp_ = pct(a_), pct(h_)
-        gap = (ap_ - hp_) if (ap_ is not None and hp_ is not None) else None
-        return [label, len(a_), len(h_), a_.repo.nunique(), h_.repo.nunique(), ap_, hp_, gap, mean(a_), mean(h_)]
-    rows = [row('All PRs', A, H), row('Merged', A[A.merged], H[H.merged]), row('Unmerged', A[~A.merged], H[~H.merged])]
-    for l in LANGS:
-        if (A.language == l).any() or (H.language == l).any(): rows.append(row(l, A[A.language == l], H[H.language == l]))   # the SQL omits a language nobody was analysed in
-    rows.append(['All commits', int(A.nc.sum()), int(H.nc.sum()), A.repo.nunique(), H.repo.nunique(),
-                 100.0 * float(A.cw.sum()) / float(A.nc.sum()), 100.0 * float(H.cw.sum()) / float(H.nc.sum()),
-                 100.0 * float(A.cw.sum()) / float(A.nc.sum()) - 100.0 * float(H.cw.sum()) / float(H.nc.sum()),
-                 float(A.nref.sum()) / float(A.nc.sum()), float(H.nref.sum()) / float(H.nc.sum())])
-    compare(12, rows, [0, 0, 0, 0, 0.0501, 0.0501, 0.1501, 0.0051, 0.0051])
+# ---- Tables 10 / 11 / 12: per language, total PRs, total commits, the 10 most frequent refactoring types (Human / Agent / both together)
+def lang_table(n, groups):
+    t_all = an[an.grp.isin(groups)]; exp = []
+    for l in LANGS + ['All languages']:
+        t = t_all if l == 'All languages' else t_all[t_all.language == l]
+        if not len(t): continue                      # the SQL omits a language nobody was analysed in
+        c = refs[refs.pr_id.isin(t.pr_id)].groupby('type').size().reset_index(name='n')
+        c = c.sort_values(['n', 'type'], ascending=[False, True], kind='mergesort'); tot = int(c.n.sum()); top = c.head(10)
+        if not len(top): exp.append([l, len(t), int(t.nc.sum()), None, None, None, None]); continue
+        for i, (ty, k) in enumerate(zip(top.type, top.n), 1): exp.append([l, len(t), int(t.nc.sum()), i, ty, int(k), round(100.0 * int(k) / tot, 1)])
+    act = load(n)
+    if act is None: return
+    bad = 0
+    if len(act) != len(exp): FAILS.append(f'table {n}: {len(act)} rows in the table, {len(exp)} recomputed'); bad += 1
+    for e, r in zip(exp, act):
+        for j, v in enumerate(e):
+            CELLS[0] += 1; got = r[j] if j < len(r) else ''
+            if v is None: ok_ = got in ('', None)
+            elif j in (0, 4): ok_ = got == v
+            elif j == 6: ok_ = num(got) is not None and abs(num(got) - v) <= 0.0501
+            else: ok_ = num(got) is not None and int(num(got)) == v
+            if not ok_: bad += 1; FAILS.append(f'table {n} language "{e[0]}" rank {e[3]} col {j}: expected {v}, table says {got}')
+    print(f'  table {n}: {"PASS" if not bad else "FAIL"}  ({len(exp)} rows)')
 
 print('\nTABLES')
-t9(); rm_table(10, 'human', 'human'); rm_table(11, 'agent', 'agent'); t12()
+t9(); lang_table(10, ['human']); lang_table(11, ['agent']); lang_table(12, ['agent', 'human'])
 print(f'\nCells compared: {CELLS[0]:,}')
 if FAILS:
     print('FAILED:'); [print('  -', f) for f in FAILS[:40]]; sys.exit(1)

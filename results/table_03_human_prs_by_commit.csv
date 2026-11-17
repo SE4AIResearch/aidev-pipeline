@@ -1,9 +1,8 @@
 PR size / commit measure,PRs / value,% of PRs,Repositories
-1 commit,41,1.1,17
-2–5 commits,2802,72.8,428
-6–20 commits,744,19.3,202
-21–50 commits,255,6.6,95
-Not in a size bucket,7,0.2,7
-Total PRs,3849,100,479
-Total commits,24705,,479
-Commits per PR (mean),6.4,,
+1 commit,2237,53.9,384
+2–5 commits,1317,31.7,280
+6–20 commits,507,12.2,166
+21–50 commits,88,2.1,49
+Total PRs,4149,100,486
+Total commits,13729,,486
+Commits per PR (mean),3.3,,

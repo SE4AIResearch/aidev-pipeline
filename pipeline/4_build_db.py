@@ -1,8 +1,8 @@
-"""Step 4: merge the shard status files and read the RefactoringMiner JSON files into the database.
-Safe to run any time (also while step 3 is still running); it rebuilds the commits and refactorings tables."""
+"""Step 4: merge the shard status files and read the RefactoringMiner results into the snapshot database.
+Rebuilds runs / commits / refactorings. A stored result is loaded only if its commit SHAs equal the snapshot's measurement set (table rm_commits) exactly; otherwise the PR is
+recorded as membership_inconsistent and not counted as analysed. Sets per PR: attempted, rm_complete (status ok), analysed (ok AND every expected commit loaded)."""
 import json
 from common import EXT_LANGUAGE, RAW, RUNS, connect
-
 
 EXCLUDED = [0]
 
@@ -20,21 +20,21 @@ def first_loc(locs):
     return None, None
 
 
-def load_file(con, pr_id, path):
-    data = json.loads(path.read_text(encoding="utf-8"))
+def load_file(con, pr_id, data, expected):
     n = 0
     for c in data.get("commits", []):
         sha = c.get("sha1") or c.get("sha")
+        if sha not in expected:
+            continue
         refs = []
         for r in c.get("refactorings", []):
             lf, ll = first_loc(r.get("leftSideLocations"))
             rf, rl = first_loc(r.get("rightSideLocations"))
-            if file_language(rf or lf) is None:          # keep files of the supported languages only
+            if file_language(rf or lf) is None:          # keep files of the seven study languages only
                 EXCLUDED[0] += 1
                 continue
             refs.append((r, lf, ll, rf, rl))
-        con.execute("INSERT OR REPLACE INTO commits VALUES (?,?,?,?,?)",
-                    (pr_id, sha, c.get("url"), len(refs), c.get("duration")))
+        con.execute("INSERT OR REPLACE INTO commits VALUES (?,?,?,?,?)", (pr_id, sha, c.get("url"), len(refs), c.get("duration")))
         for r, lf, ll, rf, rl in refs:
             t = r.get("type") or "Unknown"
             op, _, el = t.partition(" ")
@@ -47,6 +47,8 @@ def load_file(con, pr_id, path):
 
 def main():
     con = connect()
+    if not con.execute("SELECT 1 FROM sqlite_master WHERE name = 'rm_commits'").fetchone():
+        raise SystemExit("The database has no rm_commits table: build it with tools/build_snapshot.py first.")
     latest = {}
     for f in sorted(RUNS.glob("shard_*.jsonl")):
         for line in f.read_text().splitlines():
@@ -55,32 +57,43 @@ def main():
             except Exception:
                 continue
             latest[r["pr_id"]] = r                       # a later line (retry) replaces an earlier one
-    known = {r[0] for r in con.execute("SELECT pr_id FROM pull_requests WHERE selected = 1")}
+    expected = {}
+    for pr_id, oid in con.execute("SELECT r.pr_id, r.oid FROM rm_commits r JOIN pull_requests p USING (pr_id) WHERE p.selected = 1"):
+        expected.setdefault(pr_id, set()).add(oid)
     con.execute("DELETE FROM runs")
-    con.executemany("INSERT OR REPLACE INTO runs VALUES (?,?,?,?,?)",
-                    [(r["pr_id"], r["status"], r["seconds"], r["message"], r["finished_at"]) for r in latest.values() if r["pr_id"] in known])
     con.execute("DELETE FROM refactorings")
     con.execute("DELETE FROM commits")
     total = files = 0
+    final = {}
     for pr_id, r in latest.items():
-        if r["status"] != "ok" or pr_id not in known:
+        if pr_id not in expected:
             continue
-        p = RAW / f"{pr_id}.json"
-        if not p.exists():
-            continue
-        try:
-            total += load_file(con, pr_id, p)
-            files += 1
-        except (ValueError, json.JSONDecodeError) as e:
-            print(f"skipped {p.name}: {e}")
+        status, msg = r["status"], r.get("message")
+        if status == "ok":
+            p = RAW / f"{pr_id}.json"
+            try:
+                data = json.loads(p.read_text(encoding="utf-8"))
+                got = {c.get("sha1") or c.get("sha") for c in data.get("commits", [])}
+                if got != expected[pr_id]:
+                    status, msg = "membership_inconsistent", f"stored result has {len(got)} commits, the snapshot's measurement set has {len(expected[pr_id])}"
+                else:
+                    total += load_file(con, pr_id, data, expected[pr_id]); files += 1
+            except (OSError, ValueError) as e:
+                status, msg = "invalid_output", f"result file unreadable: {str(e)[:150]}"
+        final[pr_id] = status
+        con.execute("INSERT OR REPLACE INTO runs VALUES (?,?,?,?,?)", (pr_id, status, r.get("seconds"), msg, r.get("finished_at")))
     con.execute("UPDATE pull_requests SET status = COALESCE((SELECT u.status FROM runs u WHERE u.pr_id = pull_requests.pr_id), 'not run') WHERE selected = 1")
     con.execute("""UPDATE pull_requests SET
         n_commits = (SELECT COUNT(*) FROM commits c WHERE c.pr_id = pull_requests.pr_id),
         n_ref = (SELECT COUNT(*) FROM refactorings r WHERE r.pr_id = pull_requests.pr_id) WHERE selected = 1""")
+    con.execute("UPDATE pull_requests SET attempted = (pr_id IN (SELECT pr_id FROM runs)), rm_complete = (status = 'ok'), "
+                "analysed = (status = 'ok' AND n_commits = n_rm_eligible AND n_commits > 0) WHERE selected = 1")
     con.commit()
     counts = {s: n for s, n in con.execute("SELECT status, COUNT(*) FROM runs GROUP BY 1")}
+    sel = con.execute("SELECT COUNT(*), SUM(attempted), SUM(rm_complete), SUM(analysed) FROM pull_requests WHERE selected = 1").fetchone()
     print(f"Runs: {counts}")
-    print(f"Left out {EXCLUDED[0]:,} refactorings in files of other languages (C#, Go, ...)")
+    print(f"selected {sel[0]:,} | attempted {sel[1]:,} | complete (status ok) {sel[2]:,} | analysed (every measurement commit loaded) {sel[3]:,}")
+    print(f"Left out {EXCLUDED[0]:,} refactorings in files of other languages")
     print(f"Loaded {total:,} refactorings from {files:,} PRs into {con.execute('PRAGMA database_list').fetchone()[2]}")
 
 

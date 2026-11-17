@@ -96,6 +96,7 @@ class Resolver:
     def opener(self, login, typ):
         a = self.login_agent(login, typ, raw=login)
         if a: return 'agent', a
+        if norm(login) in RESERVED_AGENT_LOGIN: return 'agent', RESERVED_AGENT_LOGIN[norm(login)]    # same rule as for commit authors (GraphQL types bot accounts as User)
         if not login: return 'unresolved', ''
         n = norm(login)
         if n in self.auto or AUTO_RE.search(login) or typ == 'Bot': return 'automation', login

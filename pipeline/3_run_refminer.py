@@ -1,16 +1,24 @@
-"""Step 3: run RefactoringMiner 3.1.6 on every selected PR that has no result yet.
+"""Step 3: run RefactoringMiner 3.1.6 on the MEASUREMENT SET of every selected PR (snapshot database built by tools/build_snapshot.py).
 
-For each repository: clone it once (full history, no working copy), fetch refs/pull/<n>/head for its PRs, find the commits of
-each PR (from where its branch left the default branch up to the PR head) and run `RefactoringMiner -bc <repo> <start> <end>`.
-The clone is deleted when the repository is finished, so disk use stays small.  No GitHub token or API is used.
+Measurement set = the PR's single-parent contributed commits listed in table rm_commits (merge commits are excluded by PARENT COUNT, in both groups; the classification and
+the measurement use the same immutable contribution list). Each commit is analysed on its own against its actual parent:   RefactoringMiner -c <repo> <sha> -json <file>.
+Nothing here derives commits from today's default-branch history, merge-base or head~1.
 
-Parallel: --shard K --of N processes the repositories whose hash falls in shard K (one SLURM array task per shard).
-Safe to stop and restart: every finished PR is appended to data/runs/shard_K.jsonl and skipped next time.
+Per commit the runner verifies: the SHA exists in the clone, its parent count equals the snapshot's, the output is valid JSON, contains exactly that commit and reports no error.
+PR status written to data/runs/shard_K.jsonl:
+  ok                     every expected commit analysed, valid output          (the only status counted as analysed)
+  partial                some commits analysed, some failed / invalid / missing
+  error                  clone / fetch failed or no commit could be analysed
+  timeout                the PR exceeded --timeout seconds
+  skipped                more than --max-commits contributed commits
+  membership_inconsistent  a SHA or its parent count disagrees with the snapshot (the PR changed, or the snapshot is stale)
+Reuse: a stored raw result is reused only if its commit SHAs equal the expected set exactly and every commit entry is valid (message 'reused_verified').
+
+Parallel: --shard K --of N processes the repositories whose hash falls in shard K. Safe to stop and restart (finished PRs are appended to the shard file and skipped next time).
 """
 import argparse
 import json
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -27,6 +35,7 @@ from common import DATA, RAW, ROOT, RUNS, connect
 BIN = ROOT / "tools/RefactoringMiner/bin/RefactoringMiner"
 ENV = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
 LOCK = threading.Lock()
+REMOTE = os.environ.get("V3_REMOTE", "https://github.com/{repo}.git")
 
 
 def git(repo_dir, *args, timeout=900, check=True):
@@ -40,98 +49,135 @@ def clone(repo, d):
     if (d / ".git").exists():
         shutil.rmtree(d, ignore_errors=True)
     d.parent.mkdir(parents=True, exist_ok=True)
-    p = subprocess.run(["git", "clone", "-q", "--no-checkout", f"https://github.com/{repo}.git", str(d)],
-                       capture_output=True, text=True, timeout=3600, env=ENV)
+    p = subprocess.run(["git", "clone", "-q", "--no-checkout", REMOTE.format(repo=repo), str(d)], capture_output=True, text=True, timeout=3600, env=ENV)
     if p.returncode:
         shutil.rmtree(d, ignore_errors=True)
         raise RuntimeError("clone failed (repository deleted, moved or private?): " + p.stderr.strip()[-200:])
 
 
 def fetch_refs(d, numbers):
-    """Fetch refs/pull/<n>/head for all numbers; return the set that could not be fetched."""
+    """Fetch refs/pull/<n>/head for all numbers (so the PR's commits exist locally); return the set that could not be fetched."""
     missing = set()
     for i in range(0, len(numbers), 50):
         chunk = numbers[i:i + 50]
-        p = subprocess.run(["git", "-C", str(d), "fetch", "-q", "origin",
-                            *[f"+refs/pull/{n}/head:refs/aidev/{n}" for n in chunk]],
-                           capture_output=True, text=True, timeout=1800, env=ENV)
+        p = subprocess.run(["git", "-C", str(d), "fetch", "-q", "origin", *[f"+refs/pull/{n}/head:refs/aidev/{n}" for n in chunk]], capture_output=True, text=True, timeout=1800, env=ENV)
         if p.returncode:
-            for n in chunk:       # one of them is gone: try each on its own
-                q = subprocess.run(["git", "-C", str(d), "fetch", "-q", "origin", f"+refs/pull/{n}/head:refs/aidev/{n}"],
-                                   capture_output=True, text=True, timeout=900, env=ENV)
+            for n in chunk:
+                q = subprocess.run(["git", "-C", str(d), "fetch", "-q", "origin", f"+refs/pull/{n}/head:refs/aidev/{n}"], capture_output=True, text=True, timeout=900, env=ENV)
                 if q.returncode:
                     missing.add(n)
     return missing
 
 
-def commit_range(d, number, created_at, max_commits):
-    head = git(d, "rev-parse", f"refs/aidev/{number}")
-    tip = git(d, "rev-list", "-1", f"--before={created_at}", "origin/HEAD", check=False) if created_at else ""
-    base = git(d, "merge-base", head, tip, check=False) if tip else ""
-    if not base or base == head:
-        base = git(d, "rev-parse", f"{head}~1", check=False)
-    if not base:
-        raise RuntimeError("no parent commit to compare with")
-    n = int(git(d, "rev-list", "--count", f"{base}..{head}") or 0)
-    if n > max_commits:
-        raise ValueError(f"skipped: {n} commits (limit {max_commits})")
-    return base, head, n
+def valid_commit_entries(data, expected):
+    """-> (set of valid SHAs, problems). A commit entry is valid if it carries its sha, a refactorings list and no error marker."""
+    ok, bad = set(), []
+    for c in (data or {}).get("commits", []):
+        sha = c.get("sha1") or c.get("sha")
+        if sha in expected and isinstance(c.get("refactorings"), list) and not c.get("error"):
+            ok.add(sha)
+        else:
+            bad.append(sha)
+    return ok, bad
 
 
-def run_pr(rm_bin, d, row, timeout, max_commits):
-    out = RAW / f"{row['pr_id']}.json"
-    t = time.time()
+def reusable(pr_id, expected):
+    p = RAW / f"{pr_id}.json"
+    if not p.exists():
+        return False
     try:
-        base, head, n = commit_range(d, row["pr_number"], row["created_at"], max_commits)
-        if n == 0:
-            out.write_text('{"commits": []}')
-            return "ok", time.time() - t, "no commits in range"
-        p = subprocess.run([str(rm_bin), "-bc", str(d), base, head, "-json", str(out)],
-                           capture_output=True, text=True, timeout=timeout, env=ENV)
-        text = p.stdout + p.stderr
-        tail = "\n".join(text.strip().splitlines()[-3:])
-        m = re.search(r"Commits: (\d+), Errors: (\d+)", text)
-        if m and int(m.group(1)) > 0 and int(m.group(2)) == int(m.group(1)):
-            out.unlink(missing_ok=True)
-            return "error", time.time() - t, "RefactoringMiner could not analyse any commit: " + tail[-300:]
-        if p.returncode == 0 and out.exists():
-            return "ok", time.time() - t, tail[-300:]
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        return False
+    ok, bad = valid_commit_entries(data, expected)
+    got = {c.get("sha1") or c.get("sha") for c in data.get("commits", [])}
+    return ok == set(expected) and got == set(expected) and not bad
+
+
+def run_commit(rm_bin, d, sha, timeout):
+    out = d.parent / f"{d.name}__{sha}.json"
+    try:
+        p = subprocess.run([str(rm_bin), "-c", str(d), sha, "-json", str(out)], capture_output=True, text=True, timeout=timeout, env=ENV)
+        if p.returncode or not out.exists():
+            return None, (p.stdout + p.stderr).strip()[-300:] or "no output file"
+        data = json.loads(out.read_text(encoding="utf-8"))
+        ok, bad = valid_commit_entries(data, {sha})
+        if ok != {sha} or bad:
+            return None, "output does not contain exactly the requested commit, or reports an error"
+        return [c for c in data["commits"] if (c.get("sha1") or c.get("sha")) == sha][0], ""
+    except subprocess.TimeoutExpired:
+        raise
+    except (ValueError, OSError) as e:
+        return None, "invalid JSON output: " + str(e)[:200]
+    finally:
         out.unlink(missing_ok=True)
-        return "error", time.time() - t, tail[-500:]
+
+
+def run_pr(rm_bin, d, pr, expected, parent_counts, timeout, commit_timeout):
+    """-> (status, seconds, message). expected = ordered list of SHAs; parent_counts = {sha: count from the snapshot}."""
+    t = time.time(); out = RAW / f"{pr['pr_id']}.json"
+    results, failures = [], []
+    try:
+        for sha in expected:
+            if time.time() - t > timeout:
+                raise subprocess.TimeoutExpired("RefactoringMiner", timeout)
+            if subprocess.run(["git", "-C", str(d), "cat-file", "-e", f"{sha}^{{commit}}"], capture_output=True, env=ENV).returncode:
+                failures.append((sha, "commit not in clone")); continue
+            parents = git(d, "rev-list", "--parents", "-n", "1", sha, check=False).split()[1:]
+            if len(parents) != parent_counts[sha]:
+                return "membership_inconsistent", time.time() - t, f"{sha[:10]} has {len(parents)} parents, snapshot says {parent_counts[sha]}"
+            c, why = run_commit(rm_bin, d, sha, min(commit_timeout, max(10, timeout - (time.time() - t))))
+            if c is None:
+                failures.append((sha, why))
+            else:
+                results.append(c)
     except subprocess.TimeoutExpired:
         out.unlink(missing_ok=True)
-        return "timeout", time.time() - t, f"stopped after {timeout}s"
-    except ValueError as e:
-        return "skipped", time.time() - t, str(e)
+        return "timeout", time.time() - t, f"stopped after {timeout}s ({len(results)}/{len(expected)} commits done)"
     except Exception as e:
-        return "error", time.time() - t, str(e)[-500:]
+        out.unlink(missing_ok=True)
+        return "error", time.time() - t, str(e)[-300:]
+    if not results:
+        out.unlink(missing_ok=True)
+        return "error", time.time() - t, f"no commit could be analysed; first failure: {failures[0][1] if failures else ''}"[:400]
+    out.write_text(json.dumps({"pr_id": pr["pr_id"], "expected": expected, "commits": results}), encoding="utf-8")
+    if failures:
+        return "partial", time.time() - t, f"{len(results)}/{len(expected)} commits analysed; failed: " + "; ".join(f"{s[:10]} ({w[:60]})" for s, w in failures[:5])
+    return "ok", time.time() - t, f"{len(results)}/{len(expected)} commits analysed"
 
 
 def process_repo(a, repo, prs, status_file, clone_root, counter, total):
     def log(pr, status, secs, msg):
-        rec = dict(pr_id=pr["pr_id"], status=status, seconds=round(secs, 1), message=msg,
-                   finished_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
+        rec = dict(pr_id=pr["pr_id"], status=status, seconds=round(secs, 1), message=msg, n_expected=len(pr["expected"]), finished_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
         with LOCK:
             with open(status_file, "a") as f:
                 f.write(json.dumps(rec) + "\n")
             counter[0] += 1
             print(f"[{counter[0]}/{total}] {repo}#{pr['pr_number']}: {status} in {secs:.0f}s  {'' if status == 'ok' else msg[:80]}", flush=True)
 
+    todo = []
+    for p in prs:
+        if reusable(p["pr_id"], p["expected"]):
+            log(p, "ok", 0, "reused_verified"); continue
+        if len(p["expected"]) > a.max_commits:
+            log(p, "skipped", 0, f"{len(p['expected'])} measurement commits (limit {a.max_commits})"); continue
+        todo.append(p)
+    if not todo:
+        return
     d = clone_root / repo.replace("/", "__")
     try:
-        t = time.time()
         clone(repo, d)
-        missing = fetch_refs(d, [p["pr_number"] for p in prs])
+        missing = fetch_refs(d, [p["pr_number"] for p in todo])
     except Exception as e:
-        for p in prs:
+        for p in todo:
             log(p, "error", 0, str(e)[-300:])
         return
     try:
-        for p in prs:
+        for p in todo:
             if p["pr_number"] in missing:
                 log(p, "error", 0, "pull request ref not available on GitHub")
                 continue
-            s, secs, msg = run_pr(a.bin, d, p, a.timeout, a.max_commits)
+            s, secs, msg = run_pr(a.bin, d, p, p["expected"], p["parents"], a.timeout, a.commit_timeout)
             log(p, s, secs, msg)
     finally:
         if not a.keep_clones:
@@ -144,12 +190,11 @@ def main():
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--of", type=int, default=1, help="number of shards")
     ap.add_argument("--workers", type=int, default=2, help="repositories processed at the same time")
-    ap.add_argument("--timeout", type=int, default=600, help="seconds RefactoringMiner may use per PR")
-    ap.add_argument("--max-commits", type=int, default=50, help="skip PRs with more commits than this")
+    ap.add_argument("--timeout", type=int, default=600, help="seconds a whole PR may use")
+    ap.add_argument("--commit-timeout", type=int, default=300, help="seconds one commit may use")
+    ap.add_argument("--max-commits", type=int, default=50, help="skip PRs with more measurement commits than this")
     ap.add_argument("--limit", type=int, help="only run this many PRs (quick test)")
-    ap.add_argument("--language", help="only this language (quick test)")
-    ap.add_argument("--label", help="only this label, e.g. pure_human (quick test)")
-    ap.add_argument("--retry-failed", action="store_true", help="also re-run timeouts and errors")
+    ap.add_argument("--retry-failed", action="store_true", help="also re-run partial / timeout / error / membership_inconsistent")
     ap.add_argument("--clone-dir", default=os.environ.get("V3_CLONES", str(DATA / "clones")))
     ap.add_argument("--keep-clones", action="store_true")
     a = ap.parse_args()
@@ -165,18 +210,20 @@ def main():
                 done[r["pr_id"]] = r["status"]
             except Exception:
                 pass
-    skip = {"ok", "skipped"} if a.retry_failed else {"ok", "skipped", "timeout", "error"}
+    skip = {"ok", "skipped"} if a.retry_failed else {"ok", "skipped", "partial", "timeout", "error", "membership_inconsistent"}
     con = connect()
-    q = "SELECT pr_id, repo, pr_number, created_at FROM pull_requests WHERE selected = 1"
-    qargs = []
-    if a.language:
-        q += " AND language = ?"; qargs.append(a.language)
-    if a.label:
-        q += " AND label = ?"; qargs.append(a.label)
-    rows = [dict(r) for r in con.execute(q + " ORDER BY repo, pr_number", qargs)]
+    if not con.execute("SELECT 1 FROM sqlite_master WHERE name = 'rm_commits'").fetchone():
+        sys.exit("The database has no rm_commits table: build it with tools/build_snapshot.py first (one supported route).")
+    rows = [dict(r) for r in con.execute("SELECT pr_id, repo, pr_number FROM pull_requests WHERE selected = 1 ORDER BY repo, pr_number")]
+    exp, par = defaultdict(list), defaultdict(dict)
+    for pr_id, oid, pc in con.execute("SELECT pr_id, oid, parent_count FROM rm_commits ORDER BY pr_id, oid"):
+        exp[pr_id].append(oid); par[pr_id][oid] = pc
     con.close()
     by_repo = defaultdict(list)
     for r in rows:
+        r["expected"], r["parents"] = exp.get(r["pr_id"], []), par.get(r["pr_id"], {})
+        if not r["expected"]:
+            continue                                   # a selected PR always has a measurement set (build_snapshot checks this)
         if zlib.crc32(r["repo"].encode()) % a.of == a.shard and done.get(r["pr_id"]) not in skip:
             by_repo[r["repo"]].append(r)
     todo = sum(len(v) for v in by_repo.values())

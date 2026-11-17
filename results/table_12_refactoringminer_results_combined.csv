@@ -1,12 +1,81 @@
-Group,Agent n,Human n,Agent repos,Human repos,Agent % >=1,Human % >=1,Gap (pp),Agent mean,Human mean
-All PRs,36007,3849,8789,479,38.8,51.2,-12.4,5.52,15.21
-Merged,22339,3044,5232,402,36.3,51.4,-15.1,4.27,14.74
-Unmerged,13668,805,5528,248,42.7,50.4,-7.7,7.57,16.99
-Java,1472,143,517,24,41.7,65.0,-23.3,12.6,18.59
-Kotlin,571,15,198,8,45.2,40.0,5.2,7.24,13.0
-Python,9916,1271,2520,156,40.3,50.0,-9.7,5.56,21.3
-TypeScript,16428,2049,3213,207,40.9,52.6,-11.7,5.66,12.81
-JavaScript,5656,186,1789,32,29.5,43.5,-14.0,2.95,4.72
-C,638,83,211,19,28.4,39.8,-11.4,3.53,3.37
-C++,1326,102,341,33,38.8,42.2,-3.4,6.88,12.0
-All commits,162198,24705,8789,479,16.7,20.6,-3.9,1.23,2.37
+Language,Total PRs,Total commits,Rank,Refactoring type,Count,% of refactorings
+Java,1668,4972,1,Modify Method Annotation,3767,18.3
+Java,1668,4972,2,Add Method Annotation,2789,13.5
+Java,1668,4972,3,Change Parameter Type,2671,12.9
+Java,1668,4972,4,Rename Parameter,2402,11.6
+Java,1668,4972,5,Modify Attribute Annotation,1225,5.9
+Java,1668,4972,6,Rename Method,879,4.3
+Java,1668,4972,7,Change Variable Type,494,2.4
+Java,1668,4972,8,Add Attribute Annotation,463,2.2
+Java,1668,4972,9,Change Return Type,375,1.8
+Java,1668,4972,10,Add Parameter,373,1.8
+Kotlin,571,1743,1,Move Code,444,17.1
+Kotlin,571,1743,2,Add Parameter,347,13.3
+Kotlin,571,1743,3,Rename Method,139,5.3
+Kotlin,571,1743,4,Rename Variable,137,5.3
+Kotlin,571,1743,5,Move Method,127,4.9
+Kotlin,571,1743,6,Extract Variable,121,4.7
+Kotlin,571,1743,7,Extract And Move Method,107,4.1
+Kotlin,571,1743,8,Remove Parameter,103,4.0
+Kotlin,571,1743,9,Change Attribute Type,92,3.5
+Kotlin,571,1743,10,Move Class,88,3.4
+Python,10967,31166,1,Modify Method Annotation,5461,15.1
+Python,10967,31166,2,Extract Variable,3568,9.9
+Python,10967,31166,3,Add Parameter,3539,9.8
+Python,10967,31166,4,Rename Variable,3494,9.7
+Python,10967,31166,5,Change Return Type,3147,8.7
+Python,10967,31166,6,Change Variable Type,1764,4.9
+Python,10967,31166,7,Remove Parameter,1430,4.0
+Python,10967,31166,8,Add Method Annotation,1247,3.4
+Python,10967,31166,9,Rename Method,1172,3.2
+Python,10967,31166,10,Rename Parameter,1098,3.0
+TypeScript,18272,52596,1,Change Parameter Type,9986,15.6
+TypeScript,18272,52596,2,Rename Parameter,6602,10.3
+TypeScript,18272,52596,3,Change Attribute Type,5662,8.8
+TypeScript,18272,52596,4,Rename Variable,5559,8.7
+TypeScript,18272,52596,5,Extract Variable,3528,5.5
+TypeScript,18272,52596,6,Add Parameter,3481,5.4
+TypeScript,18272,52596,7,Change Variable Type,3266,5.1
+TypeScript,18272,52596,8,Replace Anonymous With Lambda,2374,3.7
+TypeScript,18272,52596,9,Move Class,1840,2.9
+TypeScript,18272,52596,10,Change Return Type,1806,2.8
+JavaScript,5748,14527,1,Rename Variable,1053,11.6
+JavaScript,5748,14527,2,Extract Variable,981,10.8
+JavaScript,5748,14527,3,Change Parameter Type,817,9.0
+JavaScript,5748,14527,4,Add Parameter,621,6.9
+JavaScript,5748,14527,5,Move Code,549,6.1
+JavaScript,5748,14527,6,Replace Anonymous With Lambda,497,5.5
+JavaScript,5748,14527,7,Rename Parameter,494,5.5
+JavaScript,5748,14527,8,Rename Method,365,4.0
+JavaScript,5748,14527,9,Change Attribute Type,357,3.9
+JavaScript,5748,14527,10,Extract Method,285,3.1
+C,710,1976,1,Change Variable Type,318,21.1
+C,710,1976,2,Rename Variable,211,14.0
+C,710,1976,3,Rename Method,157,10.4
+C,710,1976,4,Extract Variable,145,9.6
+C,710,1976,5,Rename Parameter,73,4.8
+C,710,1976,6,Move Method,65,4.3
+C,710,1976,7,Add Parameter,61,4.0
+C,710,1976,8,Change Parameter Type,61,4.0
+C,710,1976,9,Rename Attribute,51,3.4
+C,710,1976,10,Change Return Type,48,3.2
+C++,1430,4224,1,Change Variable Type,425,10.1
+C++,1430,4224,2,Add Parameter,341,8.1
+C++,1430,4224,3,Extract Variable,337,8.0
+C++,1430,4224,4,Change Return Type,313,7.4
+C++,1430,4224,5,Rename Method,286,6.8
+C++,1430,4224,6,Rename Variable,270,6.4
+C++,1430,4224,7,Change Attribute Type,267,6.4
+C++,1430,4224,8,Change Parameter Type,263,6.3
+C++,1430,4224,9,Rename Parameter,248,5.9
+C++,1430,4224,10,Remove Parameter,206,4.9
+All languages,39366,111204,1,Change Parameter Type,13986,10.1
+All languages,39366,111204,2,Rename Variable,11095,8.0
+All languages,39366,111204,3,Rename Parameter,10952,7.9
+All languages,39366,111204,4,Modify Method Annotation,9313,6.7
+All languages,39366,111204,5,Extract Variable,8991,6.5
+All languages,39366,111204,6,Add Parameter,8763,6.3
+All languages,39366,111204,7,Change Attribute Type,7001,5.1
+All languages,39366,111204,8,Change Variable Type,6454,4.7
+All languages,39366,111204,9,Change Return Type,5879,4.3
+All languages,39366,111204,10,Rename Method,4653,3.4

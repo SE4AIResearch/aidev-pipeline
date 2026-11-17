@@ -84,7 +84,7 @@ def more(gh, row, cursor, rec, commit=COMMIT_FULL):
 
 def pack(row, pr, errs):
     if pr is None:
-        if "NOT_FOUND" in errs: return {"pr_id": row["pr_id"], "status": "not_found", "schema": 2}
+        if "NOT_FOUND" in errs: return {"pr_id": row["pr_id"], "status": "not_found", "schema": 2}   # only an explicit NOT_FOUND error is "not found"
         return {"pr_id": row["pr_id"], "status": "error", "schema": 2, "note": "null result without NOT_FOUND: " + ",".join(sorted(errs)) if errs else "null result without any error"}
     cm = pr["commits"]
     return {"pr_id": row["pr_id"], "status": "ok", "schema": 2, "collected_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -94,22 +94,33 @@ def pack(row, pr, errs):
             "commits": [n["commit"] for n in cm["nodes"]]}, cm["pageInfo"]
 
 
-def fill_parents(gh, row, rec):
-    """Parent counts, requested only for commits whose message starts with 'Merge ' (the only ones that can be base-branch merges)."""
-    if not any((c.get("message") or "").lstrip().lower().startswith("merge ") for c in rec["commits"]): return
-    par, cursor = {}, None
+def parent_pass(gh, row):
+    """Parent counts of EVERY commit of the PR plus a final observation of head / base / commit count. -> dict or None if a request failed."""
+    par, cursor, obs = {}, None, None
     while True:
         after = "" if cursor is None else ",after:" + json.dumps(cursor)
-        q = ("query{repository(owner:%s,name:%s){pullRequest(number:%d){commits(first:100%s){pageInfo{hasNextPage endCursor} nodes{commit{oid parents(first:3){totalCount}}}}}}}"
+        q = ("query{repository(owner:%s,name:%s){pullRequest(number:%d){headRefOid baseRefOid commits(first:100%s){totalCount pageInfo{hasNextPage endCursor} nodes{commit{oid parents(first:3){totalCount}}}}}}}"
              % (json.dumps(row["owner"]), json.dumps(row["repo"]), int(row["number"]), after))
         d = gh.run(q)
-        try: c = d["data"]["repository"]["pullRequest"]["commits"]
-        except Exception: rec["status"] = "incomplete"; rec["note"] = "parent lookup failed"; return
+        try: pr = d["data"]["repository"]["pullRequest"]; c = pr["commits"]
+        except Exception: return None
+        if obs is None: obs = (pr["headRefOid"], pr["baseRefOid"], c["totalCount"])
+        elif obs != (pr["headRefOid"], pr["baseRefOid"], c["totalCount"]): return None          # the PR changed between pages
         for n in c["nodes"]: par[n["commit"]["oid"]] = n["commit"]["parents"]["totalCount"]
         if not c["pageInfo"]["hasNextPage"]: break
         cursor = c["pageInfo"]["endCursor"]
-    for c in rec["commits"]:
-        if c.get("oid") in par and (c.get("message") or "").lstrip().lower().startswith("merge "): c["parents"] = {"totalCount": par[c["oid"]]}
+    return {"head_oid": obs[0], "base_oid": obs[1], "total_commits": obs[2], "parents": par}
+
+
+def fill_parents(gh, row, rec):
+    """Parent counts for all commits (not only 'Merge ...' messages: a merge is a commit with more than one parent). The final head/base/count observation must equal
+    what the commit pages saw, otherwise the record is marked incomplete (the PR changed while it was being read)."""
+    p = parent_pass(gh, row)
+    if p is None: rec["status"] = "incomplete"; rec["note"] = "parent lookup failed or the PR changed during collection"; return
+    oids = {c.get("oid") for c in rec["commits"]}
+    if (p["head_oid"], p["base_oid"], p["total_commits"]) != (rec.get("head_oid"), rec.get("base_oid"), rec.get("total_commits")) or set(p["parents"]) != oids:
+        rec["status"] = "incomplete"; rec["note"] = "PR changed during collection (head/base/count/commit set differ from the final observation)"; return
+    for c in rec["commits"]: c["parents"] = {"totalCount": p["parents"][c["oid"]]}
 
 
 def finish(rec):
@@ -180,7 +191,7 @@ def main():
                     rec, pi = res
                     if pi["hasNextPage"]: more(gh, r, pi["endCursor"], rec, qcommit)
                     rec = finish(rec)
-                    if rec.get("status") == "ok" and norm(r.get("user")) in rs.agents: fill_parents(gh, r, rec)      # parents only where a pure_agent label is possible
+                    if rec.get("status") == "ok" and candidate(r, rs): fill_parents(gh, r, rec)      # parents for every commit of every candidate PR (Agent / Human cohorts)
                 else:
                     rec = res
                 out.write(json.dumps(rec) + "\n")

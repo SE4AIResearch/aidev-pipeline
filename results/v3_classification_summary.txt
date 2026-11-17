@@ -1,0 +1,92 @@
+classification v6: 939409 PRs
+AGENT             57452  (6.1%)
+    agent_primary_authored                                 57452
+HUMAN              6618  (0.7%)
+    screened_human                                          4464
+    dataset_classified_human                                2097
+    screened_human_allowing_automation                        57
+HYBRID           562842  (59.9%)
+    ai_assisted                                           529623
+    mixed_primary_authorship                               33219
+UNCLASSIFIED     312497  (33.3%)
+    not_found_on_github                                   247121
+    dataset_agent_indicated_unresolved_ai                  62644
+    dataset_fallback_only                                   1025
+    unresolved_primary_author                                385
+    automation_opened_other_authors                          278
+    incomplete_commit_evidence                               273
+    agent_and_automation_no_confirmed_human                  222
+    no_commit_evidence                                       214
+    strict_metadata_incomplete                               183
+    automation_only                                          130
+    multiple_agents_no_confirmed_human                        22
+by dataset label (category / subtype / label):
+  agent         agent_primary_authored                        Claude_Code           5
+  agent         agent_primary_authored                        Copilot           33744
+  agent         agent_primary_authored                        Cursor             1665
+  agent         agent_primary_authored                        Devin             22001
+  agent         agent_primary_authored                        OpenAI_Codex         37
+  human         dataset_classified_human                      Human              2097
+  human         screened_human                                Human              4464
+  human         screened_human_allowing_automation            Human                57
+  hybrid        ai_assisted                                   Claude_Code        3200
+  hybrid        ai_assisted                                   Copilot              86
+  hybrid        ai_assisted                                   Cursor               40
+  hybrid        ai_assisted                                   Devin                24
+  hybrid        ai_assisted                                   OpenAI_Codex     526273
+  hybrid        mixed_primary_authorship                      Claude_Code          88
+  hybrid        mixed_primary_authorship                      Copilot            7048
+  hybrid        mixed_primary_authorship                      Cursor            22547
+  hybrid        mixed_primary_authorship                      Devin              3232
+  hybrid        mixed_primary_authorship                      OpenAI_Codex        304
+  unclassified  agent_and_automation_no_confirmed_human       Copilot              96
+  unclassified  agent_and_automation_no_confirmed_human       Cursor                3
+  unclassified  agent_and_automation_no_confirmed_human       Devin               123
+  unclassified  automation_only                               Claude_Code           9
+  unclassified  automation_only                               Copilot               4
+  unclassified  automation_only                               Cursor                7
+  unclassified  automation_only                               Devin                43
+  unclassified  automation_only                               OpenAI_Codex         67
+  unclassified  automation_opened_other_authors               Claude_Code         240
+  unclassified  automation_opened_other_authors               Copilot               2
+  unclassified  automation_opened_other_authors               Cursor                2
+  unclassified  automation_opened_other_authors               Devin                 6
+  unclassified  automation_opened_other_authors               OpenAI_Codex         28
+  unclassified  dataset_agent_indicated_unresolved_ai         Claude_Code         138
+  unclassified  dataset_agent_indicated_unresolved_ai         Copilot             163
+  unclassified  dataset_agent_indicated_unresolved_ai         Cursor              306
+  unclassified  dataset_agent_indicated_unresolved_ai         Devin                13
+  unclassified  dataset_agent_indicated_unresolved_ai         OpenAI_Codex      62024
+  unclassified  dataset_fallback_only                         Claude_Code           4
+  unclassified  dataset_fallback_only                         Copilot             104
+  unclassified  dataset_fallback_only                         Cursor               89
+  unclassified  dataset_fallback_only                         Devin               553
+  unclassified  dataset_fallback_only                         OpenAI_Codex        275
+  unclassified  incomplete_commit_evidence                    Claude_Code           8
+  unclassified  incomplete_commit_evidence                    Copilot              21
+  unclassified  incomplete_commit_evidence                    Cursor               10
+  unclassified  incomplete_commit_evidence                    Devin                39
+  unclassified  incomplete_commit_evidence                    OpenAI_Codex        195
+  unclassified  multiple_agents_no_confirmed_human            Copilot               8
+  unclassified  multiple_agents_no_confirmed_human            Cursor                5
+  unclassified  multiple_agents_no_confirmed_human            Devin                 9
+  unclassified  no_commit_evidence                            Claude_Code          10
+  unclassified  no_commit_evidence                            Copilot              34
+  unclassified  no_commit_evidence                            Cursor               19
+  unclassified  no_commit_evidence                            Devin                32
+  unclassified  no_commit_evidence                            OpenAI_Codex        119
+  unclassified  not_found_on_github                           Claude_Code        1400
+  unclassified  not_found_on_github                           Copilot            8928
+  unclassified  not_found_on_github                           Cursor             8218
+  unclassified  not_found_on_github                           Devin              3527
+  unclassified  not_found_on_github                           OpenAI_Codex     225048
+  unclassified  strict_metadata_incomplete                    Claude_Code          35
+  unclassified  strict_metadata_incomplete                    Cursor               21
+  unclassified  strict_metadata_incomplete                    OpenAI_Codex        127
+  unclassified  unresolved_primary_author                     Copilot             209
+  unclassified  unresolved_primary_author                     Cursor                9
+  unclassified  unresolved_primary_author                     Devin               142
+  unclassified  unresolved_primary_author                     OpenAI_Codex         25
+dataset-human PRs with detectable AI evidence or an agent-authored commit (kept as human, flagged): 730
+PRs whose category/subtype would change if base-branch synchronization merges were DROPPED (old rule, sensitivity only): 2002
+parent counts for contributed commits (record / sidecar / none / drift): {'none': 860944, 'record': 15506, 'sidecar': 62951, 'drift': 8}

@@ -8,12 +8,12 @@ SANITY
 TABLES
   table 1: PASS  (5 rows)
   table 2: PASS  (9 rows)
-  table 3: PASS  (8 rows)
+  table 3: PASS  (7 rows)
   table 4: PASS  (3 rows)
   table 5: PASS  (12 rows)
-  table 6: PASS  (8 rows)
+  table 6: PASS  (7 rows)
   table 7: PASS  (3 rows)
   table 8: PASS  (13 rows)
 
-Cells compared: 275
+Cells compared: 269
 ALL PASS: every cell of Tables 1-8 matches an independent recomputation

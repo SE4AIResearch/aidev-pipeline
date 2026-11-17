@@ -95,10 +95,15 @@ def worker(a):
             if d is None:
                 for r in batch: out.write(json.dumps({"pr_id": r["pr_id"], "status": "error"}) + "\n")
                 continue
+            errs = {}
+            for e in d.get("errors") or []: errs.setdefault((e.get("path") or [None])[0], set()).add(e.get("type") or "OTHER")
             for i, r in enumerate(batch):
                 pr = ((d["data"].get(f"p{i}")) or {}).get("pullRequest")
-                out.write(json.dumps({"pr_id": r["pr_id"], "status": "ok", "state": pr["state"], "merged": pr["merged"],
-                                      "mergedAt": pr["mergedAt"], "closedAt": pr["closedAt"], "checked_at": NOW()} if pr else {"pr_id": r["pr_id"], "status": "not_found", "checked_at": NOW()}) + "\n")
+                e_ = errs.get(f"p{i}", set())
+                if pr: rec = {"pr_id": r["pr_id"], "status": "ok", "state": pr["state"], "merged": pr["merged"], "mergedAt": pr["mergedAt"], "closedAt": pr["closedAt"], "checked_at": NOW()}
+                elif "NOT_FOUND" in e_: rec = {"pr_id": r["pr_id"], "status": "not_found", "checked_at": NOW()}          # only an explicit NOT_FOUND counts as not found
+                else: rec = {"pr_id": r["pr_id"], "status": "error", "note": ",".join(sorted(e_)) or "null result without any error", "checked_at": NOW()}   # retried on the next run
+                out.write(json.dumps(rec) + "\n")
             out.flush(); n += len(batch)
             if (s // a.batch) % 20 == 0:
                 rate = n / max(time.time() - t0, 1) * 3600

@@ -220,16 +220,11 @@ def make_dash(tables):
         out["total"] = dict(prs=total, repos=_num(tot[ri]))
         t9 = T[9]
         out["selected"] = dict(prs=_num(t9["rows"][-1][3]), repos=_num(t9["rows"][-1][4]))
-        t12 = T[12]
-        out["share"] = [dict(group=r[0], agent=_num(r[5]), human=_num(r[6]), an=_num(r[1]), hn=_num(r[2]),
-                             amean=_num(r[8]), hmean=_num(r[9])) for r in t12["rows"][:-1]]
-        out["commits"] = dict(zip(("an", "hn", "agent", "human", "amean", "hmean"), (_num(t12["rows"][-1][i]) for i in (1, 2, 5, 6, 8, 9))))
-        out["analysed"] = dict(agent=_num(t12["rows"][0][1]), human=_num(t12["rows"][0][2]))
-        fun = {}
-        for who, n in (("human", 10), ("agent", 11)):
-            r = T[n]["rows"]
-            fun[who] = dict(selected=_num(r[0][1]), missed=abs(_num(r[1][1])), analysed=_num(r[2][1]))
-        out["funnel"] = fun
+        def analysed(n):                          # Tables 10 / 11: the 'All languages' block holds the analysed PR count
+            return _num(next(r for r in T[n]["rows"] if r[0] == "All languages")[1])
+        out["analysed"] = dict(agent=analysed(11), human=analysed(10))
+        sel = t9["rows"][-1]
+        out["funnel"] = {who: dict(selected=_num(sel[i]), analysed=out["analysed"][who], missed=_num(sel[i]) - out["analysed"][who]) for who, i in (("agent", 1), ("human", 2))}
     except Exception as e:                      # an incomplete table set never breaks the page
         out["error"] = repr(e)
     return out

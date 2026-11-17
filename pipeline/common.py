@@ -44,6 +44,12 @@ CREATE TABLE IF NOT EXISTS pull_requests (
   reason         TEXT,                  -- short reason for the classification
   ai_evidence    TEXT
 );
+CREATE TABLE IF NOT EXISTS rm_commits (        -- the measurement set: single-parent contributed commits of every selected PR (written by build_snapshot.py)
+  pr_id        INTEGER NOT NULL,
+  oid          TEXT NOT NULL,
+  parent_count INTEGER,
+  PRIMARY KEY (pr_id, oid)
+);
 CREATE TABLE IF NOT EXISTS runs (
   pr_id        INTEGER PRIMARY KEY,
   status       TEXT NOT NULL,
@@ -76,7 +82,11 @@ CREATE TABLE IF NOT EXISTS refactorings (
 """
 NEW_COLUMNS = {"label_source": "TEXT", "selected": "INTEGER NOT NULL DEFAULT 0", "status": "TEXT DEFAULT 'not analysed'",
                "n_commits": "INTEGER DEFAULT 0", "n_ref": "INTEGER DEFAULT 0",
-               "subtype": "TEXT", "reason": "TEXT", "ai_evidence": "TEXT"}
+               "subtype": "TEXT", "reason": "TEXT", "ai_evidence": "TEXT",
+               # snapshot columns (tools/build_snapshot.py; 4_build_db.py sets attempted / rm_complete / analysed)
+               "evidence_source": "TEXT", "completeness": "TEXT", "classification_version": "TEXT", "canonical_pr": "TEXT", "source_ids": "TEXT", "agent_resolved": "TEXT",
+               "rm_measurement": "TEXT", "n_contributed": "INTEGER", "n_merge_commits": "INTEGER", "n_rm_eligible": "INTEGER", "exclusion_reason": "TEXT", "cohort": "TEXT",
+               "attempted": "INTEGER DEFAULT 0", "rm_complete": "INTEGER DEFAULT 0", "analysed": "INTEGER DEFAULT 0", "snapshot_id": "TEXT"}
 SCHEMA2 = """
 CREATE INDEX IF NOT EXISTS idx_ref_pr ON refactorings(pr_id);
 CREATE INDEX IF NOT EXISTS idx_ref_type ON refactorings(type);

@@ -1,40 +1,17 @@
--- Table 12: RefactoringMiner results, combined (agent vs human)
+-- Table 12: RefactoringMiner results per language, Agent and Human PRs together
 -- Run:  sqlite3 -header -column pipeline/data/refminer_v3.db < sql/table_12_refactoringminer_results_combined.sql
 
--- PR level for every row except the last, which is commit level. Gap = agent minus human in percentage points (negative = agents refactor less often).
--- p-values and Cliff's delta are not in SQL: they come from 5_statistics.py / the Statistics page.
-WITH c AS (SELECT pr_id, COUNT(*) AS nc, SUM(n_refactorings) AS nref, SUM(n_refactorings>0) AS cw FROM commits GROUP BY pr_id),
-a AS (SELECT p.pr_id, p.label, p.repo, p.language, p.merge_status, c.nc, c.nref, c.cw
-      FROM pull_requests p JOIN c USING (pr_id) WHERE p.status='ok' AND p.selected=1 AND p.label IN ('pure_agent','pure_human')),
-g AS (
-  SELECT 1 AS ord, 'All PRs' AS grp, label, repo, nref FROM a
-  UNION ALL SELECT 2, 'Merged', label, repo, nref FROM a WHERE merge_status='merged'
-  UNION ALL SELECT 3, 'Unmerged', label, repo, nref FROM a WHERE merge_status='unmerged'
-  UNION ALL SELECT 4, 'Java', label, repo, nref FROM a WHERE language='Java'
-  UNION ALL SELECT 5, 'Kotlin', label, repo, nref FROM a WHERE language='Kotlin'
-  UNION ALL SELECT 6, 'Python', label, repo, nref FROM a WHERE language='Python'
-  UNION ALL SELECT 7, 'TypeScript', label, repo, nref FROM a WHERE language='TypeScript'
-  UNION ALL SELECT 8, 'JavaScript', label, repo, nref FROM a WHERE language='JavaScript'
-  UNION ALL SELECT 9, 'C', label, repo, nref FROM a WHERE language='C'
-  UNION ALL SELECT 10, 'C++', label, repo, nref FROM a WHERE language='C++'
-),
-x AS (
-  SELECT ord, grp,
-         SUM(label='pure_agent') AS an, SUM(label='pure_human') AS hn,
-         COUNT(DISTINCT CASE WHEN label='pure_agent' THEN repo END) AS ar, COUNT(DISTINCT CASE WHEN label='pure_human' THEN repo END) AS hr,
-         ROUND(100.0*SUM(label='pure_agent' AND nref>0)/SUM(label='pure_agent'),1) AS ap, ROUND(100.0*SUM(label='pure_human' AND nref>0)/SUM(label='pure_human'),1) AS hp,
-         ROUND(1.0*SUM(CASE WHEN label='pure_agent' THEN nref END)/SUM(label='pure_agent'),2) AS am, ROUND(1.0*SUM(CASE WHEN label='pure_human' THEN nref END)/SUM(label='pure_human'),2) AS hm
-  FROM g GROUP BY ord, grp
-  UNION ALL
-  SELECT 20, 'All commits',
-         SUM(CASE WHEN label='pure_agent' THEN nc END), SUM(CASE WHEN label='pure_human' THEN nc END),
-         COUNT(DISTINCT CASE WHEN label='pure_agent' THEN repo END), COUNT(DISTINCT CASE WHEN label='pure_human' THEN repo END),
-         ROUND(100.0*SUM(CASE WHEN label='pure_agent' THEN cw END)/SUM(CASE WHEN label='pure_agent' THEN nc END),1),
-         ROUND(100.0*SUM(CASE WHEN label='pure_human' THEN cw END)/SUM(CASE WHEN label='pure_human' THEN nc END),1),
-         ROUND(1.0*SUM(CASE WHEN label='pure_agent' THEN nref END)/SUM(CASE WHEN label='pure_agent' THEN nc END),2),
-         ROUND(1.0*SUM(CASE WHEN label='pure_human' THEN nref END)/SUM(CASE WHEN label='pure_human' THEN nc END),2)
-  FROM a
-)
-SELECT grp AS "Group", an AS "Agent n", hn AS "Human n", ar AS "Agent repos", hr AS "Human repos",
-       ap AS "Agent % >=1", hp AS "Human % >=1", ROUND(ap-hp,1) AS "Gap (pp)", am AS "Agent mean", hm AS "Human mean"
-FROM x ORDER BY ord;
+-- One block per language (and a final "All languages" block): total analysed PRs, total commits, and the 10 most frequent refactoring types
+-- with their count and share of that language's refactorings. Only analysed PRs count (status ok, every measurement commit loaded);
+-- PRs without a complete result are not zero-refactoring PRs and are not in any number here. Ties in the ranking are broken by type name.
+WITH a AS (SELECT pr_id, language FROM pull_requests WHERE selected=1 AND analysed=1 AND status='ok' AND label IN ('pure_agent','pure_human')),
+g AS (SELECT pr_id, language AS lang FROM a UNION ALL SELECT pr_id, 'All languages' FROM a),
+np AS (SELECT lang, COUNT(*) AS n_pr FROM g GROUP BY lang),
+nc AS (SELECT g.lang, COUNT(*) AS n_c FROM g JOIN commits c ON c.pr_id = g.pr_id GROUP BY g.lang),
+nr AS (SELECT g.lang, r.type AS t, COUNT(*) AS n FROM g JOIN refactorings r ON r.pr_id = g.pr_id GROUP BY g.lang, r.type),
+tot AS (SELECT lang, SUM(n) AS tn FROM nr GROUP BY lang),
+rk AS (SELECT lang, t, n, ROW_NUMBER() OVER (PARTITION BY lang ORDER BY n DESC, t) AS rnk FROM nr)
+SELECT np.lang AS "Language", np.n_pr AS "Total PRs", COALESCE(nc.n_c, 0) AS "Total commits",
+       rk.rnk AS "Rank", rk.t AS "Refactoring type", rk.n AS "Count", ROUND(100.0 * rk.n / tot.tn, 1) AS "% of refactorings"
+FROM np LEFT JOIN nc ON nc.lang = np.lang LEFT JOIN tot ON tot.lang = np.lang LEFT JOIN rk ON rk.lang = np.lang AND rk.rnk <= 10
+ORDER BY CASE np.lang WHEN 'Java' THEN 1 WHEN 'Kotlin' THEN 2 WHEN 'Python' THEN 3 WHEN 'TypeScript' THEN 4 WHEN 'JavaScript' THEN 5 WHEN 'C' THEN 6 WHEN 'C++' THEN 7 WHEN 'All languages' THEN 9 ELSE 8 END, np.lang, rk.rnk;
