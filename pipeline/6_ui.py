@@ -2,6 +2,7 @@
    python3 6_ui.py   then open http://127.0.0.1:8001"""
 import argparse
 import json
+import os
 import math
 import sqlite3
 import sys
@@ -13,7 +14,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-from common import DB_PATH, ROOT
+from common import DB_PATH, ROOT, connect as create_db
 
 WEB = ROOT / "web"
 STATIC = {"style.css": "text/css", "extra.css": "text/css", "app.js": "application/javascript"}
@@ -320,12 +321,16 @@ def main():
     ap.add_argument("--no-browser", action="store_true")
     a = ap.parse_args()
     if not Path(a.db).exists():
-        sys.exit("No database yet. Run steps 1 and 4 first (python3 1_select.py, python3 4_build_db.py).")
-    srv = ThreadingHTTPServer(("127.0.0.1", a.port), make_handler(a.db))
-    url = f"http://127.0.0.1:{a.port}"
+        print("No database found: starting in statistics-only mode (Results and Statistics work; Browse is empty).")
+        create_db(a.db).close()                    # creates an empty database so the page still loads
+    hosted = "PORT" in os.environ                   # hosting platforms (e.g. Render) set PORT
+    host = os.environ.get("HOST", "0.0.0.0" if hosted else "127.0.0.1")
+    port = int(os.environ.get("PORT", a.port))
+    srv = ThreadingHTTPServer((host, port), make_handler(a.db))
+    url = f"http://{host if host != '0.0.0.0' else '127.0.0.1'}:{port}"
     print(f"Results browser running at {url}  (Ctrl+C to stop)")
     threading.Thread(target=lambda: search({"limit": "15"}, a.db), daemon=True).start()     # warm the default page
-    if not a.no_browser:
+    if not a.no_browser and not hosted:
         threading.Timer(0.6, lambda: webbrowser.open(url)).start()
     try:
         srv.serve_forever()
