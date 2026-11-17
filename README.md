@@ -14,8 +14,3 @@
 ## Tests (all offline)
 `python3 labels/tests/test_cases.py; python3 labels/tests/test_verifier.py; python3 tools/test_build_snapshot.py; python3 tools/test_chain.py; python3 tools/test_runner.py` (needs pandas, git).
 
-## Known limits
-- RefactoringMiner `-c <repo> <sha>` per-commit mode has been tested only with a stub; pilot it on JARVIS first.
-- GitHub evidence is collected in several requests (drift is detected, not prevented).
-- Attribution patterns and the agent alias list are screening rules; the manual review sample is the accuracy evidence.
-- `v3_classified_merge.csv` (443 MB) is not in git; keep a backup and its hash (manifest.json).
