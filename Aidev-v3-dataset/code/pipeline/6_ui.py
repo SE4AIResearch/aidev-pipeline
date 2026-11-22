@@ -5,6 +5,7 @@ import csv
 import io
 import json
 import os
+import re
 import math
 import zipfile
 import sqlite3
@@ -264,12 +265,23 @@ RQ1_INFO = {
     "rq1_analysed_prs.csv": ("Input", "The 40,218 analysed Agent and Human PRs that RQ1 searches."),
     "rq1_filled_text.csv": ("Input", "GitHub look-up of the PRs whose title or description was empty in the dataset."),
 }
-RQ1_ORDER = list(RQ1_INFO)
-_RQ1 = {}
+RQ2_INFO = {
+    "rq2_run_all.py": ("Script", "The script that produced every RQ2 file: it takes the same PRs and text as RQ1, searches the quality-attribute and code-smell keywords and builds the table."),
+    "rq2_summary.csv": ("Output", "Share of PRs with at least one term of each group (internal quality attribute, external quality attribute, code smell), for Agent and Human, in the title, the description and both."),
+    "rq2_keyword_table.html": ("Output", "The table (Human PRs | Agent PRs; three groups; Title / Description / Title and Description) as a web page."),
+    "rq2_keyword_table.csv": ("Output", "The same table as a CSV file."),
+    "rq2_keyword_pr_counts.csv": ("Output", "Every quality attribute and code smell with the number and percentage of Human and Agent PRs that contain it, in the title, the description and both."),
+    "rq2_pr_matches.csv": ("Output", "One row per PR: which entries of each group matched in the title, the description and both."),
+    "rq2_keyword_hits.csv": ("Output", "Every match: PR, group, field, entry and the number of times it occurs."),
+}
+RQ_INFO = {"1": RQ1_INFO, "2": RQ2_INFO}
+RQ_SUMMARY = {"1": "rq1_summary.csv", "2": "rq2_summary.csv"}
+RQ_TABLE = {"1": "rq1_keyword_table.csv", "2": "rq2_keyword_table.csv"}
+_RQ = {}
 
 
-def rq1_dir():
-    for c in (ROOT / "Aidev-v3-dataset" / "RQ1", ROOT / "RQ1", ROOT / "data" / "rq1"):
+def rq_dir(n):
+    for c in (ROOT / "Aidev-v3-dataset" / ("RQ" + n), ROOT / ("RQ" + n), ROOT / "data" / ("rq" + n)):
         if c.is_dir():
             return c
     return None
@@ -282,38 +294,43 @@ def _csv(path):
         return list(csv.reader(fh))
 
 
-def rq1():
-    d = rq1_dir()
+def _rq_names(d):
+    return sorted(p.name for p in d.iterdir() if p.is_file() and p.suffix in (".py", ".csv", ".html"))
+
+
+def rq(n):
+    d = rq_dir(n)
     if not d:
         return dict(available=False)
-    names = sorted((p.name for p in d.iterdir() if p.is_file() and p.suffix in (".py", ".csv", ".html")), key=lambda n: (RQ1_ORDER.index(n) if n in RQ1_ORDER else 99, n))
-    key = tuple((n, (d / n).stat().st_mtime) for n in names)
-    if _RQ1.get("key") == key:
-        return _RQ1["val"]
-    files = [dict(name=n, kind=RQ1_INFO.get(n, ("Output", ""))[0], desc=RQ1_INFO.get(n, ("", "Output file of the RQ1 script."))[1], size=(d / n).stat().st_size) for n in names]
-    sm = _csv(d / "rq1_summary.csv")
+    order, info = list(RQ_INFO[n]), RQ_INFO[n]
+    names = sorted(_rq_names(d), key=lambda x: (order.index(x) if x in order else 99, x))
+    key = tuple((x, (d / x).stat().st_mtime) for x in names)
+    if _RQ.get(n, {}).get("key") == key:
+        return _RQ[n]["val"]
+    files = [dict(name=x, kind=info.get(x, ("Output", ""))[0], desc=info.get(x, ("", "Output file of the RQ%s script." % n))[1], size=(d / x).stat().st_size) for x in names]
+    sm = _csv(d / RQ_SUMMARY[n])
     summary = [dict(zip(sm[0], r)) for r in sm[1:]] if sm else []
-    kt = _csv(d / "rq1_keyword_table.csv")
+    kt = _csv(d / RQ_TABLE[n])
     grid = [r for r in kt[1:]] if kt else []
     val = dict(available=True, files=files, summary=summary, grid=grid)
-    _RQ1.update(key=key, val=val)
+    _RQ[n] = dict(key=key, val=val)
     return val
 
 
 _ZIP = {}
 
 
-def rq1_zip():
-    d = rq1_dir()
-    names = sorted(p.name for p in d.iterdir() if p.is_file() and p.suffix in (".py", ".csv", ".html")) if d else []
-    key = tuple((n, (d / n).stat().st_mtime) for n in names)
-    if _ZIP.get("key") != key:
+def rq_zip(n):
+    d = rq_dir(n)
+    names = _rq_names(d) if d else []
+    key = tuple((x, (d / x).stat().st_mtime) for x in names)
+    if _ZIP.get(n, {}).get("key") != key:
         buf = io.BytesIO()
         with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
-            for n in names:
-                z.write(d / n, "RQ1/" + n)
-        _ZIP.update(key=key, val=buf.getvalue())
-    return _ZIP["val"]
+            for x in names:
+                z.write(d / x, "RQ%s/%s" % (n, x))
+        _ZIP[n] = dict(key=key, val=buf.getvalue())
+    return _ZIP[n]["val"]
 
 
 def pr_detail(pr_id, db, q=""):
@@ -370,15 +387,19 @@ def make_handler(db):
                     return self.js(results(db))
                 if u.path == "/api/stats":
                     return self.js(stats(db))
-                if u.path == "/api/rq1":
-                    return self.js(rq1())
-                if u.path == "/rq1.zip":
-                    if not rq1_dir():
+                m = re.match(r"^/api/rq([12])$", u.path)
+                if m:
+                    return self.js(rq(m.group(1)))
+                m = re.match(r"^/rq([12])\.zip$", u.path)
+                if m:
+                    n = m.group(1)
+                    if not rq_dir(n):
                         return self.js({"error": "not found"}, 404)
-                    return self.send(200, rq1_zip(), "application/zip", {"Content-Disposition": 'attachment; filename="RQ1.zip"'})
-                if u.path.startswith("/rq1/"):
-                    name, d = u.path[5:], rq1_dir()
-                    f = (d / name) if d and name and "/" not in name and "\\" not in name else None
+                    return self.send(200, rq_zip(n), "application/zip", {"Content-Disposition": 'attachment; filename="RQ%s.zip"' % n})
+                m = re.match(r"^/rq([12])/([^/\\]+)$", u.path)
+                if m:
+                    name, d = m.group(2), rq_dir(m.group(1))
+                    f = (d / name) if d else None
                     if not f or not f.is_file() or f.suffix not in (".py", ".csv", ".html"):
                         return self.js({"error": "not found"}, 404)
                     ctype = {".html": "text/html; charset=utf-8", ".csv": "text/csv; charset=utf-8", ".py": "text/x-python; charset=utf-8"}[f.suffix]

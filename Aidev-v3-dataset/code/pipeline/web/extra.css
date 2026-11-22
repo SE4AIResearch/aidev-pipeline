@@ -104,3 +104,6 @@ body.rv .shell { display: none; }
 .dlkind { font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; background: rgba(127,127,127,.18); }
 .dlkind.script { background: #2f6fed; color: #fff; } .dlkind.output { background: rgba(42,157,143,.25); } .dlkind.input { background: rgba(232,131,58,.25); }
 @media (max-width: 700px) { .dlrow { flex-direction: column; align-items: flex-start; } }
+
+.kwtab tr.sub2 td { font-style: normal; font-weight: 600; font-size: 12px; background: transparent; border-bottom: 1px solid var(--line); }
+.kw3 { table-layout: fixed; width: 100%; } .kw3 td { overflow: hidden; text-overflow: ellipsis; }

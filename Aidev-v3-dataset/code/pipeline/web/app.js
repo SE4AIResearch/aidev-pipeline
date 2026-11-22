@@ -302,14 +302,81 @@
     }).catch(function (e) { box.replaceChildren(el('div', 'empty', 'Could not load RQ1: ' + e)); });
   }
 
+  // ---------------------------------------------------------------- RQ2: quality attributes and code smells in title and description
+  var rq2Loaded = false;
+  function showRq2() {
+    if (rq2Loaded) return;
+    var box = $('#stats-rq2');
+    fetch('/api/rq2').then(function (r) { return r.json(); }).then(function (d) {
+      box.replaceChildren();
+      if (!d.available) { box.append(el('div', 'empty', 'The RQ2 files were not found. Put the RQ2 folder in Aidev-v3-dataset on the server.')); return; }
+      rq2Loaded = true;
+      var hero = el('section', 'hero'); hero.append(el('h1', '', 'RQ2: quality attributes'),
+        el('p', '', 'What quality attributes do AI coding agents and humans consider when describing refactoring? Here: which internal quality attributes, external quality attributes and code smells appear in the title and the description of the pull requests.')); box.append(hero);
+
+      var S = {}; d.summary.forEach(function (r) { S[r.group + '|' + r.who + '|' + r.field] = r; });
+      var GROUPS = ['Internal Quality Attribute', 'External Quality Attribute', 'Code Smell'];
+      var FIELDS = [['title', 'Title'], ['description', 'Description'], ['both', 'Title and description']];
+      var g = function (grp, who, f) { return S[grp + '|' + who + '|' + f]; };
+
+      var how = dashCard('How the search works');
+      var ul = el('ul', 'howlist');
+      ['Population and text: the same PRs and the same title and description as RQ1 (' + fmt(g(GROUPS[0], 'Agent', 'both').PRs) + ' Agent, ' + fmt(g(GROUPS[0], 'Human', 'both').PRs) + ' Human PRs).',
+       'Terms: the Specific SAR list with three groups: internal quality attributes (12), external quality attributes (32) and code smells (31 entries). A cell with several terms counts once, under its first term; known misspellings are matched too and shown corrected.',
+       'Matching: a term matches where a word starts with it; phrases match as written; case is ignored. A PR counts once per entry and field.'].forEach(function (t) { ul.append(el('li', '', t)); });
+      how.append(ul); box.append(how);
+
+      var kp = el('div', 'kpis');
+      [['Agent PRs: external attribute', g(GROUPS[1], 'Agent', 'both').pct_with_match + '%', fmt(g(GROUPS[1], 'Agent', 'both').PRs_with_match) + ' of ' + fmt(g(GROUPS[1], 'Agent', 'both').PRs)],
+       ['Human PRs: external attribute', g(GROUPS[1], 'Human', 'both').pct_with_match + '%', fmt(g(GROUPS[1], 'Human', 'both').PRs_with_match) + ' of ' + fmt(g(GROUPS[1], 'Human', 'both').PRs)],
+       ['Agent PRs: internal attribute', g(GROUPS[0], 'Agent', 'both').pct_with_match + '%', fmt(g(GROUPS[0], 'Agent', 'both').PRs_with_match) + ' of ' + fmt(g(GROUPS[0], 'Agent', 'both').PRs)],
+       ['Human PRs: internal attribute', g(GROUPS[0], 'Human', 'both').pct_with_match + '%', fmt(g(GROUPS[0], 'Human', 'both').PRs_with_match) + ' of ' + fmt(g(GROUPS[0], 'Human', 'both').PRs)]].forEach(function (k) {
+        var c = el('div', 'kpi'); c.append(el('div', 'kl', k[0]), el('div', 'kv', k[1]), el('div', 'ks', k[2])); kp.append(c); });
+      box.append(kp);
+
+      var c1 = dashCard('PRs that mention a term of each group', 'Share of the PRs of each group, title and description together');
+      c1.append(legendKey());
+      c1.append(bars(GROUPS.map(function (x) { return { label: x, a: Number(g(x, 'Agent', 'both').pct_with_match), b: Number(g(x, 'Human', 'both').pct_with_match) }; }),
+                     { max: 100, fmt: function (v) { return v.toFixed(1) + '%'; } }));
+      box.append(c1);
+
+      var c3 = dashCard('Quality attributes and code smells in the PRs', 'Each term with the number of PRs that contain it. Most frequent first, three per row.');
+      var open = el('a', 'btn', 'Open this table as a web page'); open.href = '/rq2/rq2_keyword_table.html?view=1'; open.target = '_blank'; open.rel = 'noopener'; c3.append(open);
+      var wrap = el('div', 'twrap'), tb = el('table', 'ttab kwtab kw3'), hh = el('tr');
+      var th1 = el('th', '', 'Human PRs'); th1.colSpan = 3; var th2 = el('th', 'kwd', 'Agent PRs'); th2.colSpan = 3; hh.append(th1, th2); tb.append(hh);
+      var lastG = '', lastF = '';
+      d.grid.forEach(function (r) {
+        if (r[0] !== lastG) { lastG = r[0]; lastF = ''; var gr = el('tr', 'sub'); var a = el('td', '', r[0]); a.colSpan = 3; var b = el('td', 'kwd', r[0]); b.colSpan = 3; gr.append(a, b); tb.append(gr); }
+        if (r[1] !== lastF) { lastF = r[1]; var fr = el('tr', 'sub2'); var a2 = el('td', '', r[1]); a2.colSpan = 3; var b2 = el('td', 'kwd', r[1]); b2.colSpan = 3; fr.append(a2, b2); tb.append(fr); }
+        var tr = el('tr'); r.slice(2).forEach(function (v, j) {
+          var td = el('td', j === 3 ? 'kwd' : '');
+          var m = /^(.*) \((\d[\d,]*)\)$/.exec(v || '');
+          if (m) { td.append(el('b', '', m[1]), ' ', el('span', 'kwn', m[2])); } else if (v) { td.append(el('span', 'kwn', v)); }
+          tr.append(td); });
+        tb.append(tr); });
+      wrap.append(tb); c3.append(wrap); box.append(c3);
+
+      var c4 = dashCard('Download the script and the results', 'The script that did all of this and every file it wrote');
+      var all = el('a', 'btn primary', 'Download everything (zip)'); all.href = '/rq2.zip'; c4.append(all);
+      var list = el('div', 'dllist');
+      d.files.forEach(function (f) {
+        var row = el('div', 'dlrow'), info = el('div', 'dlinfo');
+        var nm = el('div', 'dlname'); nm.append(el('span', 'dlkind ' + f.kind.toLowerCase(), f.kind), ' ', el('code', '', f.name)); info.append(nm, el('div', 'dldesc', f.desc));
+        var right = el('div', 'dlright'); right.append(el('span', 'dlsize', size(f.size)));
+        var a = el('a', 'btn', 'Download'); a.href = '/rq2/' + encodeURIComponent(f.name); a.setAttribute('download', f.name); right.append(a);
+        row.append(info, right); list.append(row); });
+      c4.append(list); box.append(c4);
+    }).catch(function (e) { box.replaceChildren(el('div', 'empty', 'Could not load RQ2: ' + e)); });
+  }
+
   function view() {
-    var h = location.hash, rv = h === '#results', rq = h === '#stats-rq1', sv = h === '#stats' || rq, bv = !rv && !sv;
+    var h = location.hash, rv = h === '#results', rq = h === '#stats-rq1', rq2 = h === '#stats-rq2', sv = h === '#stats' || rq || rq2, bv = !rv && !sv;
     document.body.classList.toggle('rv', !bv);
     $('#view-results').hidden = !rv; $('#view-stats').hidden = !sv; $('#view-browse').hidden = !bv;
-    $('#stats-tables').hidden = rq; $('#stats-rq1').hidden = !rq;
-    $('#sub-tables').classList.toggle('on', !rq); $('#sub-rq1').classList.toggle('on', rq);
+    $('#stats-tables').hidden = rq || rq2; $('#stats-rq1').hidden = !rq; $('#stats-rq2').hidden = !rq2;
+    $('#sub-tables').classList.toggle('on', !rq && !rq2); $('#sub-rq1').classList.toggle('on', rq); $('#sub-rq2').classList.toggle('on', rq2);
     $('#nav-results').classList.toggle('on', rv); $('#nav-stats').classList.toggle('on', sv); $('#nav-browse').classList.toggle('on', bv);
-    if (rv) showResults(); else if (rq) showRq1(); else if (sv) showStats(); else run();
+    if (rv) showResults(); else if (rq) showRq1(); else if (rq2) showRq2(); else if (sv) showStats(); else run();
     window.scrollTo(0, 0);
   }
 

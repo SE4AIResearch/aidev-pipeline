@@ -1,0 +1,19 @@
+group,who,field,PRs,PRs_with_match,pct_with_match,avg_distinct_entries
+Internal Quality Attribute,Human,title,4310,88,2.0,0.02
+Internal Quality Attribute,Human,description,4310,528,12.3,0.13
+Internal Quality Attribute,Human,both,4310,607,14.1,0.15
+Internal Quality Attribute,Agent,title,35908,391,1.1,0.01
+Internal Quality Attribute,Agent,description,35908,5072,14.1,0.16
+Internal Quality Attribute,Agent,both,35908,5090,14.2,0.16
+External Quality Attribute,Human,title,4310,40,0.9,0.01
+External Quality Attribute,Human,description,4310,836,19.4,0.26
+External Quality Attribute,Human,both,4310,852,19.8,0.27
+External Quality Attribute,Agent,title,35908,2224,6.2,0.06
+External Quality Attribute,Agent,description,35908,19942,55.5,1.0
+External Quality Attribute,Agent,both,35908,20057,55.9,1.01
+Code Smell,Human,title,4310,0,0.0,0.0
+Code Smell,Human,description,4310,75,1.7,0.02
+Code Smell,Human,both,4310,75,1.7,0.02
+Code Smell,Agent,title,35908,68,0.2,0.0
+Code Smell,Agent,description,35908,746,2.1,0.02
+Code Smell,Agent,both,35908,750,2.1,0.02
