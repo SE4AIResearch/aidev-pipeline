@@ -36,16 +36,16 @@ if tabs[2]:
     r = tabs[2][1]; top2 = fnum(r[0][2]) + fnum(r[1][2]); notes[2] = f"The {f(r[-1][1])} Human PRs come from {f(r[-1][-1])} repositories. {r[0][0]} and {r[1][0]} make up {top2:.1f}% of the PRs, and {r[-1][5]}% were merged."
 if tabs[3]:
     r = tabs[3][1]; b = {x[0]: x for x in r}; notes[3] = (f"Human PRs analysed by RefactoringMiner: {f(b['Total PRs'][1])} PRs hold {f(b['Total commits'][1])} measurement commits ({b['Commits per PR (mean)'][1]} per PR) in {f(b['Total PRs'][3])} repositories. "
-                                                       "Only single-parent contributed commits are counted; merge commits are excluded by parent count. A repository can appear in several size rows.")
+                                                       "Only single-parent contributed commits are counted; merge commits are excluded by parent count. PRs with more than 50 commits are listed under 'Not in a size bucket'. A repository can appear in several size rows.")
 if tabs[4]:
-    r = tabs[4][1]; notes[4] = f"{r[0][2]}% of the {f(r[2][1])} Human PRs were merged. Merge status comes from a GitHub re-check where available ({f(r[2][4])} PRs) and from the dataset otherwise ({f(r[2][5])})."
+    r = tabs[4][1]; notes[4] = f"{r[0][2]}% of the {f(r[2][1])} Human PRs were merged. Merge status is the current status on GitHub."
 if tabs[5]:
     r = tabs[5][1]; notes[5] = f"The {f(r[-1][1])} Agent PRs come from {f(r[-1][-1])} repositories; {r[-1][5]}% were merged overall. “(unknown)” means the dataset has no repository language for the PR."
 if tabs[6]:
     r = tabs[6][1]; b = {x[0]: x for x in r}; notes[6] = (f"Agent PRs analysed by RefactoringMiner: {f(b['Total PRs'][1])} PRs hold {f(b['Total commits'][1])} measurement commits ({b['Commits per PR (mean)'][1]} per PR) in {f(b['Total PRs'][3])} repositories. "
-                                                       "Merge commits are excluded by parent count; PRs above 50 commits were skipped.")
+                                                       "Merge commits are excluded by parent count. PRs with more than 50 commits are listed under 'Not in a size bucket'.")
 if tabs[7]:
-    r = tabs[7][1]; notes[7] = f"{r[0][2]}% of the {f(r[2][1])} Agent PRs were merged; {f(r[2][4])} merge statuses come from a GitHub re-check."
+    r = tabs[7][1]; notes[7] = f"{r[0][2]}% of the {f(r[2][1])} Agent PRs were merged. Merge status is the current status on GitHub."
 if tabs[8]:
     r = tabs[8][1]; notes[8] = f"Agent and Human records together: {f(r[-1][3])} PRs from {f(r[-1][4])} repositories, by repository language."
 if tabs[9]:
@@ -55,7 +55,7 @@ for n, who in ((10, 'Human'), (11, 'Agent'), (12, 'Agent and Human')):
     if tabs[n]:
         r = tabs[n][1]; tot = next((x for x in r if x[0] == 'All languages'), None); nl = len({x[0] for x in r}) - 1
         if tot: notes[n] = (f"{who} PRs analysed by RefactoringMiner: {f(tot[1])} PRs with {f(tot[2])} measurement commits in {nl} languages. Each language lists its 10 most frequent refactoring types with the count and the share of that language's refactorings; "
-                            f"the most frequent type overall is {tot[4]} ({tot[6]}%). Only PRs with a complete result are counted: PRs over 50 commits, timeouts, errors, partial or inconsistent output are not zero-refactoring PRs.")
+                            f"the most frequent type overall is {tot[4]} ({tot[6]}%). Analysed PRs are those RefactoringMiner finished, including PRs where some commits could not be processed (they count on the commits that passed). PRs with an error or still pending are not zero-refactoring PRs and are not counted.")
 for n in range(1, 13):
     if not tabs[n]: continue
     cols, rows = tabs[n]; cols2 = [head(c) for c in cols]

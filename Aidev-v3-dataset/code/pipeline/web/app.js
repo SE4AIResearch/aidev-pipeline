@@ -7,7 +7,7 @@
   var LABEL = { pure_agent: 'Agent', pure_human: 'Human', hybrid: 'Hybrid', unclassified: 'Unclassified' };
   var AGENT = { '(human table)': 'Human table' };
   var timer = null, seq = 0;
-  var STATUS = { 'ok': 'Analysed', 'not analysed': 'Not selected', 'partial': 'Partial', 'timeout': 'Timeout', 'error': 'Error', 'skipped': 'Skipped (over 50 commits)' };
+  var STATUS = { 'ok': 'Analysed', 'not analysed': 'Not selected', 'partial': 'Partial', 'timeout': 'Pending (timeout)', 'error': 'Error', 'skipped': 'Pending (skipped)' };
   var fmt = function (n) { return Number(n || 0).toLocaleString('en-US'); };
 
   function params() {
@@ -175,7 +175,7 @@
         var tot = f[1].selected, row = el('div', 'fun'); row.append(el('div', 'bl', f[0] + ' · ' + fmt(tot) + ' selected'));
         var track = el('div', 'ftrack'), ok = el('div', 'fok'), miss = el('div', 'fmiss');
         ok.style.width = (100 * f[1].analysed / tot) + '%'; miss.style.width = (100 * f[1].missed / tot) + '%'; track.append(ok, miss);
-        row.append(track, el('div', 'bn', fmt(f[1].analysed) + ' analysed · ' + fmt(f[1].missed) + ' without results (over 50 commits, timeouts or errors)')); c2.append(row); });
+        row.append(track, el('div', 'bn', fmt(f[1].analysed) + ' analysed · ' + fmt(f[1].missed) + ' without results (errors or still pending)')); c2.append(row); });
       grid.append(c2); box.append(grid);
       var go = el('a', 'btn primary gobtn', 'See all 12 tables →'); go.href = '#stats'; box.append(go);
     });
@@ -224,12 +224,92 @@
     });
   }
 
+
+  // ---------------------------------------------------------------- RQ1: keyword search over title and description
+  var rq1Loaded = false;
+  function size(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : n >= 1024 ? Math.round(n / 1024) + ' KB' : n + ' bytes'; }
+  function showRq1() {
+    if (rq1Loaded) return;
+    var box = $('#stats-rq1');
+    fetch('/api/rq1').then(function (r) { return r.json(); }).then(function (d) {
+      box.replaceChildren();
+      if (!d.available) { box.append(el('div', 'empty', 'The RQ1 files were not found. Put the RQ1 folder in Aidev-v3-dataset on the server.')); return; }
+      rq1Loaded = true;
+      var hero = el('section', 'hero'); hero.append(el('h1', '', 'RQ1: refactoring documentation'),
+        el('p', '', 'How do the refactoring documentation patterns of AI coding agents differ from those of humans in terms of density, diversity and focus? Here: how often the refactoring keywords appear in the title and the description of the pull requests.')); box.append(hero);
+
+      var S = {}; d.summary.forEach(function (r) { S[r.label + '|' + r.field] = r; });
+      var A = function (f, all) { return S['pure_agent' + (all ? '' : ' (non-empty description only)') + '|' + f]; };
+      var H = function (f, all) { return S['pure_human' + (all ? '' : ' (non-empty description only)') + '|' + f]; };
+      var FIELDS = [['title', 'Title'], ['description', 'Description'], ['both', 'Title and description']];
+
+      var how = dashCard('How the search works');
+      var ul = el('ul', 'howlist');
+      ['Population: the Agent and Human PRs that RefactoringMiner analysed (' + fmt(A('both', true).PRs) + ' Agent, ' + fmt(H('both', true).PRs) + ' Human). Each PR appears once.',
+       'Text: the title and the description of each PR, taken from the AIDev dataset. Titles or descriptions that were empty in the dataset were looked up on GitHub; PRs that still have no description are searched by title only.',
+       'Keywords: the 546 unique entries of the SAR keyword list. A keyword matches where a word starts with it (so “renam” finds renamed and renaming); phrases match as written; case is ignored.',
+       'Counts: a PR counts once per keyword and field, however often the word appears in it.'].forEach(function (t) { ul.append(el('li', '', t)); });
+      how.append(ul); box.append(how);
+
+      var kp = el('div', 'kpis');
+      [['Agent PRs searched', fmt(A('both', true).PRs), 'title and description'], ['Human PRs searched', fmt(H('both', true).PRs), 'title and description'],
+       ['Agent PRs with a keyword', A('both', true).pct_with_match + '%', fmt(A('both', true).PRs_with_match) + ' of ' + fmt(A('both', true).PRs)],
+       ['Human PRs with a keyword', H('both', true).pct_with_match + '%', fmt(H('both', true).PRs_with_match) + ' of ' + fmt(H('both', true).PRs)]].forEach(function (k) {
+        var c = el('div', 'kpi'); c.append(el('div', 'kl', k[0]), el('div', 'kv', k[1]), el('div', 'ks', k[2])); kp.append(c); });
+      box.append(kp);
+
+      var c1 = dashCard('PRs with at least one keyword', 'Share of the PRs of each group, by where the keyword appears');
+      c1.append(legendKey());
+      c1.append(bars(FIELDS.map(function (f) { return { label: f[1], a: Number(A(f[0], true).pct_with_match), b: Number(H(f[0], true).pct_with_match) }; }),
+                     { max: 100, fmt: function (v) { return v.toFixed(1) + '%'; } }));
+      box.append(c1);
+
+      function avgTable(title, sub, all) {
+        var c = dashCard(title, sub), wrap = el('div', 'twrap'), tb = el('table', 'ttab'), hr = el('tr');
+        ['Where', 'Agent PRs', 'Human PRs', 'Agent: distinct keywords per PR', 'Human: distinct keywords per PR', 'Agent: matches per PR', 'Human: matches per PR'].forEach(function (x, i) { hr.append(el('th', i ? 'num' : '', x)); }); tb.append(hr);
+        FIELDS.forEach(function (f) {
+          var a = A(f[0], all), h = H(f[0], all), tr = el('tr');
+          [f[1], fmt(a.PRs), fmt(h.PRs), a.avg_distinct_keywords, h.avg_distinct_keywords, a.avg_total_matches, h.avg_total_matches].forEach(function (v, j) { tr.append(el('td', j ? 'num' : '', String(v))); }); tb.append(tr); });
+        wrap.append(tb); c.append(wrap); return c;
+      }
+      box.append(avgTable('Keywords per PR', 'Average number of different keywords and of matches in a PR', true));
+      if (A('description', false)) box.append(avgTable('Only PRs that have a description', 'The same, leaving out the PRs whose description is empty (' + fmt(H('both', true).PRs - H('description', false).PRs) + ' Human, ' + fmt(A('both', true).PRs - A('description', false).PRs) + ' Agent)', false));
+
+      var c3 = dashCard('Keywords in the PRs', 'Each word with the number of PRs that contain it. Most frequent first, five per row.');
+      var open = el('a', 'btn', 'Open this table as a web page'); open.href = '/rq1/rq1_keyword_table.html?view=1'; open.target = '_blank'; open.rel = 'noopener'; c3.append(open);
+      var wrap = el('div', 'twrap'), tb = el('table', 'ttab kwtab'), hh = el('tr');
+      var th1 = el('th', '', 'Human PRs'); th1.colSpan = 5; var th2 = el('th', 'kwd', 'Agent PRs'); th2.colSpan = 5; hh.append(th1, th2); tb.append(hh);
+      var last = '';
+      d.grid.forEach(function (r) {
+        if (r[0] !== last) { last = r[0]; var sr = el('tr', 'sub'); var a = el('td', '', r[0]); a.colSpan = 5; var b = el('td', 'kwd', r[0]); b.colSpan = 5; sr.append(a, b); tb.append(sr); }
+        var tr = el('tr'); r.slice(1).forEach(function (v, j) {
+          var td = el('td', j === 5 ? 'kwd' : '');
+          var m = /^(.*) \((\d+)\)$/.exec(v || ''); if (m) { td.append(el('b', '', m[1]), ' ', el('span', 'kwn', fmt(m[2]))); }
+          tr.append(td); });
+        tb.append(tr); });
+      wrap.append(tb); c3.append(wrap); box.append(c3);
+
+      var c4 = dashCard('Download the script and the results', 'The script that did all of this and every file it wrote');
+      var all = el('a', 'btn primary', 'Download everything (zip)'); all.href = '/rq1.zip'; c4.append(all);
+      var list = el('div', 'dllist');
+      d.files.forEach(function (f) {
+        var row = el('div', 'dlrow'), info = el('div', 'dlinfo');
+        var nm = el('div', 'dlname'); nm.append(el('span', 'dlkind ' + f.kind.toLowerCase(), f.kind), ' ', el('code', '', f.name)); info.append(nm, el('div', 'dldesc', f.desc));
+        var right = el('div', 'dlright'); right.append(el('span', 'dlsize', size(f.size)));
+        var a = el('a', 'btn', 'Download'); a.href = '/rq1/' + encodeURIComponent(f.name); a.setAttribute('download', f.name); right.append(a);
+        row.append(info, right); list.append(row); });
+      c4.append(list); box.append(c4);
+    }).catch(function (e) { box.replaceChildren(el('div', 'empty', 'Could not load RQ1: ' + e)); });
+  }
+
   function view() {
-    var h = location.hash, rv = h === '#results', sv = h === '#stats', bv = !rv && !sv;
+    var h = location.hash, rv = h === '#results', rq = h === '#stats-rq1', sv = h === '#stats' || rq, bv = !rv && !sv;
     document.body.classList.toggle('rv', !bv);
     $('#view-results').hidden = !rv; $('#view-stats').hidden = !sv; $('#view-browse').hidden = !bv;
+    $('#stats-tables').hidden = rq; $('#stats-rq1').hidden = !rq;
+    $('#sub-tables').classList.toggle('on', !rq); $('#sub-rq1').classList.toggle('on', rq);
     $('#nav-results').classList.toggle('on', rv); $('#nav-stats').classList.toggle('on', sv); $('#nav-browse').classList.toggle('on', bv);
-    if (rv) showResults(); else if (sv) showStats(); else run();
+    if (rv) showResults(); else if (rq) showRq1(); else if (sv) showStats(); else run();
     window.scrollTo(0, 0);
   }
 

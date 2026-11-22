@@ -1,9 +1,12 @@
 """Step 6: browse the whole v3 dataset and its refactorings in a web page (SpecMine Search layout).
    python3 6_ui.py   then open http://127.0.0.1:8001"""
 import argparse
+import csv
+import io
 import json
 import os
 import math
+import zipfile
 import sqlite3
 import sys
 import threading
@@ -249,6 +252,70 @@ def stats(db):
     return dict(tables=[], sections=[], dash=dict(error="stats.json not found"), source="missing")
 
 
+# ---------------------------------------------------------------- RQ1 (keyword search over title and description) and its downloads
+RQ1_INFO = {
+    "rq1_run_all.py": ("Script", "The script that produced every RQ1 file: it lists the analysed PRs, takes title and description from AIDev, looks up empty ones on GitHub, searches the keywords and builds the tables."),
+    "rq1_summary.csv": ("Output", "Share of PRs with at least one keyword, and average keywords per PR, for Agent and Human, in the title, the description and both."),
+    "rq1_keyword_table.html": ("Output", "The keyword table (Human PRs | Agent PRs) as a web page."),
+    "rq1_keyword_table.csv": ("Output", "The same keyword table as a CSV file."),
+    "rq1_keyword_pr_counts.csv": ("Output", "Every keyword with the number and percentage of Human and Agent PRs that contain it, in the title, the description and both."),
+    "rq1_pr_matches.csv": ("Output", "One row per PR: how many distinct keywords and total matches in the title, the description and both, and which keywords matched."),
+    "rq1_keyword_hits.csv": ("Output", "Every match: PR, field (title / description / both), keyword and the number of times it occurs."),
+    "rq1_analysed_prs.csv": ("Input", "The 40,218 analysed Agent and Human PRs that RQ1 searches."),
+    "rq1_filled_text.csv": ("Input", "GitHub look-up of the PRs whose title or description was empty in the dataset."),
+}
+RQ1_ORDER = list(RQ1_INFO)
+_RQ1 = {}
+
+
+def rq1_dir():
+    for c in (ROOT / "Aidev-v3-dataset" / "RQ1", ROOT / "RQ1", ROOT / "data" / "rq1"):
+        if c.is_dir():
+            return c
+    return None
+
+
+def _csv(path):
+    if not path.exists():
+        return []
+    with open(path, newline="", encoding="utf-8") as fh:
+        return list(csv.reader(fh))
+
+
+def rq1():
+    d = rq1_dir()
+    if not d:
+        return dict(available=False)
+    names = sorted((p.name for p in d.iterdir() if p.is_file() and p.suffix in (".py", ".csv", ".html")), key=lambda n: (RQ1_ORDER.index(n) if n in RQ1_ORDER else 99, n))
+    key = tuple((n, (d / n).stat().st_mtime) for n in names)
+    if _RQ1.get("key") == key:
+        return _RQ1["val"]
+    files = [dict(name=n, kind=RQ1_INFO.get(n, ("Output", ""))[0], desc=RQ1_INFO.get(n, ("", "Output file of the RQ1 script."))[1], size=(d / n).stat().st_size) for n in names]
+    sm = _csv(d / "rq1_summary.csv")
+    summary = [dict(zip(sm[0], r)) for r in sm[1:]] if sm else []
+    kt = _csv(d / "rq1_keyword_table.csv")
+    grid = [r for r in kt[1:]] if kt else []
+    val = dict(available=True, files=files, summary=summary, grid=grid)
+    _RQ1.update(key=key, val=val)
+    return val
+
+
+_ZIP = {}
+
+
+def rq1_zip():
+    d = rq1_dir()
+    names = sorted(p.name for p in d.iterdir() if p.is_file() and p.suffix in (".py", ".csv", ".html")) if d else []
+    key = tuple((n, (d / n).stat().st_mtime) for n in names)
+    if _ZIP.get("key") != key:
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+            for n in names:
+                z.write(d / n, "RQ1/" + n)
+        _ZIP.update(key=key, val=buf.getvalue())
+    return _ZIP["val"]
+
+
 def pr_detail(pr_id, db, q=""):
     con = connect(db)
     r = con.execute("SELECT * FROM pull_requests WHERE pr_id=?", (pr_id,)).fetchone()
@@ -276,9 +343,11 @@ def make_handler(db):
         def log_message(self, *a):
             pass
 
-        def send(self, code, body, ctype):
+        def send(self, code, body, ctype, extra=None):
             self.send_response(code)
             self.send_header("Content-Type", ctype)
+            for k, v in (extra or {}).items():
+                self.send_header(k, v)
             self.send_header("Content-Length", str(len(body)))
             self.send_header("Cache-Control", "no-store")
             self.end_headers()
@@ -301,6 +370,20 @@ def make_handler(db):
                     return self.js(results(db))
                 if u.path == "/api/stats":
                     return self.js(stats(db))
+                if u.path == "/api/rq1":
+                    return self.js(rq1())
+                if u.path == "/rq1.zip":
+                    if not rq1_dir():
+                        return self.js({"error": "not found"}, 404)
+                    return self.send(200, rq1_zip(), "application/zip", {"Content-Disposition": 'attachment; filename="RQ1.zip"'})
+                if u.path.startswith("/rq1/"):
+                    name, d = u.path[5:], rq1_dir()
+                    f = (d / name) if d and name and "/" not in name and "\\" not in name else None
+                    if not f or not f.is_file() or f.suffix not in (".py", ".csv", ".html"):
+                        return self.js({"error": "not found"}, 404)
+                    ctype = {".html": "text/html; charset=utf-8", ".csv": "text/csv; charset=utf-8", ".py": "text/x-python; charset=utf-8"}[f.suffix]
+                    extra = None if (f.suffix == ".html" and qs.get("view")) else {"Content-Disposition": f'attachment; filename="{f.name}"'}
+                    return self.send(200, f.read_bytes(), ctype, extra)
                 if u.path == "/api/pr":
                     d = pr_detail(int(qs.get("id", "0") or 0), db)
                     return self.js(d) if d else self.js({"error": "not found"}, 404)
