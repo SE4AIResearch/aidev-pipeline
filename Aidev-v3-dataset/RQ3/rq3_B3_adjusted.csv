@@ -1,0 +1,8 @@
+language,shared_repos,PRs_agent_in_shared,PRs_human_in_shared,mean_R_agent_shared,mean_R_human_shared,diff_shared_repos,coef_agent_log1p,se,CI_low,CI_high,approx_ratio_agent_vs_human,clusters,adjusted_for
+Java,6,45,44,60.07,299.66,-239.592,-0.71,0.174,-1.052,-0.369,0.49,6.0,"repository, log commits"
+Kotlin,0,0,0,,,,,,,,,,
+Python,42,727,837,4.13,5.0,-0.863,-0.09,0.116,-0.317,0.137,0.91,42.0,"repository, log commits, year 2025"
+TypeScript,108,1586,1937,6.69,13.67,-6.98,-0.137,0.051,-0.238,-0.037,0.87,108.0,"repository, log commits, year 2025"
+JavaScript,13,98,115,4.26,1.12,3.133,0.079,0.077,-0.072,0.229,1.08,13.0,"repository, log commits"
+C,8,39,33,1.77,0.33,1.436,0.34,0.241,-0.132,0.812,1.4,8.0,"repository, log commits"
+C++,10,76,68,0.41,8.12,-7.71,-0.565,0.105,-0.772,-0.359,0.57,10.0,"repository, log commits"

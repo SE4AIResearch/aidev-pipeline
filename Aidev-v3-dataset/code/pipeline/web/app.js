@@ -369,14 +369,87 @@
     }).catch(function (e) { box.replaceChildren(el('div', 'empty', 'Could not load RQ2: ' + e)); });
   }
 
+  // ---------------------------------------------------------------- RQ3: refactoring operations (analyses A, B, C)
+  var rq3Loaded = false;
+  function showRq3() {
+    if (rq3Loaded) return;
+    var box = $('#stats-rq3');
+    fetch('/api/rq3').then(function (r) { return r.json(); }).then(function (d) {
+      box.replaceChildren();
+      if (!d.available) { box.append(el('div', 'empty', 'The RQ3 files were not found. Put the RQ3 folder in Aidev-v3-dataset on the server.')); return; }
+      rq3Loaded = true;
+      var LANGS = ['Java', 'Kotlin', 'Python', 'TypeScript', 'JavaScript', 'C', 'C++'];
+      var n2 = function (v) { return v === '' || v === undefined ? '' : Number(v).toFixed(2); };
+      var sg = function (v) { if (v === '' || v === undefined) return ''; var x = Number(v); return (x > 0 ? '+' : '') + x.toFixed(2); };
+      var hero = el('section', 'hero'); hero.append(el('h1', '', 'RQ3: refactoring operations'),
+        el('p', '', 'How do refactoring operations of AI coding agents differ from those of humans? Seven languages, all PRs that RefactoringMiner analysed, including those with zero detected refactorings.')); box.append(hero);
+
+      var how = dashCard('How the tables are built');
+      var ul = el('ul', 'howlist');
+      ['Population: the same Agent and Human PRs as RQ1 and RQ2, in Java, Kotlin, Python, TypeScript, JavaScript, C and C++. PRs where RefactoringMiner failed are not counted as zero.',
+       'Analysis A counts every detected refactoring operation and lists the ten most frequent per language and group; Others is everything else.',
+       'Analysis B counts the refactorings in each PR and reports mean, median and interquartile range per PR, and refactorings per commit (total refactorings divided by total analysed commits).',
+       'Analysis C is the difference in mean refactorings per PR (Agent minus Human) with a 95% bootstrap interval, after removing the top 1% of PRs, and with counts capped at the 99th percentile. For groups under 100 PRs (Kotlin and C Human) the outlier column shows the range when each single PR is left out.'].forEach(function (t) { ul.append(el('li', '', t)); });
+      how.append(ul); box.append(how);
+
+      // Analysis A
+      var cA = dashCard('Analysis A: top 10 refactoring operations', 'Number of detected refactorings, per language, Human PRs and Agent PRs');
+      LANGS.forEach(function (L) {
+        var rows = d.top10.filter(function (r) { return r.language === L; });
+        var H = rows.filter(function (r) { return r.group === 'Human'; }), A = rows.filter(function (r) { return r.group === 'Agent'; });
+        cA.append(el('h4', 'rq3lang', L));
+        var wrap = el('div', 'twrap'), tb = el('table', 'ttab kwtab'), hh = el('tr');
+        ['Rank', 'Human PRs: operation', 'Count', 'Agent PRs: operation', 'Count'].forEach(function (x, i) { var th = el('th', i === 3 ? 'kwd' : (i === 2 || i === 4 ? 'num' : ''), x); hh.append(th); }); tb.append(hh);
+        for (var i = 0; i < H.length; i++) {
+          var tr = el('tr'); var a = H[i] || {}, b = A[i] || {};
+          tr.append(el('td', '', a.rank === 'Others' ? '' : a.rank), el('td', '', a.operation || ''), el('td', 'num', a.count ? fmt(a.count) : ''), el('td', 'kwd', b.operation || ''), el('td', 'num', b.count ? fmt(b.count) : ''));
+          tb.append(tr); }
+        wrap.append(tb); cA.append(wrap); });
+      box.append(cA);
+
+      // Analysis B
+      var cB = dashCard('Analysis B: refactorings per PR and per commit', 'Mean, median and interquartile range of the refactorings in a PR; refactorings per commit = total refactorings / total analysed commits');
+      var wrapB = el('div', 'twrap'), tbB = el('table', 'ttab'), hb = el('tr');
+      ['Language', 'Group', 'PRs', 'Mean/PR', 'Median/PR', 'IQR', 'Refactorings/commit'].forEach(function (x, i) { hb.append(el('th', i > 1 ? 'num' : '', x)); }); tbB.append(hb);
+      var order = {}; LANGS.forEach(function (l, i) { order[l] = i; });
+      d.summary.filter(function (r) { return r.language in order; }).sort(function (x, y) { return order[x.language] - order[y.language] || (x.group < y.group ? -1 : 1); }).forEach(function (r, i, arr) {
+        var tr = el('tr'); var first = i === 0 || arr[i - 1].language !== r.language;
+        [first ? r.language : '', r.group, fmt(r.PRs), n2(r.mean_per_PR), n2(r.median_per_PR), n2(r.IQR), n2(r.refactorings_per_commit)].forEach(function (v, j) { tr.append(el('td', j > 1 ? 'num' : '', String(v))); }); tbB.append(tr); });
+      wrapB.append(tbB); cB.append(wrapB); box.append(cB);
+
+      // Analysis C
+      var cC = dashCard('Analysis C: uncertainty and outlier sensitivity', 'Difference in mean refactorings per PR, Agent minus Human. A negative number means Human PRs have more.');
+      var wrapC = el('div', 'twrap'), tbC = el('table', 'ttab'), hc = el('tr');
+      ['Language', 'Original difference', '95% CI', 'After outlier removal', 'After winsorization'].forEach(function (x, i) { hc.append(el('th', i ? 'num' : '', x)); }); tbC.append(hc);
+      LANGS.forEach(function (L) {
+        var r = d.table_c.filter(function (x) { return x.language === L; })[0]; if (!r) return;
+        var out = r.after_outlier_removal !== '' ? sg(r.after_outlier_removal) : (r.leave_one_out_min !== '' ? 'leave-one-out: ' + sg(r.leave_one_out_min) + ' to ' + sg(r.leave_one_out_max) : '');
+        var tr = el('tr'); [L, sg(r.original_difference), n2(r.CI_low) + ' to ' + n2(r.CI_high), out, sg(r.after_winsorization)].forEach(function (v, j) { tr.append(el('td', j ? 'num' : '', v)); }); tbC.append(tr); });
+      wrapC.append(tbC); cC.append(wrapC); box.append(cC);
+
+      var open = el('a', 'btn', 'Open all RQ3 tables as a web page'); open.href = '/rq3/rq3_tables.html?view=1'; open.target = '_blank'; open.rel = 'noopener'; box.append(open);
+
+      var c4 = dashCard('Download the script and the results', 'The script that did all of this and every file it wrote');
+      var all = el('a', 'btn primary', 'Download everything (zip)'); all.href = '/rq3.zip'; c4.append(all);
+      var list = el('div', 'dllist');
+      d.files.forEach(function (f) {
+        var row = el('div', 'dlrow'), info = el('div', 'dlinfo');
+        var nm = el('div', 'dlname'); nm.append(el('span', 'dlkind ' + f.kind.toLowerCase(), f.kind), ' ', el('code', '', f.name)); info.append(nm, el('div', 'dldesc', f.desc));
+        var right = el('div', 'dlright'); right.append(el('span', 'dlsize', size(f.size)));
+        var a = el('a', 'btn', 'Download'); a.href = '/rq3/' + encodeURIComponent(f.name); a.setAttribute('download', f.name); right.append(a);
+        row.append(info, right); list.append(row); });
+      c4.append(list); box.append(c4);
+    }).catch(function (e) { box.replaceChildren(el('div', 'empty', 'Could not load RQ3: ' + e)); });
+  }
+
   function view() {
-    var h = location.hash, rv = h === '#results', rq = h === '#stats-rq1', rq2 = h === '#stats-rq2', sv = h === '#stats' || rq || rq2, bv = !rv && !sv;
+    var h = location.hash, rv = h === '#results', rq = h === '#stats-rq1', rq2 = h === '#stats-rq2', rq3 = h === '#stats-rq3', sv = h === '#stats' || rq || rq2 || rq3, bv = !rv && !sv;
     document.body.classList.toggle('rv', !bv);
     $('#view-results').hidden = !rv; $('#view-stats').hidden = !sv; $('#view-browse').hidden = !bv;
-    $('#stats-tables').hidden = rq || rq2; $('#stats-rq1').hidden = !rq; $('#stats-rq2').hidden = !rq2;
-    $('#sub-tables').classList.toggle('on', !rq && !rq2); $('#sub-rq1').classList.toggle('on', rq); $('#sub-rq2').classList.toggle('on', rq2);
+    $('#stats-tables').hidden = rq || rq2 || rq3; $('#stats-rq1').hidden = !rq; $('#stats-rq2').hidden = !rq2; $('#stats-rq3').hidden = !rq3;
+    $('#sub-tables').classList.toggle('on', !rq && !rq2 && !rq3); $('#sub-rq1').classList.toggle('on', rq); $('#sub-rq2').classList.toggle('on', rq2); $('#sub-rq3').classList.toggle('on', rq3);
     $('#nav-results').classList.toggle('on', rv); $('#nav-stats').classList.toggle('on', sv); $('#nav-browse').classList.toggle('on', bv);
-    if (rv) showResults(); else if (rq) showRq1(); else if (rq2) showRq2(); else if (sv) showStats(); else run();
+    if (rv) showResults(); else if (rq) showRq1(); else if (rq2) showRq2(); else if (rq3) showRq3(); else if (sv) showStats(); else run();
     window.scrollTo(0, 0);
   }
 

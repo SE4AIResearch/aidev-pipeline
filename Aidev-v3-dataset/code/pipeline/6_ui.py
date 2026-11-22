@@ -274,9 +274,20 @@ RQ2_INFO = {
     "rq2_pr_matches.csv": ("Output", "One row per PR: which entries of each group matched in the title, the description and both."),
     "rq2_keyword_hits.csv": ("Output", "Every match: PR, group, field, entry and the number of times it occurs."),
 }
-RQ_INFO = {"1": RQ1_INFO, "2": RQ2_INFO}
-RQ_SUMMARY = {"1": "rq1_summary.csv", "2": "rq2_summary.csv"}
-RQ_TABLE = {"1": "rq1_keyword_table.csv", "2": "rq2_keyword_table.csv"}
+RQ3_INFO = {
+    "rq3_run_all.py": ("Script", "The script that produced every RQ3 file: it counts the refactorings in each analysed PR, builds the top-10 operation tables, the per-PR and per-commit table, the uncertainty and outlier checks and the volume and diversity measures."),
+    "rq3_tables.html": ("Output", "All RQ3 tables on one web page."),
+    "rq3_A_top10.csv": ("Output", "Analysis A: the top 10 refactoring operations per language for Human and Agent PRs, with the remaining operations as Others."),
+    "rq3_B_table.csv": ("Output", "Analysis B: PRs, mean, median, IQR, share of PRs with a refactoring and refactorings per commit, per language and group."),
+    "rq3_C_table.csv": ("Output", "Analysis C: difference in refactorings per PR (Agent minus Human) with 95% bootstrap CI, after outlier removal and after winsorization."),
+    "rq3_D_table.csv": ("Output", "Analysis D: refactorings per PR (volume) and distinct refactoring types per PR (diversity), per language."),
+    "rq3_B3_adjusted.csv": ("Output", "Analysis B3: comparison within repositories that contain both Agent and Human PRs, and a regression adjusted for repository, commits per PR and year."),
+    "rq3_sensitivity_no_partial.csv": ("Output", "The Analysis C difference when PRs with only a partial RefactoringMiner run are left out."),
+    "rq3_pr_counts.csv": ("Output", "One row per analysed PR: language, group, repository, refactorings, distinct types and commits."),
+}
+RQ_INFO = {"1": RQ1_INFO, "2": RQ2_INFO, "3": RQ3_INFO}
+RQ_SUMMARY = {"1": "rq1_summary.csv", "2": "rq2_summary.csv", "3": "rq3_B_table.csv"}
+RQ_TABLE = {"1": "rq1_keyword_table.csv", "2": "rq2_keyword_table.csv", "3": "rq3_C_table.csv"}
 _RQ = {}
 
 
@@ -313,6 +324,11 @@ def rq(n):
     kt = _csv(d / RQ_TABLE[n])
     grid = [r for r in kt[1:]] if kt else []
     val = dict(available=True, files=files, summary=summary, grid=grid)
+    if n == "3":
+        ca = _csv(d / "rq3_A_top10.csv")
+        val["top10"] = [dict(zip(ca[0], r)) for r in ca[1:]] if ca else []
+        val["table_c"] = [dict(zip(kt[0], r)) for r in kt[1:]] if kt else []
+        val.pop("grid", None)
     _RQ[n] = dict(key=key, val=val)
     return val
 
@@ -387,16 +403,16 @@ def make_handler(db):
                     return self.js(results(db))
                 if u.path == "/api/stats":
                     return self.js(stats(db))
-                m = re.match(r"^/api/rq([12])$", u.path)
+                m = re.match(r"^/api/rq([123])$", u.path)
                 if m:
                     return self.js(rq(m.group(1)))
-                m = re.match(r"^/rq([12])\.zip$", u.path)
+                m = re.match(r"^/rq([123])\.zip$", u.path)
                 if m:
                     n = m.group(1)
                     if not rq_dir(n):
                         return self.js({"error": "not found"}, 404)
                     return self.send(200, rq_zip(n), "application/zip", {"Content-Disposition": 'attachment; filename="RQ%s.zip"' % n})
-                m = re.match(r"^/rq([12])/([^/\\]+)$", u.path)
+                m = re.match(r"^/rq([123])/([^/\\]+)$", u.path)
                 if m:
                     name, d = m.group(2), rq_dir(m.group(1))
                     f = (d / name) if d else None

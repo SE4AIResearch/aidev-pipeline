@@ -107,3 +107,4 @@ body.rv .shell { display: none; }
 
 .kwtab tr.sub2 td { font-style: normal; font-weight: 600; font-size: 12px; background: transparent; border-bottom: 1px solid var(--line); }
 .kw3 { table-layout: fixed; width: 100%; } .kw3 td { overflow: hidden; text-overflow: ellipsis; }
+.rq3lang { margin: 18px 0 6px; font-size: 14px; }

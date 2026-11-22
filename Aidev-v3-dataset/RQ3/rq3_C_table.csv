@@ -1,0 +1,8 @@
+language,PRs_agent,PRs_human,original_difference,CI_low,CI_high,after_outlier_removal,leave_one_out_min,leave_one_out_max,after_winsorization,direction_changes
+Java,1511,170,-79.739,-238.001,1.457,-5.696,,,-6.505,False
+Kotlin,564,14,-2.738,-22.237,5.407,,-3.304,3.926,-2.699,True
+Python,9691,1376,-12.634,-36.019,-1.97,-3.45,,,-4.957,False
+TypeScript,16432,2327,-10.526,-17.201,-5.311,-3.771,,,-5.762,False
+JavaScript,5749,222,0.195,-5.281,2.414,-0.24,,,-0.208,True
+C,639,80,3.507,-1.946,11.483,,3.485,3.725,-0.051,True
+C++,1322,121,-7.275,-16.813,-1.13,-4.73,,,-6.653,False

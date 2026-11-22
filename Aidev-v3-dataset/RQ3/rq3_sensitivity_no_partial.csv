@@ -1,0 +1,8 @@
+language,PRs_agent,PRs_human,partial_agent,partial_human,difference_all,difference_ok_only
+Java,1511,170,2,0,-79.739,-79.731
+Kotlin,564,14,5,0,-2.738,-2.697
+Python,9691,1376,45,8,-12.634,-12.617
+TypeScript,16432,2327,253,55,-10.526,-7.433
+JavaScript,5749,222,148,9,0.195,-0.216
+C,639,80,1,1,3.507,3.493
+C++,1322,121,4,2,-7.275,-6.087
