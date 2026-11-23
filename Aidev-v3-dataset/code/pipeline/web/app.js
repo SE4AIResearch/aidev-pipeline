@@ -442,14 +442,80 @@
     }).catch(function (e) { box.replaceChildren(el('div', 'empty', 'Could not load RQ3: ' + e)); });
   }
 
+  // ---------------------------------------------------------------- RQ4: code review effort
+  var rq4Loaded = false;
+  function showRq4() {
+    if (rq4Loaded) return;
+    var box = $('#stats-rq4');
+    fetch('/api/rq4').then(function (r) { return r.json(); }).then(function (d) {
+      box.replaceChildren();
+      if (!d.available) { box.append(el('div', 'empty', 'The RQ4 files were not found. Put the RQ4 folder in Aidev-v3-dataset on the server.')); return; }
+      rq4Loaded = true;
+      var T = d.table || [];
+      var hero = el('section', 'hero'); hero.append(el('h1', '', 'RQ4: code review effort'),
+        el('p', '', 'How do agentic refactoring reviews compare to humans’ refactoring reviews in terms of code review effort? Merged Agent and Human pull requests, ten effort measures.')); box.append(hero);
+
+      var how = dashCard('How the table is built');
+      var ul = el('ul', 'howlist');
+      ['Population: the merged Agent and Human PRs among those RefactoringMiner analysed. PRs that are no longer on GitHub are left out.',
+       'Data: read from GitHub for every PR (size, commits, reviews, comments and review requests).',
+       'Measures follow the replication scripts: time to close = merged minus created (hours); description length = characters; code churn = additions plus deletions; review iterations = number of reviews; total comments = general plus inline review comments; reviewer responsiveness = average hours from a review request (or the PR creation) to each review.',
+       'Statistics: Mann–Whitney U test (two-sided) and Cliff’s delta. A positive delta means the Agent values are larger. Magnitude: Negligible below 0.147, Small below 0.33, Medium below 0.474, Large from 0.474.'].forEach(function (t) { ul.append(el('li', '', t)); });
+      how.append(ul); box.append(how);
+
+      if (T.length) {
+        var kp = el('div', 'kpis');
+        [['Agent PRs', fmt(Number(T[0]['Agent n'])), 'merged, in the table'], ['Human PRs', fmt(Number(T[0]['Human n'])), 'merged, in the table']].forEach(function (k) {
+          var c = el('div', 'kpi'); c.append(el('div', 'kl', k[0]), el('div', 'kv', k[1]), el('div', 'ks', k[2])); kp.append(c); });
+        box.append(kp);
+      }
+      var num = function (v) { var x = Number(v); return Number.isInteger(x) ? x.toLocaleString('en-US') : x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+      var pv = function (v) { var x = Number(v); return x < 0.001 ? '< 0.001' : x.toFixed(3); };
+      var sg = function (v) { var x = Number(v); return (x > 0 ? '+' : '') + x.toFixed(3); };
+      var Q = ['Min', 'Q1', 'Median', 'Mean', 'Q3', 'Max'];
+
+      var c1 = dashCard('Review effort of Agent PRs and Human PRs', 'Minimum, quartiles, mean and maximum per measure, and the comparison of the two groups');
+      var wrap = el('div', 'twrap'), tb = el('table', 'ttab'), h1 = el('tr'), h2 = el('tr');
+      var th = function (t, cls, span, rows) { var x = el('th', cls, t); if (span) x.colSpan = span; if (rows) x.rowSpan = rows; return x; };
+      h1.append(th('Metric', '', 0, 2), th('Agent PRs', 'kwd', 6), th('Human PRs', 'kwd', 6), th('Statistical analysis', 'kwd', 3));
+      Q.forEach(function (q, i) { h2.append(th(q, 'num' + (i === 0 ? ' kwd' : ''))); });
+      Q.forEach(function (q, i) { h2.append(th(q, 'num' + (i === 0 ? ' kwd' : ''))); });
+      h2.append(th('P-value', 'num kwd'), th('Cliff’s δ', 'num'), th('Magnitude', ''));
+      tb.append(h1, h2);
+      T.forEach(function (r) {
+        var tr = el('tr'), resp = r.Metric.indexOf('Reviewer_Responsiveness') === 0;
+        tr.append(el('td', '', r.Metric + (resp ? ' *' : '')));
+        ['Agent', 'Human'].forEach(function (g) { Q.forEach(function (q, i) { tr.append(el('td', 'num' + (i === 0 ? ' kwd' : ''), num(r[g + ' ' + q]))); }); });
+        tr.append(el('td', 'num kwd', pv(r['P-value'])), el('td', 'num', sg(r.Cliffs_delta)), el('td', '', r.Magnitude));
+        tb.append(tr); });
+      wrap.append(tb); c1.append(wrap);
+      var rr = T.filter(function (r) { return r.Metric.indexOf('Reviewer_Responsiveness') === 0; })[0];
+      if (rr) c1.append(el('p', 'tnote', '* Reviewer responsiveness covers only PRs with at least one review: ' + fmt(Number(rr['Agent n'])) + ' Agent PRs and ' + fmt(Number(rr['Human n'])) + ' Human PRs. The means of additions, deletions and changed files are driven by a few very large PRs; the medians are the more reliable numbers.'));
+      box.append(c1);
+
+      var open = el('a', 'btn', 'Open the RQ4 table as a web page'); open.href = '/rq4/rq4_table.html?view=1'; open.target = '_blank'; open.rel = 'noopener'; box.append(open);
+
+      var c4 = dashCard('Download the script and the results', 'The scripts that did all of this and every file they wrote');
+      var all = el('a', 'btn primary', 'Download everything (zip)'); all.href = '/rq4.zip'; c4.append(all);
+      var list = el('div', 'dllist');
+      d.files.forEach(function (f) {
+        var row = el('div', 'dlrow'), info = el('div', 'dlinfo');
+        var nm = el('div', 'dlname'); nm.append(el('span', 'dlkind ' + f.kind.toLowerCase(), f.kind), ' ', el('code', '', f.name)); info.append(nm, el('div', 'dldesc', f.desc));
+        var right = el('div', 'dlright'); right.append(el('span', 'dlsize', size(f.size)));
+        var a = el('a', 'btn', 'Download'); a.href = '/rq4/' + encodeURIComponent(f.name); a.setAttribute('download', f.name); right.append(a);
+        row.append(info, right); list.append(row); });
+      c4.append(list); box.append(c4);
+    }).catch(function (e) { box.replaceChildren(el('div', 'empty', 'Could not load RQ4: ' + e)); });
+  }
+
   function view() {
-    var h = location.hash, rv = h === '#results', rq = h === '#stats-rq1', rq2 = h === '#stats-rq2', rq3 = h === '#stats-rq3', sv = h === '#stats' || rq || rq2 || rq3, bv = !rv && !sv;
+    var h = location.hash, rv = h === '#results', rq = h === '#stats-rq1', rq2 = h === '#stats-rq2', rq3 = h === '#stats-rq3', rq4 = h === '#stats-rq4', sv = h === '#stats' || rq || rq2 || rq3 || rq4, bv = !rv && !sv;
     document.body.classList.toggle('rv', !bv);
     $('#view-results').hidden = !rv; $('#view-stats').hidden = !sv; $('#view-browse').hidden = !bv;
-    $('#stats-tables').hidden = rq || rq2 || rq3; $('#stats-rq1').hidden = !rq; $('#stats-rq2').hidden = !rq2; $('#stats-rq3').hidden = !rq3;
-    $('#sub-tables').classList.toggle('on', !rq && !rq2 && !rq3); $('#sub-rq1').classList.toggle('on', rq); $('#sub-rq2').classList.toggle('on', rq2); $('#sub-rq3').classList.toggle('on', rq3);
+    $('#stats-tables').hidden = rq || rq2 || rq3 || rq4; $('#stats-rq1').hidden = !rq; $('#stats-rq2').hidden = !rq2; $('#stats-rq3').hidden = !rq3; $('#stats-rq4').hidden = !rq4;
+    $('#sub-tables').classList.toggle('on', !rq && !rq2 && !rq3 && !rq4); $('#sub-rq1').classList.toggle('on', rq); $('#sub-rq2').classList.toggle('on', rq2); $('#sub-rq3').classList.toggle('on', rq3); $('#sub-rq4').classList.toggle('on', rq4);
     $('#nav-results').classList.toggle('on', rv); $('#nav-stats').classList.toggle('on', sv); $('#nav-browse').classList.toggle('on', bv);
-    if (rv) showResults(); else if (rq) showRq1(); else if (rq2) showRq2(); else if (rq3) showRq3(); else if (sv) showStats(); else run();
+    if (rv) showResults(); else if (rq) showRq1(); else if (rq2) showRq2(); else if (rq3) showRq3(); else if (rq4) showRq4(); else if (sv) showStats(); else run();
     window.scrollTo(0, 0);
   }
 

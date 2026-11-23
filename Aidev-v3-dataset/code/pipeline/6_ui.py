@@ -285,9 +285,17 @@ RQ3_INFO = {
     "rq3_sensitivity_no_partial.csv": ("Output", "The Analysis C difference when PRs with only a partial RefactoringMiner run are left out."),
     "rq3_pr_counts.csv": ("Output", "One row per analysed PR: language, group, repository, refactorings, distinct types and commits."),
 }
-RQ_INFO = {"1": RQ1_INFO, "2": RQ2_INFO, "3": RQ3_INFO}
-RQ_SUMMARY = {"1": "rq1_summary.csv", "2": "rq2_summary.csv", "3": "rq3_B_table.csv"}
-RQ_TABLE = {"1": "rq1_keyword_table.csv", "2": "rq2_keyword_table.csv", "3": "rq3_C_table.csv"}
+RQ4_INFO = {
+    "rq4_run_all.py": ("Script", "The script that produced every RQ4 file: it reads the fetched GitHub data, computes the ten review-effort metrics per PR, and builds the table with Mann-Whitney U and Cliff's delta."),
+    "rq4_table.html": ("Output", "The RQ4 table (Agent PRs | Human PRs | statistical analysis) as a web page."),
+    "rq4_table.csv": ("Output", "The same table as a CSV file, with the number of PRs behind each row."),
+    "rq4_pr_metrics.csv": ("Output", "One row per merged PR: group, repository and the ten review-effort metrics."),
+    "rq4_fetch.py": ("Script", "Fetches PR details, reviews and comments from GitHub (GraphQL), one token per shard, resumable."),
+    "rq4_fetch2.py": ("Script", "Fetches the review-request events from GitHub, used for reviewer responsiveness."),
+}
+RQ_INFO = {"1": RQ1_INFO, "2": RQ2_INFO, "3": RQ3_INFO, "4": RQ4_INFO}
+RQ_SUMMARY = {"1": "rq1_summary.csv", "2": "rq2_summary.csv", "3": "rq3_B_table.csv", "4": "rq4_table.csv"}
+RQ_TABLE = {"1": "rq1_keyword_table.csv", "2": "rq2_keyword_table.csv", "3": "rq3_C_table.csv", "4": "rq4_table.csv"}
 _RQ = {}
 
 
@@ -329,6 +337,9 @@ def rq(n):
         val["top10"] = [dict(zip(ca[0], r)) for r in ca[1:]] if ca else []
         val["table_c"] = [dict(zip(kt[0], r)) for r in kt[1:]] if kt else []
         val.pop("grid", None)
+    if n == "4":
+        val["table"] = [dict(zip(kt[0], r)) for r in kt[1:]] if kt else []
+        val.pop("grid", None); val.pop("summary", None)
     _RQ[n] = dict(key=key, val=val)
     return val
 
@@ -403,16 +414,16 @@ def make_handler(db):
                     return self.js(results(db))
                 if u.path == "/api/stats":
                     return self.js(stats(db))
-                m = re.match(r"^/api/rq([123])$", u.path)
+                m = re.match(r"^/api/rq([1234])$", u.path)
                 if m:
                     return self.js(rq(m.group(1)))
-                m = re.match(r"^/rq([123])\.zip$", u.path)
+                m = re.match(r"^/rq([1234])\.zip$", u.path)
                 if m:
                     n = m.group(1)
                     if not rq_dir(n):
                         return self.js({"error": "not found"}, 404)
                     return self.send(200, rq_zip(n), "application/zip", {"Content-Disposition": 'attachment; filename="RQ%s.zip"' % n})
-                m = re.match(r"^/rq([123])/([^/\\]+)$", u.path)
+                m = re.match(r"^/rq([1234])/([^/\\]+)$", u.path)
                 if m:
                     name, d = m.group(2), rq_dir(m.group(1))
                     f = (d / name) if d else None
