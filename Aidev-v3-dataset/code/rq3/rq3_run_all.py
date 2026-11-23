@@ -37,6 +37,7 @@ ap.add_argument("--size-dirs", default="~/aidev-v6/rq4/rq4_fetch,~/aidev-v6/rq3/
 ap.add_argument("--boot", type=int, default=5000)
 ap.add_argument("--seed", type=int, default=42)
 A = ap.parse_args()
+os.makedirs(A.out, exist_ok=True)
 P = lambda n: os.path.join(A.out, n)
 LANGS = ["Java", "Kotlin", "Python", "TypeScript", "JavaScript", "C", "C++"]
 GROUP = {"pure_agent": "Agent", "pure_human": "Human"}
