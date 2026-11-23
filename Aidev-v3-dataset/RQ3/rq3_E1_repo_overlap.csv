@@ -1,0 +1,9 @@
+language,repos,repos_agent_only,repos_human_only,repos_both,PRs_agent,PRs_human,pct_agent_PRs_in_shared_repos,pct_human_PRs_in_shared_repos
+Java,539,515,18,6,1511,170,3.0,25.9
+Kotlin,204,196,8,0,564,14,0.0,0.0
+Python,2636,2474,120,42,9691,1376,7.5,60.8
+TypeScript,3335,3120,107,108,16432,2327,9.7,83.2
+JavaScript,1835,1803,19,13,5749,222,1.7,51.8
+C,225,208,9,8,639,80,6.1,41.2
+C++,367,330,27,10,1322,121,5.7,56.2
+All languages,9141,8646,308,187,35908,4310,7.2,70.4

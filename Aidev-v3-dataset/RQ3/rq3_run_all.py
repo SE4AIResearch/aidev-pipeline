@@ -16,11 +16,13 @@ Per PR:  R_i = number of detected refactoring operations (rows of table refactor
      C1 95% bootstrap CI (5,000 resamples, repositories resampled with replacement independently within each author group)
      C2 top 1% of PRs by refactoring count removed within each language and group (groups under 100 PRs: leave-one-out range instead)
      C3 counts capped at the 99th percentile (winsorization)
+  E  repository overlap and PR size (confounding): E1 repositories with Agent-only / Human-only / both groups; E2 PR size (lines added+deleted,
+     changed files) by group and its rank correlation with R; E3 Agent-Human difference in R within PR-size quartiles
   D  bundling claim: D1 volume = R_i; D2 diversity = D_i (distinct types per PR); both by language and group, with bootstrap CI of the difference
 
 Run (from ~/aidev-v6):   python3 rq3_run_all.py
 Options: --db pipeline/data/refminer_v3.db   --v3 /home/vsanghra/aidev/v3/   --out .   --boot 5000   --seed 42
-Outputs (in --out): rq3_pr_counts.csv, rq3_A_top10.csv, rq3_B_table.csv, rq3_B3_adjusted.csv, rq3_C_table.csv, rq3_D_table.csv,
+Outputs (in --out): rq3_pr_counts.csv, rq3_A_top10.csv, rq3_B_table.csv, rq3_B3_adjusted.csv, rq3_C_table.csv, rq3_D_table.csv, rq3_E1_repo_overlap.csv, rq3_E2_size.csv, rq3_E3_size_strata.csv,
                     rq3_sensitivity_no_partial.csv, rq3_tables.html (all tables on one page)
 """
 import argparse, csv, html, math, os, sqlite3, sys
@@ -31,6 +33,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--db", default="pipeline/data/refminer_v3.db")
 ap.add_argument("--v3", default=os.environ.get("AIDEV_V3", "/home/vsanghra/aidev/v3/"))
 ap.add_argument("--out", default=".")
+ap.add_argument("--size-dirs", default="~/aidev-v6/rq4/rq4_fetch,~/aidev-v6/rq3/rq3_size", help="folders with fetched PR size (additions, deletions, changed_files, commits)")
 ap.add_argument("--boot", type=int, default=5000)
 ap.add_argument("--seed", type=int, default=42)
 A = ap.parse_args()
@@ -71,23 +74,20 @@ print("check: PRs where refactoring rows differ from n_ref:", int((pr.R != pr.n_
       "| commits rows differ from n_commits:", int((pr.commits != pr.n_commits).sum()), flush=True)
 pr["year"] = pr.created_at.astype(str).str[:4]
 
-# PR size (lines added + deleted) if the AIDev PR files carry it
-pr["size"] = np.nan
-try:
-    import pyarrow.parquet as pq
-    parts = []
-    for f in ("all_pull_request.parquet", "human_pull_request.parquet"):
-        cols = pq.ParquetFile(A.v3 + f).schema.names
-        have = [c for c in ("additions", "deletions") if c in cols]
-        if len(have) == 2: parts.append(pd.read_parquet(A.v3 + f, columns=["id"] + have))
-    if parts:
-        sz = pd.concat(parts).drop_duplicates("id").set_index("id")
-        pr["size"] = pr.pr_id.map(sz.additions.fillna(0) + sz.deletions.fillna(0))
-        print("PR size (additions+deletions) found for", int(pr["size"].notna().sum()), "PRs", flush=True)
-    else:
-        print("PR size (additions/deletions) is not in the AIDev PR files: size is left out of the adjusted comparison", flush=True)
-except Exception as e:
-    print("PR size not available:", repr(e), flush=True)
+# PR size (lines added + deleted, changed files): fetched with GitHub GraphQL (rq4_fetch.py / rq3_size_fetch.py); the AIDev PR files do not carry it
+import glob, json
+sz = {}
+for d_ in [x.strip() for x in A.size_dirs.split(",") if x.strip()]:
+    for fn in glob.glob(os.path.join(os.path.expanduser(d_), "*.jsonl")):
+        for line in open(fn):
+            try: j = json.loads(line)
+            except Exception: continue
+            if j.get("status") == "ok" and j.get("additions") is not None: sz[j["pr_id"]] = (j["additions"] + j["deletions"], j.get("changed_files"))
+pr["size"] = pr.pr_id.map(lambda i: sz.get(i, (np.nan, np.nan))[0])
+pr["files"] = pr.pr_id.map(lambda i: sz.get(i, (np.nan, np.nan))[1])
+SIZE_OK = pr["size"].notna().mean() >= 0.9
+print("PR size found for", int(pr["size"].notna().sum()), "of", len(pr), "PRs;",
+      "size is used in the adjusted comparison" if SIZE_OK else "coverage under 90%: size is left out of the adjusted comparison (run rq3_size_fetch.py)", flush=True)
 pr.drop(columns=["label", "pr_number", "n_commits", "n_ref"]).to_csv(P("rq3_pr_counts.csv"), index=False)
 
 
@@ -229,6 +229,26 @@ def ols_cluster(X, y, cl):
     return beta, np.sqrt(np.diag(V)), G
 
 
+def fe_model(ds, use_size):
+    """log(1+R) on Agent (+ log commits, + log size, + year dummies), repository fixed effects, SE clustered by repository."""
+    if use_size: ds = ds[ds["size"].notna()]
+    if ds.repo.nunique() < 5 or ds.group.nunique() < 2: return None
+    y = np.log1p(ds.R.to_numpy(float))
+    cols = [(ds.group == "Agent").to_numpy(float), np.log1p(ds.commits.to_numpy(float))]
+    names = ["agent", "log_commits"]
+    if use_size: cols.append(np.log1p(ds["size"].to_numpy(float))); names.append("log_size")
+    for yr in sorted(ds.year.unique())[1:]: cols.append((ds.year == yr).to_numpy(float)); names.append("year_" + yr)
+    X = np.column_stack(cols); rep = ds.repo.to_numpy()
+    dfm = pd.DataFrame(X); dfm["y"] = y; dfm["rep"] = rep
+    means = dfm.groupby("rep").transform("mean")          # within-repository transformation = repository fixed effects
+    Xw = (dfm.drop(columns=["y", "rep"]) - means.drop(columns="y")).to_numpy(); yw = (dfm["y"] - means["y"]).to_numpy()
+    keep = [j for j in range(Xw.shape[1]) if Xw[:, j].std() > 1e-12]
+    if 0 not in keep: return None
+    b, se, G = ols_cluster(Xw[:, keep], yw, rep)
+    j = keep.index(0)
+    return dict(coef=b[j], se=se[j], G=G, n=len(ds), adj="repository, " + ", ".join(n.replace("_", " ") for n in names[1:]))
+
+
 B3 = []
 for lang in LANGS:
     d = pr[pr.language == lang]
@@ -240,25 +260,56 @@ for lang in LANGS:
                mean_R_agent_shared=round(da.R.mean(), 2) if len(da) else None, mean_R_human_shared=round(dh.R.mean(), 2) if len(dh) else None,
                diff_shared_repos=round(diff(da, dh), 3) if len(da) and len(dh) else None)
     if len(shared) >= 5 and len(da) and len(dh):
-        y = np.log1p(ds.R.to_numpy(float))
-        cols = [(ds.group == "Agent").to_numpy(float), np.log1p(ds.commits.to_numpy(float))]
-        names = ["agent", "log_commits"]
-        if ds["size"].notna().all(): cols.append(np.log1p(ds["size"].to_numpy(float))); names.append("log_size")
-        for yr in sorted(ds.year.unique())[1:]: cols.append((ds.year == yr).to_numpy(float)); names.append("year_" + yr)
-        X = np.column_stack(cols)
-        rep = ds.repo.to_numpy()
-        # within-repository transformation = repository fixed effects
-        dfm = pd.DataFrame(X); dfm["y"] = y; dfm["rep"] = rep
-        means = dfm.groupby("rep").transform("mean")
-        Xw = (dfm.drop(columns=["y", "rep"]) - means.drop(columns="y")).to_numpy(); yw = (dfm["y"] - means["y"]).to_numpy()
-        keep = [j for j in range(Xw.shape[1]) if Xw[:, j].std() > 1e-12]
-        if 0 in keep:
-            b, se, G = ols_cluster(Xw[:, keep], yw, rep)
-            j = keep.index(0)
-            row.update(coef_agent_log1p=round(b[j], 3), se=round(se[j], 3), CI_low=round(b[j] - 1.96 * se[j], 3), CI_high=round(b[j] + 1.96 * se[j], 3),
-                       approx_ratio_agent_vs_human=round(math.exp(b[j]), 2), clusters=G, adjusted_for="repository, " + ", ".join(n.replace("_", " ") for n in names[1:]))
+        m0 = fe_model(ds, False)
+        if m0:
+            row.update(coef_agent_log1p=round(m0["coef"], 3), se=round(m0["se"], 3), CI_low=round(m0["coef"] - 1.96 * m0["se"], 3),
+                       CI_high=round(m0["coef"] + 1.96 * m0["se"], 3), approx_ratio_agent_vs_human=round(math.exp(m0["coef"]), 2),
+                       clusters=m0["G"], adjusted_for=m0["adj"])
+        m1 = fe_model(ds, True) if SIZE_OK else None
+        if m1:
+            row.update(size_model_PRs=m1["n"], coef_agent_with_size=round(m1["coef"], 3), se_with_size=round(m1["se"], 3),
+                       CI_low_with_size=round(m1["coef"] - 1.96 * m1["se"], 3), CI_high_with_size=round(m1["coef"] + 1.96 * m1["se"], 3),
+                       ratio_with_size=round(math.exp(m1["coef"]), 2), adjusted_for_with_size=m1["adj"])
     B3.append(row)
 B3t = pd.DataFrame(B3); B3t.to_csv(P("rq3_B3_adjusted.csv"), index=False)
+
+# ---------------------------------------------------------------- E: repository overlap and PR size
+def spearman(x, y):
+    m = x.notna() & y.notna()
+    return round(float(x[m].rank().corr(y[m].rank())), 3) if m.sum() > 2 else None
+
+
+E1, E2, E3 = [], [], []
+for lang in LANGS + ["All languages"]:
+    d = pr if lang == "All languages" else pr[pr.language == lang]
+    ng = d.groupby("repo").group.nunique(); gset = d.groupby("repo").group.agg(lambda x: set(x))
+    both_r = set(ng[ng == 2].index); a_only = set(gset[gset.map(lambda x: x == {"Agent"})].index); h_only = set(gset[gset.map(lambda x: x == {"Human"})].index)
+    da, dh = d[d.group == "Agent"], d[d.group == "Human"]
+    E1.append(dict(language=lang, repos=d.repo.nunique(), repos_agent_only=len(a_only), repos_human_only=len(h_only), repos_both=len(both_r),
+                   PRs_agent=len(da), PRs_human=len(dh),
+                   pct_agent_PRs_in_shared_repos=round(100 * da.repo.isin(both_r).mean(), 1) if len(da) else None,
+                   pct_human_PRs_in_shared_repos=round(100 * dh.repo.isin(both_r).mean(), 1) if len(dh) else None))
+    for grp, dg in (("Agent", da), ("Human", dh)):
+        s_ = dg["size"].dropna()
+        E2.append(dict(language=lang, group=grp, PRs=len(dg), PRs_with_size=len(s_),
+                       size_median=float(s_.median()) if len(s_) else None, size_mean=round(float(s_.mean()), 1) if len(s_) else None,
+                       size_Q1=float(s_.quantile(.25)) if len(s_) else None, size_Q3=float(s_.quantile(.75)) if len(s_) else None,
+                       changed_files_median=float(dg["files"].median()) if dg["files"].notna().any() else None,
+                       spearman_R_vs_size=spearman(dg.R, dg["size"]), spearman_R_vs_commits=spearman(dg.R, dg.commits)))
+    if SIZE_OK:
+        w = d[d["size"].notna()].copy()
+        if len(w) >= 40 and w.group.nunique() == 2:
+            w["bin"] = pd.qcut(w["size"].rank(method="first"), 4, labels=["Q1 smallest", "Q2", "Q3", "Q4 largest"])
+            for bn, x in w.groupby("bin", observed=True):
+                xa, xh = x[x.group == "Agent"], x[x.group == "Human"]
+                E3.append(dict(language=lang, size_quartile=str(bn), size_range=f"{int(x['size'].min()):,} to {int(x['size'].max()):,}",
+                               PRs_agent=len(xa), PRs_human=len(xh), mean_R_agent=round(xa.R.mean(), 2) if len(xa) else None,
+                               mean_R_human=round(xh.R.mean(), 2) if len(xh) else None,
+                               diff_agent_minus_human=round(diff(xa, xh), 3) if len(xa) and len(xh) else None,
+                               pct_of_agent_PRs=round(100 * len(xa) / max((w.group == "Agent").sum(), 1), 1),
+                               pct_of_human_PRs=round(100 * len(xh) / max((w.group == "Human").sum(), 1), 1)))
+E1t, E2t, E3t = pd.DataFrame(E1), pd.DataFrame(E2), pd.DataFrame(E3)
+E1t.to_csv(P("rq3_E1_repo_overlap.csv"), index=False); E2t.to_csv(P("rq3_E2_size.csv"), index=False); E3t.to_csv(P("rq3_E3_size_strata.csv"), index=False)
 
 # ---------------------------------------------------------------- sensitivity: leave out 'partial' PRs (some of their commits failed)
 S = []
@@ -297,10 +348,16 @@ h.append(table(Bt, "Analysis B: refactorings per PR and per commit", "Includes a
 h.append(table(B3t, "Analysis B3: shared repositories and adjusted comparison", "Difference = Agent minus Human, refactorings per PR. Regression: log(1+R) on Agent with repository fixed effects; ratio = exp(coefficient)."))
 h.append(table(Ct, "Analysis C: uncertainty and outlier sensitivity", "Differences are refactorings per PR, Agent minus Human. Groups under 100 PRs use leave-one-out instead of the top-1% cut."))
 h.append(table(Dt, "Analysis D: volume (R) and diversity (D = distinct types) per PR"))
+h.append(table(E1t, "Analysis E1: repository overlap", "Repositories that contain only Agent PRs, only Human PRs, or both, per language."))
+h.append(table(E2t, "Analysis E2: PR size by group", "Size = lines added + deleted (GitHub). Spearman = rank correlation of refactorings per PR with size / with commits."))
+if len(E3t): h.append(table(E3t, "Analysis E3: refactorings per PR within PR-size quartiles", "Quartiles of PR size within each language; difference = mean R Agent minus Human inside each quartile."))
 open(P("rq3_tables.html"), "w", encoding="utf-8").write("\n".join(h))
 
 print("\nB table:\n" + Bt.to_string(index=False))
 print("\nC table:\n" + Ct.to_string(index=False))
 print("\nD table:\n" + Dt[["language", "Agent_mean_R", "Human_mean_R", "Agent_mean_D", "Human_mean_D", "diff_R_agent_minus_human", "diff_D_agent_minus_human"]].to_string(index=False))
 print("\nB3:\n" + B3t[["language", "shared_repos", "PRs_agent_in_shared", "PRs_human_in_shared", "diff_shared_repos"]].to_string(index=False))
-print("\nwritten to", os.path.abspath(A.out), ": rq3_pr_counts.csv rq3_A_top10.csv rq3_B_table.csv rq3_B3_adjusted.csv rq3_C_table.csv rq3_D_table.csv rq3_sensitivity_no_partial.csv rq3_tables.html")
+print("\nE1 repository overlap:\n" + E1t.to_string(index=False))
+print("\nE2 PR size:\n" + E2t.to_string(index=False))
+if len(E3t): print("\nE3 size strata:\n" + E3t.to_string(index=False))
+print("\nwritten to", os.path.abspath(A.out), ": rq3_pr_counts.csv rq3_A_top10.csv rq3_B_table.csv rq3_B3_adjusted.csv rq3_C_table.csv rq3_D_table.csv rq3_E1_repo_overlap.csv rq3_E2_size.csv rq3_E3_size_strata.csv rq3_sensitivity_no_partial.csv rq3_tables.html")
