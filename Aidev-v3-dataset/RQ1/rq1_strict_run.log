@@ -1,0 +1,62 @@
+srun: job 1288697 queued and waiting for resources
+srun: job 1288697 has been allocated resources
+analysed PRs: 40218 {'pure_agent': 35908, 'pure_human': 4310}
+RefactoringMiner status of these PRs: {'ok': 39685, 'partial': 533}
+rows: 40218 | unique pr_id: 40218 | unique repo+PR number: 40218
+no duplicate PRs
+empty in dataset: title 1 | description 637
+text from GitHub: 1 titles, 3 descriptions | still empty: 0 titles, 634 descriptions
+keywords: 546
+5000 PRs searched
+10000 PRs searched
+15000 PRs searched
+20000 PRs searched
+25000 PRs searched
+30000 PRs searched
+35000 PRs searched
+40000 PRs searched
+
+                                  label       field   PRs  PRs_with_match  pct_with_match  avg_distinct_keywords  avg_total_matches
+                             pure_agent       title 35908           24655            68.7                   0.89               0.90
+                             pure_agent description 35908           33962            94.6                   5.89              12.68
+                             pure_agent        both 35908           34349            95.7                   5.96              13.58
+                             pure_human       title  4310            2373            55.1                   0.66               0.68
+                             pure_human description  4310            3248            75.4                   3.53              10.93
+                             pure_human        both  4310            3798            88.1                   3.84              11.60
+pure_agent (non-empty description only)       title 35864           24626            68.7                   0.89               0.90
+pure_agent (non-empty description only) description 35864           33962            94.7                   5.90              12.69
+pure_agent (non-empty description only)        both 35864           34320            95.7                   5.97              13.59
+pure_human (non-empty description only)       title  3720            2039            54.8                   0.66               0.68
+pure_human (non-empty description only) description  3720            3248            87.3                   4.09              12.66
+pure_human (non-empty description only)        both  3720            3464            93.1                   4.35              13.34
+Title                  Human  top 5: fix 928, add 751, remov 166, dependenc 138, improv 119
+Title                  Agent  top 5: fix 9,309, add 9,205, improv 1,538, remov 1,393, enhanc 1,356
+Description            Human  top 5: chang 2,177, add 2,108, fix 1,457, creat 1,076, merg 1,011
+Description            Agent  top 5: add 26,600, chang 23,701, fix 20,996, creat 14,928, customiz 11,799
+Title and Description  Human  top 5: add 2,381, chang 2,203, fix 1,902, creat 1,105, merg 1,033
+Title and Description  Agent  top 5: add 27,071, chang 23,719, fix 21,705, creat 15,055, customiz 11,799
+5000 PRs searched (strict)
+10000 PRs searched (strict)
+15000 PRs searched (strict)
+20000 PRs searched (strict)
+25000 PRs searched (strict)
+30000 PRs searched (strict)
+35000 PRs searched (strict)
+40000 PRs searched (strict)
+
+main vs strict matching:
+     label       field   PRs  pct_with_match_main  pct_with_match_strict  avg_distinct_keywords_main  avg_distinct_keywords_strict  avg_total_matches_main  avg_total_matches_strict
+pure_agent       title 35908                 68.7                   68.3                        0.89                          0.87                    0.90                      0.88
+pure_agent description 35908                 94.6                   94.4                        5.89                          5.80                   12.68                     11.86
+pure_agent        both 35908                 95.7                   95.5                        5.96                          5.88                   13.58                     12.73
+pure_human       title  4310                 55.1                   54.5                        0.66                          0.63                    0.68                      0.65
+pure_human description  4310                 75.4                   75.0                        3.53                          3.41                   10.93                     10.02
+pure_human        both  4310                 88.1                   87.8                        3.84                          3.71                   11.60                     10.67
+strict Title                  Human  top 5: fix 925, add 735, remov 147, dependenc 138, improv 119
+strict Title                  Agent  top 5: fix 9,279, add 9,101, improv 1,499, enhanc 1,355, remov 1,219
+strict Description            Human  top 5: add 2,040, chang 1,940, fix 1,448, creat 1,063, merg 1,010
+strict Description            Agent  top 5: add 25,538, chang 23,573, fix 20,869, creat 14,564, customiz 11,798
+strict Title and Description  Human  top 5: add 2,310, chang 1,964, fix 1,892, creat 1,091, merg 1,032
+strict Title and Description  Agent  top 5: add 26,072, chang 23,591, fix 21,578, creat 14,691, customiz 11,798
+
+written to /mmfs1/home/vsanghra/aidev-v6/rq1_check : rq1_analysed_prs.csv, rq1_pr_matches.csv, rq1_keyword_hits.csv, rq1_summary.csv, rq1_keyword_pr_counts.csv, rq1_keyword_table.html, rq1_keyword_table.csv, rq1_strict_pr_matches.csv, rq1_strict_summary.csv, rq1_strict_keyword_pr_counts.csv, rq1_main_vs_strict.csv

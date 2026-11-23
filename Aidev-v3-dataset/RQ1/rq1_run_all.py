@@ -1,29 +1,3 @@
-#!/usr/bin/env python3
-"""RQ1 - refactoring documentation of AI coding agents vs humans: keyword search over PR title and description, in one script.
-
-Population: PRs analysed by RefactoringMiner (status ok/partial) that are Agent (pure_agent) or Human (pure_human).
-Steps
-  1. List the analysed PRs (from rq1_analysed_prs.csv, or from the v3 database if that file does not exist yet) and check
-     that each PR appears once (pr_id and repo+PR number); duplicates are written to rq1_duplicate_prs.csv.
-  2. Take title and description (body) from the AIDev v3 parquet files (all_pull_request = agents, human_pull_request = humans).
-     A title/description that is empty in the dataset is looked up once on GitHub (cached in rq1_filled_text.csv);
-     what is still empty afterwards stays empty (a PR with no description is matched on its title only).
-  3. Search the 546 unique SAR keywords (embedded below) in the title, the description, and title+description.
-     Case-insensitive; an entry matches where it starts at the beginning of a word and may continue ('renam' -> renamed),
-     phrases match as written. A PR counts once per keyword and field in the PR counts; total matches count every occurrence.
-  4. Write the results and the keyword table (Human PRs | Agent PRs; Title / Description / Title and Description).
-
-Run (from ~/aidev-v6):   python3 rq1_run_all.py
-Options: --db pipeline/data/refminer_v3.db   --v3 /home/vsanghra/aidev/v3/   --out .   --no-github   --token-index 0   --top 25 60 60
-Outputs (in --out):
-  rq1_analysed_prs.csv     the PR list         rq1_filled_text.csv   GitHub look-up of empty fields (cache)
-  rq1_pr_matches.csv       one row per PR: distinct keywords, total matches and keyword list for title / description / both,
-                           and where each text came from (dataset | github | empty)
-  rq1_keyword_hits.csv     PR x field x keyword x count         rq1_summary.csv   share of PRs with a match, averages
-  rq1_keyword_pr_counts.csv  per keyword: number of Human and Agent PRs (title / description / both), counts and %
-  rq1_keyword_table.html / .csv   the keyword table in the paper layout (word and number of PRs containing it)
-GitHub tokens (only for step 2, ~640 PRs, ~25 requests) are read from ~/.gh_tokens, one per line, and never printed.
-"""
 import argparse, csv, html, json, os, re, sqlite3, sys, time, urllib.error, urllib.request
 from collections import Counter
 import pandas as pd
@@ -587,6 +561,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--db", default="pipeline/data/refminer_v3.db")
 ap.add_argument("--v3", default=os.environ.get("AIDEV_V3", "/home/vsanghra/aidev/v3/"))
 ap.add_argument("--out", default=".")
+ap.add_argument("--no-strict", action="store_true", help="skip the strict-matching sensitivity version (step 5)")
 ap.add_argument("--no-github", action="store_true", help="skip the GitHub look-up of empty fields (uses rq1_filled_text.csv if it exists)")
 ap.add_argument("--token-index", type=int, default=0)
 ap.add_argument("--tokens", default=os.path.expanduser("~/.gh_tokens"))
@@ -596,12 +571,9 @@ OUT = A.out
 P = lambda name: os.path.join(OUT, name)
 FIELDS = ["title", "description", "both"]
 
-
 def empty(x):
     return not isinstance(x, str) or not x.strip()
 
-
-# ---------------------------------------------------------------- 1. analysed PRs
 if not os.path.exists(P("rq1_analysed_prs.csv")):
     con = sqlite3.connect(A.db)
     q = """SELECT pr_id,label,agent,repo,pr_number,pr_url,language,title,merge_status,status,n_commits,n_ref FROM pull_requests
@@ -611,8 +583,9 @@ if not os.path.exists(P("rq1_analysed_prs.csv")):
         w = csv.writer(fh); w.writerow([d[0] for d in cur.description]); w.writerows(cur.fetchall())
 ids = pd.read_csv(P("rq1_analysed_prs.csv"))[["pr_id", "label", "agent", "repo", "pr_number"]]
 print("analysed PRs:", len(ids), ids.label.value_counts().to_dict(), flush=True)
+_st = pd.read_csv(P("rq1_analysed_prs.csv"), usecols=lambda c: c == "status")
+if "status" in _st.columns: print("RefactoringMiner status of these PRs:", _st.status.value_counts().to_dict(), flush=True)
 
-# ---- duplicate check: every PR must appear once. Identity = pr_id, and also (repo, pr_number) compared case-insensitively.
 ids["_key"] = ids["repo"].str.lower() + "#" + ids["pr_number"].astype(str)
 print("rows:", len(ids), "| unique pr_id:", ids.pr_id.nunique(), "| unique repo+PR number:", ids["_key"].nunique(), flush=True)
 dup = ids[ids.duplicated("pr_id", keep=False) | ids.duplicated("_key", keep=False)].sort_values(["_key", "pr_id"])
@@ -623,17 +596,16 @@ if len(dup):
     print("DUPLICATES:", len(dup), "rows in", dup["_key"].nunique(), "PRs (written to rq1_duplicate_prs.csv) | with conflicting label/agent:", len(conflict), flush=True)
     if len(conflict):
         sys.exit("duplicate PRs with conflicting label/agent: resolve them by a documented rule first (see rq1_duplicate_prs.csv)")
-    # rule when the duplicates agree on label and agent: keep the record with the smallest pr_id
+
     ids = ids.sort_values("pr_id").drop_duplicates("_key", keep="first")
     print("kept one record per PR (smallest pr_id):", len(ids), flush=True)
 else:
     print("no duplicate PRs", flush=True)
 ids = ids.drop(columns="_key").reset_index(drop=True)
 
-# ---------------------------------------------------------------- 2. title and description
 cols = ["id", "title", "body"]
-txt = pd.concat([pd.read_parquet(A.v3 + "all_pull_request.parquet", columns=cols),
-                 pd.read_parquet(A.v3 + "human_pull_request.parquet", columns=cols)]).drop_duplicates("id")
+txt = pd.concat([pd.read_parquet(os.path.join(A.v3, "all_pull_request.parquet"), columns=cols),
+                 pd.read_parquet(os.path.join(A.v3, "human_pull_request.parquet"), columns=cols)]).drop_duplicates("id")
 df = ids.merge(txt, left_on="pr_id", right_on="id", how="left", indicator=True)
 assert len(df) == len(ids) and (df["_merge"] == "both").all(), "some analysed PRs have no title/description row"
 df["t_empty"] = df["title"].map(empty)
@@ -683,6 +655,7 @@ df["title_src"] = df["t_empty"].map(lambda e: "empty" if e else "dataset")
 df["desc_src"] = df["b_empty"].map(lambda e: "empty" if e else "dataset")
 if os.path.exists(FILL):
     fl = pd.read_csv(FILL, keep_default_na=False).set_index("pr_id")
+    fl = fl[~fl.index.duplicated(keep="last")]
     for i in df.index:
         pid = df.at[i, "pr_id"]
         if pid in fl.index:
@@ -693,23 +666,19 @@ if os.path.exists(FILL):
 print("text from GitHub:", int((df.title_src == "github").sum()), "titles,", int((df.desc_src == "github").sum()), "descriptions |",
       "still empty:", int((df.title_src == "empty").sum()), "titles,", int((df.desc_src == "empty").sum()), "descriptions", flush=True)
 
-
-# ---------------------------------------------------------------- 3. keyword search
 def norm(s):
     return re.sub(r"\s+", " ", s.lower()) if isinstance(s, str) else ""
-
 
 def count(text):
     c = Counter()
     if not text:
         return c
     for k in KW:
-        if k in text:                                   # fast pre-check, then the exact word-start match
+        if k in text:
             n = len(PAT[k].findall(text))
             if n:
                 c[k] = n
     return c
-
 
 rows, hits = [], []
 print("keywords:", len(KW), flush=True)
@@ -743,11 +712,10 @@ sm = pd.DataFrame(sm)
 sm.to_csv(P("rq1_summary.csv"), index=False)
 print("\n" + sm.to_string(index=False), flush=True)
 
-# ---------------------------------------------------------------- 4. keyword tables
 size = pm.groupby("label").size()
 n = {"Human": int(size.get("pure_human", 0)), "Agent": int(size.get("pure_agent", 0))}
 hits["group"] = hits["label"].map({"pure_human": "Human", "pure_agent": "Agent"})
-cnt = hits.groupby(["label", "field", "keyword"]).pr_id.nunique()        # PRs containing the keyword, once per PR
+cnt = hits.groupby(["label", "field", "keyword"]).pr_id.nunique()
 
 c = hits.groupby(["keyword", "group", "field"]).pr_id.nunique().unstack(["group", "field"]).fillna(0).astype(int)
 cc = [(g, f) for g in ("Human", "Agent") for f in FIELDS]
@@ -766,18 +734,15 @@ SECTIONS = [("title", "Title"), ("description", "Description"), ("both", "Title 
 tops = dict(zip(FIELDS, A.top))
 COLS = 5
 
-
 def ranked(lab, field, top):
     try: s = cnt.loc[(lab, field)]
     except KeyError: return []
     s = s.reset_index().sort_values(["pr_id", "keyword"], ascending=[False, True]).head(top)
     return [(k, int(v)) for k, v in zip(s.keyword, s.pr_id)]
 
-
 def grid(items):
     rws = [items[i:i + COLS] for i in range(0, len(items), COLS)]
     return [r + [None] * (COLS - len(r)) for r in rws]
-
 
 h = ['<!doctype html><meta charset="utf-8"><title>RQ1 keywords</title><style>',
      'body{font-family:Georgia,serif;margin:24px;color:#111}table{border-collapse:collapse;width:100%;font-size:13px}',
@@ -807,5 +772,87 @@ with open(P("rq1_keyword_table.csv"), "w", newline="", encoding="utf-8") as fh:
 for field, name in SECTIONS:
     for lab, g in (("pure_human", "Human"), ("pure_agent", "Agent")):
         print(f"{name:22s} {g:6s} top 5:", ", ".join(f"{k} {v:,}" for k, v in ranked(lab, field, 5)))
+
+if not A.no_strict:
+    SUFFIX = {
+        "add": ["", "s", "ed", "ing", "ition", "itions", "itional"], "chang": ["", "e", "es", "ed", "ing", "er", "ers"],
+        "creat": ["", "e", "es", "ed", "ing", "ion", "ions", "or", "ors", "ive"], "fix": ["", "es", "ed", "ing"],
+        "inlin": ["", "e", "es", "ed", "ing"], "merg": ["", "e", "es", "ed", "ing", "er"],
+        "modif": ["", "y", "ies", "ied", "ying", "ication", "ications", "ier"], "mov": ["", "e", "es", "ed", "ing", "ement", "ements"],
+        "reduc": ["", "e", "es", "ed", "ing", "tion", "tions"], "refin": ["", "e", "es", "ed", "ing", "ement", "ements"],
+        "remov": ["", "e", "es", "ed", "ing", "al", "als"], "renam": ["", "e", "es", "ed", "ing"],
+        "split": ["", "s", "ting"], "clean": ["", "s", "ed", "ing", "er", "ers"], "size": ["", "s", "d"], "usab": ["", "le", "ility"]}
+    FIXED = {"shotgun surgery", "inappropriate intimacy", "efficien", "effectiveness"}
+    KWS = list(KW) + [k for k in sorted(FIXED) if k not in KW]
+    PATS = {}
+    for k in KWS:
+        if k in SUFFIX:
+            PATS[k] = re.compile(r"(?<![a-z0-9])" + re.escape(k) + "(?:" + "|".join(sorted((re.escape(x) for x in SUFFIX[k]), key=len, reverse=True)) + r")(?![a-z0-9])")
+        else:
+            PATS[k] = re.compile(r"(?<![a-z0-9])" + re.escape(k))
+
+    def count_strict(text):
+        """matches with their positions, then every match lying inside a longer match (another keyword) is dropped"""
+        c = Counter()
+        if not text:
+            return c
+        found = []
+        for k in KWS:
+            if k in text:
+                for m in PATS[k].finditer(text):
+                    found.append((m.start(), m.end(), k))
+        found.sort(key=lambda x: (-(x[1] - x[0]), x[0]))
+        kept = []
+        for st, en, k in found:
+            if any(a <= st and en <= b and (b - a) > (en - st) for a, b, _ in kept):
+                continue
+            if any(a == st and b == en for a, b, _ in kept):
+                continue
+            kept.append((st, en, k))
+        for _, _, k in kept:
+            c[k] += 1
+        return c
+
+    rows_s, hits_s = [], []
+    for i, r in enumerate(df.itertuples(index=False), 1):
+        ct, cd = count_strict(norm(r.title)), count_strict(norm(r.body))
+        cb = ct + cd
+        row = {"pr_id": r.pr_id, "label": r.label, "agent": r.agent, "title_source": r.title_src, "description_source": r.desc_src}
+        for f, c in (("title", ct), ("description", cd), ("both", cb)):
+            row[f + "_distinct"] = len(c); row[f + "_total"] = sum(c.values()); row[f + "_keywords"] = "|".join(sorted(c))
+            for k, n_ in c.items(): hits_s.append((r.pr_id, r.label, f, k, n_))
+        rows_s.append(row)
+        if i % 5000 == 0: print(i, "PRs searched (strict)", flush=True)
+    pms = pd.DataFrame(rows_s); pms.to_csv(P("rq1_strict_pr_matches.csv"), index=False)
+    hs = pd.DataFrame(hits_s, columns=["pr_id", "label", "field", "keyword", "count"])
+    hs["group"] = hs["label"].map({"pure_human": "Human", "pure_agent": "Agent"})
+    cs = hs.groupby(["keyword", "group", "field"]).pr_id.nunique().unstack(["group", "field"]).fillna(0).astype(int)
+    for col in cc:
+        if col not in cs.columns: cs[col] = 0
+    cs = cs[cc]
+    ts = pd.DataFrame(index=cs.index)
+    for g, f in cc: ts[f"{g} {f}"] = cs[(g, f)]
+    for g, f in cc: ts[f"{g} {f} %"] = (100 * cs[(g, f)] / max(n[g], 1)).round(1)
+    ts["_t"] = cs[("Human", "both")] + cs[("Agent", "both")]
+    ts = ts.sort_values("_t", ascending=False).drop(columns="_t"); ts.index.name = "keyword"
+    ts.to_csv(P("rq1_strict_keyword_pr_counts.csv"))
+    ss = []
+    for lab, g in pms.groupby("label"):
+        for f in FIELDS:
+            ss.append({"label": lab, "field": f, "PRs": len(g), "PRs_with_match": int((g[f + "_distinct"] > 0).sum()),
+                       "pct_with_match": round(100 * (g[f + "_distinct"] > 0).mean(), 1), "avg_distinct_keywords": round(g[f + "_distinct"].mean(), 2),
+                       "avg_total_matches": round(g[f + "_total"].mean(), 2)})
+    ss = pd.DataFrame(ss); ss.to_csv(P("rq1_strict_summary.csv"), index=False)
+    base = sm[~sm.label.str.contains("non-empty")]
+    cmp_ = base.merge(ss, on=["label", "field"], suffixes=("_main", "_strict"))[
+        ["label", "field", "PRs_main", "pct_with_match_main", "pct_with_match_strict", "avg_distinct_keywords_main", "avg_distinct_keywords_strict",
+         "avg_total_matches_main", "avg_total_matches_strict"]].rename(columns={"PRs_main": "PRs"})
+    cmp_.to_csv(P("rq1_main_vs_strict.csv"), index=False)
+    print("\nmain vs strict matching:\n" + cmp_.to_string(index=False), flush=True)
+    for field, name in SECTIONS:
+        for lab, g in (("pure_human", "Human"), ("pure_agent", "Agent")):
+            t5 = hs[(hs.label == lab) & (hs.field == field)].groupby("keyword").pr_id.nunique().sort_values(ascending=False).head(5)
+            print(f"strict {name:22s} {g:6s} top 5:", ", ".join(f"{k} {v:,}" for k, v in t5.items()))
+
 print("\nwritten to", os.path.abspath(OUT), ": rq1_analysed_prs.csv, rq1_pr_matches.csv, rq1_keyword_hits.csv, rq1_summary.csv, "
-      "rq1_keyword_pr_counts.csv, rq1_keyword_table.html, rq1_keyword_table.csv")
+      "rq1_keyword_pr_counts.csv, rq1_keyword_table.html, rq1_keyword_table.csv" + ("" if A.no_strict else ", rq1_strict_pr_matches.csv, rq1_strict_summary.csv, rq1_strict_keyword_pr_counts.csv, rq1_main_vs_strict.csv"))
