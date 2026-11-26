@@ -1,10 +1,7 @@
-#!/usr/bin/env python3
-
 import argparse, csv, html, os, re
 from collections import Counter
 import pandas as pd
 
-# entry label (shown in the table) : all terms that count for it
 GROUPS = {
     "Internal Quality Attribute": """inheritance
 abstraction
@@ -15,42 +12,46 @@ encapsulation
 design size
 polymorphism
 cohesion
-messaging
 concern separation | separation of concerns
-dependency""",
-    "External Quality Attribute": """functionality
+dependency | dependencies
+messaging
+size""",
+    "External Quality Attribute": """
+compatibility | compatib
 performance
-compatibility
-readability
+readability | readab
 stability
-usability
-flexibility
-extensibility
+usability | usab
+flexibility | flexib
+extensibility | extensib
 efficiency | effeciency
 accuracy
-accessibility
+accessibility | accessib
 robustness
-testability
+testability | testab
 correctness
-scalability
-configurability
+scalability | scalab
+configurability | configurab
 simplicity
-reusability
-reliability
-modularity
-maintainability
-traceability
-interoperability
-fault-tolerance
-repeatability
-understandability
+reusability | reusab
+reliability | reliab
+modularity | modular
+maintainability | maintainab
+traceability | traceab
+interoperability | interoperab
+fault-tolerance | fault tolerance | fault-tolerant | fault tolerant
+repeatability | repeatab
+understandability | understandab
 effectiveness | effectivesness
 productivity
-modifiability
-reproducibility
-adaptability
-manageability""",
-    "Code Smell": """duplicate code | redundancy | code repetion | code repetition
+modifiability | modifiab
+reproducibility | reproducib
+adaptability | adaptab
+manageability | manageab""",
+    "Code Smell": """duplicate code | duplicated code | code duplication
+redundancy
+code repetition
+duplica
 dead code | unnesssary code | unnecessary code
 data class
 long method
@@ -62,8 +63,7 @@ feature envy
 blob class
 blob operation
 useless class
-code style
-antipattern
+antipattern | anti-pattern | anti pattern
 design flaw
 code smell
 temporary field
@@ -77,19 +77,21 @@ shotgun surgery | shotgan surgery
 speculative generality
 message chain
 inappropriate intimacy | inapproperiate intimacy
-middle man
+middle man | middleman | middle-man
 incomplete library class
 technical debt
 complex class""",
 }
-# 'redundancy' is also a stand-alone entry in the list; it is counted under 'duplicate code' (same cell) and not repeated here.
 
-ENTRIES = []   # (group, label, [terms])
+ENTRIES = []
 for g, block in GROUPS.items():
     for line in block.strip().splitlines():
         terms = [t.strip().lower() for t in line.split("|") if t.strip()]
         ENTRIES.append((g, terms[0], terms))
-PAT = {(g, lab): re.compile(r"(?<![a-z0-9])(?:" + "|".join(re.escape(t) for t in terms) + ")") for g, lab, terms in ENTRIES}
+PAT0 = {(g, lab): re.compile(r"(?<![a-z0-9])(?:" + "|".join(re.escape(t) for t in terms) + ")") for g, lab, terms in ENTRIES}
+OPEN = set("compatib readab usab flexib extensib accessib testab scalab configurab reusab reliab maintainab traceab interoperab understandab modifiab reproducib repeatab adaptab manageab modular duplica".split())
+_rx = lambda t: re.escape(t) if t in OPEN else re.escape(t) + "(?:s|es)?(?![a-z0-9])"
+PAT = {(g, lab): re.compile("(?<![a-z0-9])(?:" + "|".join(_rx(t) for t in terms) + ")") for g, lab, terms in ENTRIES}
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--v3", default=os.environ.get("AIDEV_V3", "/home/vsanghra/aidev/v3/"))
@@ -105,15 +107,17 @@ def empty(x):
     return not isinstance(x, str) or not x.strip()
 
 
-# ---------------------------------------------------------------- PRs and text (same rules as RQ1)
 ids = pd.read_csv(os.path.join(A.rq1, "rq1_analysed_prs.csv"))[["pr_id", "label", "agent", "repo", "pr_number"]]
 ids["_key"] = ids["repo"].str.lower() + "#" + ids["pr_number"].astype(str)
+_c = ids.groupby("_key").label.nunique()
+assert (_c <= 1).all(), "same repo+PR number has conflicting labels: " + ", ".join(_c[_c > 1].index[:5])
+print("rows:", len(ids), "| unique pr_id:", ids.pr_id.nunique(), "| unique repo+PR number:", ids["_key"].nunique(), "| duplicates dropped:", len(ids) - ids["_key"].nunique(), flush=True)
 ids = ids.sort_values("pr_id").drop_duplicates("_key", keep="first").drop(columns="_key").reset_index(drop=True)
 print("analysed PRs:", len(ids), ids.label.value_counts().to_dict(), flush=True)
 
 cols = ["id", "title", "body"]
-txt = pd.concat([pd.read_parquet(A.v3 + "all_pull_request.parquet", columns=cols),
-                 pd.read_parquet(A.v3 + "human_pull_request.parquet", columns=cols)]).drop_duplicates("id")
+txt = pd.concat([pd.read_parquet(os.path.join(A.v3, "all_pull_request.parquet"), columns=cols),
+                 pd.read_parquet(os.path.join(A.v3, "human_pull_request.parquet"), columns=cols)]).drop_duplicates("id")
 df = ids.merge(txt, left_on="pr_id", right_on="id", how="left", indicator=True)
 assert len(df) == len(ids) and (df["_merge"] == "both").all(), "some analysed PRs have no title/description row"
 fill = os.path.join(A.rq1, "rq1_filled_text.csv")
@@ -131,6 +135,8 @@ def norm(s):
     return re.sub(r"\s+", " ", s.lower()) if isinstance(s, str) else ""
 
 
+TIPS = re.compile("(?:<!-- start copilot coding agent tips -->|you can make copilot smarter).*", re.S)
+norm = lambda s: " ".join(TIPS.sub("", s.lower()).split()) if isinstance(s, str) else ""
 def count(text):
     c = Counter()
     if text:
@@ -140,13 +146,12 @@ def count(text):
     return c
 
 
-# ---------------------------------------------------------------- search
 rows, hits = [], []
 print("entries:", {g: sum(1 for e in ENTRIES if e[0] == g) for g in GROUPS}, flush=True)
 for i, r in enumerate(df.itertuples(index=False), 1):
     ct, cd = count(norm(r.title)), count(norm(r.body))
     cb = ct + cd
-    row = {"pr_id": r.pr_id, "label": r.label, "agent": r.agent}
+    row = {"pr_id": r.pr_id, "label": r.label, "agent": r.agent, "desc_empty": empty(r.body)}
     for g in GROUPS:
         for f, c in (("title", ct), ("description", cd), ("both", cb)):
             sel = {k[1]: n for k, n in c.items() if k[0] == g}
@@ -161,7 +166,6 @@ pm = pd.DataFrame(rows); pm.to_csv(P("rq2_pr_matches.csv"), index=False)
 hits = pd.DataFrame(hits, columns=["pr_id", "label", "group", "field", "keyword", "count"])
 hits.to_csv(P("rq2_keyword_hits.csv"), index=False)
 
-# ---------------------------------------------------------------- summary
 size = pm.groupby("label").size()
 n = {"Human": int(size.get("pure_human", 0)), "Agent": int(size.get("pure_agent", 0))}
 hits["who"] = hits["label"].map({"pure_human": "Human", "pure_agent": "Agent"})
@@ -174,10 +178,11 @@ for g in GROUPS:
             has = gg[f"{tag}_{f}_distinct"] > 0
             sm.append({"group": g, "who": who, "field": f, "PRs": len(gg), "PRs_with_match": int(has.sum()),
                        "pct_with_match": round(100 * has.mean(), 1), "avg_distinct_entries": round(gg[f"{tag}_{f}_distinct"].mean(), 2)})
+_t = lambda g, f: g.split()[0].lower() + "_" + f + "_distinct"
+sm.extend({"group": g, "who": who + " (non-empty description only)", "field": f, "PRs": len(gg), "PRs_with_match": int((gg[_t(g, f)] > 0).sum()), "pct_with_match": round(100 * (gg[_t(g, f)] > 0).mean(), 1), "avg_distinct_entries": round(gg[_t(g, f)].mean(), 2)} for g in GROUPS for lab, who in (("pure_human", "Human"), ("pure_agent", "Agent")) for gg in [pm[(pm.label == lab) & (~pm.desc_empty)]] for f in FIELDS)
 sm = pd.DataFrame(sm); sm.to_csv(P("rq2_summary.csv"), index=False)
 print("\n" + sm.to_string(index=False), flush=True)
 
-# ---------------------------------------------------------------- per-entry counts
 cnt = hits.groupby(["group", "who", "field", "keyword"]).pr_id.nunique()
 recs = []
 for g, lab, terms in ENTRIES:
@@ -190,7 +195,6 @@ for g, lab, terms in ENTRIES:
     recs.append(rec)
 pd.DataFrame(recs).to_csv(P("rq2_keyword_pr_counts.csv"), index=False)
 
-# ---------------------------------------------------------------- table in the paper layout
 COLS = 3
 
 

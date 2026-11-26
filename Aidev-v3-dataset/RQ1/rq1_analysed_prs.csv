@@ -3138,6 +3138,7 @@ pr_id,label,agent,repo,pr_number,pr_url,language,title,merge_status,status,n_com
 2522138250,pure_human,(human table),langfuse/langfuse,6858,https://github.com/langfuse/langfuse/pull/6858,TypeScript,chore(dashboard): make hovers in dark mode more readable,merged,ok,1,0
 2522250381,pure_human,(human table),estruyf/vscode-front-matter,951,https://github.com/estruyf/vscode-front-matter/pull/951,TypeScript,Bump undici from 5.28.4 to 5.29.0,unmerged,ok,1,0
 2522426480,pure_human,(human table),microsoft/typespec,7362,https://github.com/microsoft/typespec/pull/7362,Java,Fix dependabot alloy group,merged,ok,1,0
+2522536730,pure_human,(human table),onlook-dev/onlook,1841,https://github.com/onlook-dev/onlook/pull/1841,TypeScript,Styling improvements to the editor + projects page,unmerged,partial,80,514
 2522547553,pure_human,(human table),crewAIInc/crewAI,2842,https://github.com/crewAIInc/crewAI/pull/2842,Python,docs: add StagehandTool documentation and improve MDX structure,merged,ok,1,0
 2522613536,pure_human,(human table),Azure/azure-sdk-for-python,41123,https://github.com/Azure/azure-sdk-for-python/pull/41123,Python,Users/singankit/readme update,merged,ok,4,0
 2522659296,pure_human,(human table),liam-hq/liam,1686,https://github.com/liam-hq/liam/pull/1686,TypeScript,Update dependency resend to v4.5.1,merged,ok,1,0
@@ -3283,11 +3284,13 @@ pr_id,label,agent,repo,pr_number,pr_url,language,title,merge_status,status,n_com
 2535068880,pure_human,(human table),better-auth/better-auth,2736,https://github.com/better-auth/better-auth/pull/2736,TypeScript,fix: sidebar placement issue with header,unmerged,ok,1,0
 2535128398,pure_human,(human table),crewAIInc/crewAI,2877,https://github.com/crewAIInc/crewAI/pull/2877,Python,feat: change enterprise login provider from auth0 to workOS,unmerged,ok,23,16
 2535276030,pure_human,(human table),promptfoo/promptfoo,4113,https://github.com/promptfoo/promptfoo/pull/4113,TypeScript,fix: intent grader crescendo,merged,ok,6,0
+2535336610,pure_human,(human table),onlook-dev/onlook,1897,https://github.com/onlook-dev/onlook/pull/1897,TypeScript,fix text tags and subdirectory,merged,partial,6,0
 2535372688,pure_human,(human table),acacode/swagger-typescript-api,1249,https://github.com/acacode/swagger-typescript-api/pull/1249,TypeScript,chore(deps-dev): bump tsdown from 0.12.0 to 0.12.1,merged,ok,1,0
 2535566890,pure_human,(human table),analogdotnow/Analog,26,https://github.com/analogdotnow/Analog/pull/26,TypeScript,feat: add calendar ui,merged,ok,5,0
 2535585529,pure_human,(human table),leonardsellem/n8n-mcp-server,15,https://github.com/leonardsellem/n8n-mcp-server/pull/15,TypeScript,Update packages,unmerged,ok,2,0
 2535646824,pure_human,(human table),microsoft/react-native-windows,14695,https://github.com/microsoft/react-native-windows/pull/14695,C++,Clean up error messages,merged,ok,2,1
 2535683650,pure_human,(human table),box/box-ui-elements,4112,https://github.com/box/box-ui-elements/pull/4112,JavaScript,fix(boxai-sidebar): upgrade agent-selector version and improvement,unmerged,ok,1,0
+2535685079,pure_human,(human table),onlook-dev/onlook,1902,https://github.com/onlook-dev/onlook/pull/1902,TypeScript,feat: remove ids from inserted code block,merged,partial,7,0
 2535703910,pure_human,(human table),datopian/portaljs,1370,https://github.com/datopian/portaljs/pull/1370,TypeScript,Upgrade to node 20,merged,ok,1,0
 2535711553,pure_human,(human table),liam-hq/liam,1733,https://github.com/liam-hq/liam/pull/1733,TypeScript,feat: add RPC function for transactional schema updates with versioning,merged,ok,1,2
 2535720745,pure_human,(human table),Panchovix/stable-diffusion-webui-reForge,367,https://github.com/Panchovix/stable-diffusion-webui-reForge/pull/367,Python,Fix boft,merged,ok,6,5
@@ -3409,6 +3412,7 @@ pr_id,label,agent,repo,pr_number,pr_url,language,title,merge_status,status,n_com
 2544522489,pure_human,(human table),datopian/portaljs,1379,https://github.com/datopian/portaljs/pull/1379,TypeScript,Add top banner with PortalJS Announcement,merged,ok,3,0
 2544587160,pure_human,(human table),airbytehq/airbyte,60910,https://github.com/airbytehq/airbyte/pull/60910,Python,source-mercado-ads contribution from joacoc2020,merged,ok,2,0
 2544612423,pure_human,(human table),Significant-Gravitas/AutoGPT,10048,https://github.com/Significant-Gravitas/AutoGPT/pull/10048,Python,chore(backend/deps): bump the production-dependencies group across 1 directory with 12 updates,unmerged,ok,1,0
+2544789845,pure_human,(human table),onlook-dev/onlook,1929,https://github.com/onlook-dev/onlook/pull/1929,TypeScript,Bugs/preload,merged,partial,1,0
 2544833359,pure_human,(human table),thirdweb-dev/js,7159,https://github.com/thirdweb-dev/js/pull/7159,TypeScript,chore(deps): bump @radix-ui/react-select from 2.2.2 to 2.2.5,merged,ok,1,0
 2545005196,pure_human,(human table),OneKeyHQ/app-monorepo,7416,https://github.com/OneKeyHQ/app-monorepo/pull/7416,TypeScript,feat: Update switch animation to use spring easing for improved perfo…,merged,ok,2,0
 2545018363,pure_human,(human table),liam-hq/liam,1776,https://github.com/liam-hq/liam/pull/1776,TypeScript,"for ci: Revert ""Merge pull request #1700 from liam-hq/feat/improve-table-name-tooltip-for-truncated-text""",merged,ok,1,1
@@ -3470,6 +3474,7 @@ pr_id,label,agent,repo,pr_number,pr_url,language,title,merge_status,status,n_com
 2550355951,pure_human,(human table),onlook-dev/onlook,1945,https://github.com/onlook-dev/onlook/pull/1945,TypeScript,bugs: small UI fixes,merged,ok,5,0
 2550706555,pure_human,(human table),microsoft/ApplicationInsights-JS,2572,https://github.com/microsoft/ApplicationInsights-JS/pull/2572,TypeScript,[otel-sdk] Merge main to otel-sdk,unmerged,ok,1,0
 2550719973,pure_human,(human table),microsoft/ApplicationInsights-JS,2573,https://github.com/microsoft/ApplicationInsights-JS/pull/2573,TypeScript,[otel-sdk] Merge [main] into [otel-sdk],merged,partial,46,2813
+2550794181,pure_human,(human table),onlook-dev/onlook,1950,https://github.com/onlook-dev/onlook/pull/1950,TypeScript,"Fancy landing background, componetize homepage sections, hide incomplete sections",merged,partial,11,14
 2550926383,pure_human,(human table),featureform/enrichmcp,39,https://github.com/featureform/enrichmcp/pull/39,Python,Bump softprops/action-gh-release from 1 to 2,unmerged,ok,1,0
 2551153036,pure_human,(human table),onlook-dev/onlook,1957,https://github.com/onlook-dev/onlook/pull/1957,TypeScript,footer edits + card component blur,merged,ok,1,0
 2551198638,pure_human,(human table),crewAIInc/crewAI,2914,https://github.com/crewAIInc/crewAI/pull/2914,Python,"docs: Make ""Changing the LLM"" model-agnostic",unmerged,ok,1,0
@@ -3888,6 +3893,7 @@ pr_id,label,agent,repo,pr_number,pr_url,language,title,merge_status,status,n_com
 2588915064,pure_human,(human table),saturday06/VRM-Addon-for-Blender,904,https://github.com/saturday06/VRM-Addon-for-Blender/pull/904,Python,chore(deps): update dependency pyrefly to v0.19.1,merged,ok,1,0
 2588957838,pure_human,(human table),theturtle32/WebSocket-Node,468,https://github.com/theturtle32/WebSocket-Node/pull/468,JavaScript,Phase 3: ES6 Class Syntax Conversion,merged,ok,1,43
 2588963649,pure_human,(human table),liam-hq/liam,1994,https://github.com/liam-hq/liam/pull/1994,TypeScript,🔧(turbo): Configure outputLogs errors-only to reduce AI agent token usage,merged,ok,1,0
+2588985167,pure_human,(human table),onlook-dev/onlook,2173,https://github.com/onlook-dev/onlook/pull/2173,TypeScript,Feat/import project from GitHub,merged,ok,11,23
 2589379033,pure_human,(human table),liam-hq/liam,1997,https://github.com/liam-hq/liam/pull/1997,TypeScript,🔧 Fix Langfuse output logging in job environments by setting flushAt: 1,merged,ok,1,0
 2589463647,pure_human,(human table),mlflow/mlflow,16239,https://github.com/mlflow/mlflow/pull/16239,Python,Add support arbitrary plain text file,unmerged,ok,3,1
 2589834192,pure_human,(human table),julep-ai/julep,1482,https://github.com/julep-ai/julep/pull/1482,Python,API keys storage,merged,ok,10,0
@@ -3925,6 +3931,7 @@ pr_id,label,agent,repo,pr_number,pr_url,language,title,merge_status,status,n_com
 2593194103,pure_human,(human table),leonardsellem/n8n-mcp-server,42,https://github.com/leonardsellem/n8n-mcp-server/pull/42,TypeScript,Full Fix and Update,unmerged,ok,14,2463
 2593221105,pure_human,(human table),reown-com/appkit,4506,https://github.com/reown-com/appkit/pull/4506,TypeScript,chore(deps): bump next from 14.2.28 to 14.2.30,unmerged,ok,1,0
 2593333579,pure_human,(human table),rsyslog/rsyslog,5708,https://github.com/rsyslog/rsyslog/pull/5708,C,Fix: Correct documentation location and update build guidance,merged,ok,1,0
+2593393529,pure_human,(human table),onlook-dev/onlook,2209,https://github.com/onlook-dev/onlook/pull/2209,TypeScript,Fix/2196 ask mode,unmerged,ok,6,2
 2593457886,pure_human,(human table),janbjorge/pgqueuer,414,https://github.com/janbjorge/pgqueuer/pull/414,Python,Bump UV packages,merged,ok,1,0
 2593517010,pure_human,(human table),prebid/Prebid.js,13386,https://github.com/prebid/Prebid.js/pull/13386,JavaScript,Prebid 10: sayonara bid.userId,merged,ok,5,0
 2593868100,pure_human,(human table),promptfoo/promptfoo,4495,https://github.com/promptfoo/promptfoo/pull/4495,TypeScript,chore: update title,merged,ok,1,0
@@ -4661,6 +4668,7 @@ pr_id,label,agent,repo,pr_number,pr_url,language,title,merge_status,status,n_com
 2764926118,pure_agent,Devin,nishio/ai_project_manager,4,https://github.com/nishio/ai_project_manager/pull/4,TypeScript,Update YAML validation and add comprehensive test suite,merged,ok,13,3
 2764972056,pure_agent,Devin,stongerman/test2,1,https://github.com/stongerman/test2/pull/1,JavaScript,Fix model response delays,unmerged,partial,1,0
 2764975433,pure_agent,Devin,kaimit/ChineseChess,1,https://github.com/kaimit/ChineseChess/pull/1,TypeScript,feat: Implement Chinese Chess game with AI opponent,merged,ok,4,0
+2765041628,pure_agent,Devin,stongerman/test2,2,https://github.com/stongerman/test2/pull/2,JavaScript,refactor: Remove Web Worker and implement direct model processing,unmerged,partial,6,5
 2765043524,pure_agent,Devin,port-labs/backstage-plugin,13,https://github.com/port-labs/backstage-plugin/pull/13,TypeScript,docs: add JSDoc documentation to ExampleComponent,unmerged,ok,1,0
 2765053363,pure_agent,Devin,kaimit/ChineseChess,2,https://github.com/kaimit/ChineseChess/pull/2,TypeScript,fix: improve AI move validation and debug logging,merged,ok,16,41
 2765114161,pure_agent,Devin,rl2886-ray/gen3lives_paperevaluate,3,https://github.com/rl2886-ray/gen3lives_paperevaluate/pull/3,Python,feat: Implement MIT data program scraper,merged,ok,40,72
@@ -17800,6 +17808,7 @@ pr_id,label,agent,repo,pr_number,pr_url,language,title,merge_status,status,n_com
 3104121818,pure_agent,Copilot,Zetic/hordes,47,https://github.com/Zetic/hordes/pull/47,TypeScript,Fix Discord custom emoji format for proper display in bot embeds,merged,ok,2,0
 3104152782,pure_agent,Copilot,Zetic/hordes,49,https://github.com/Zetic/hordes/pull/49,TypeScript,[WIP] Hardcode the emoji ID list attached in this issue description,unmerged,ok,1,0
 3104188885,pure_agent,Copilot,Zetic/hordes,51,https://github.com/Zetic/hordes/pull/51,TypeScript,Verify and document custom Discord emoji configuration,unmerged,ok,1,0
+3104205768,pure_agent,Copilot,BarbourSmith/Abundance,392,https://github.com/BarbourSmith/Abundance/pull/392,JavaScript,"Add ""unitless"" option when creating a new project and make MM default",merged,partial,1,0
 3104208485,pure_agent,Devin,IgorShadurin/offlinetools.org,13,https://github.com/IgorShadurin/offlinetools.org/pull/13,TypeScript,feat: implement Text to Slug converter with comprehensive options,merged,ok,5,0
 3104221957,pure_agent,Devin,COG-GTM/angular-testing-course,1,https://github.com/COG-GTM/angular-testing-course/pull/1,TypeScript,Convert courses component tests to Angular Testing Library,unmerged,ok,1,0
 3104231830,pure_agent,Copilot,CydeSwype/keytimer,7,https://github.com/CydeSwype/keytimer/pull/7,JavaScript,Add negative timer functionality to show elapsed time since completion,merged,ok,2,1
@@ -19089,6 +19098,7 @@ pr_id,label,agent,repo,pr_number,pr_url,language,title,merge_status,status,n_com
 3119113787,pure_agent,Copilot,EchoCog/bolt.echo,12,https://github.com/EchoCog/bolt.echo/pull/12,TypeScript,Fix crypto function naming confusion and missing Env type declaration,merged,ok,4,2
 3119115543,pure_agent,Copilot,microsoft/vscode,250679,https://github.com/microsoft/vscode/pull/250679,TypeScript,"[WIP] Accessibility: Screen Reader Fails to Announce Notification Status  ""4.1.3 Status Messages"" Violation",unmerged,ok,1,0
 3119164892,pure_agent,Copilot,kristapratico/azure-sdk-for-python,14,https://github.com/kristapratico/azure-sdk-for-python/pull/14,Python,[WIP] Fix Pylint errors,unmerged,ok,1,0
+3119168467,pure_agent,Copilot,BarbourSmith/Abundance,399,https://github.com/BarbourSmith/Abundance/pull/399,JavaScript,"Fix hardcoded stock size in Kirimoto integration to prevent ""stock too small"" errors",unmerged,partial,4,0
 3119172030,pure_agent,Devin,REFaster/BMAD-METHOD,1,https://github.com/REFaster/BMAD-METHOD/pull/1,JavaScript,Add EOS Consultant Persona with Comprehensive EOS Document Generation,merged,ok,1,0
 3119185271,pure_agent,Devin,Sundi1972/Swisper_Core,33,https://github.com/Sundi1972/Swisper_Core/pull/33,Python,Phase 3: Haystack Pipeline Integration with T5 & Semantic Memory,merged,ok,1,0
 3119185478,pure_agent,Copilot,openUC2/ImSwitch,94,https://github.com/openUC2/ImSwitch/pull/94,Python,[WIP] Stop if memory is full,unmerged,ok,1,0
@@ -20617,6 +20627,7 @@ pr_id,label,agent,repo,pr_number,pr_url,language,title,merge_status,status,n_com
 3134922059,pure_agent,Copilot,microsoft/vscode,251154,https://github.com/microsoft/vscode/pull/251154,TypeScript,Fix markdown cell status bar showing misleading grab cursor,merged,ok,2,0
 3134922605,pure_agent,Devin,scale-aws-master/v1,1,https://github.com/scale-aws-master/v1/pull/1,JavaScript,Configure Multi-School Portal for AWS Elastic Beanstalk Deployment,merged,ok,1,0
 3134927053,pure_agent,Copilot,microsoft/azure-pipelines-tasks,21077,https://github.com/microsoft/azure-pipelines-tasks/pull/21077,TypeScript,Fix UsePythonVersion@0 installing incomplete Python files on Windows,unmerged,ok,3,0
+3134947557,pure_agent,Copilot,BarbourSmith/Abundance,405,https://github.com/BarbourSmith/Abundance/pull/405,JavaScript,Replace hacky unique ID generation with proper UUID v4 implementation,merged,partial,1,0
 3134960677,pure_agent,Devin,cd80/autoprolab,2,https://github.com/cd80/autoprolab/pull/2,Python,Fix VPN list command to include --prolabs flag,merged,ok,4,6
 3134965954,pure_agent,Devin,zx8086/-synthetics-monitor-extractor,9,https://github.com/zx8086/-synthetics-monitor-extractor/pull/9,TypeScript,Refactor: consolidate redundant code and improve organization,unmerged,ok,2,8
 3134969175,pure_agent,Copilot,SolaceHarmony/Thea-Code,99,https://github.com/SolaceHarmony/Thea-Code/pull/99,TypeScript,[WIP] Clean up lint errors in project,unmerged,ok,1,0
@@ -20947,6 +20958,7 @@ pr_id,label,agent,repo,pr_number,pr_url,language,title,merge_status,status,n_com
 3138232055,pure_agent,Copilot,Flickinny11/Poopin--in-the-potty,18,https://github.com/Flickinny11/Poopin--in-the-potty/pull/18,TypeScript,Implement Complete Legal Compliance & Support Infrastructure for VidLiSync Commercial Launch,merged,ok,5,0
 3138254200,pure_agent,Copilot,takaknee/PTA,30,https://github.com/takaknee/PTA/pull/30,JavaScript,Copilot整備 - GitHub Copilot タスクベストプラクティスの統合,merged,ok,3,0
 3138258502,pure_agent,Devin,drguilhermecapel/radiologyai,14,https://github.com/drguilhermecapel/radiologyai/pull/14,Python,Advanced AI Architectures for Medical Radiological Diagnostics - SOTA Ensemble Implementation,merged,ok,13,53
+3138265618,pure_agent,Copilot,BarbourSmith/Abundance,408,https://github.com/BarbourSmith/Abundance/pull/408,JavaScript,Add separate Generate Gcode and Download Gcode buttons,merged,partial,1,0
 3138270158,pure_agent,Copilot,takenet/blip-ds,1044,https://github.com/takenet/blip-ds/pull/1044,TypeScript,[WIP] Refactor Input and Input Text Area components to align with design vision,unmerged,ok,1,0
 3138272853,pure_agent,Copilot,takenet/blip-ds,1045,https://github.com/takenet/blip-ds/pull/1045,TypeScript,Enhance Input component with improved textarea support and comprehensive testing,unmerged,ok,2,0
 3138274782,pure_agent,Copilot,robbiemu/aclarai,49,https://github.com/robbiemu/aclarai/pull/49,Python,Fix OpenAI embedding dependency issue in VectorStoreIndex creation,merged,ok,5,0
@@ -20954,6 +20966,7 @@ pr_id,label,agent,repo,pr_number,pr_url,language,title,merge_status,status,n_com
 3138279170,pure_agent,Copilot,a16z/halmos,541,https://github.com/a16z/halmos/pull/541,Python,Implement global PopenExecutor with tagging for improved process control and probe isolation,unmerged,ok,6,13
 3138285694,pure_agent,Copilot,rodneyg/SafeDose,322,https://github.com/rodneyg/SafeDose/pull/322,TypeScript,Add Injection-Site Tracking & Rotation to Dose Log,merged,ok,2,1
 3138287987,pure_agent,Devin,drguilhermecapel/medai,26,https://github.com/drguilhermecapel/medai/pull/26,Python,Fix MyPy Type Checking Errors - Final Resolution,merged,ok,2,5
+3138291263,pure_agent,Copilot,BarbourSmith/Abundance,410,https://github.com/BarbourSmith/Abundance/pull/410,JavaScript,Fix double depth issue in G-code generation by correcting camZBottom calculation,unmerged,partial,1,0
 3138295848,pure_agent,Copilot,lostintangent/gistpad,394,https://github.com/lostintangent/gistpad/pull/394,TypeScript,Add one-click button for creating new notes,merged,ok,13,0
 3138299602,pure_agent,Copilot,brianbruff/pileup-buster,21,https://github.com/brianbruff/pileup-buster/pull/21,Python,Add comprehensive tests for duplicate callsign prevention feature,merged,ok,3,0
 3138317294,pure_agent,Copilot,eddygk/unified-memory-server,171,https://github.com/eddygk/unified-memory-server/pull/171,Python,Add comprehensive unit tests for check_connectivity_in_test_mode function,merged,ok,2,0
@@ -21322,6 +21335,7 @@ pr_id,label,agent,repo,pr_number,pr_url,language,title,merge_status,status,n_com
 3141638091,pure_agent,Copilot,SecuringTheRealm/str-agentic-adventures,85,https://github.com/SecuringTheRealm/str-agentic-adventures/pull/85,Python,Fix Static Web App naming mismatch in PR deployment workflow,merged,ok,3,0
 3141643771,pure_agent,Copilot,SecuringTheRealm/str-agentic-adventures,87,https://github.com/SecuringTheRealm/str-agentic-adventures/pull/87,Python,Fix GitHub Actions workflow issues: add required bicep-deploy parameter and remove invalid comment parameters,merged,ok,2,0
 3141645389,pure_agent,Devin,Hamdi-Mohamed-BE/Django_Doc_Rag_Api,1,https://github.com/Hamdi-Mohamed-BE/Django_Doc_Rag_Api/pull/1,Python,Fix multiple efficiency issues in Django RAG API,unmerged,ok,1,7
+3141658414,pure_agent,Copilot,BarbourSmith/Abundance,413,https://github.com/BarbourSmith/Abundance/pull/413,JavaScript,Add refresh() method to atom prototype for updating display after programmatic changes,unmerged,partial,1,0
 3141675756,pure_agent,Copilot,Flickinny11/Poopin--in-the-potty,70,https://github.com/Flickinny11/Poopin--in-the-potty/pull/70,TypeScript,"Implement comprehensive settings system, voice profile training, and production polish for VidLiSync",merged,ok,4,0
 3141699270,pure_agent,Copilot,SolaceHarmony/ember-ml-kotlin,29,https://github.com/SolaceHarmony/ember-ml-kotlin/pull/29,Python,Implement hybrid storage system for EmberTensor memory optimization,merged,ok,5,0
 3141711860,pure_agent,Copilot,tosi29/pdf-notebook,24,https://github.com/tosi29/pdf-notebook/pull/24,JavaScript,[WIP] PDFを読み込んだあと、Textのテキストエリアには各ページのテキストが入っている状態にする,merged,ok,3,0
@@ -21749,6 +21763,7 @@ pr_id,label,agent,repo,pr_number,pr_url,language,title,merge_status,status,n_com
 3144787430,pure_agent,Copilot,drzo/elizoscog,6,https://github.com/drzo/elizoscog/pull/6,C,Implement Cognitive Integration Blueprint: Direct Synergistic Fusion (OpenCog × ElizaOS × GnuCash),merged,ok,3,0
 3144788295,pure_agent,Copilot,kasper573/mp,244,https://github.com/kasper573/mp/pull/244,TypeScript,Fix server tick interval metric to report configured interval instead of actual time,unmerged,ok,3,1
 3144796444,pure_agent,Devin,drguilhermecapel/radiologyai,34,https://github.com/drguilhermecapel/radiologyai/pull/34,Python,Fix: Replace Broken Installer with Corrected Functional Version,merged,ok,1,4
+3144811031,pure_agent,Copilot,BarbourSmith/Abundance,415,https://github.com/BarbourSmith/Abundance/pull/415,JavaScript,Fix regex bug and variable naming inconsistency in codebase,merged,partial,1,0
 3144821055,pure_agent,Copilot,SecuringTheRealm/str-agentic-adventures,288,https://github.com/SecuringTheRealm/str-agentic-adventures/pull/288,Python,"Complete Technology Review: Implement All ""Real Implementation"" Comments and Enhance Core Systems",merged,ok,4,0
 3144830861,pure_agent,Copilot,abraham/mastodon-openapi,207,https://github.com/abraham/mastodon-openapi/pull/207,TypeScript,"Fix HTTP 422 response description: change from ""Unprocessed"" to ""Unprocessable Content""",merged,ok,2,0
 3144832661,pure_agent,Devin,yasutaka-asai/MyBingoMachine,18,https://github.com/yasutaka-asai/MyBingoMachine/pull/18,TypeScript,ダミー検証PR - Dummy Verification PR,unmerged,ok,1,0
@@ -21768,6 +21783,7 @@ pr_id,label,agent,repo,pr_number,pr_url,language,title,merge_status,status,n_com
 3144977667,pure_agent,Devin,omaregeh/3D-Sudoku-Torus-v5,1,https://github.com/omaregeh/3D-Sudoku-Torus-v5/pull/1,JavaScript,Android App Conversion of 3D Sudoku Torus,merged,ok,3,3
 3144990249,pure_agent,Copilot,abraham/mastodon-openapi,213,https://github.com/abraham/mastodon-openapi/pull/213,TypeScript,Replace StatusOrScheduledStatus object schema with oneOf structure,merged,ok,2,0
 3144993838,pure_agent,Copilot,BarbourSmith/Abundance,420,https://github.com/BarbourSmith/Abundance/pull/420,JavaScript,Replace loose equality (==) with strict equality (===) in RunNavigation.jsx,merged,ok,3,0
+3144999132,pure_agent,Copilot,BarbourSmith/Abundance,422,https://github.com/BarbourSmith/Abundance/pull/422,JavaScript,Document All Functions in worker.js,merged,partial,6,0
 3145016602,pure_agent,Devin,drguilhermecapel/radiologyai,36,https://github.com/drguilhermecapel/radiologyai/pull/36,Python,Fix: Resolve Setup Script Dependency Conflicts and Windows Encoding Issues,merged,ok,1,23
 3145022072,pure_agent,Copilot,BarbourSmith/Abundance,424,https://github.com/BarbourSmith/Abundance/pull/424,JavaScript,Fix class naming inconsistencies and typos in molecule files,merged,ok,3,3
 3145027837,pure_agent,Devin,jlaustill/AD7606p16_t4,2,https://github.com/jlaustill/AD7606p16_t4/pull/2,C++,Add comprehensive pin mapping table for Teensy4.1 and TeensyMM,merged,ok,1,0
@@ -32545,6 +32561,7 @@ Analyze how Brax implements multi-GPU training, examine the ksim RL framework, t
 3230610407,pure_agent,Copilot,opentelemetrybot/changelog.opentelemetry.io,26,https://github.com/opentelemetrybot/changelog.opentelemetry.io/pull/26,TypeScript,No changes needed - repository has no issue templates to modify,unmerged,ok,1,0
 3230611789,pure_agent,Copilot,jeroenterheerdt/HAsmartirrigation,598,https://github.com/jeroenterheerdt/HAsmartirrigation/pull/598,Python,Add detailed logging to zone debugging methods for DOM lookup troubleshooting,merged,ok,2,6
 3230611830,pure_agent,Copilot,opentelemetrybot/community,36,https://github.com/opentelemetrybot/community/pull/36,Python,Add subscripts to issue templates,unmerged,ok,2,0
+3230614433,pure_agent,Copilot,jeroenterheerdt/HAsmartirrigation,599,https://github.com/jeroenterheerdt/HAsmartirrigation/pull/599,Python,Apply consistent weather-note styling to mapping deletion error message,merged,partial,2,6
 3230619246,pure_agent,Copilot,opentelemetrybot/opentelemetry-android,30,https://github.com/opentelemetrybot/opentelemetry-android/pull/30,Java,No issue templates found - no changes needed,unmerged,ok,1,0
 3230620907,pure_agent,Copilot,MurakawaTakuya/Visualize-GeoJSON-with-Three-js,19,https://github.com/MurakawaTakuya/Visualize-GeoJSON-with-Three-js/pull/19,TypeScript,Replace terrain wireframe visualization with aerial imagery background,unmerged,ok,4,8
 3230624774,pure_agent,Copilot,BorDevTech/games,32,https://github.com/BorDevTech/games/pull/32,TypeScript,Implement comprehensive game submission test workflow with secret scanning,merged,ok,2,0
@@ -32881,6 +32898,7 @@ Don't make any other changes to my ...",unmerged,ok,2,0
 3232418965,pure_agent,Copilot,Thortristan-hue/song-timeline-tunes,21,https://github.com/Thortristan-hue/song-timeline-tunes/pull/21,TypeScript,"Enhance MobilePlayerGameView: Improve card layout, scrolling, and victory screen",merged,ok,2,1
 3232424085,pure_agent,Copilot,Nesslow/eve-mission-ness,21,https://github.com/Nesslow/eve-mission-ness/pull/21,JavaScript,Implement Mission Database (Phase 1.5) with full CRUD functionality,merged,ok,2,0
 3232430900,pure_agent,Copilot,devedse/DeveMazeGeneratorCore,86,https://github.com/devedse/DeveMazeGeneratorCore/pull/86,JavaScript,Optimize 3MF generation by using cuboids instead of individual cubes,unmerged,ok,19,0
+3232442564,pure_agent,Copilot,jeroenterheerdt/HAsmartirrigation,600,https://github.com/jeroenterheerdt/HAsmartirrigation/pull/600,Python,Add visible labels to SVG action buttons with proper positioning,merged,ok,2,5
 3232445993,pure_agent,Copilot,sanjayfuloria/Academic_Demos,6,https://github.com/sanjayfuloria/Academic_Demos/pull/6,Python,Enhanced Assignment Feedback Generator with Multi-Criteria Grading and Professional Dashboard,merged,ok,2,5
 3232453407,pure_agent,Copilot,Sangu111/ML,1,https://github.com/Sangu111/ML/pull/1,Python,Organize dataset files into dedicated folder and update Python scripts,unmerged,ok,1,0
 3232460297,pure_agent,Copilot,camaty/agent_test,12,https://github.com/camaty/agent_test/pull/12,TypeScript,Implement Niagara-style particle system with comprehensive UI controls,merged,ok,2,2
@@ -33562,6 +33580,7 @@ on:
 3237969185,pure_agent,Copilot,Azure/azure-sdk-for-python,42067,https://github.com/Azure/azure-sdk-for-python/pull/42067,Python,[Key Vault] Fix certificate model property docstrings to include descriptions,merged,ok,2,0
 3237973801,pure_agent,Copilot,KotonoSora/nara-vite-react-boilerplate,133,https://github.com/KotonoSora/nara-vite-react-boilerplate/pull/133,TypeScript,"[WIP] As this is a boilerplate and the tech stack is quite similar to a Shopify theme, I’d like to be able to create eCommerce themes that are compatible with Shopify. The goal is to enable developers to build custom storefront experiences or themes that ca...",unmerged,ok,2,0
 3237974527,pure_agent,Copilot,WxboySuper/Productivity-Hub,7,https://github.com/WxboySuper/Productivity-Hub/pull/7,TypeScript,"[WIP] Agentic Refactor: Split & Fix MainManagementWindow UI Tests, Resolve All Failures & Summarize Changes",unmerged,ok,1,0
+3237976887,pure_agent,Copilot,jeroenterheerdt/HAsmartirrigation,604,https://github.com/jeroenterheerdt/HAsmartirrigation/pull/604,Python,Fix weather records retrieval error in websockets.py where sorting fails with mixed datetime types,merged,ok,4,0
 3237983115,pure_agent,Copilot,nikkhilpareek/folio,1,https://github.com/nikkhilpareek/folio/pull/1,JavaScript,Generate comprehensive README based on repository content,unmerged,ok,2,0
 3237983392,pure_agent,Copilot,kavishdevar/librepods,184,https://github.com/kavishdevar/librepods/pull/184,Kotlin,Add comprehensive Android testing infrastructure and Fastlane F-Droid setup with root bypass strategy,unmerged,ok,6,9
 3237995041,pure_agent,Copilot,mupai555/MUPAI,6,https://github.com/mupai555/MUPAI/pull/6,Python,🧬 Implement complete scientific logic according to documentation specifications,unmerged,ok,3,23
@@ -34783,6 +34802,7 @@ Enhance the existing ""Type Simulator"" Chrome extension by adding a new **Advan
 3245438101,pure_agent,Copilot,specmatic/specmatic,1971,https://github.com/specmatic/specmatic/pull/1971,Kotlin,Refactor SpecmaticJUnitSupport to improve test isolation and object-oriented design,unmerged,ok,4,41
 3245438744,pure_agent,Copilot,kevinnorgaard/aquarius,9,https://github.com/kevinnorgaard/aquarius/pull/9,TypeScript,Fix TypeScript compilation error: Remove invalid :hover pseudo-class from inline styles,merged,ok,2,0
 3245442053,pure_agent,Copilot,cfo-ua/kalkulator.com.ua,21,https://github.com/cfo-ua/kalkulator.com.ua/pull/21,JavaScript,Enhance dropdown visibility and styling for better user experience in calorie calculators,merged,ok,3,0
+3245442057,pure_agent,Copilot,jeroenterheerdt/HAsmartirrigation,614,https://github.com/jeroenterheerdt/HAsmartirrigation/pull/614,Python,Expand general page to support multiple calculation triggers with flexible scheduling options,merged,partial,3,0
 3245442951,pure_agent,Copilot,stepanhampl/bible-java,6,https://github.com/stepanhampl/bible-java/pull/6,Java,Frontend: Implement Czech Bible verse generator on root page,merged,ok,2,3
 3245444631,pure_agent,Copilot,timlawrenz/jubilant-palm-tree,61,https://github.com/timlawrenz/jubilant-palm-tree/pull/61,Python,Fix mock data issue: Replace fake AST reconstruction with proper autoencoder implementation,merged,ok,2,8
 3245447004,pure_agent,Devin,justinjsmith/solid-waffle,1,https://github.com/justinjsmith/solid-waffle/pull/1,TypeScript,Initial commit: Add swim-practice-ai Next.js starter template,merged,ok,1,0
@@ -35200,6 +35220,7 @@ Develop a CNCjs widget that integrates the core pages and features of the FluidN
 3246428113,pure_agent,Copilot,hahwul/goyo,26,https://github.com/hahwul/goyo/pull/26,JavaScript,[WIP] Add Guide for Landing Page,unmerged,ok,1,0
 3246428382,pure_agent,Copilot,paalHagen/portfolio-site,1,https://github.com/paalHagen/portfolio-site/pull/1,TypeScript,Rename README.md to README_OLD.md to preserve old documentation,unmerged,ok,1,0
 3246429358,pure_agent,Copilot,emmettirl/deno-mcp-server,8,https://github.com/emmettirl/deno-mcp-server/pull/8,TypeScript,MCP Configuration Cleanup - Permanent Solution for mcp.json Conflicts,unmerged,ok,3,0
+3246433023,pure_agent,Copilot,jeroenterheerdt/HAsmartirrigation,622,https://github.com/jeroenterheerdt/HAsmartirrigation/pull/622,Python,Fix visual alignment of 'Add Irrigation Start Trigger' dialog to match frontend design system,merged,partial,1,0
 3246438930,pure_agent,Copilot,hyoono/StudentAnalyticsApp,4,https://github.com/hyoono/StudentAnalyticsApp/pull/4,Kotlin,Integrate automatic chart generation into analysis screens,merged,ok,3,17
 3246439997,pure_agent,Copilot,herrbenesch/daily-reflection,16,https://github.com/herrbenesch/daily-reflection/pull/16,JavaScript,Fix PWA update mechanism - enable proper app updates,merged,ok,2,0
 3246442767,pure_agent,Copilot,saurabh-ai/llm-exploring-project,10,https://github.com/saurabh-ai/llm-exploring-project/pull/10,Java,Complete Phase 3 - Advanced Java Concepts and LLM Integration,merged,ok,3,0
