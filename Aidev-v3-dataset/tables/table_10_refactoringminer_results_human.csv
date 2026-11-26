@@ -29,16 +29,16 @@ Python,1376,5859,7,Extract Variable,598,2.8
 Python,1376,5859,8,Change Return Type,596,2.8
 Python,1376,5859,9,Remove Method Annotation,561,2.6
 Python,1376,5859,10,Rename Method,475,2.2
-TypeScript,2327,9518,1,Change Parameter Type,4794,14.2
-TypeScript,2327,9518,2,Rename Parameter,4333,12.8
-TypeScript,2327,9518,3,Move Code,3895,11.5
-TypeScript,2327,9518,4,Replace Anonymous With Lambda,3599,10.7
-TypeScript,2327,9518,5,Move Attribute,2802,8.3
-TypeScript,2327,9518,6,Rename Variable,1493,4.4
-TypeScript,2327,9518,7,Add Parameter,1491,4.4
-TypeScript,2327,9518,8,Change Attribute Type,1159,3.4
-TypeScript,2327,9518,9,Move Method,1138,3.4
-TypeScript,2327,9518,10,Move Class,1054,3.1
+TypeScript,2334,9640,1,Change Parameter Type,4846,14.1
+TypeScript,2334,9640,2,Rename Parameter,4368,12.7
+TypeScript,2334,9640,3,Move Code,3901,11.4
+TypeScript,2334,9640,4,Replace Anonymous With Lambda,3643,10.6
+TypeScript,2334,9640,5,Move Attribute,2823,8.2
+TypeScript,2334,9640,6,Rename Variable,1566,4.6
+TypeScript,2334,9640,7,Add Parameter,1503,4.4
+TypeScript,2334,9640,8,Change Attribute Type,1212,3.5
+TypeScript,2334,9640,9,Move Method,1152,3.4
+TypeScript,2334,9640,10,Move Class,1090,3.2
 JavaScript,222,749,1,Replace Variable With Attribute,128,22.5
 JavaScript,222,749,2,Rename Variable,78,13.7
 JavaScript,222,749,3,Move And Rename Method,58,10.2
@@ -69,13 +69,13 @@ C++,121,727,7,Change Parameter Type,69,5.6
 C++,121,727,8,Move And Rename Method,68,5.5
 C++,121,727,9,Change Return Type,67,5.4
 C++,121,727,10,Extract Variable,58,4.7
-All languages,4310,18174,1,Modify Method Annotation,12235,17.1
-All languages,4310,18174,2,Change Parameter Type,7612,10.6
-All languages,4310,18174,3,Rename Parameter,7457,10.4
-All languages,4310,18174,4,Move Code,4061,5.7
-All languages,4310,18174,5,Change Variable Type,3722,5.2
-All languages,4310,18174,6,Replace Anonymous With Lambda,3634,5.1
-All languages,4310,18174,7,Rename Variable,3440,4.8
-All languages,4310,18174,8,Move Attribute,3029,4.2
-All languages,4310,18174,9,Add Method Annotation,2986,4.2
-All languages,4310,18174,10,Add Parameter,2982,4.2
+All languages,4317,18296,1,Modify Method Annotation,12235,17.0
+All languages,4317,18296,2,Change Parameter Type,7664,10.6
+All languages,4317,18296,3,Rename Parameter,7492,10.4
+All languages,4317,18296,4,Move Code,4067,5.6
+All languages,4317,18296,5,Change Variable Type,3741,5.2
+All languages,4317,18296,6,Replace Anonymous With Lambda,3678,5.1
+All languages,4317,18296,7,Rename Variable,3513,4.9
+All languages,4317,18296,8,Move Attribute,3050,4.2
+All languages,4317,18296,9,Add Parameter,2994,4.2
+All languages,4317,18296,10,Add Method Annotation,2986,4.1
