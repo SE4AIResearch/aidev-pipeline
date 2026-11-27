@@ -397,7 +397,7 @@
        'Analysis A counts every detected refactoring operation and lists the ten most frequent per language and group; Others is everything else.',
        'Analysis B counts the refactorings in each PR and reports mean, median and interquartile range per PR, and refactorings per commit (total refactorings divided by total analysed commits).',
        'Analysis C is the difference in mean refactorings per PR (Agent minus Human) with a 95% bootstrap interval, after removing the top 1% of PRs, and with counts capped at the 99th percentile. For groups under 100 PRs (Kotlin and C Human) the outlier column shows the range when each single PR is left out.',
-       'Analysis D adds the number of distinct refactoring types per PR (diversity); it partly reflects volume. Analysis F compares equal numbers of Agent and Human PRs drawn at random within each language and PR-size quartile (supplementary). Analysis G compares PRs inside repositories that contain both groups, matched on repository, PR-size quartile and commit count.'].forEach(function (t) { ul.append(el('li', '', t)); });
+       'Analysis D adds the number of distinct refactoring types per PR (diversity); it partly reflects volume. Analysis F compares equal numbers of Agent and Human PRs drawn at random within each language and PR-size quartile (supplementary). Analysis G compares PRs inside repositories that contain both groups, matched on repository, PR-size quartile and commit count. For F and G the 95% interval comes from a bootstrap that resamples whole repositories and repeats the balanced draw or the matching in every resample; the spread over the 1,000 draws alone only shows sensitivity to which PRs are drawn. An interval is not reported when fewer than 20 PRs per group are matched, fewer than 5 repositories contribute, or the bootstrap is degenerate; those rows show counts only.'].forEach(function (t) { ul.append(el('li', '', t)); });
       how.append(ul); box.append(how);
 
       // Analysis A
@@ -444,21 +444,26 @@
       wrapD.append(tbD); cD.append(wrapD); box.append(cD);
 
       // Analysis F
-      var cF = dashCard('Analysis F: stratified comparison by language and PR size (supplementary)', 'Equal numbers of Agent and Human PRs drawn at random within each language and size quartile (1,000 draws); difference = Agent minus Human with 95% bootstrap CI.');
+      var rg = function (a, b) { return a === '' || a === undefined ? 'not estimated' : n2(a) + ' to ' + n2(b); };
+      var rd = function (a, b) { return a === '' || a === undefined ? '' : n2(a) + ' to ' + n2(b); };
+      var cF = dashCard('Analysis F: stratified comparison by language and PR size (supplementary)', 'Equal numbers of Agent and Human PRs drawn at random within each language and size quartile (1,000 draws); difference = Agent minus Human. The 95% interval resamples whole repositories (5,000 resamples) and repeats the balanced draw in each; the range over the draws only shows sensitivity to which Agent PRs are drawn.');
       var wrapF = el('div', 'twrap'), tbF = el('table', 'ttab'), hf = el('tr');
-      ['Language', 'Human PRs used', 'Agent mean', 'Human mean', 'Difference', '95% CI'].forEach(function (x, i) { hf.append(el('th', i ? 'num' : '', x)); }); tbF.append(hf);
+      ['Language', 'Human PRs used', 'Repositories', 'Agent mean', 'Human mean', 'Difference', '95% CI (repository bootstrap)', 'Range over draws', 'Valid resamples'].forEach(function (x, i) { hf.append(el('th', i ? 'num' : '', x)); }); tbF.append(hf);
       (d.table_f || []).forEach(function (r) {
-        var tr = el('tr'); [r.language, fmt(r.human_PRs_used), n2(r.mean_R_agent), n2(r.mean_R_human), sg(r.diff_agent_minus_human), n2(r.CI_low) + ' to ' + n2(r.CI_high)].forEach(function (v, j) { tr.append(el('td', j ? 'num' : '', v)); }); tbF.append(tr); });
-      wrapF.append(tbF); cF.append(wrapF); box.append(cF);
+        var tr = el('tr'); [r.language, fmt(r.human_PRs_used), fmt(r.repos_contributing), n2(r.mean_R_agent), n2(r.mean_R_human), sg(r.diff_agent_minus_human), rg(r.CI_low, r.CI_high), rd(r.draw_range_low, r.draw_range_high), r.valid_replicates === '' || r.valid_replicates === undefined ? '' : fmt(r.valid_replicates)].forEach(function (v, j) { tr.append(el('td', j ? 'num' : '', v)); }); tbF.append(tr); });
+      wrapF.append(tbF); cF.append(wrapF);
+      cF.append(el('p', 'tnote', 'No interval is reported when fewer than 5 repositories contribute, fewer than 90% of the resamples are valid, or the bootstrap is degenerate.'));
+      box.append(cF);
 
       // Analysis G
-      var cG = dashCard('Analysis G: matched comparison within shared repositories', 'Agent and Human PRs from repositories that contain both, matched on repository, PR-size quartile and commit bin. A row is marked “no” when fewer than 20 PRs per group were matched.');
+      var cG = dashCard('Analysis G: matched comparison within shared repositories', 'Agent and Human PRs from repositories that contain both, matched on repository, PR-size quartile and commit bin. Rows with fewer than 20 matched PRs per group show counts only: no means, difference or interval.');
       var wrapG = el('div', 'twrap'), tbG = el('table', 'ttab'), hg = el('tr');
-      ['Language', 'Shared repos', 'Matched PRs per group', 'Agent mean', 'Human mean', 'Difference', '95% CI', 'Enough matched'].forEach(function (x, i) { hg.append(el('th', i && i < 7 ? 'num' : '', x)); }); tbG.append(hg);
+      ['Language', 'Shared repos', 'Repos with matched PRs', 'Matched PRs per group', 'Agent mean', 'Human mean', 'Difference', '95% CI (repository bootstrap)', 'Range over draws', 'Valid resamples', 'Enough matched'].forEach(function (x, i) { hg.append(el('th', i && i < 10 ? 'num' : '', x)); }); tbG.append(hg);
       (d.table_g || []).forEach(function (r) {
-        var tr = el('tr'); [r.language, fmt(r.shared_repos), fmt(r.matched_PRs_per_group), n2(r.mean_R_agent), n2(r.mean_R_human), sg(r.diff_agent_minus_human), r.CI_low === '' ? '' : n2(r.CI_low) + ' to ' + n2(r.CI_high), r.enough_matched].forEach(function (v, j) { tr.append(el('td', j && j < 7 ? 'num' : '', v)); }); tbG.append(tr); });
+        var ci = r.enough_matched === 'yes' ? rg(r.CI_low, r.CI_high) : 'not estimated';
+        var tr = el('tr'); [r.language, fmt(r.shared_repos), fmt(r.repos_contributing), fmt(r.matched_PRs_per_group), n2(r.mean_R_agent), n2(r.mean_R_human), sg(r.diff_agent_minus_human), ci, rd(r.draw_range_low, r.draw_range_high), r.valid_replicates === '' || r.valid_replicates === undefined ? '' : fmt(r.valid_replicates), r.enough_matched].forEach(function (v, j) { tr.append(el('td', j && j < 10 ? 'num' : '', v)); }); tbG.append(tr); });
       wrapG.append(tbG); cG.append(wrapG);
-      cG.append(el('p', 'tnote', 'The matched sample covers only the repositories that contain both groups, so it is a small part of all Agent PRs. Where the interval includes zero, the matched comparison does not show a difference.'));
+      cG.append(el('p', 'tnote', 'The matched sample covers only the repositories that contain both groups, so it is a small part of all Agent PRs. The interval resamples whole repositories and repeats the matching in every resample, so it includes repository-level variation; the range over the 1,000 draws only shows sensitivity to which PRs are drawn. Where the interval includes zero, the matched comparison does not show a difference.'));
       box.append(cG);
 
       var open = el('a', 'btn', 'Open all RQ3 tables as a web page'); open.href = '/rq3/rq3_tables.html?view=1'; open.target = '_blank'; open.rel = 'noopener'; box.append(open);

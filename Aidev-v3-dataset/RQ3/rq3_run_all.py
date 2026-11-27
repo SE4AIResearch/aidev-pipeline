@@ -13,6 +13,9 @@ ap.add_argument("--boot", type=int, default=5000)
 ap.add_argument("--seed", type=int, default=42)
 ap.add_argument("--strata-draws", type=int, default=1000, help="random draws for the stratified comparison F and the matched comparison G")
 ap.add_argument("--min-matched", type=int, default=20, help="minimum matched PRs per group for the matched comparison G to count as enough")
+ap.add_argument("--min-repos", type=int, default=5, help="minimum number of repositories contributing PRs for a bootstrap interval to be reported")
+ap.add_argument("--min-valid-share", type=float, default=0.9, help="minimum share of bootstrap replicates that must be valid (both groups present) for an interval to be reported")
+ap.add_argument("--min-unique", type=int, default=20, help="minimum number of distinct bootstrap values; fewer means the distribution is degenerate and no interval is reported")
 A = ap.parse_args()
 os.makedirs(A.out, exist_ok=True)
 P = lambda n: os.path.join(A.out, n)
@@ -291,15 +294,44 @@ E1t.to_csv(P("rq3_E1_repo_overlap.csv"), index=False); E2t.to_csv(P("rq3_E2_size
 # ---------------------------------------------------------------- F: stratified comparison by language and PR size
 # The two groups differ a lot in size (Agent PRs far outnumber Human PRs, and they differ in PR size). Strata = language x PR-size quartile
 # (quartiles within each language). In every stratum the same number of Agent PRs as Human PRs is drawn at random, so both groups have
-# the same language and size mix; the Human PRs are resampled with replacement, so the interval covers the uncertainty of both groups.
+# the same language and size mix; the interval resamples whole repositories and repeats the balanced draw in every resample.
 rngF = np.random.default_rng(A.seed + 1)
+rngFb = np.random.default_rng(A.seed + 3)
+
+
+def interval(vals, total, repos):
+    v = np.asarray(vals, float)
+    if repos < A.min_repos: return None, None, "no interval: fewer than %d repositories" % A.min_repos
+    if len(v) < A.min_valid_share * total: return None, None, "no interval: fewer than %d%% valid bootstrap replicates" % round(100 * A.min_valid_share)
+    if len(v) == 0 or v.std() < 1e-9 or np.unique(np.round(v, 9)).size < A.min_unique: return None, None, "no interval: bootstrap distribution degenerate"
+    return round(float(np.percentile(v, 2.5)), 3), round(float(np.percentile(v, 97.5)), 3), "reported"
+
+
+def f_repo_boot(w):
+    w = w.reset_index(drop=True)
+    cid = pd.factorize(w.language.astype(str) + "|" + w["bin"].astype(str))[0]; nc = int(cid.max()) + 1
+    ag = (w.group == "Agent").to_numpy(); R_ = w.R.to_numpy(float)
+    groups = list(w.groupby(pd.factorize(w.repo)[0]).indices.values()); nr = len(groups)
+    out = []
+    for _ in range(A.boot):
+        idx = np.concatenate([groups[i] for i in rngFb.integers(0, nr, nr)])
+        a_, c_, r_ = ag[idx], cid[idx], R_[idx]
+        kH = np.bincount(c_[~a_], minlength=nc); nA = np.bincount(c_[a_], minlength=nc)
+        valid = (kH > 0) & (nA >= kH); nH = int(kH[valid].sum())
+        if nH == 0: continue
+        ia = np.flatnonzero(a_); ca = c_[ia]
+        o = np.lexsort((rngFb.random(len(ia)), ca)); ia, ca = ia[o], ca[o]
+        start = np.concatenate(([0], np.cumsum(nA)))[:-1]
+        keep = ((np.arange(len(ia)) - start[ca]) < kH[ca]) & valid[ca]
+        out.append((r_[ia[keep]].sum() - r_[(~a_) & valid[c_]].sum()) / nH)
+    return out
 
 
 def balanced(w):
-    cells = []
+    cells = []; keep_ids = []
     for _, x in w.groupby(["language", "bin"], observed=True):
         ra, rh = x.loc[x.group == "Agent", "R"].to_numpy(), x.loc[x.group == "Human", "R"].to_numpy()
-        if len(rh) and len(ra) >= len(rh): cells.append((ra, rh))
+        if len(rh) and len(ra) >= len(rh): cells.append((ra, rh)); keep_ids.append(x)
     nH = sum(len(rh) for _, rh in cells)
     if not nH: return None
     out = np.zeros((A.strata_draws, 5))
@@ -309,10 +341,14 @@ def balanced(w):
             k = len(rh); a_ = ra[rngF.choice(len(ra), k, replace=False)]; h_ = rh[rngF.integers(0, k, k)]
             sa += a_.sum(); sh += h_.sum(); ca += (a_ > 0).sum(); ch += (h_ > 0).sum()
         out[t] = (sa / nH, sh / nH, sa / nH - sh / nH, 100 * ca / nH, 100 * ch / nH)
-    return dict(strata_used=len(cells), human_PRs_used=nH, agent_PRs_available=sum(len(ra) for ra, _ in cells), draws=A.strata_draws,
+    used = pd.concat(keep_ids)
+    repos = int(used.repo.nunique())
+    reps = f_repo_boot(used); lo, hi, status = interval(reps, A.boot, repos)
+    return dict(strata_used=len(cells), human_PRs_used=nH, agent_PRs_available=sum(len(ra) for ra, _ in cells), repos_contributing=repos, draws=A.strata_draws,
                 mean_R_agent=round(out[:, 0].mean(), 2), mean_R_human=round(out[:, 1].mean(), 2),
-                diff_agent_minus_human=round(out[:, 2].mean(), 3), CI_low=round(np.percentile(out[:, 2], 2.5), 3), CI_high=round(np.percentile(out[:, 2], 97.5), 3),
-                )
+                diff_agent_minus_human=round(out[:, 2].mean(), 3), CI_low=lo, CI_high=hi,
+                draw_range_low=round(np.percentile(out[:, 2], 2.5), 3), draw_range_high=round(np.percentile(out[:, 2], 97.5), 3),
+                valid_replicates=len(reps), bootstrap_replicates=A.boot, ci_status=status)
 
 
 F = []
@@ -325,6 +361,8 @@ if SIZE_OK:
         nh = int((d.group == "Human").sum())
         if r_: F.append(dict(language=lang, human_PRs_with_size=nh, human_PRs_dropped=nh - r_["human_PRs_used"], **r_))
 Ft = pd.DataFrame(F)
+for c_ in ("valid_replicates", "bootstrap_replicates"):
+    if c_ in Ft: Ft[c_] = Ft[c_].astype("Int64")
 Ft.to_csv(P("rq3_F_balanced.csv"), index=False)
 
 
@@ -351,12 +389,17 @@ def matched(sub, lang_):
     both_ = sub.groupby("repo")["agent"].agg(lambda s: bool(s.any() and (~s).any()))
     s = sub[sub.repo.isin(both_[both_].index)].reset_index(drop=True)
     row = dict(language=lang_, shared_repos=int(both_.sum()), agent_PRs_in_shared=int(s.agent.sum()), human_PRs_in_shared=int((~s.agent).sum()),
-               matched_PRs_per_group=0, mean_R_agent=None, mean_R_human=None, diff_agent_minus_human=None, CI_low=None, CI_high=None, enough_matched="no")
+               repos_contributing=0, matched_PRs_per_group=0, mean_R_agent=None, mean_R_human=None, diff_agent_minus_human=None, CI_low=None, CI_high=None,
+               draw_range_low=None, draw_range_high=None, valid_replicates=None, bootstrap_replicates=None, enough_matched="no",
+               ci_status="not estimated: fewer than %d matched PRs per group" % A.min_matched)
     if len(s) == 0: return row, []
     s["rc"] = pd.factorize(s.repo)[0]
     ag = s.agent.to_numpy(); R_ = s.R.to_numpy(float); ls_ = s.ls.to_numpy(); lc_ = s.lc.to_numpy()
     size_ = s["size"].to_numpy(float); cm_ = s.commits.to_numpy(float); sq = s.sq.to_numpy(); cb = s.cb.to_numpy()
     key0 = s.rc.to_numpy() * 16 + sq * 4 + cb
+    cc_ = pd.DataFrame({"rc": s.rc.to_numpy(), "key": key0, "agent": ag}).groupby(["rc", "key", "agent"]).size().unstack(fill_value=0)
+    if True in cc_.columns and False in cc_.columns:
+        row["repos_contributing"] = int(cc_[(cc_[True] > 0) & (cc_[False] > 0)].index.get_level_values(0).nunique())
     bal = [dict(language=lang_, stage="before matching", agent_PRs=int(ag.sum()), human_PRs=int((~ag).sum()),
                 agent_median_size=float(np.median(size_[ag])), human_median_size=float(np.median(size_[~ag])),
                 agent_median_commits=float(np.median(cm_[ag])), human_median_commits=float(np.median(cm_[~ag])),
@@ -383,10 +426,13 @@ def matched(sub, lang_):
         if mm == 0: continue
         ka, kh = km & ag[idx], km & ~ag[idx]
         diffs.append(R_[idx][ka].mean() - R_[idx][kh].mean())
-    row.update(mean_R_agent=round(float(np.mean(ra)), 2), mean_R_human=round(float(np.mean(rh)), 2),
-               diff_agent_minus_human=round(float(np.mean(ra) - np.mean(rh)), 3),
-               CI_low=round(float(np.percentile(diffs, 2.5)), 3), CI_high=round(float(np.percentile(diffs, 97.5)), 3),
-               enough_matched="yes" if m >= A.min_matched else "no")
+    if m >= A.min_matched:
+        lo, hi, status = interval(diffs, A.boot, row["repos_contributing"])
+        dd_ = np.array(ra) - np.array(rh)
+        row.update(mean_R_agent=round(float(np.mean(ra)), 2), mean_R_human=round(float(np.mean(rh)), 2),
+                   diff_agent_minus_human=round(float(np.mean(ra) - np.mean(rh)), 3), CI_low=lo, CI_high=hi,
+                   draw_range_low=round(float(np.percentile(dd_, 2.5)), 3), draw_range_high=round(float(np.percentile(dd_, 97.5)), 3),
+                   valid_replicates=len(diffs), bootstrap_replicates=A.boot, enough_matched="yes", ci_status=status)
     bal.append(dict(language=lang_, stage="after matching", agent_PRs=m, human_PRs=m,
                     agent_median_size=round(float(np.mean(msa)), 1), human_median_size=round(float(np.mean(msh)), 1),
                     agent_median_commits=round(float(np.mean(mca)), 1), human_median_commits=round(float(np.mean(mch)), 1),
@@ -408,6 +454,8 @@ if SIZE_OK:
         MG.append(r_)
         if b_: BG.append(pd.DataFrame(b_))
 Gt = pd.DataFrame(MG)
+for c_ in ("valid_replicates", "bootstrap_replicates"):
+    if c_ in Gt: Gt[c_] = Gt[c_].astype("Int64")
 Gbt = pd.concat(BG, ignore_index=True) if BG else pd.DataFrame()
 Gt.to_csv(P("rq3_G_matched.csv"), index=False); Gbt.to_csv(P("rq3_G_balance.csv"), index=False)
 
@@ -452,8 +500,8 @@ h.append(table(Dt, "Analysis D: volume (R) and refactoring-type diversity (D = n
 h.append(table(E1t, "Analysis E1: repository overlap", "Repositories that contain only Agent PRs, only Human PRs, or both, per language."))
 h.append(table(E2t, "Analysis E2: PR size by group", "Size = lines added + deleted (GitHub). Spearman = rank correlation of refactorings per PR with size / with commits."))
 if len(E3t): h.append(table(E3t, "Analysis E3: refactorings per PR within PR-size quartiles", "Quartiles of PR size within each language; difference = mean R Agent minus Human inside each quartile."))
-if len(Ft): h.append(table(Ft, "Analysis F: stratified comparison by language and PR size (supplementary)", "Strata = language x PR-size quartile; in each stratum as many Agent PRs as Human PRs are drawn at random (1,000 draws). Difference = mean refactorings per PR, Agent minus Human, with a 95% interval over the draws."))
-if len(Gt): h.append(table(Gt, "Analysis G: matched comparison (rule 14)", "Repositories that contain both groups; PRs matched on repository x PR-size quartile x commit bin (1, 2, 3-4, 5+); equal numbers of Agent and Human PRs drawn at random (1,000 draws); interval from 5,000 repository bootstrap resamples. enough_matched = yes when there are at least 20 matched PRs per group; rows marked no are not interpreted."))
+if len(Ft): h.append(table(Ft, "Analysis F: stratified comparison by language and PR size (supplementary)", "Strata = language x PR-size quartile; in each stratum as many Agent PRs as Human PRs are drawn at random (1,000 draws). Difference = mean refactorings per PR, Agent minus Human. CI_low / CI_high: 95% interval from a bootstrap that resamples repositories; draw_range_*: spread over the balanced draws only (sensitivity to which Agent PRs are drawn)."))
+if len(Gt): h.append(table(Gt, "Analysis G: matched comparison (rule 14)", "Repositories that contain both groups; PRs matched on repository x PR-size quartile x commit bin (1, 2, 3-4, 5+); equal numbers of Agent and Human PRs drawn at random (1,000 draws); interval from 5,000 repository bootstrap resamples. enough_matched = yes when there are at least 20 matched PRs per group; rows marked no show only counts (no means, difference or interval). CI_low / CI_high: repository bootstrap (matching repeated inside every resample); draw_range_*: spread over the balanced draws only. An interval is withheld when fewer than 5 repositories contribute, fewer than 90% of the replicates are valid, or the bootstrap distribution is degenerate (ci_status says which)."))
 if len(Gbt): h.append(table(Gbt, "Analysis G: balance before and after matching", "SMD = standardized mean difference of log PR size and log commits (Agent minus Human); values near 0 mean balanced; medians after matching are averaged over the draws."))
 open(P("rq3_tables.html"), "w", encoding="utf-8").write("\n".join(h))
 
