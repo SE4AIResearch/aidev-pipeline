@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """RQ4 (data: GitHub GraphQL via rq4_fetch.py)
 RQ4: review effort, merged agentic vs human refactoring PRs.
-Population: selected=1, analysed=1, status in (ok,partial), label pure_agent/pure_human, merged_at set.
+Population: selected=1, analysed=1, status in (ok,partial), label pure_agent/pure_human, merge_status = merged, n_ref > 0 (at least one detected refactoring).
 Metrics (per PR):
-  Time_To_Close_h        merged_at - created_at (hours)
+  Time_To_Close_h        merged_at - created_at (hours); GitHub mergedAt (extra fetch) where the database has no merged_at
   Description_Length     len(PR body) chars
   Commits                distinct commits of the PR (pr_commits; fallback DB n_commits)
   Changed_Files          distinct file names touched across the PR's commits
@@ -36,8 +36,8 @@ def cols(path, want):
 import glob, json
 con = sqlite3.connect(a.db)
 pop = pd.read_sql("""select pr_id,label,repo,pr_number,created_at,merged_at from pull_requests
- where selected=1 and analysed=1 and status in('ok','partial') and label in('pure_agent','pure_human')
- and merged_at is not null and merged_at!=''""", con)
+ where selected=1 and analysed=1 and status in('ok','partial') and label in('pure_agent','pure_human') and n_ref>0
+ and merge_status='merged'""", con)
 pop["group"] = pop.label.map({"pure_agent": "Agent", "pure_human": "Human"})
 print("population", pop.groupby("group").size().to_dict())
 recs = {}
@@ -46,11 +46,12 @@ for f in glob.glob(f"{a.fetched}/rq4_*of*.jsonl"):
         try: j = json.loads(l)
         except Exception: continue
         if j.get("status") == "ok": recs[j["pr_id"]] = j
-print("fetched ok:", len(recs), "of", len(pop))
+print("fetched ok:", int(pop.pr_id.isin(recs).sum()), "of", len(pop))
 pop = pop[pop.pr_id.isin(recs)].copy()
 print("analysed (fetched):", pop.groupby("group").size().to_dict())
 if pop.group.nunique() < 2: sys.exit("one group has no fetched PRs yet - run rq4_fetch.py first")
 pop["created"] = pd.to_datetime(pop.created_at, utc=True, errors="coerce")
+pop["merged_at"] = [m if m else recs[p].get("merged_at") for m, p in zip(pop.merged_at, pop.pr_id)]
 pop["merged"] = pd.to_datetime(pop.merged_at, utc=True, errors="coerce")
 pop["Time_To_Close_h"] = (pop.merged - pop.created).dt.total_seconds() / 3600
 R = pop.pr_id.map(recs)
@@ -99,7 +100,7 @@ METRICS = [("Time_To_Close_h", "Time_To_Close (Hours)"), ("Description_Length", 
            ("Total_Comments", "Total_Comments"), ("Reviewer_Responsiveness_h", "Reviewer_Responsiveness (Hours)")]
 
 def cliffs_delta(a, b):
-    """verbatim logic of compare_pr_metrics.py: (#(a<b) - #(a>b)) / (na*nb); called with a = Human, b = Agent, so delta > 0 means Agent values are larger."""
+    """verbatim logic of compare_pr_metrics.py: (#(a<b) - #(a>b)) / (na*nb); a = Agent, b = Human, so delta < 0 means Agent values are larger."""
     a = np.sort(pd.Series(a).dropna().values); b = np.sort(pd.Series(b).dropna().values)
     if len(a) == 0 or len(b) == 0: return np.nan
     less = np.searchsorted(b, a, side="left").sum()      # pairs with b < a
@@ -121,7 +122,7 @@ for k, lab in METRICS:
             r[f"{n} {q}"] = round(v, 2)
         r[f"{n} n"] = len(s)
     U, p = mannwhitneyu(g["Agent"], g["Human"], alternative="two-sided")
-    d = cliffs_delta(g["Human"], g["Agent"])   # a=Human, b=Agent: delta > 0 means Agent values are larger
+    d = cliffs_delta(g["Human"], g["Agent"])
     r["P-value"] = p; r["Cliffs_delta"] = round(d, 3); r["Magnitude"] = mag(d)
     rows.append(r)
 T = pd.DataFrame(rows)
