@@ -13,19 +13,19 @@ Everything is produced by `rq3_run_all.py`.
 
 ## Matched comparison (Analysis G): procedure and balance
 
-Procedure. Only repositories that contain both Agent and Human PRs are used. Inside these repositories PRs are matched exactly on repository, PR-size quartile (quartiles of lines added plus deleted, computed within each language) and commit bin (1, 2, 3-4, 5 or more commits). In every cell the same number of Agent and Human PRs is drawn at random, so each matched sample has equal numbers per group. This is repeated 1,000 times; the reported means and balance are averages over the draws.
+Procedure. Only repositories that contain both Agent and Human PRs are used. Inside these repositories PRs are matched exactly on repository, PR-size quartile (quartiles of lines added plus deleted, computed within each language) and commit bin (1, 2, 3-4, 5 or more commits). In every cell the same number of Agent and Human PRs is drawn at random, so each matched sample has equal numbers per group. This is repeated 1,000 times; the reported means and the signed balance are averages over the draws.
 
-Balance on the two measured characteristics (standardized mean difference, Agent minus Human; under 0.1 in absolute value is usually read as good balance). Language groups with at least 20 matched PRs per group:
+Balance on the two measured characteristics (standardized mean difference, SMD, Agent minus Human). The signed SMD is averaged over the 1,000 draws, so draws with opposite signs could cancel. To show that balance holds in every draw, the table also gives the mean absolute SMD over the 1,000 draws and the 95th percentile of the absolute SMD (the imbalance in the 5% of draws with the most imbalance). An absolute SMD below 0.10 is usually read as good balance. Language groups with at least 20 matched PRs per group:
 
-| Group | Matched PRs per group | Repositories | SMD log size before / after | SMD log commits before / after |
-|---|---|---|---|---|
-| All languages | 354 | 42 | -0.279 / 0.017 | -0.308 / -0.089 |
-| Python | 105 | 12 | -0.024 / 0.114 | -0.188 / -0.156 |
-| TypeScript | 229 | 27 | -0.473 / -0.032 | -0.420 / -0.071 |
+| Group | Matched PRs per group | Repositories | Log size: SMD before / after | Log size: mean abs / 95th pct | Log commits: SMD before / after | Log commits: mean abs / 95th pct |
+|---|---|---|---|---|---|---|
+| All languages | 354 | 42 | -0.279 / 0.017 | 0.018 / 0.039 | -0.308 / -0.089 | 0.089 / 0.106 |
+| Python | 105 | 12 | -0.024 / 0.114 | 0.114 / 0.153 | -0.188 / -0.156 | 0.156 / 0.187 |
+| TypeScript | 229 | 27 | -0.473 / -0.032 | 0.032 / 0.056 | -0.420 / -0.071 | 0.071 / 0.089 |
 
-The pooled matched sample is balanced on log PR size (0.017) and log commits (-0.089). Python is slightly above 0.1 for both measures after matching (0.114 and -0.156), so matching was not fully sufficient there.
+The signed values did not hide imbalance: the SMD kept the same sign across draws, so the mean absolute SMD is about the absolute value of the average. In the pooled matched sample, log PR size is balanced in every draw (mean 0.018, 95th percentile 0.039). Log commits is balanced on average (0.089) but reaches 0.106 in the 5% of draws with the most imbalance, slightly above 0.10. TypeScript is below 0.10 for both measures, also at the 95th percentile. Python is above 0.10 for both measures after matching (mean 0.114 and 0.156), so matching was not fully sufficient there; for log size it is worse after matching than before (-0.024).
 
-Where matching was insufficient. Java (3 matched PRs per group), JavaScript (14), C++ (3), C (0) and Kotlin (0, no shared repositories) have too few matched PRs for any estimate; their balance rows are shown for completeness but are not interpretable. Of the 90 shared repositories, only 42 contribute matched PRs in the pooled sample.
+Where matching was insufficient. Java (3 matched PRs per group), JavaScript (14), C++ (3), C (0) and Kotlin (0, no shared repositories) have too few matched PRs for any estimate; their balance rows are shown for completeness but are not interpretable (for example the 95th percentile of the absolute SMD of log commits is 0.278 for JavaScript). Of the 90 shared repositories, only 42 contribute matched PRs in the pooled sample.
 
 Limits. Matching balances only PR size and commits. It does not establish balance on unmeasured characteristics, for example the type of task, the author, repository conventions or how the PR was reviewed. The matched sample is a small part of all Agent PRs (354 of 10,207), so the result applies to shared repositories only. The pooled interval (-35.83 to 7.02) includes zero.
 

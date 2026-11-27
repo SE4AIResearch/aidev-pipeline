@@ -1,14 +1,14 @@
-language,stage,agent_PRs,human_PRs,agent_median_size,human_median_size,agent_median_commits,human_median_commits,SMD_log_size,SMD_log_commits
-Java,before matching,9,14,260.0,125.5,4.0,6.0,0.258,-0.465
-Java,after matching,3,3,260.0,137.0,4.0,4.0,0.536,-0.253
-Python,before matching,257,231,192.0,221.0,3.0,4.0,-0.024,-0.188
-Python,after matching,105,105,191.7,199.0,3.9,3.0,0.114,-0.156
-TypeScript,before matching,481,627,130.0,308.0,3.0,4.0,-0.473,-0.42
-TypeScript,after matching,229,229,147.7,143.9,3.0,3.0,-0.032,-0.071
-JavaScript,before matching,32,20,374.0,153.5,5.0,3.0,0.672,0.612
-JavaScript,after matching,14,14,323.4,339.5,4.6,4.5,0.083,0.095
-C,before matching,8,1,1598.5,619.0,2.5,9.0,,
-C++,before matching,12,14,152.0,288.0,4.5,3.0,-0.637,-0.15
-C++,after matching,3,3,308.0,310.0,13.0,13.0,-0.191,-0.083
-All languages,before matching,799,907,167.0,271.0,3.0,4.0,-0.279,-0.308
-All languages,after matching,354,354,174.7,180.2,3.0,3.0,0.017,-0.089
+language,stage,agent_PRs,human_PRs,agent_median_size,human_median_size,agent_median_commits,human_median_commits,SMD_log_size,SMD_log_commits,mean_abs_SMD_log_size,p95_abs_SMD_log_size,mean_abs_SMD_log_commits,p95_abs_SMD_log_commits
+Java,before matching,9,14,260.0,125.5,4.0,6.0,0.258,-0.465,,,,
+Java,after matching,3,3,260.0,137.0,4.0,4.0,0.536,-0.253,0.536,0.848,0.253,0.286
+Python,before matching,257,231,192.0,221.0,3.0,4.0,-0.024,-0.188,,,,
+Python,after matching,105,105,191.7,199.0,3.9,3.0,0.114,-0.156,0.114,0.153,0.156,0.187
+TypeScript,before matching,481,627,130.0,308.0,3.0,4.0,-0.473,-0.42,,,,
+TypeScript,after matching,229,229,147.7,143.9,3.0,3.0,-0.032,-0.071,0.032,0.056,0.071,0.089
+JavaScript,before matching,32,20,374.0,153.5,5.0,3.0,0.672,0.612,,,,
+JavaScript,after matching,14,14,323.4,339.5,4.6,4.5,0.083,0.095,0.086,0.168,0.123,0.278
+C,before matching,8,1,1598.5,619.0,2.5,9.0,,,,,,
+C++,before matching,12,14,152.0,288.0,4.5,3.0,-0.637,-0.15,,,,
+C++,after matching,3,3,308.0,310.0,13.0,13.0,-0.191,-0.083,0.191,0.191,0.083,0.083
+All languages,before matching,799,907,167.0,271.0,3.0,4.0,-0.279,-0.308,,,,
+All languages,after matching,354,354,174.7,180.2,3.0,3.0,0.017,-0.089,0.018,0.039,0.089,0.106

@@ -436,7 +436,9 @@ def matched(sub, lang_):
     bal.append(dict(language=lang_, stage="after matching", agent_PRs=m, human_PRs=m,
                     agent_median_size=round(float(np.mean(msa)), 1), human_median_size=round(float(np.mean(msh)), 1),
                     agent_median_commits=round(float(np.mean(mca)), 1), human_median_commits=round(float(np.mean(mch)), 1),
-                    SMD_log_size=round(float(np.mean(ss)), 3), SMD_log_commits=round(float(np.mean(sc)), 3)))
+                    SMD_log_size=round(float(np.mean(ss)), 3), SMD_log_commits=round(float(np.mean(sc)), 3),
+                    mean_abs_SMD_log_size=round(float(np.nanmean(np.abs(ss))), 3), p95_abs_SMD_log_size=round(float(np.nanpercentile(np.abs(ss), 95)), 3),
+                    mean_abs_SMD_log_commits=round(float(np.nanmean(np.abs(sc))), 3), p95_abs_SMD_log_commits=round(float(np.nanpercentile(np.abs(sc), 95)), 3)))
     return row, bal
 
 
@@ -502,7 +504,7 @@ h.append(table(E2t, "Analysis E2: PR size by group", "Size = lines added + delet
 if len(E3t): h.append(table(E3t, "Analysis E3: refactorings per PR within PR-size quartiles", "Quartiles of PR size within each language; difference = mean R Agent minus Human inside each quartile."))
 if len(Ft): h.append(table(Ft, "Analysis F: stratified comparison by language and PR size (supplementary)", "Strata = language x PR-size quartile; in each stratum as many Agent PRs as Human PRs are drawn at random (1,000 draws). Difference = mean refactorings per PR, Agent minus Human. CI_low / CI_high: 95% interval from a bootstrap that resamples repositories; draw_range_*: spread over the balanced draws only (sensitivity to which Agent PRs are drawn)."))
 if len(Gt): h.append(table(Gt, "Analysis G: matched comparison (rule 14)", "Repositories that contain both groups; PRs matched on repository x PR-size quartile x commit bin (1, 2, 3-4, 5+); equal numbers of Agent and Human PRs drawn at random (1,000 draws); interval from 5,000 repository bootstrap resamples. enough_matched = yes when there are at least 20 matched PRs per group; rows marked no show only counts (no means, difference or interval). CI_low / CI_high: repository bootstrap (matching repeated inside every resample); draw_range_*: spread over the balanced draws only. An interval is withheld when fewer than 5 repositories contribute, fewer than 90% of the replicates are valid, or the bootstrap distribution is degenerate (ci_status says which)."))
-if len(Gbt): h.append(table(Gbt, "Analysis G: balance before and after matching", "SMD = standardized mean difference of log PR size and log commits (Agent minus Human); values near 0 mean balanced; medians after matching are averaged over the draws."))
+if len(Gbt): h.append(table(Gbt, "Analysis G: balance before and after matching", "SMD = standardized mean difference of log PR size and log commits (Agent minus Human); values near 0 mean balanced; after matching, SMD_* and the medians are averaged over the 1,000 draws. mean_abs_SMD_* = mean of the absolute SMD over the draws; p95_abs_SMD_* = 95th percentile of the absolute SMD over the draws (absolute SMD below 0.10 indicates good balance)."))
 open(P("rq3_tables.html"), "w", encoding="utf-8").write("\n".join(h))
 
 print("\nB table:\n" + Bt.to_string(index=False))
