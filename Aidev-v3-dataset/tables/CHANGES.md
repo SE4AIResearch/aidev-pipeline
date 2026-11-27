@@ -12,3 +12,12 @@ Changed: Tables 3, 6, 10, 11, 12.
 | 12 RefactoringMiner results, combined | 40,218 PRs, 123,539 commits | 40,239 PRs, 123,695 commits |
 
 All 40,431 selected PRs are now finished: 40,239 analysed and 192 errored. No PR is pending.
+
+## Research-question populations (added after the final RQ1-RQ4 runs)
+Tables 1-12 are unchanged and describe the 40,431 selected / 40,239 analysed PRs.
+
+| Step | Agent | Human | Total |
+|---|---|---|---|
+| Analysed (Tables 10-12) | 35,922 | 4,317 | 40,239 |
+| With at least one detected refactoring (RQ1, RQ2, RQ3) | 10,207 | 1,467 | 11,674 |
+| Merged among those (RQ4) | 6,188 | 1,164 | 7,352 |

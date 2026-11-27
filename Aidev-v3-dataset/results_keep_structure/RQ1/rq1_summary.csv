@@ -1,0 +1,19 @@
+label,field,PRs,PRs_with_match,pct_with_match,avg_distinct_keywords,avg_total_matches
+pure_agent,title,10207,6871,67.3,0.85,0.86
+pure_agent,description,10207,9431,92.4,4.89,11.74
+pure_agent,both,10207,9538,93.4,4.99,12.6
+pure_human,title,1467,835,56.9,0.67,0.69
+pure_human,description,1467,1071,73.0,3.27,8.65
+pure_human,both,1467,1269,86.5,3.57,9.34
+pure_agent (non-empty description only),title,10197,6864,67.3,0.85,0.86
+pure_agent (non-empty description only),description,10197,9431,92.5,4.9,11.75
+pure_agent (non-empty description only),both,10197,9531,93.5,4.99,12.61
+pure_human (non-empty description only),title,1264,732,57.9,0.68,0.71
+pure_human (non-empty description only),description,1264,1071,84.7,3.8,10.04
+pure_human (non-empty description only),both,1264,1166,92.2,4.05,10.74
+pure_agent (n_ref > 0 only),title,10207,6871,67.3,0.85,0.86
+pure_agent (n_ref > 0 only),description,10207,9431,92.4,4.89,11.74
+pure_agent (n_ref > 0 only),both,10207,9538,93.4,4.99,12.6
+pure_human (n_ref > 0 only),title,1467,835,56.9,0.67,0.69
+pure_human (n_ref > 0 only),description,1467,1071,73.0,3.27,8.65
+pure_human (n_ref > 0 only),both,1467,1269,86.5,3.57,9.34

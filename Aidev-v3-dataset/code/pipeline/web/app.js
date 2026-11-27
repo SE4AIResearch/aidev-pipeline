@@ -176,7 +176,14 @@
         var track = el('div', 'ftrack'), ok = el('div', 'fok'), miss = el('div', 'fmiss');
         ok.style.width = (100 * f[1].analysed / tot) + '%'; miss.style.width = (100 * f[1].missed / tot) + '%'; track.append(ok, miss);
         row.append(track, el('div', 'bn', fmt(f[1].analysed) + ' analysed · ' + fmt(f[1].missed) + ' without results (errors or still pending)')); c2.append(row); });
-      grid.append(c2); box.append(grid);
+      grid.append(c2);
+      var c3 = dashCard('From analysis to the research questions', 'RQ1 to RQ3 use the analysed PRs in which RefactoringMiner found at least one refactoring; RQ4 uses the merged PRs of that set');
+      [['Agent', x.analysed.agent, 10207, 6188], ['Human', x.analysed.human, 1467, 1164]].forEach(function (f) {
+        var row = el('div', 'fun'); row.append(el('div', 'bl', f[0] + ' · ' + fmt(f[1]) + ' analysed'));
+        var track = el('div', 'ftrack'), ok = el('div', 'fok'), miss = el('div', 'fmiss');
+        ok.style.width = (100 * f[2] / f[1]) + '%'; miss.style.width = (100 - 100 * f[2] / f[1]) + '%'; track.append(ok, miss);
+        row.append(track, el('div', 'bn', fmt(f[2]) + ' with at least one refactoring (RQ1 to RQ3) · ' + fmt(f[3]) + ' of them merged (RQ4)')); c3.append(row); });
+      grid.append(c3); box.append(grid);
       var go = el('a', 'btn primary gobtn', 'See all 12 tables →'); go.href = '#stats'; box.append(go);
     });
   }

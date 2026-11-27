@@ -1,0 +1,58 @@
+Group,Field,Human 1,Human 2,Human 3,Agent 1,Agent 2,Agent 3
+Internal Quality Attribute,Title,size (7),dependency (6),messaging (1),dependency (158),size (29),complexity (15)
+Internal Quality Attribute,Title,,,,abstraction (9),messaging (8),inheritance (7)
+Internal Quality Attribute,Title,,,,composition (6),coupling (1),
+Internal Quality Attribute,Description,dependency (120),size (77),messaging (8),dependency (1784),size (975),complexity (246)
+Internal Quality Attribute,Description,complexity (6),inheritance (6),abstraction (4),messaging (186),abstraction (72),composition (59)
+Internal Quality Attribute,Description,coupling (4),composition (3),encapsulation (1),inheritance (49),coupling (40),encapsulation (22)
+Internal Quality Attribute,Description,,,,cohesion (4),polymorphism (4),
+Internal Quality Attribute,Title and Description,dependency (124),size (79),messaging (8),dependency (1789),size (976),complexity (247)
+Internal Quality Attribute,Title and Description,complexity (6),inheritance (6),abstraction (4),messaging (187),abstraction (73),composition (59)
+Internal Quality Attribute,Title and Description,coupling (4),composition (3),encapsulation (1),inheritance (49),coupling (41),encapsulation (22)
+Internal Quality Attribute,Title and Description,,,,cohesion (4),polymorphism (4),
+External Quality Attribute,Title,functionality (16),performance (6),compatibility (5),functionality (407),performance (211),compatibility (137)
+External Quality Attribute,Title,configurability (3),flexibility (2),readability (2),maintainability (50),configurability (42),modularity (41)
+External Quality Attribute,Title,robustness (2),accessibility (1),maintainability (1),efficiency (26),accessibility (24),accuracy (23)
+External Quality Attribute,Title,reliability (1),,,flexibility (20),readability (18),reliability (18)
+External Quality Attribute,Title,,,,reusability (17),testability (15),stability (11)
+External Quality Attribute,Title,,,,scalability (8),robustness (7),extensibility (5)
+External Quality Attribute,Title,,,,usability (4),productivity (2),adaptability (1)
+External Quality Attribute,Title,,,,correctness (1),effectiveness (1),interoperability (1)
+External Quality Attribute,Title,,,,reproducibility (1),traceability (1),
+External Quality Attribute,Description,functionality (142),compatibility (67),performance (56),functionality (4743),compatibility (3339),performance (1600)
+External Quality Attribute,Description,reliability (36),maintainability (35),flexibility (28),maintainability (705),accessibility (634),reliability (628)
+External Quality Attribute,Description,readability (27),configurability (22),modularity (18),configurability (519),flexibility (370),readability (323)
+External Quality Attribute,Description,accuracy (13),reusability (13),accessibility (12),accuracy (302),modularity (299),reusability (262)
+External Quality Attribute,Description,correctness (11),stability (10),usability (8),scalability (245),efficiency (222),stability (177)
+External Quality Attribute,Description,robustness (6),efficiency (4),traceability (4),extensibility (174),testability (120),usability (112)
+External Quality Attribute,Description,extensibility (3),testability (3),understandability (3),robustness (104),correctness (83),simplicity (60)
+External Quality Attribute,Description,scalability (2),simplicity (2),adaptability (1),effectiveness (42),productivity (32),reproducibility (19)
+External Quality Attribute,Description,productivity (1),reproducibility (1),,fault-tolerance (18),traceability (18),manageability (14)
+External Quality Attribute,Description,,,,interoperability (11),adaptability (6),repeatability (4)
+External Quality Attribute,Description,,,,modifiability (1),understandability (1),
+External Quality Attribute,Title and Description,functionality (149),compatibility (71),performance (59),functionality (4780),compatibility (3347),performance (1605)
+External Quality Attribute,Title and Description,reliability (36),maintainability (35),flexibility (30),maintainability (707),accessibility (634),reliability (629)
+External Quality Attribute,Title and Description,readability (27),configurability (23),modularity (18),configurability (522),flexibility (372),readability (324)
+External Quality Attribute,Title and Description,accuracy (13),reusability (13),accessibility (12),accuracy (304),modularity (302),reusability (263)
+External Quality Attribute,Title and Description,correctness (11),stability (10),usability (8),scalability (245),efficiency (222),stability (177)
+External Quality Attribute,Title and Description,robustness (6),efficiency (4),traceability (4),extensibility (175),testability (131),usability (114)
+External Quality Attribute,Title and Description,extensibility (3),testability (3),understandability (3),robustness (105),correctness (83),simplicity (60)
+External Quality Attribute,Title and Description,scalability (2),simplicity (2),adaptability (1),effectiveness (42),productivity (32),reproducibility (19)
+External Quality Attribute,Title and Description,productivity (1),reproducibility (1),,fault-tolerance (18),traceability (18),manageability (14)
+External Quality Attribute,Title and Description,,,,interoperability (11),adaptability (6),repeatability (4)
+External Quality Attribute,Title and Description,,,,modifiability (1),understandability (1),
+Code Smell,Title,(No matching patterns),,,duplicate code (22),antipattern (8),technical debt (7)
+Code Smell,Title,,,,code smell (5),dead code (5),redundancy (4)
+Code Smell,Title,,,,data class (1),design flaw (1),
+Code Smell,Description,dead code (3),duplicate code (2),redundancy (2),duplicate code (173),dead code (36),technical debt (30)
+Code Smell,Description,technical debt (2),message chain (1),,data class (29),redundancy (22),antipattern (14)
+Code Smell,Description,,,,code smell (12),switch statement (7),large class (3)
+Code Smell,Description,,,,long method (3),design flaw (2),middle man (2)
+Code Smell,Description,,,,blob operation (1),complex class (1),long parameter list (1)
+Code Smell,Description,,,,old comment (1),,
+Code Smell,Title and Description,dead code (3),duplicate code (2),redundancy (2),duplicate code (173),dead code (36),technical debt (30)
+Code Smell,Title and Description,technical debt (2),message chain (1),,data class (29),redundancy (24),antipattern (14)
+Code Smell,Title and Description,,,,code smell (12),switch statement (7),large class (3)
+Code Smell,Title and Description,,,,long method (3),design flaw (2),middle man (2)
+Code Smell,Title and Description,,,,blob operation (1),complex class (1),long parameter list (1)
+Code Smell,Title and Description,,,,old comment (1),,

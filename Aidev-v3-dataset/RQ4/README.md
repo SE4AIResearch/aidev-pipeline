@@ -13,7 +13,7 @@ Metrics and statistics follow the replication scripts `get_pr_metrics.py` and `c
 
 ## Folders
 - `code/` : `rq4_fetch.py` + `rq4_fetch.sbatch` (PR details, reviews, comments), `rq4_fetch2.py` + `rq4_fetch2.sbatch` (review-request events), `rq4_fetch_extra.py` and `rq4_fetch2_extra.py` (the same two fetches for the 108 PRs without a merge date), `rq4_run_all.py` (metrics, table, statistics)
-- `output/` : `rq4_table.csv`, `rq4_table.html` (the table in the template layout), `rq4_pr_metrics.csv` (per-PR metrics), `rq4_ms_1300664.log`
+- `output/` : `rq4_table.csv`, `rq4_table.html` (the table in the template layout), `rq4_pr_metrics.csv` (per-PR metrics)
 
 ## Run (JARVIS, from ~/aidev-v6/rq4)
 1. `sbatch --export=ALL,N=16 rq4_fetch.sbatch` (16 shards, one GitHub token each, resumable)
@@ -24,4 +24,3 @@ Metrics and statistics follow the replication scripts `get_pr_metrics.py` and `c
 - P-values below 0.001 are reported as "< 0.001" (the script prints values such as 3e-309, which are floating-point underflow).
 - Means of Additions, Deletions and Changed_Files are dominated by very large PRs; the medians are the reliable numbers.
 - The results apply to merged PRs only.
-- The log lines "fetched ok" and "events fetched" count every fetched record, not only the merged set used in the table.
