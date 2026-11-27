@@ -54,8 +54,8 @@ Python,Human,8,Change Return Type,596
 Python,Human,9,Remove Method Annotation,561
 Python,Human,10,Rename Method,475
 Python,Human,Others,Others,3618
-Python,Agent,1,Extract Variable,3419
-Python,Agent,2,Rename Variable,3082
+Python,Agent,1,Extract Variable,3423
+Python,Agent,2,Rename Variable,3089
 Python,Agent,3,Change Return Type,2842
 Python,Agent,4,Add Parameter,2783
 Python,Agent,5,Rename Method,1100
@@ -65,17 +65,17 @@ Python,Agent,8,Rename Parameter,903
 Python,Agent,9,Extract Method,887
 Python,Agent,10,Modify Method Annotation,867
 Python,Agent,Others,Others,8827
-TypeScript,Human,1,Change Parameter Type,4794
-TypeScript,Human,2,Rename Parameter,4333
-TypeScript,Human,3,Move Code,3895
-TypeScript,Human,4,Replace Anonymous With Lambda,3599
-TypeScript,Human,5,Move Attribute,2802
-TypeScript,Human,6,Rename Variable,1493
-TypeScript,Human,7,Add Parameter,1491
-TypeScript,Human,8,Change Attribute Type,1159
-TypeScript,Human,9,Move Method,1138
-TypeScript,Human,10,Move Class,1054
-TypeScript,Human,Others,Others,8002
+TypeScript,Human,1,Change Parameter Type,4846
+TypeScript,Human,2,Rename Parameter,4368
+TypeScript,Human,3,Move Code,3901
+TypeScript,Human,4,Replace Anonymous With Lambda,3643
+TypeScript,Human,5,Move Attribute,2823
+TypeScript,Human,6,Rename Variable,1566
+TypeScript,Human,7,Add Parameter,1503
+TypeScript,Human,8,Change Attribute Type,1212
+TypeScript,Human,9,Move Method,1152
+TypeScript,Human,10,Move Class,1090
+TypeScript,Human,Others,Others,8209
 TypeScript,Agent,1,Rename Parameter,8629
 TypeScript,Agent,2,Change Parameter Type,7786
 TypeScript,Agent,3,Replace Anonymous With Lambda,5956
@@ -101,14 +101,14 @@ JavaScript,Human,Others,Others,120
 JavaScript,Agent,1,Replace Anonymous With Lambda,2544
 JavaScript,Agent,2,Move Code,1825
 JavaScript,Agent,3,Rename Variable,1562
-JavaScript,Agent,4,Extract Variable,1090
+JavaScript,Agent,4,Extract Variable,1091
 JavaScript,Agent,5,Move Method,958
 JavaScript,Agent,6,Change Parameter Type,877
 JavaScript,Agent,7,Rename Method,813
-JavaScript,Agent,8,Rename Parameter,762
-JavaScript,Agent,9,Add Parameter,750
-JavaScript,Agent,10,Parameterize Variable,694
-JavaScript,Agent,Others,Others,3957
+JavaScript,Agent,8,Rename Parameter,763
+JavaScript,Agent,9,Add Parameter,751
+JavaScript,Agent,10,Parameterize Variable,695
+JavaScript,Agent,Others,Others,3958
 C,Human,1,Rename Method,47
 C,Human,2,Rename Attribute,44
 C,Human,3,Add Parameter,9

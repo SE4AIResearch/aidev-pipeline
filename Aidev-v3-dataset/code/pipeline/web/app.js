@@ -245,7 +245,7 @@
 
       var how = dashCard('How the search works');
       var ul = el('ul', 'howlist');
-      ['Population: the Agent and Human PRs that RefactoringMiner analysed (' + fmt(A('both', true).PRs) + ' Agent, ' + fmt(H('both', true).PRs) + ' Human). Each PR appears once.',
+      ['Population: the Agent and Human PRs that RefactoringMiner analysed and in which it found at least one refactoring (' + fmt(A('both', true).PRs) + ' Agent, ' + fmt(H('both', true).PRs) + ' Human). Each PR appears once.',
        'Text: the title and the description of each PR, taken from the AIDev dataset. Titles or descriptions that were empty in the dataset were looked up on GitHub; PRs that still have no description are searched by title only.',
        'Keywords: the 546 unique entries of the SAR keyword list. A keyword matches where a word starts with it (so “renam” finds renamed and renaming); phrases match as written; case is ignored.',
        'Counts: a PR counts once per keyword and field, however often the word appears in it.'].forEach(function (t) { ul.append(el('li', '', t)); });
@@ -369,7 +369,7 @@
     }).catch(function (e) { box.replaceChildren(el('div', 'empty', 'Could not load RQ2: ' + e)); });
   }
 
-  // ---------------------------------------------------------------- RQ3: refactoring operations (analyses A, B, C)
+  // ---------------------------------------------------------------- RQ3: refactoring operations (analyses A to G)
   var rq3Loaded = false;
   function showRq3() {
     if (rq3Loaded) return;
@@ -382,14 +382,15 @@
       var n2 = function (v) { return v === '' || v === undefined ? '' : Number(v).toFixed(2); };
       var sg = function (v) { if (v === '' || v === undefined) return ''; var x = Number(v); return (x > 0 ? '+' : '') + x.toFixed(2); };
       var hero = el('section', 'hero'); hero.append(el('h1', '', 'RQ3: refactoring operations'),
-        el('p', '', 'How do refactoring operations of AI coding agents differ from those of humans? Seven languages, all PRs that RefactoringMiner analysed, including those with zero detected refactorings.')); box.append(hero);
+        el('p', '', 'How do refactoring operations of AI coding agents differ from those of humans? Seven languages; the PRs with at least one detected refactoring (11,674 PRs: 10,207 Agent and 1,467 Human).')); box.append(hero);
 
       var how = dashCard('How the tables are built');
       var ul = el('ul', 'howlist');
-      ['Population: the same Agent and Human PRs as RQ1 and RQ2, in Java, Kotlin, Python, TypeScript, JavaScript, C and C++. PRs where RefactoringMiner failed are not counted as zero.',
+      ['Population: the same Agent and Human PRs as RQ1 and RQ2 (analysed, with at least one detected refactoring), in Java, Kotlin, Python, TypeScript, JavaScript, C and C++. PRs where RefactoringMiner failed are not counted as zero. RQ3 does not use the PR text.',
        'Analysis A counts every detected refactoring operation and lists the ten most frequent per language and group; Others is everything else.',
        'Analysis B counts the refactorings in each PR and reports mean, median and interquartile range per PR, and refactorings per commit (total refactorings divided by total analysed commits).',
-       'Analysis C is the difference in mean refactorings per PR (Agent minus Human) with a 95% bootstrap interval, after removing the top 1% of PRs, and with counts capped at the 99th percentile. For groups under 100 PRs (Kotlin and C Human) the outlier column shows the range when each single PR is left out.'].forEach(function (t) { ul.append(el('li', '', t)); });
+       'Analysis C is the difference in mean refactorings per PR (Agent minus Human) with a 95% bootstrap interval, after removing the top 1% of PRs, and with counts capped at the 99th percentile. For groups under 100 PRs (Kotlin and C Human) the outlier column shows the range when each single PR is left out.',
+       'Analysis D adds the number of distinct refactoring types per PR (diversity); it partly reflects volume. Analysis F compares equal numbers of Agent and Human PRs drawn at random within each language and PR-size quartile (supplementary). Analysis G compares PRs inside repositories that contain both groups, matched on repository, PR-size quartile and commit count.'].forEach(function (t) { ul.append(el('li', '', t)); });
       how.append(ul); box.append(how);
 
       // Analysis A
@@ -427,6 +428,32 @@
         var tr = el('tr'); [L, sg(r.original_difference), n2(r.CI_low) + ' to ' + n2(r.CI_high), out, sg(r.after_winsorization)].forEach(function (v, j) { tr.append(el('td', j ? 'num' : '', v)); }); tbC.append(tr); });
       wrapC.append(tbC); cC.append(wrapC); box.append(cC);
 
+      // Analysis D
+      var cD = dashCard('Analysis D: volume and refactoring-type diversity', 'Refactorings per PR (volume) and distinct refactoring types per PR (diversity); difference = Agent minus Human with 95% bootstrap CI. Diversity partly reflects volume.');
+      var wrapD = el('div', 'twrap'), tbD = el('table', 'ttab'), hd = el('tr');
+      ['Language', 'Agent mean refactorings', 'Human mean refactorings', 'Difference (95% CI)', 'Agent mean types', 'Human mean types', 'Difference (95% CI)'].forEach(function (x, i) { hd.append(el('th', i ? 'num' : '', x)); }); tbD.append(hd);
+      (d.table_d || []).forEach(function (r) {
+        var tr = el('tr'); [r.language, n2(r.Agent_mean_R), n2(r.Human_mean_R), sg(r.diff_R_agent_minus_human) + ' (' + n2(r.diff_R_CI_low) + ' to ' + n2(r.diff_R_CI_high) + ')', n2(r.Agent_mean_D), n2(r.Human_mean_D), sg(r.diff_D_agent_minus_human) + ' (' + n2(r.diff_D_CI_low) + ' to ' + n2(r.diff_D_CI_high) + ')'].forEach(function (v, j) { tr.append(el('td', j ? 'num' : '', v)); }); tbD.append(tr); });
+      wrapD.append(tbD); cD.append(wrapD); box.append(cD);
+
+      // Analysis F
+      var cF = dashCard('Analysis F: stratified comparison by language and PR size (supplementary)', 'Equal numbers of Agent and Human PRs drawn at random within each language and size quartile (1,000 draws); difference = Agent minus Human with 95% bootstrap CI.');
+      var wrapF = el('div', 'twrap'), tbF = el('table', 'ttab'), hf = el('tr');
+      ['Language', 'Human PRs used', 'Agent mean', 'Human mean', 'Difference', '95% CI'].forEach(function (x, i) { hf.append(el('th', i ? 'num' : '', x)); }); tbF.append(hf);
+      (d.table_f || []).forEach(function (r) {
+        var tr = el('tr'); [r.language, fmt(r.human_PRs_used), n2(r.mean_R_agent), n2(r.mean_R_human), sg(r.diff_agent_minus_human), n2(r.CI_low) + ' to ' + n2(r.CI_high)].forEach(function (v, j) { tr.append(el('td', j ? 'num' : '', v)); }); tbF.append(tr); });
+      wrapF.append(tbF); cF.append(wrapF); box.append(cF);
+
+      // Analysis G
+      var cG = dashCard('Analysis G: matched comparison within shared repositories', 'Agent and Human PRs from repositories that contain both, matched on repository, PR-size quartile and commit bin. A row is marked “no” when fewer than 20 PRs per group were matched.');
+      var wrapG = el('div', 'twrap'), tbG = el('table', 'ttab'), hg = el('tr');
+      ['Language', 'Shared repos', 'Matched PRs per group', 'Agent mean', 'Human mean', 'Difference', '95% CI', 'Enough matched'].forEach(function (x, i) { hg.append(el('th', i && i < 7 ? 'num' : '', x)); }); tbG.append(hg);
+      (d.table_g || []).forEach(function (r) {
+        var tr = el('tr'); [r.language, fmt(r.shared_repos), fmt(r.matched_PRs_per_group), n2(r.mean_R_agent), n2(r.mean_R_human), sg(r.diff_agent_minus_human), r.CI_low === '' ? '' : n2(r.CI_low) + ' to ' + n2(r.CI_high), r.enough_matched].forEach(function (v, j) { tr.append(el('td', j && j < 7 ? 'num' : '', v)); }); tbG.append(tr); });
+      wrapG.append(tbG); cG.append(wrapG);
+      cG.append(el('p', 'tnote', 'The matched sample covers only the repositories that contain both groups, so it is a small part of all Agent PRs. Where the interval includes zero, the matched comparison does not show a difference.'));
+      box.append(cG);
+
       var open = el('a', 'btn', 'Open all RQ3 tables as a web page'); open.href = '/rq3/rq3_tables.html?view=1'; open.target = '_blank'; open.rel = 'noopener'; box.append(open);
 
       var c4 = dashCard('Download the script and the results', 'The script that did all of this and every file it wrote');
@@ -453,11 +480,11 @@
       rq4Loaded = true;
       var T = d.table || [];
       var hero = el('section', 'hero'); hero.append(el('h1', '', 'RQ4: code review effort'),
-        el('p', '', 'How do agentic refactoring reviews compare to humans’ refactoring reviews in terms of code review effort? Merged Agent and Human pull requests, ten effort measures.')); box.append(hero);
+        el('p', '', 'How do agentic refactoring reviews compare to humans’ refactoring reviews in terms of code review effort? Merged Agent and Human pull requests that have at least one detected refactoring, ten effort measures.')); box.append(hero);
 
       var how = dashCard('How the table is built');
       var ul = el('ul', 'howlist');
-      ['Population: the merged Agent and Human PRs among those RefactoringMiner analysed. PRs that are no longer on GitHub are left out.',
+      ['Population: the merged Agent and Human PRs among the PRs with at least one detected refactoring (7,352 merged PRs: 6,188 Agent and 1,164 Human). PRs for which GitHub returned no data are left out (35 PRs).',
        'Data: read from GitHub for every PR (size, commits, reviews, comments and review requests).',
        'Measures follow the replication scripts: time to close = merged minus created (hours); description length = characters; code churn = additions plus deletions; review iterations = number of reviews; total comments = general plus inline review comments; reviewer responsiveness = average hours from a review request (or the PR creation) to each review.',
        'Statistics: Mann–Whitney U test (two-sided) and Cliff’s delta. A positive delta means the Agent values are larger. Magnitude: Negligible below 0.147, Small below 0.33, Medium below 0.474, Large from 0.474.'].forEach(function (t) { ul.append(el('li', '', t)); });

@@ -1,0 +1,9 @@
+language,shared_repos,agent_PRs_in_shared,human_PRs_in_shared,matched_PRs_per_group,mean_R_agent,mean_R_human,diff_agent_minus_human,CI_low,CI_high,enough_matched
+Java,3,9,14,3,5.0,6.66,-1.656,-3.0,-0.333,no
+Kotlin,0,0,0,0,,,,,,no
+Python,22,257,231,105,13.96,16.38,-2.428,-45.329,9.162,yes
+TypeScript,58,481,627,229,21.91,35.48,-13.572,-54.818,11.227,yes
+JavaScript,2,32,20,14,12.23,5.29,6.946,1.0,13.214,no
+C,1,8,1,0,,,,,,no
+C++,4,12,14,3,3.33,17.0,-13.667,-13.667,-13.667,no
+All languages,90,799,907,354,18.85,28.28,-9.433,-35.83,7.019,yes

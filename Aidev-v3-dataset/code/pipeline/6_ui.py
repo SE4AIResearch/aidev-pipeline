@@ -262,7 +262,7 @@ RQ1_INFO = {
     "rq1_keyword_pr_counts.csv": ("Output", "Every keyword with the number and percentage of Human and Agent PRs that contain it, in the title, the description and both."),
     "rq1_pr_matches.csv": ("Output", "One row per PR: how many distinct keywords and total matches in the title, the description and both, and which keywords matched."),
     "rq1_keyword_hits.csv": ("Output", "Every match: PR, field (title / description / both), keyword and the number of times it occurs."),
-    "rq1_analysed_prs.csv": ("Input", "The 40,218 analysed Agent and Human PRs that RQ1 searches."),
+    "rq1_analysed_prs.csv": ("Input", "The 11,674 Agent and Human PRs with at least one detected refactoring that RQ1 searches."),
     "rq1_filled_text.csv": ("Input", "GitHub look-up of the PRs whose title or description was empty in the dataset."),
 }
 RQ2_INFO = {
@@ -275,15 +275,27 @@ RQ2_INFO = {
     "rq2_keyword_hits.csv": ("Output", "Every match: PR, group, field, entry and the number of times it occurs."),
 }
 RQ3_INFO = {
-    "rq3_run_all.py": ("Script", "The script that produced every RQ3 file: it counts the refactorings in each analysed PR, builds the top-10 operation tables, the per-PR and per-commit table, the uncertainty and outlier checks and the volume and diversity measures."),
+    "rq3_run_all.py": ("Script", "The script that produced every RQ3 file: it counts the refactorings in each PR, builds the top-10 operation tables, the per-PR and per-commit table, the uncertainty and outlier checks, the diversity measure, the repository and size checks, the stratified comparison and the matched comparison."),
     "rq3_tables.html": ("Output", "All RQ3 tables on one web page."),
     "rq3_A_top10.csv": ("Output", "Analysis A: the top 10 refactoring operations per language for Human and Agent PRs, with the remaining operations as Others."),
-    "rq3_B_table.csv": ("Output", "Analysis B: PRs, mean, median, IQR, share of PRs with a refactoring and refactorings per commit, per language and group."),
-    "rq3_C_table.csv": ("Output", "Analysis C: difference in refactorings per PR (Agent minus Human) with 95% bootstrap CI, after outlier removal and after winsorization."),
-    "rq3_D_table.csv": ("Output", "Analysis D: refactorings per PR (volume) and distinct refactoring types per PR (diversity), per language."),
+    "rq3_B_table.csv": ("Output", "Analysis B: PRs, mean, median, quartiles, IQR and refactorings per commit, per language and group."),
     "rq3_B3_adjusted.csv": ("Output", "Analysis B3: comparison within repositories that contain both Agent and Human PRs, and a regression adjusted for repository, commits per PR and year."),
+    "rq3_C_table.csv": ("Output", "Analysis C: difference in refactorings per PR (Agent minus Human) with 95% bootstrap CI, after outlier removal and after winsorization."),
+    "rq3_D_table.csv": ("Output", "Analysis D: refactorings per PR (volume) and distinct refactoring types per PR (diversity), per language. Diversity partly reflects volume."),
+    "rq3_E1_repo_overlap.csv": ("Output", "Analysis E1: how many repositories contain Agent PRs, Human PRs or both."),
+    "rq3_E2_size.csv": ("Output", "Analysis E2: PR size (lines changed) of Agent and Human PRs per language."),
+    "rq3_E3_size_strata.csv": ("Output", "Analysis E3: refactorings per PR within PR-size quartiles."),
+    "rq3_F_balanced.csv": ("Output", "Analysis F (supplementary): stratified comparison by language and PR size, with equal numbers of Agent and Human PRs drawn at random in each stratum."),
+    "rq3_G_matched.csv": ("Output", "Analysis G: matched comparison inside repositories that contain both groups (same repository, PR-size quartile and commit bin), with a 95% bootstrap CI."),
+    "rq3_G_balance.csv": ("Output", "Analysis G: how similar the Agent and Human PRs are before and after matching (medians and standardized mean difference of size and commits)."),
     "rq3_sensitivity_no_partial.csv": ("Output", "The Analysis C difference when PRs with only a partial RefactoringMiner run are left out."),
-    "rq3_pr_counts.csv": ("Output", "One row per analysed PR: language, group, repository, refactorings, distinct types and commits."),
+    "rq3_pr_counts.csv": ("Output", "One row per PR: language, group, repository, refactorings, distinct types and commits."),
+    "rq3_biggest_prs.csv": ("Output", "The 25 largest PRs by size and the 25 with the most refactorings."),
+    "rq3_biggest_prs_classified.csv": ("Output", "The same PRs classified as source work, generated or vendored content, mass rename or mixed."),
+    "rq3_classify_biggest.py": ("Script", "Classifies the biggest PRs by looking at the files they change on GitHub."),
+    "rq3_size_fetch.py": ("Script", "Fetches the size (additions and deletions) of each PR from GitHub, used for the size analyses."),
+    "rq3_size_fetch.sbatch": ("Script", "Slurm job file for rq3_size_fetch.py."),
+    "rq3_final2_1301973.log": ("Output", "Log of the final RQ3 run."),
 }
 RQ4_INFO = {
     "rq4_run_all.py": ("Script", "The script that produced every RQ4 file: it reads the fetched GitHub data, computes the ten review-effort metrics per PR, and builds the table with Mann-Whitney U and Cliff's delta."),
@@ -292,6 +304,9 @@ RQ4_INFO = {
     "rq4_pr_metrics.csv": ("Output", "One row per merged PR: group, repository and the ten review-effort metrics."),
     "rq4_fetch.py": ("Script", "Fetches PR details, reviews and comments from GitHub (GraphQL), one token per shard, resumable."),
     "rq4_fetch2.py": ("Script", "Fetches the review-request events from GitHub, used for reviewer responsiveness."),
+    "rq4_fetch_extra.py": ("Script", "Fetches PR details for the 108 merged PRs that had no merge date in the database."),
+    "rq4_fetch2_extra.py": ("Script", "Fetches the review-request events for those 108 PRs."),
+    "rq4_ms_1300664.log": ("Output", "Log of the final RQ4 run."),
 }
 RQ_INFO = {"1": RQ1_INFO, "2": RQ2_INFO, "3": RQ3_INFO, "4": RQ4_INFO}
 RQ_SUMMARY = {"1": "rq1_summary.csv", "2": "rq2_summary.csv", "3": "rq3_B_table.csv", "4": "rq4_table.csv"}
@@ -336,6 +351,9 @@ def rq(n):
         ca = _csv(d / "rq3_A_top10.csv")
         val["top10"] = [dict(zip(ca[0], r)) for r in ca[1:]] if ca else []
         val["table_c"] = [dict(zip(kt[0], r)) for r in kt[1:]] if kt else []
+        for k, f in (("table_d", "rq3_D_table.csv"), ("table_f", "rq3_F_balanced.csv"), ("table_g", "rq3_G_matched.csv"), ("balance_g", "rq3_G_balance.csv")):
+            t = _csv(d / f)
+            val[k] = [dict(zip(t[0], r)) for r in t[1:]] if t else []
         val.pop("grid", None)
     if n == "4":
         val["table"] = [dict(zip(kt[0], r)) for r in kt[1:]] if kt else []

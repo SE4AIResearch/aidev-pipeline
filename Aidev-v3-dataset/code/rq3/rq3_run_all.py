@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""RQ3 - how do the refactoring operations of AI coding agents differ from those of humans? One script, analyses A-D.
+"""RQ3 - how do the refactoring operations of AI coding agents differ from those of humans? One script, analyses A-F.
 
 Population: PRs analysed by RefactoringMiner (status ok/partial), Agent (pure_agent) or Human (pure_human), in seven languages
 (Java, Kotlin, Python, TypeScript, JavaScript, C, C++; the PR's repository language). PRs with zero detected refactorings are
@@ -18,11 +18,14 @@ Per PR:  R_i = number of detected refactoring operations (rows of table refactor
      C3 counts capped at the 99th percentile (winsorization)
   E  repository overlap and PR size (confounding): E1 repositories with Agent-only / Human-only / both groups; E2 PR size (lines added+deleted,
      changed files) by group and its rank correlation with R; E3 Agent-Human difference in R within PR-size quartiles
+  F  balanced comparison (stratified sampling): strata = language x PR-size quartile; in every stratum as many Agent PRs as there are Human PRs
+     are drawn at random (without replacement) and the Human PRs are resampled with replacement, 1,000 times; reports mean R per group, the
+     difference (Agent minus Human) with a 95% interval over the draws, and the share of PRs with a refactoring
   D  bundling claim: D1 volume = R_i; D2 diversity = D_i (distinct types per PR); both by language and group, with bootstrap CI of the difference
 
 Run (from ~/aidev-v6):   python3 rq3_run_all.py
 Options: --db pipeline/data/refminer_v3.db   --v3 /home/vsanghra/aidev/v3/   --out .   --boot 5000   --seed 42
-Outputs (in --out): rq3_pr_counts.csv, rq3_A_top10.csv, rq3_B_table.csv, rq3_B3_adjusted.csv, rq3_C_table.csv, rq3_D_table.csv, rq3_E1_repo_overlap.csv, rq3_E2_size.csv, rq3_E3_size_strata.csv,
+Outputs (in --out): rq3_pr_counts.csv, rq3_A_top10.csv, rq3_B_table.csv, rq3_B3_adjusted.csv, rq3_C_table.csv, rq3_D_table.csv, rq3_E1_repo_overlap.csv, rq3_E2_size.csv, rq3_E3_size_strata.csv, rq3_F_balanced.csv,
                     rq3_sensitivity_no_partial.csv, rq3_tables.html (all tables on one page)
 """
 import argparse, csv, html, math, os, sqlite3, sys
@@ -36,6 +39,7 @@ ap.add_argument("--out", default=".")
 ap.add_argument("--size-dirs", default="~/aidev-v6/rq4/rq4_fetch,~/aidev-v6/rq3/rq3_size", help="folders with fetched PR size (additions, deletions, changed_files, commits)")
 ap.add_argument("--boot", type=int, default=5000)
 ap.add_argument("--seed", type=int, default=42)
+ap.add_argument("--strata-draws", type=int, default=1000, help="random draws for the balanced (stratified) comparison F")
 A = ap.parse_args()
 os.makedirs(A.out, exist_ok=True)
 P = lambda n: os.path.join(A.out, n)
@@ -312,6 +316,46 @@ for lang in LANGS + ["All languages"]:
 E1t, E2t, E3t = pd.DataFrame(E1), pd.DataFrame(E2), pd.DataFrame(E3)
 E1t.to_csv(P("rq3_E1_repo_overlap.csv"), index=False); E2t.to_csv(P("rq3_E2_size.csv"), index=False); E3t.to_csv(P("rq3_E3_size_strata.csv"), index=False)
 
+# ---------------------------------------------------------------- F: balanced comparison by stratified sampling
+# The two groups differ a lot in size (Agent PRs far outnumber Human PRs, and they differ in PR size). Strata = language x PR-size quartile
+# (quartiles within each language). In every stratum the same number of Agent PRs as Human PRs is drawn at random, so both groups have
+# the same language and size mix; the Human PRs are resampled with replacement, so the interval covers the uncertainty of both groups.
+rngF = np.random.default_rng(A.seed + 1)
+
+
+def balanced(w):
+    cells = []
+    for _, x in w.groupby(["language", "bin"], observed=True):
+        ra, rh = x.loc[x.group == "Agent", "R"].to_numpy(), x.loc[x.group == "Human", "R"].to_numpy()
+        if len(rh) and len(ra) >= len(rh): cells.append((ra, rh))
+    nH = sum(len(rh) for _, rh in cells)
+    if not nH: return None
+    out = np.zeros((A.strata_draws, 5))
+    for t in range(A.strata_draws):
+        sa = sh = ca = ch = 0.0
+        for ra, rh in cells:
+            k = len(rh); a_ = ra[rngF.choice(len(ra), k, replace=False)]; h_ = rh[rngF.integers(0, k, k)]
+            sa += a_.sum(); sh += h_.sum(); ca += (a_ > 0).sum(); ch += (h_ > 0).sum()
+        out[t] = (sa / nH, sh / nH, sa / nH - sh / nH, 100 * ca / nH, 100 * ch / nH)
+    return dict(strata_used=len(cells), human_PRs_used=nH, agent_PRs_available=sum(len(ra) for ra, _ in cells), draws=A.strata_draws,
+                mean_R_agent=round(out[:, 0].mean(), 2), mean_R_human=round(out[:, 1].mean(), 2),
+                diff_agent_minus_human=round(out[:, 2].mean(), 3), CI_low=round(np.percentile(out[:, 2], 2.5), 3), CI_high=round(np.percentile(out[:, 2], 97.5), 3),
+                pct_PRs_with_refactoring_agent=round(out[:, 3].mean(), 1), pct_PRs_with_refactoring_human=round(out[:, 4].mean(), 1))
+
+
+F = []
+if SIZE_OK:
+    wF = pr[pr["size"].notna()].copy()
+    wF["bin"] = wF.groupby("language")["size"].transform(lambda s: pd.qcut(s.rank(method="first"), 4, labels=False))
+    for lang in LANGS + ["All languages"]:
+        d = wF if lang == "All languages" else wF[wF.language == lang]
+        r_ = balanced(d)
+        nh = int((d.group == "Human").sum())
+        if r_: F.append(dict(language=lang, human_PRs_with_size=nh, human_PRs_dropped=nh - r_["human_PRs_used"], **r_))
+Ft = pd.DataFrame(F)
+Ft.to_csv(P("rq3_F_balanced.csv"), index=False)
+
+
 # ---------------------------------------------------------------- sensitivity: leave out 'partial' PRs (some of their commits failed)
 S = []
 for lang in LANGS:
@@ -352,6 +396,7 @@ h.append(table(Dt, "Analysis D: volume (R) and diversity (D = distinct types) pe
 h.append(table(E1t, "Analysis E1: repository overlap", "Repositories that contain only Agent PRs, only Human PRs, or both, per language."))
 h.append(table(E2t, "Analysis E2: PR size by group", "Size = lines added + deleted (GitHub). Spearman = rank correlation of refactorings per PR with size / with commits."))
 if len(E3t): h.append(table(E3t, "Analysis E3: refactorings per PR within PR-size quartiles", "Quartiles of PR size within each language; difference = mean R Agent minus Human inside each quartile."))
+if len(Ft): h.append(table(Ft, "Analysis F: balanced comparison (stratified sampling)", "Strata = language x PR-size quartile; in each stratum as many Agent PRs as Human PRs are drawn at random (1,000 draws). Difference = mean refactorings per PR, Agent minus Human, with a 95% interval over the draws."))
 open(P("rq3_tables.html"), "w", encoding="utf-8").write("\n".join(h))
 
 print("\nB table:\n" + Bt.to_string(index=False))
@@ -361,4 +406,5 @@ print("\nB3:\n" + B3t[["language", "shared_repos", "PRs_agent_in_shared", "PRs_h
 print("\nE1 repository overlap:\n" + E1t.to_string(index=False))
 print("\nE2 PR size:\n" + E2t.to_string(index=False))
 if len(E3t): print("\nE3 size strata:\n" + E3t.to_string(index=False))
-print("\nwritten to", os.path.abspath(A.out), ": rq3_pr_counts.csv rq3_A_top10.csv rq3_B_table.csv rq3_B3_adjusted.csv rq3_C_table.csv rq3_D_table.csv rq3_E1_repo_overlap.csv rq3_E2_size.csv rq3_E3_size_strata.csv rq3_sensitivity_no_partial.csv rq3_tables.html")
+if len(Ft): print("\nF balanced comparison:\n" + Ft.to_string(index=False))
+print("\nwritten to", os.path.abspath(A.out), ": rq3_pr_counts.csv rq3_A_top10.csv rq3_B_table.csv rq3_B3_adjusted.csv rq3_C_table.csv rq3_D_table.csv rq3_E1_repo_overlap.csv rq3_E2_size.csv rq3_E3_size_strata.csv rq3_F_balanced.csv rq3_sensitivity_no_partial.csv rq3_tables.html")

@@ -1,8 +1,4 @@
 #!/usr/bin/env python3
-"""RQ3 PR-size fetch: additions, deletions, changed files and commit count (GitHub GraphQL) for the analysed Agent/Human PRs.
-PRs already fetched for RQ4 (rq4_fetch/*.jsonl) are skipped: their size is read from there.
-Tokens: ~/.gh_tokens (one per line, never printed). Sharded (one token per shard), resumable.
-  python3 rq3_size_fetch.py --out rq3_size --skip ~/aidev-v6/rq4/rq4_fetch --token-index K --shard K --of N"""
 import argparse, json, os, sqlite3, sys, time, urllib.request, urllib.error
 
 def log(*a): print(time.strftime("%H:%M:%S"), *a, file=sys.stderr, flush=True)

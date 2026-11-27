@@ -16,7 +16,15 @@ Results after the re-run. 40,431 PRs were selected for RefactoringMiner; 40,239 
 
 A PR counts as analysed when RefactoringMiner produced results for it. If some of its commits could not be processed, it is classified on the commits that passed. The re-run had no time limit and no commit limit. The 175 PRs that failed before the re-run were not re-run, and 15 more failed during it. The 23 PRs that were still pending afterwards (in the largest repositories) have since finished: 21 were analysed and 2 failed, so there are 192 errors and no pending PRs.
 
+## Research questions (RQ1 to RQ4)
+RQ1, RQ2 and RQ3 use one population: the **11,674 PRs** (10,207 Agent, 1,467 Human) among the analysed PRs in which RefactoringMiner found at least one refactoring. RQ4 uses the merged PRs of that set: **7,352 merged PRs** (6,188 Agent, 1,164 Human; 6,159 and 1,158 analysed after 35 PRs returned no GitHub data).
+
+- `RQ1/` refactoring keywords in the title and description. `RQ2/` quality attributes and code smells in the title and description.
+- `RQ3/` refactoring operations: top-10 types (A), refactorings per PR and per commit (B), shared-repository and adjusted comparison (B3), uncertainty and outliers (C), volume and refactoring-type diversity (D), repository overlap and PR size (E1-E3), stratified comparison by language and PR size (F, supplementary), matched comparison within shared repositories (G), and the biggest PRs.
+- `RQ4/` code review effort (ten measures, Mann-Whitney U and Cliff's delta); see `RQ4/README.md`.
+
 ## Folders
+- `RQ1/` to `RQ4/` the research-question scripts and results (above).
 - `tables/` Tables 1-12 as CSV, plus `AIDev_v3_tables_1-12.xlsx` (one tab per table and a summary tab) and `CHANGES.md` (which tables changed and by how much).
 - `outputs/` the status summary and the PRs-used summary above.
 - `code/pipeline/` the RefactoringMiner runner (`3_run_refminer.py`), database loader (`4_build_db.py`), Slurm job files, and the viewer.

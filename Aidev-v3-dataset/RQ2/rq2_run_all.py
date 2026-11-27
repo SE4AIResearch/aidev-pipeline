@@ -12,7 +12,6 @@ encapsulation
 design size
 polymorphism
 cohesion
-concern separation | separation of concerns
 dependency | dependencies
 messaging
 size""",
@@ -45,13 +44,13 @@ understandability | understandab
 effectiveness | effectivesness
 productivity
 modifiability | modifiab
+functionality
 reproducibility | reproducib
 adaptability | adaptab
 manageability | manageab""",
     "Code Smell": """duplicate code | duplicated code | code duplication
 redundancy
 code repetition
-duplica
 dead code | unnesssary code | unnecessary code
 data class
 long method
@@ -89,7 +88,7 @@ for g, block in GROUPS.items():
         terms = [t.strip().lower() for t in line.split("|") if t.strip()]
         ENTRIES.append((g, terms[0], terms))
 PAT0 = {(g, lab): re.compile(r"(?<![a-z0-9])(?:" + "|".join(re.escape(t) for t in terms) + ")") for g, lab, terms in ENTRIES}
-OPEN = set("compatib readab usab flexib extensib accessib testab scalab configurab reusab reliab maintainab traceab interoperab understandab modifiab reproducib repeatab adaptab manageab modular duplica".split())
+OPEN = set("compatib readab usab flexib extensib accessib testab scalab configurab reusab reliab maintainab traceab interoperab understandab modifiab reproducib repeatab adaptab manageab modular".split())
 _rx = lambda t: re.escape(t) if t in OPEN else re.escape(t) + "(?:s|es)?(?![a-z0-9])"
 PAT = {(g, lab): re.compile("(?<![a-z0-9])(?:" + "|".join(_rx(t) for t in terms) + ")") for g, lab, terms in ENTRIES}
 
@@ -97,6 +96,8 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--v3", default=os.environ.get("AIDEV_V3", "/home/vsanghra/aidev/v3/"))
 ap.add_argument("--rq1", default=".", help="folder with rq1_analysed_prs.csv and rq1_filled_text.csv")
 ap.add_argument("--out", default=".")
+ap.add_argument('--all-prs', action='store_true', help='use all analysed PRs instead of only those with n_ref > 0 (sensitivity run)')
+ap.add_argument('--keep-structure', action='store_true', help='also count headings and checklist lines (sensitivity run)')
 A = ap.parse_args()
 P = lambda name: os.path.join(A.out, name)
 FIELDS = ["title", "description", "both"]
@@ -108,6 +109,8 @@ def empty(x):
 
 
 ids = pd.read_csv(os.path.join(A.rq1, "rq1_analysed_prs.csv"))[["pr_id", "label", "agent", "repo", "pr_number"]]
+_nr = pd.read_csv(os.path.join(A.rq1, 'rq1_analysed_prs.csv'), usecols=['pr_id', 'n_ref'])
+ids = ids if A.all_prs else ids[ids.pr_id.isin(_nr[_nr.n_ref > 0].pr_id)]
 ids["_key"] = ids["repo"].str.lower() + "#" + ids["pr_number"].astype(str)
 _c = ids.groupby("_key").label.nunique()
 assert (_c <= 1).all(), "same repo+PR number has conflicting labels: " + ", ".join(_c[_c > 1].index[:5])
@@ -136,7 +139,10 @@ def norm(s):
 
 
 TIPS = re.compile("(?:<!-- start copilot coding agent tips -->|you can make copilot smarter).*", re.S)
-norm = lambda s: " ".join(TIPS.sub("", s.lower()).split()) if isinstance(s, str) else ""
+BOILER = re.compile('\\bfix(?:es|ed)?\\s*:?\\s+(?:[\\w.-]+/[\\w.-]+)?#\\d+\\.?|this pull request contains changes made by a background agent\\.?')
+SKIP = re.compile('^\\s*#{1,6}\\s|^\\s*(?:[-*+]\\s*)?(?:\\u2705|\\u2714\\ufe0f?|\\u2713|\\u2611\\ufe0f?|\\[[xX ]\\])')
+STRUCT = lambda t: t if A.keep_structure or chr(10) not in t else chr(10).join(l for l in t.split(chr(10)) if not SKIP.match(l))
+norm = lambda s: " ".join(BOILER.sub(" ", STRUCT(TIPS.sub("", s.lower()))).split()) if isinstance(s, str) else ""
 def count(text):
     c = Counter()
     if text:

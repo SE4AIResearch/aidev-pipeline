@@ -1,30 +1,5 @@
 #!/usr/bin/env python3
-"""RQ3 - how do the refactoring operations of AI coding agents differ from those of humans? One script, analyses A-D.
 
-Population: PRs analysed by RefactoringMiner (status ok/partial), Agent (pure_agent) or Human (pure_human), in seven languages
-(Java, Kotlin, Python, TypeScript, JavaScript, C, C++; the PR's repository language). PRs with zero detected refactorings are
-included; PRs whose RefactoringMiner analysis failed (errors, pending) are not in the database as analysed and are never counted as zero.
-Per PR:  R_i = number of detected refactoring operations (rows of table refactorings);  D_i = number of distinct refactoring types;
-         commits_i = successfully analysed commits (rows of table commits).
-
-  A  top 10 refactoring operations per language and group (+ 'Others'), Human PRs | Agent PRs
-  B1 refactorings per PR: mean, median, IQR, % of PRs with at least one refactoring
-  B2 refactorings per commit = total detected refactorings / total successfully analysed commits (pooled, per group and language)
-  B3 matched/adjusted comparison: (a) only repositories that contain both Agent and Human PRs; (b) regression of log(1+R_i) on
-     Agent (repository fixed effects, commits per PR, PR size and creation year when available), standard errors clustered by repository
-  C  uncertainty and outliers, difference = mean R_i Agent minus Human:
-     C1 95% bootstrap CI (5,000 resamples, repositories resampled with replacement independently within each author group)
-     C2 top 1% of PRs by refactoring count removed within each language and group (groups under 100 PRs: leave-one-out range instead)
-     C3 counts capped at the 99th percentile (winsorization)
-  E  repository overlap and PR size (confounding): E1 repositories with Agent-only / Human-only / both groups; E2 PR size (lines added+deleted,
-     changed files) by group and its rank correlation with R; E3 Agent-Human difference in R within PR-size quartiles
-  D  bundling claim: D1 volume = R_i; D2 diversity = D_i (distinct types per PR); both by language and group, with bootstrap CI of the difference
-
-Run (from ~/aidev-v6):   python3 rq3_run_all.py
-Options: --db pipeline/data/refminer_v3.db   --v3 /home/vsanghra/aidev/v3/   --out .   --boot 5000   --seed 42
-Outputs (in --out): rq3_pr_counts.csv, rq3_A_top10.csv, rq3_B_table.csv, rq3_B3_adjusted.csv, rq3_C_table.csv, rq3_D_table.csv, rq3_E1_repo_overlap.csv, rq3_E2_size.csv, rq3_E3_size_strata.csv,
-                    rq3_sensitivity_no_partial.csv, rq3_tables.html (all tables on one page)
-"""
 import argparse, csv, html, math, os, sqlite3, sys
 import numpy as np
 import pandas as pd
@@ -36,6 +11,8 @@ ap.add_argument("--out", default=".")
 ap.add_argument("--size-dirs", default="~/aidev-v6/rq4/rq4_fetch,~/aidev-v6/rq3/rq3_size", help="folders with fetched PR size (additions, deletions, changed_files, commits)")
 ap.add_argument("--boot", type=int, default=5000)
 ap.add_argument("--seed", type=int, default=42)
+ap.add_argument("--strata-draws", type=int, default=1000, help="random draws for the stratified comparison F and the matched comparison G")
+ap.add_argument("--min-matched", type=int, default=20, help="minimum matched PRs per group for the matched comparison G to count as enough")
 A = ap.parse_args()
 os.makedirs(A.out, exist_ok=True)
 P = lambda n: os.path.join(A.out, n)
@@ -46,7 +23,7 @@ RNG = np.random.default_rng(A.seed)
 # ---------------------------------------------------------------- population and per-PR counts
 con = sqlite3.connect(A.db)
 pr = pd.read_sql_query("""SELECT pr_id,label,agent,repo,pr_number,language,created_at,status,n_commits,n_ref FROM pull_requests
-    WHERE selected=1 AND analysed=1 AND status IN ('ok','partial') AND label IN ('pure_agent','pure_human') ORDER BY pr_id""", con)
+    WHERE selected=1 AND analysed=1 AND status IN ('ok','partial') AND label IN ('pure_agent','pure_human') AND n_ref > 0 ORDER BY pr_id""", con)
 print("analysed PRs:", len(pr), pr.label.value_counts().to_dict(), flush=True)
 pr["_key"] = pr["repo"].str.lower() + "#" + pr["pr_number"].astype(str)
 print("rows:", len(pr), "| unique pr_id:", pr.pr_id.nunique(), "| unique repo+PR number:", pr["_key"].nunique(), flush=True)
@@ -120,7 +97,7 @@ for lang in LANGS + ["All languages"]:
         R = d.R.to_numpy()
         B.append(dict(language=lang, group=grp, PRs=len(d), mean_per_PR=round(R.mean(), 2) if len(d) else None, median_per_PR=float(np.median(R)) if len(d) else None,
                       Q1=float(np.percentile(R, 25)) if len(d) else None, Q3=float(np.percentile(R, 75)) if len(d) else None, IQR=iqr(R),
-                      pct_PRs_with_refactoring=round(100 * (R > 0).mean(), 1) if len(d) else None, refactorings=int(R.sum()), commits=int(d.commits.sum()),
+                      refactorings=int(R.sum()), commits=int(d.commits.sum()),
                       refactorings_per_commit=round(R.sum() / d.commits.sum(), 3) if d.commits.sum() else None))
 Bt = pd.DataFrame(B); Bt.to_csv(P("rq3_B_table.csv"), index=False)
 
@@ -209,7 +186,6 @@ for lang in LANGS + ["All languages"]:
         row[grp + "_median_D"] = float(d.D.median()) if len(d) else None
         row[grp + "_IQR_D"] = iqr(d.D.to_numpy()) if len(d) else None
         w = d[d.R > 0]
-        row[grp + "_mean_D_among_PRs_with_refactoring"] = round(w.D.mean(), 2) if len(w) else None
     if len(das) >= 2 and len(dhs) >= 2:
         for col in ("R", "D"):
             lo, hi = boot_diff(das, dhs, col)
@@ -312,6 +288,130 @@ for lang in LANGS + ["All languages"]:
 E1t, E2t, E3t = pd.DataFrame(E1), pd.DataFrame(E2), pd.DataFrame(E3)
 E1t.to_csv(P("rq3_E1_repo_overlap.csv"), index=False); E2t.to_csv(P("rq3_E2_size.csv"), index=False); E3t.to_csv(P("rq3_E3_size_strata.csv"), index=False)
 
+# ---------------------------------------------------------------- F: stratified comparison by language and PR size
+# The two groups differ a lot in size (Agent PRs far outnumber Human PRs, and they differ in PR size). Strata = language x PR-size quartile
+# (quartiles within each language). In every stratum the same number of Agent PRs as Human PRs is drawn at random, so both groups have
+# the same language and size mix; the Human PRs are resampled with replacement, so the interval covers the uncertainty of both groups.
+rngF = np.random.default_rng(A.seed + 1)
+
+
+def balanced(w):
+    cells = []
+    for _, x in w.groupby(["language", "bin"], observed=True):
+        ra, rh = x.loc[x.group == "Agent", "R"].to_numpy(), x.loc[x.group == "Human", "R"].to_numpy()
+        if len(rh) and len(ra) >= len(rh): cells.append((ra, rh))
+    nH = sum(len(rh) for _, rh in cells)
+    if not nH: return None
+    out = np.zeros((A.strata_draws, 5))
+    for t in range(A.strata_draws):
+        sa = sh = ca = ch = 0.0
+        for ra, rh in cells:
+            k = len(rh); a_ = ra[rngF.choice(len(ra), k, replace=False)]; h_ = rh[rngF.integers(0, k, k)]
+            sa += a_.sum(); sh += h_.sum(); ca += (a_ > 0).sum(); ch += (h_ > 0).sum()
+        out[t] = (sa / nH, sh / nH, sa / nH - sh / nH, 100 * ca / nH, 100 * ch / nH)
+    return dict(strata_used=len(cells), human_PRs_used=nH, agent_PRs_available=sum(len(ra) for ra, _ in cells), draws=A.strata_draws,
+                mean_R_agent=round(out[:, 0].mean(), 2), mean_R_human=round(out[:, 1].mean(), 2),
+                diff_agent_minus_human=round(out[:, 2].mean(), 3), CI_low=round(np.percentile(out[:, 2], 2.5), 3), CI_high=round(np.percentile(out[:, 2], 97.5), 3),
+                )
+
+
+F = []
+if SIZE_OK:
+    wF = pr[pr["size"].notna()].copy()
+    wF["bin"] = wF.groupby("language")["size"].transform(lambda s: pd.qcut(s.rank(method="first"), 4, labels=False))
+    for lang in LANGS + ["All languages"]:
+        d = wF if lang == "All languages" else wF[wF.language == lang]
+        r_ = balanced(d)
+        nh = int((d.group == "Human").sum())
+        if r_: F.append(dict(language=lang, human_PRs_with_size=nh, human_PRs_dropped=nh - r_["human_PRs_used"], **r_))
+Ft = pd.DataFrame(F)
+Ft.to_csv(P("rq3_F_balanced.csv"), index=False)
+
+
+# ---------------------------------------------------------------- G: matched comparison (rule 14): repository x PR-size quartile x commit bin
+rngG = np.random.default_rng(A.seed + 2)
+
+
+def smd_(x, y):
+    if len(x) < 2 or len(y) < 2: return np.nan
+    s_ = np.sqrt((np.var(x, ddof=1) + np.var(y, ddof=1)) / 2)
+    return (np.mean(x) - np.mean(y)) / s_ if s_ > 0 else 0.0
+
+
+def keep_(key, agent):
+    t_ = pd.DataFrame({"key": key, "agent": agent, "u": rngG.random(len(key))})
+    rk_ = t_.groupby(["key", "agent"])["u"].rank(method="first").to_numpy() - 1
+    cnt_ = t_.groupby(["key", "agent"]).size().unstack(fill_value=0)
+    if True not in cnt_.columns or False not in cnt_.columns: return np.zeros(len(key), bool), 0
+    m_ = np.minimum(cnt_[True], cnt_[False])
+    return rk_ < t_["key"].map(m_).fillna(0).to_numpy(), int(m_.sum())
+
+
+def matched(sub, lang_):
+    both_ = sub.groupby("repo")["agent"].agg(lambda s: bool(s.any() and (~s).any()))
+    s = sub[sub.repo.isin(both_[both_].index)].reset_index(drop=True)
+    row = dict(language=lang_, shared_repos=int(both_.sum()), agent_PRs_in_shared=int(s.agent.sum()), human_PRs_in_shared=int((~s.agent).sum()),
+               matched_PRs_per_group=0, mean_R_agent=None, mean_R_human=None, diff_agent_minus_human=None, CI_low=None, CI_high=None, enough_matched="no")
+    if len(s) == 0: return row, []
+    s["rc"] = pd.factorize(s.repo)[0]
+    ag = s.agent.to_numpy(); R_ = s.R.to_numpy(float); ls_ = s.ls.to_numpy(); lc_ = s.lc.to_numpy()
+    size_ = s["size"].to_numpy(float); cm_ = s.commits.to_numpy(float); sq = s.sq.to_numpy(); cb = s.cb.to_numpy()
+    key0 = s.rc.to_numpy() * 16 + sq * 4 + cb
+    bal = [dict(language=lang_, stage="before matching", agent_PRs=int(ag.sum()), human_PRs=int((~ag).sum()),
+                agent_median_size=float(np.median(size_[ag])), human_median_size=float(np.median(size_[~ag])),
+                agent_median_commits=float(np.median(cm_[ag])), human_median_commits=float(np.median(cm_[~ag])),
+                SMD_log_size=round(float(smd_(ls_[ag], ls_[~ag])), 3), SMD_log_commits=round(float(smd_(lc_[ag], lc_[~ag])), 3))]
+    ra, rh, ss, sc, msa, msh, mca, mch = [], [], [], [], [], [], [], []
+    m = 0
+    for _ in range(A.strata_draws):
+        km, m = keep_(key0, ag)
+        if m == 0: break
+        ka, kh = km & ag, km & ~ag
+        ra.append(R_[ka].mean()); rh.append(R_[kh].mean())
+        ss.append(smd_(ls_[ka], ls_[kh])); sc.append(smd_(lc_[ka], lc_[kh]))
+        msa.append(np.median(size_[ka])); msh.append(np.median(size_[kh])); mca.append(np.median(cm_[ka])); mch.append(np.median(cm_[kh]))
+    row["matched_PRs_per_group"] = m
+    if m == 0: return row, bal
+    ind = s.groupby("rc").indices
+    nr = len(ind); diffs = []
+    for _ in range(A.boot):
+        r = rngG.integers(0, nr, nr)
+        parts = [ind[i] for i in r]
+        idx = np.concatenate(parts)
+        copy = np.repeat(np.arange(nr), [len(p) for p in parts])
+        km, mm = keep_(copy * 16 + sq[idx] * 4 + cb[idx], ag[idx])
+        if mm == 0: continue
+        ka, kh = km & ag[idx], km & ~ag[idx]
+        diffs.append(R_[idx][ka].mean() - R_[idx][kh].mean())
+    row.update(mean_R_agent=round(float(np.mean(ra)), 2), mean_R_human=round(float(np.mean(rh)), 2),
+               diff_agent_minus_human=round(float(np.mean(ra) - np.mean(rh)), 3),
+               CI_low=round(float(np.percentile(diffs, 2.5)), 3), CI_high=round(float(np.percentile(diffs, 97.5)), 3),
+               enough_matched="yes" if m >= A.min_matched else "no")
+    bal.append(dict(language=lang_, stage="after matching", agent_PRs=m, human_PRs=m,
+                    agent_median_size=round(float(np.mean(msa)), 1), human_median_size=round(float(np.mean(msh)), 1),
+                    agent_median_commits=round(float(np.mean(mca)), 1), human_median_commits=round(float(np.mean(mch)), 1),
+                    SMD_log_size=round(float(np.mean(ss)), 3), SMD_log_commits=round(float(np.mean(sc)), 3)))
+    return row, bal
+
+
+MG, BG = [], []
+if SIZE_OK:
+    wG = pr[pr["size"].notna()].copy()
+    wG["agent"] = wG["group"].eq("Agent")
+    wG["sq"] = wG.groupby("language")["size"].transform(lambda s: pd.qcut(s.rank(method="first"), 4, labels=False)).astype(int)
+    wG["cb"] = np.select([wG.commits <= 1, wG.commits == 2, wG.commits <= 4], [0, 1, 2], 3)
+    wG["ls"] = np.log1p(wG["size"]); wG["lc"] = np.log(wG.commits.clip(lower=1))
+    print("matched comparison G: PRs with size", len(wG), "of", len(pr), flush=True)
+    for lang_ in LANGS + ["All languages"]:
+        sub_ = wG if lang_ == "All languages" else wG[wG.language == lang_]
+        r_, b_ = matched(sub_, lang_)
+        MG.append(r_)
+        if b_: BG.append(pd.DataFrame(b_))
+Gt = pd.DataFrame(MG)
+Gbt = pd.concat(BG, ignore_index=True) if BG else pd.DataFrame()
+Gt.to_csv(P("rq3_G_matched.csv"), index=False); Gbt.to_csv(P("rq3_G_balance.csv"), index=False)
+
+
 # ---------------------------------------------------------------- sensitivity: leave out 'partial' PRs (some of their commits failed)
 S = []
 for lang in LANGS:
@@ -345,13 +445,16 @@ def table(df, title, note=""):
     return "".join(t) + "</table>"
 
 
-h.append(table(Bt, "Analysis B: refactorings per PR and per commit", "Includes all successfully analysed PRs, also those with zero detected refactorings."))
+h.append(table(Bt, "Analysis B: refactorings per PR and per commit", "Includes only PRs with at least one detected refactoring (n_ref > 0)."))
 h.append(table(B3t, "Analysis B3: shared repositories and adjusted comparison", "Difference = Agent minus Human, refactorings per PR. Regression: log(1+R) on Agent with repository fixed effects; ratio = exp(coefficient)."))
 h.append(table(Ct, "Analysis C: uncertainty and outlier sensitivity", "Differences are refactorings per PR, Agent minus Human. Groups under 100 PRs use leave-one-out instead of the top-1% cut."))
-h.append(table(Dt, "Analysis D: volume (R) and diversity (D = distinct types) per PR"))
+h.append(table(Dt, "Analysis D: volume (R) and refactoring-type diversity (D = number of distinct refactoring types) per PR", "Diversity partly reflects volume: a PR cannot contain more distinct types than refactorings."))
 h.append(table(E1t, "Analysis E1: repository overlap", "Repositories that contain only Agent PRs, only Human PRs, or both, per language."))
 h.append(table(E2t, "Analysis E2: PR size by group", "Size = lines added + deleted (GitHub). Spearman = rank correlation of refactorings per PR with size / with commits."))
 if len(E3t): h.append(table(E3t, "Analysis E3: refactorings per PR within PR-size quartiles", "Quartiles of PR size within each language; difference = mean R Agent minus Human inside each quartile."))
+if len(Ft): h.append(table(Ft, "Analysis F: stratified comparison by language and PR size (supplementary)", "Strata = language x PR-size quartile; in each stratum as many Agent PRs as Human PRs are drawn at random (1,000 draws). Difference = mean refactorings per PR, Agent minus Human, with a 95% interval over the draws."))
+if len(Gt): h.append(table(Gt, "Analysis G: matched comparison (rule 14)", "Repositories that contain both groups; PRs matched on repository x PR-size quartile x commit bin (1, 2, 3-4, 5+); equal numbers of Agent and Human PRs drawn at random (1,000 draws); interval from 5,000 repository bootstrap resamples. enough_matched = yes when there are at least 20 matched PRs per group; rows marked no are not interpreted."))
+if len(Gbt): h.append(table(Gbt, "Analysis G: balance before and after matching", "SMD = standardized mean difference of log PR size and log commits (Agent minus Human); values near 0 mean balanced; medians after matching are averaged over the draws."))
 open(P("rq3_tables.html"), "w", encoding="utf-8").write("\n".join(h))
 
 print("\nB table:\n" + Bt.to_string(index=False))
@@ -361,4 +464,5 @@ print("\nB3:\n" + B3t[["language", "shared_repos", "PRs_agent_in_shared", "PRs_h
 print("\nE1 repository overlap:\n" + E1t.to_string(index=False))
 print("\nE2 PR size:\n" + E2t.to_string(index=False))
 if len(E3t): print("\nE3 size strata:\n" + E3t.to_string(index=False))
-print("\nwritten to", os.path.abspath(A.out), ": rq3_pr_counts.csv rq3_A_top10.csv rq3_B_table.csv rq3_B3_adjusted.csv rq3_C_table.csv rq3_D_table.csv rq3_E1_repo_overlap.csv rq3_E2_size.csv rq3_E3_size_strata.csv rq3_sensitivity_no_partial.csv rq3_tables.html")
+if len(Ft): print("\nF balanced comparison:\n" + Ft.to_string(index=False))
+print("\nwritten to", os.path.abspath(A.out), ": rq3_pr_counts.csv rq3_A_top10.csv rq3_B_table.csv rq3_B3_adjusted.csv rq3_C_table.csv rq3_D_table.csv rq3_E1_repo_overlap.csv rq3_E2_size.csv rq3_E3_size_strata.csv rq3_F_balanced.csv rq3_sensitivity_no_partial.csv rq3_tables.html")

@@ -1,7 +1,7 @@
-label,field,PRs,pct_with_match_main,pct_with_match_strict,avg_distinct_keywords_main,avg_distinct_keywords_strict,avg_total_matches_main,avg_total_matches_strict
-pure_agent,title,35922,67.1,66.7,0.82,0.8,0.83,0.81
-pure_agent,description,35922,94.1,93.9,4.53,4.39,10.29,9.38
-pure_agent,both,35922,95.3,95.1,4.6,4.46,11.12,10.19
-pure_human,title,4317,52.2,51.7,0.61,0.59,0.63,0.6
-pure_human,description,4317,74.9,74.5,3.09,2.95,9.63,8.72
-pure_human,both,4317,87.4,87.1,3.37,3.23,10.26,9.32
+label,field,PRs,pct_with_match_main,pct_with_match_exact,avg_distinct_keywords_main,avg_distinct_keywords_exact,avg_total_matches_main,avg_total_matches_exact
+pure_agent,title,10207,67.3,67.1,0.85,0.83,0.86,0.84
+pure_agent,description,10207,91.6,91.1,4.24,4.13,9.44,8.55
+pure_agent,both,10207,92.9,92.6,4.39,4.28,10.3,9.39
+pure_human,title,1467,56.9,56.5,0.67,0.65,0.69,0.67
+pure_human,description,1467,69.7,69.3,2.88,2.78,7.03,6.66
+pure_human,both,1467,84.5,84.3,3.2,3.09,7.73,7.34

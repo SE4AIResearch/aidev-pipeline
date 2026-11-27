@@ -535,6 +535,8 @@ for _k in KEYWORDS.strip().splitlines():
     if _k and _k not in KW:
         KW.append(_k)
 KW += [k for k in ("shotgun surgery", "inappropriate intimacy", "efficien", "effectiveness") if k not in KW]
+DROP = set(['abstraction', 'adaptab', 'antipattern', 'antipattern bad for performance', 'blob class', 'blob operation', 'code smell', 'cohesion', 'complex class', 'composition', 'coupling', 'data class', 'data clumps', 'dead code', 'design flaw', 'divergent change', 'effecien', 'effectiveness', 'effectivesness', 'efficien', 'encapsulation', 'fault-tolerance', 'feature envy', 'inapproperiate intimacy', 'inappropriate intimacy', 'incomplete library class', 'inheritance', 'interoperab', 'large class', 'lazy class', 'long method', 'long parameter list', 'manageab', 'message chain', 'middle man', 'modifiab', 'modularity', 'old comment', 'polymorphism', 'primitive obsession', 'productivity', 'redundancy', 'refused bequest', 'repeatab', 'reproducib', 'shotgan surgery', 'shotgun surgery', 'simplicity', 'speculative generality', 'switch statement', 'technical debt', 'temporary field', 'testab', 'too many parameter', 'traceab', 'understandab', 'useless class'])
+KW = [k for k in KW if k not in DROP]
 PAT = {k: re.compile(r"(?<![a-z0-9])" + re.escape(k)) for k in KW}
 
 ap = argparse.ArgumentParser()
@@ -542,6 +544,8 @@ ap.add_argument("--db", default="pipeline/data/refminer_v3.db")
 ap.add_argument("--v3", default=os.environ.get("AIDEV_V3", "/home/vsanghra/aidev/v3/"))
 ap.add_argument("--out", default=".")
 ap.add_argument("--no-exact", action="store_true", help="skip the exact-matching sensitivity version (step 5)")
+ap.add_argument('--all-prs', action='store_true', help='use all analysed PRs instead of only those with n_ref > 0 (sensitivity run)')
+ap.add_argument('--keep-structure', action='store_true', help='also count headings and checklist lines (sensitivity run)')
 ap.add_argument("--no-github", action="store_true", help="skip the GitHub look-up of empty fields (uses rq1_filled_text.csv if it exists)")
 ap.add_argument("--token-index", type=int, default=0)
 ap.add_argument("--tokens", default=os.path.expanduser("~/.gh_tokens"))
@@ -562,6 +566,8 @@ if not os.path.exists(P("rq1_analysed_prs.csv")):
     with open(P("rq1_analysed_prs.csv"), "w", newline="") as fh:
         w = csv.writer(fh); w.writerow([d[0] for d in cur.description]); w.writerows(cur.fetchall())
 ids = pd.read_csv(P("rq1_analysed_prs.csv"))[["pr_id", "label", "agent", "repo", "pr_number"]]
+_nr = pd.read_csv(P('rq1_analysed_prs.csv'), usecols=['pr_id', 'n_ref'])
+ids = ids if A.all_prs else ids[ids.pr_id.isin(_nr[_nr.n_ref > 0].pr_id)]
 print("analysed PRs:", len(ids), ids.label.value_counts().to_dict(), flush=True)
 _st = pd.read_csv(P("rq1_analysed_prs.csv"), usecols=lambda c: c == "status")
 if "status" in _st.columns: print("RefactoringMiner status of these PRs:", _st.status.value_counts().to_dict(), flush=True)
@@ -650,7 +656,10 @@ def norm(s):
     return re.sub(r"\s+", " ", s.lower()) if isinstance(s, str) else ""
 
 TIPS = re.compile("(?:<!-- start copilot coding agent tips -->|you can make copilot smarter).*", re.S)
-norm = lambda s: " ".join(TIPS.sub("", s.lower()).split()) if isinstance(s, str) else ""
+BOILER = re.compile('\\bfix(?:es|ed)?\\s*:?\\s+(?:[\\w.-]+/[\\w.-]+)?#\\d+\\.?|this pull request contains changes made by a background agent\\.?')
+SKIP = re.compile('^\\s*#{1,6}\\s|^\\s*(?:[-*+]\\s*)?(?:\\u2705|\\u2714\\ufe0f?|\\u2713|\\u2611\\ufe0f?|\\[[xX ]\\])')
+STRUCT = lambda t: t if A.keep_structure or chr(10) not in t else chr(10).join(l for l in t.split(chr(10)) if not SKIP.match(l))
+norm = lambda s: " ".join(BOILER.sub(" ", STRUCT(TIPS.sub("", s.lower()))).split()) if isinstance(s, str) else ""
 def count(text):
     c = Counter()
     if not text:

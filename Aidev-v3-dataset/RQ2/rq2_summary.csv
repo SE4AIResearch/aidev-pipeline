@@ -1,37 +1,37 @@
 group,who,field,PRs,PRs_with_match,pct_with_match,avg_distinct_entries
-Internal Quality Attribute,Human,title,4317,163,3.8,0.04
-Internal Quality Attribute,Human,description,4317,864,20.0,0.22
-Internal Quality Attribute,Human,both,4317,958,22.2,0.25
-Internal Quality Attribute,Agent,title,35922,874,2.4,0.02
-Internal Quality Attribute,Agent,description,35922,10207,28.4,0.34
-Internal Quality Attribute,Agent,both,35922,10237,28.5,0.34
-External Quality Attribute,Human,title,4317,32,0.7,0.01
-External Quality Attribute,Human,description,4317,779,18.0,0.24
-External Quality Attribute,Human,both,4317,796,18.4,0.24
-External Quality Attribute,Agent,title,35922,1540,4.3,0.05
-External Quality Attribute,Agent,description,35922,15968,44.5,0.83
-External Quality Attribute,Agent,both,35922,16022,44.6,0.83
-Code Smell,Human,title,4317,14,0.3,0.0
-Code Smell,Human,description,4317,86,2.0,0.02
-Code Smell,Human,both,4317,94,2.2,0.02
-Code Smell,Agent,title,35922,310,0.9,0.01
-Code Smell,Agent,description,35922,1844,5.1,0.06
-Code Smell,Agent,both,35922,1855,5.2,0.06
-Internal Quality Attribute,Human (non-empty description only),title,3727,154,4.1,0.04
-Internal Quality Attribute,Human (non-empty description only),description,3727,864,23.2,0.26
-Internal Quality Attribute,Human (non-empty description only),both,3727,949,25.5,0.28
-Internal Quality Attribute,Agent (non-empty description only),title,35878,870,2.4,0.02
-Internal Quality Attribute,Agent (non-empty description only),description,35878,10207,28.4,0.34
-Internal Quality Attribute,Agent (non-empty description only),both,35878,10233,28.5,0.34
-External Quality Attribute,Human (non-empty description only),title,3727,29,0.8,0.01
-External Quality Attribute,Human (non-empty description only),description,3727,779,20.9,0.28
-External Quality Attribute,Human (non-empty description only),both,3727,793,21.3,0.28
-External Quality Attribute,Agent (non-empty description only),title,35878,1539,4.3,0.05
-External Quality Attribute,Agent (non-empty description only),description,35878,15968,44.5,0.83
-External Quality Attribute,Agent (non-empty description only),both,35878,16021,44.7,0.84
-Code Smell,Human (non-empty description only),title,3727,13,0.3,0.0
-Code Smell,Human (non-empty description only),description,3727,86,2.3,0.03
-Code Smell,Human (non-empty description only),both,3727,93,2.5,0.03
-Code Smell,Agent (non-empty description only),title,35878,310,0.9,0.01
-Code Smell,Agent (non-empty description only),description,35878,1844,5.1,0.06
-Code Smell,Agent (non-empty description only),both,35878,1855,5.2,0.06
+Internal Quality Attribute,Human,title,1467,14,1.0,0.01
+Internal Quality Attribute,Human,description,1467,166,11.3,0.12
+Internal Quality Attribute,Human,both,1467,172,11.7,0.13
+Internal Quality Attribute,Agent,title,10207,231,2.3,0.02
+Internal Quality Attribute,Agent,description,10207,2673,26.2,0.3
+Internal Quality Attribute,Agent,both,10207,2690,26.4,0.31
+External Quality Attribute,Human,title,1467,37,2.5,0.03
+External Quality Attribute,Human,description,1467,280,19.1,0.31
+External Quality Attribute,Human,both,1467,296,20.2,0.32
+External Quality Attribute,Agent,title,10207,1032,10.1,0.11
+External Quality Attribute,Agent,description,10207,6466,63.3,1.31
+External Quality Attribute,Agent,both,10207,6536,64.0,1.33
+Code Smell,Human,title,1467,0,0.0,0.0
+Code Smell,Human,description,1467,9,0.6,0.01
+Code Smell,Human,both,1467,9,0.6,0.01
+Code Smell,Agent,title,10207,52,0.5,0.01
+Code Smell,Agent,description,10207,293,2.9,0.03
+Code Smell,Agent,both,10207,296,2.9,0.03
+Internal Quality Attribute,Human (non-empty description only),title,1264,13,1.0,0.01
+Internal Quality Attribute,Human (non-empty description only),description,1264,166,13.1,0.14
+Internal Quality Attribute,Human (non-empty description only),both,1264,171,13.5,0.15
+Internal Quality Attribute,Agent (non-empty description only),title,10197,230,2.3,0.02
+Internal Quality Attribute,Agent (non-empty description only),description,10197,2673,26.2,0.3
+Internal Quality Attribute,Agent (non-empty description only),both,10197,2689,26.4,0.31
+External Quality Attribute,Human (non-empty description only),title,1264,35,2.8,0.03
+External Quality Attribute,Human (non-empty description only),description,1264,280,22.2,0.36
+External Quality Attribute,Human (non-empty description only),both,1264,294,23.3,0.37
+External Quality Attribute,Agent (non-empty description only),title,10197,1031,10.1,0.11
+External Quality Attribute,Agent (non-empty description only),description,10197,6466,63.4,1.31
+External Quality Attribute,Agent (non-empty description only),both,10197,6535,64.1,1.33
+Code Smell,Human (non-empty description only),title,1264,0,0.0,0.0
+Code Smell,Human (non-empty description only),description,1264,9,0.7,0.01
+Code Smell,Human (non-empty description only),both,1264,9,0.7,0.01
+Code Smell,Agent (non-empty description only),title,10197,52,0.5,0.01
+Code Smell,Agent (non-empty description only),description,10197,293,2.9,0.03
+Code Smell,Agent (non-empty description only),both,10197,296,2.9,0.03
