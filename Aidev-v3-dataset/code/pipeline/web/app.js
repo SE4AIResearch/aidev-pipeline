@@ -184,7 +184,7 @@
         ok.style.width = (100 * f[2] / f[1]) + '%'; miss.style.width = (100 - 100 * f[2] / f[1]) + '%'; track.append(ok, miss);
         row.append(track, el('div', 'bn', fmt(f[2]) + ' with at least one refactoring (RQ1 to RQ3) · ' + fmt(f[3]) + ' of them merged (RQ4)')); c3.append(row); });
       grid.append(c3); box.append(grid);
-      var go = el('a', 'btn primary gobtn', 'See all 12 tables →'); go.href = '#stats'; box.append(go);
+      var go = el('a', 'btn primary gobtn', 'See all 13 tables →'); go.href = '#stats'; box.append(go);
     });
   }
 
@@ -221,10 +221,10 @@
           var h = el('div', 'thead'); h.append(el('span', 'tnum', 'Table ' + n), el('h3', '', t.title)); c.append(h);
           if ((n === 10 || n === 11 || n === 12) && t.cols[0] === 'Language') { langTable(c, t); if (t.note) c.append(el('p', 'tnote', t.note)); box.append(c); return; }
           var wrap = el('div', 'twrap'), tb = el('table', 'ttab'), hr = el('tr');
-          t.cols.forEach(function (x, i) { hr.append(el('th', i ? 'num' : '', x)); }); tb.append(hr);
+          t.cols.forEach(function (x, i) { hr.append(el('th', (i && x.indexOf('Source') !== 0) ? 'num' : '', x)); }); tb.append(hr);
           t.rows.forEach(function (r, i) {
             var cls = (t.bold.indexOf(i) >= 0 ? 'tot' : '') + ((t.subs || []).indexOf(i) >= 0 ? ' sub' : ''), tr = el('tr', cls.trim());
-            r.forEach(function (v, j) { var s = v === null || v === undefined ? '–' : typeof v === 'number' ? fmt(v) : v; tr.append(el('td', j ? 'num' : '', s)); }); tb.append(tr); });
+            r.forEach(function (v, j) { var s = v === null || v === undefined ? '–' : typeof v === 'number' ? fmt(v) : v; tr.append(el('td', (j && t.cols[j].indexOf('Source') !== 0) ? 'num' : '', s)); }); tb.append(tr); });
           wrap.append(tb); c.append(wrap); if (t.note) c.append(el('p', 'tnote', t.note)); box.append(c);
         });
       });

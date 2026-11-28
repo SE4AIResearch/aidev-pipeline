@@ -197,6 +197,7 @@ SECTIONS = [
     ("D", "Agent and Human together", [8]),
     ("E", "Selected for RefactoringMiner", [9]),
     ("F", "RefactoringMiner results", [10, 11, 12]),
+    ("G", "Data used by each research question", [13]),
 ]
 
 
