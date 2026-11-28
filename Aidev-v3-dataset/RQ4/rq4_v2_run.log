@@ -1,11 +1,11 @@
-srun: job 1302684 queued and waiting for resources
-srun: job 1302684 has been allocated resources
+srun: job 1303413 queued and waiting for resources
+srun: job 1303413 has been allocated resources
 population {'Agent': 6188, 'Human': 1164}
 fetched ok: 7317 of 7352
 author data fetched for 7314 of 7317 fetched PRs
 3 fetched PRs have no author data (not found on GitHub in the author fetch) and are left out: {'Agent': 3}
 analysed (fetched): {'Agent': 6156, 'Human': 1158}
-review-request events fetched for 25106 of 7314 PRs
+review-request events available for 7314 of 7314 analysed PRs
 PRs with more than 100 reviews (only the first 100 are counted): 0
 PRs whose issue comments were not all fetched: 0
           kind                              login account_type  treated_as_bot  Agent_items  Human_items  Agent_prs  Human_prs  items_by_pr_author  items
@@ -54,15 +54,34 @@ inline_comment                            spillai         User           False  
         review         entelligence-ai-pr-reviews          Bot            True            0           52          0          7                   0     52
         review                            elie222         User           False            0           52          0          1                   0     52
         review                    nathanclevenger         User           False           51            0         41          0                   0     51
-                         Metric  Agent Min  Agent Q1  Agent Median  Agent Mean  Agent Q3  Agent Max  Agent n  Human Min  Human Q1  Human Median  Human Mean  Human Q3  Human Max  Human n       P-value  Cliffs_delta  Magnitude
-          Time_To_Merge (Hours)        0.0      0.24          0.61       25.72      2.98   11565.25     6156        0.0      1.01         15.55      167.30     74.31   11445.70     1158 1.609755e-145        -0.475      Large
-      Description_Length (Char)        0.0    936.75       2278.00     2632.40   3681.25   50362.00     6156        0.0    118.00        550.00     1470.68   1614.00   77791.00     1158 5.928207e-166         0.508      Large
-                        Commits        1.0      2.00          3.00        4.39      4.00     142.00     6156        1.0      2.00          4.00        9.41     10.00     224.00     1158  2.228969e-38        -0.236      Small
-                  Changed_Files        1.0      3.00          6.00       51.66     11.00   47533.00     6156        1.0      3.00          7.00       28.57     16.00    4768.00     1158  6.488522e-10        -0.114 Negligible
-                      Additions        0.0     80.00        260.00     9360.37    834.00 7890056.00     6156        0.0     42.00        156.00     1103.03    561.75  131512.00     1158  2.112037e-15         0.147 Negligible
-                      Deletions        0.0      8.00         30.00      499.28    107.00  334123.00     6156        0.0     10.00         37.00      565.63    163.00   57642.00     1158  1.711257e-05        -0.080 Negligible
-                     Code_Churn        1.0    113.00        344.00     9859.65   1041.50 7890161.00     6156        1.0     64.25        230.50     1668.66    799.00  137038.00     1158  9.808536e-12         0.126 Negligible
-              Review_Iterations        0.0      0.00          0.00        0.58      1.00      36.00     6156        0.0      0.00          1.00        1.88      2.00      52.00     1158 2.004352e-141        -0.401     Medium
-                 Total_Comments        0.0      0.00          0.00        0.85      1.00      52.00     6156        0.0      0.00          0.00        2.06      2.00      62.00     1158  4.332817e-40        -0.193      Small
-Reviewer_Responsiveness (Hours)        0.0      0.16          0.64       26.08      5.07   11565.06     1880        0.0      0.99          8.74       96.45     48.05    6024.35      780  7.781482e-72        -0.441     Medium
-done -> out_v2
+                         Metric  Agent Min  Agent Q1  Agent Median  Agent Mean  Agent Q3  Agent Max  Agent n  Human Min  Human Q1  Human Median  Human Mean  Human Q3  Human Max  Human n       P-value  P-value (Holm)  Cliffs_delta  Magnitude
+          Time_To_Merge (Hours)        0.0      0.24          0.61       25.72      2.98   11565.25     6156        0.0      1.01         15.55      167.30     74.31   11445.70     1158 1.609755e-145   1.448780e-144        -0.475      Large
+      Description_Length (Char)        0.0    936.75       2278.00     2632.40   3681.25   50362.00     6156        0.0    118.00        550.00     1470.68   1614.00   77791.00     1158 5.928207e-166   5.928207e-165         0.508      Large
+                        Commits        1.0      2.00          3.00        4.39      4.00     142.00     6156        1.0      2.00          4.00        9.41     10.00     224.00     1158  2.228969e-38    1.114485e-37        -0.236      Small
+                  Changed_Files        1.0      3.00          6.00       51.66     11.00   47533.00     6156        1.0      3.00          7.00       28.57     16.00    4768.00     1158  6.488522e-10    1.297704e-09        -0.114 Negligible
+                      Additions        0.0     80.00        260.00     9360.37    834.00 7890056.00     6156        0.0     42.00        156.00     1103.03    561.75  131512.00     1158  2.112037e-15    8.448149e-15         0.147 Negligible
+                      Deletions        0.0      8.00         30.00      499.28    107.00  334123.00     6156        0.0     10.00         37.00      565.63    163.00   57642.00     1158  1.711257e-05    1.711257e-05        -0.080 Negligible
+                     Code_Churn        1.0    113.00        344.00     9859.65   1041.50 7890161.00     6156        1.0     64.25        230.50     1668.66    799.00  137038.00     1158  9.808536e-12    2.942561e-11         0.126 Negligible
+              Review_Iterations        0.0      0.00          0.00        0.58      1.00      36.00     6156        0.0      0.00          1.00        1.88      2.00      52.00     1158 2.004352e-141   1.603481e-140        -0.401     Medium
+                 Total_Comments        0.0      0.00          0.00        0.85      0.00      52.00     6156        0.0      0.00          0.00        2.05      2.00      62.00     1158  6.641125e-39    3.984675e-38        -0.190      Small
+Reviewer_Responsiveness (Hours)        0.0      0.16          0.64       26.08      5.07   11565.06     1880        0.0      0.99          8.74       96.45     48.05    6024.35      780  7.781482e-72    5.447038e-71        -0.441     Medium
+
+merged without independent review (no review and no comment by a non-author, non-bot account)
+Group  Merged_PRs  Merged_without_independent_review  Share_percent
+Agent        6156                               3658           59.4
+Human        1158                                338           29.2
+
+comparison within code-churn quartiles (quartiles of Code_Churn over all analysed PRs)
+Churn_quartile  Churn_min  Churn_max  Agent_n  Human_n  Agent_no_independent_review_percent  Human_no_independent_review_percent  Time_To_Merge_Agent_median  Time_To_Merge_Human_median  Time_To_Merge_Cliffs_delta  Time_To_Merge_P-value  Review_Iterations_Agent_median  Review_Iterations_Human_median  Review_Iterations_Cliffs_delta  Review_Iterations_P-value  Total_Comments_Agent_median  Total_Comments_Human_median  Total_Comments_Cliffs_delta  Total_Comments_P-value  Reviewer_Responsiveness_Agent_median  Reviewer_Responsiveness_Human_median  Reviewer_Responsiveness_Cliffs_delta  Reviewer_Responsiveness_P-value
+            Q1          1        105     1449      392                                 58.4                                 22.4                        0.40                        5.13                      -0.453           2.972866e-43                             0.0                             1.0                          -0.385               4.207088e-39                          0.0                          0.0                       -0.149            4.321134e-09                                  0.55                                  4.07                                -0.335                     3.535187e-15
+            Q2        106        327     1545      273                                 60.5                                 24.9                        0.50                       16.33                      -0.521           6.365589e-43                             0.0                             1.0                          -0.449               1.005704e-42                          0.0                          0.0                       -0.228            2.098267e-14                                  0.67                                 10.74                                -0.457                     7.587516e-21
+            Q3        328       1007     1579      247                                 59.2                                 32.4                        0.65                       18.86                      -0.530           5.490034e-41                             0.0                             1.0                          -0.404               4.739601e-34                          0.0                          0.0                       -0.253            1.312432e-15                                  0.61                                 10.57                                -0.532                     1.412510e-23
+            Q4       1008    7890161     1583      246                                 59.5                                 41.5                        1.13                       35.69                      -0.505           2.881090e-37                             0.0                             1.0                          -0.323               6.075706e-24                          0.0                          0.0                       -0.171            4.419512e-08                                  0.80                                 22.80                                -0.569                     2.442682e-23
+
+per-agent medians
+  Group  PRs  No_independent_review_percent  Time_To_Merge_median  Review_Iterations_median  Total_Comments_median  Reviewer_Responsiveness_median
+Copilot 2994                           42.7                  0.76                       0.0                    0.0                            0.53
+ Cursor  115                           93.0                  0.09                       0.0                    0.0                            2.84
+  Devin 3047                           74.6                  0.46                       0.0                    0.0                            1.02
+  Human 1158                           29.2                 15.55                       1.0                    0.0                            8.74
+done -> out_v3

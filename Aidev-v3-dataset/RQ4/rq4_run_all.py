@@ -5,14 +5,14 @@ Population: selected=1, analysed=1, status in (ok,partial), label pure_agent/pur
 Metrics (per PR):
   Time_To_Merge_h        merged_at - created_at (hours); GitHub mergedAt (extra fetch) where the database has no merged_at
   Description_Length     len(PR body) chars
-  Commits                distinct commits of the PR (pr_commits; fallback DB n_commits)
-  Changed_Files          distinct file names touched across the PR's commits
-  Additions/Deletions    sum over distinct commits of commit_stats_additions/deletions
+  Commits                GitHub PR-level commits.totalCount
+  Changed_Files          GitHub PR-level changedFiles
+  Additions/Deletions    GitHub PR-level additions / deletions
   Code_Churn             Additions + Deletions
   Review_Iterations      submitted reviews (state != PENDING) by accounts other than the PR author that are not bots
   Total_Comments         issue comments + inline review comments by accounts other than the PR author that are not bots
   Reviewer_Responsiveness_h  = her reviewer_workload_hours (avg over those reviews of review time - latest earlier review request for that reviewer, else PR creation)
-Stats follow compare_pr_metrics.py: Mann-Whitney U two-sided; Cliff's delta = (#(a<b)-#(a>b))/(na*nb) with a=Agent, b=Human;
+Stats follow compare_pr_metrics.py: Mann-Whitney U two-sided; Cliff's delta = (#(a<b)-#(a>b))/(na*nb) with a=Human, b=Agent, so a positive delta means the Agent value is larger;
 magnitude: |d|<0.147 Negligible, <0.33 Small, <0.474 Medium, else Large.
 """
 import argparse, os, sqlite3, sys
@@ -36,7 +36,9 @@ def cols(path, want):
 # ---- population
 import glob, json
 con = sqlite3.connect(a.db)
-pop = pd.read_sql("""select pr_id,label,repo,pr_number,created_at,merged_at from pull_requests
+_pc = {r[1] for r in con.execute("pragma table_info(pull_requests)")}
+AGENT = "coalesce(nullif(agent_resolved,''), agent)" if "agent_resolved" in _pc else "agent"
+pop = pd.read_sql(f"""select pr_id,label,repo,pr_number,created_at,merged_at,{AGENT} as agent from pull_requests
  where selected=1 and analysed=1 and status in('ok','partial') and label in('pure_agent','pure_human') and n_ref>0
  and merge_status='merged'""", con)
 pop["group"] = pop.label.map({"pure_agent": "Agent", "pure_human": "Human"})
@@ -76,7 +78,7 @@ for j in au.values():
     for k in ("issue_comments", "inline_comments", "reviews"):
         for u, t in j[k]:
             if u and t: ATYPE[u] = t
-BOT_LOGINS = {"copilot", "copilot-pull-request-reviewer", "coderabbitai"}
+BOT_LOGINS = {"copilot", "copilot-pull-request-reviewer", "coderabbitai", "claassistant", "wolfssl-bot", "lightdash-bot", "botberry", "owidbot"}
 def BOT(u): return not u or u.endswith("[bot]") or u.lower() in BOT_LOGINS or ATYPE.get(u) == "Bot"
 def human_reviews(r):
     return [x for x in r["reviews"] if (x[0] or "").upper() != "PENDING" and x[2] != r["author"] and not BOT(x[2])]
@@ -92,8 +94,9 @@ for f in glob.glob(f"{a.events}/rq4ev_*of*.jsonl"):
         try: j = json.loads(l)
         except Exception: continue
         if j.get("status") == "ok": ev[j["pr_id"]] = j["requests"]
-print("review-request events fetched for", len(ev), "of", len(pop), "PRs")
-if len(ev) < 0.95 * len(pop): print("WARNING: run rq4_fetch2.py to completion first; reviewer workload is incomplete")
+n_ev = int(pop.pr_id.isin(ev).sum())
+print("review-request events available for", n_ev, "of", len(pop), "analysed PRs")
+if n_ev < 0.95 * len(pop): print("WARNING: run rq4_fetch2.py to completion first; reviewer workload is incomplete")
 def workload(created, r, reqs):
     rm = {}
     for t, u in reqs:
@@ -139,7 +142,7 @@ METRICS = [("Time_To_Merge_h", "Time_To_Merge (Hours)"), ("Description_Length", 
            ("Total_Comments", "Total_Comments"), ("Reviewer_Responsiveness_h", "Reviewer_Responsiveness (Hours)")]
 
 def cliffs_delta(a, b):
-    """verbatim logic of compare_pr_metrics.py: (#(a<b) - #(a>b)) / (na*nb); a = Agent, b = Human, so delta < 0 means Agent values are larger."""
+    """verbatim logic of compare_pr_metrics.py: (#(a<b) - #(a>b)) / (na*nb); called with a = Human, b = Agent, so delta > 0 means the Agent values are larger."""
     a = np.sort(pd.Series(a).dropna().values); b = np.sort(pd.Series(b).dropna().values)
     if len(a) == 0 or len(b) == 0: return np.nan
     less = np.searchsorted(b, a, side="left").sum()      # pairs with b < a
@@ -164,7 +167,15 @@ for k, lab in METRICS:
     d = cliffs_delta(g["Human"], g["Agent"])
     r["P-value"] = p; r["Cliffs_delta"] = round(d, 3); r["Magnitude"] = mag(d)
     rows.append(r)
+def holm(ps):
+    ps = [1.0 if p != p else p for p in ps]
+    order = sorted(range(len(ps)), key=lambda i: ps[i]); m = len(ps); adj = [0.0] * m; run = 0.0
+    for rank, i in enumerate(order):
+        run = max(run, min(1.0, (m - rank) * ps[i])); adj[i] = run
+    return adj
+for r, ph in zip(rows, holm([r["P-value"] for r in rows])): r["P-value (Holm)"] = ph
 T = pd.DataFrame(rows)
+T = T[[c for c in T.columns if c not in ("P-value (Holm)", "Cliffs_delta", "Magnitude")] + ["P-value (Holm)", "Cliffs_delta", "Magnitude"]]
 T.to_csv(f"{a.out}/rq4_table.csv", index=False)
 pop.drop(columns=["created", "merged"]).to_csv(f"{a.out}/rq4_pr_metrics.csv", index=False)
 pd.set_option("display.width", 250); pd.set_option("display.max_columns", 40)
@@ -172,12 +183,49 @@ print(T.to_string(index=False))
 
 def fp(p): return "<0.001" if p < 1e-3 else f"{p:.3f}"
 h = ["<table border=1 cellpadding=4 style='border-collapse:collapse;font:13px sans-serif'>",
-     "<tr><th rowspan=2>Metric</th><th colspan=6>Agent PRs</th><th colspan=6>Human PRs</th><th colspan=3>Statistical Analysis</th></tr><tr>"
+     "<tr><th rowspan=2>Metric</th><th colspan=6>Agent PRs</th><th colspan=6>Human PRs</th><th colspan=4>Statistical Analysis</th></tr><tr>"
      + "".join(f"<th>{q}</th>" for q in ["Min", "Q1", "Median", "Mean", "Q3", "Max"] * 2)
-     + "<th>P-value</th><th>Cliff's &delta;</th><th>Magnitude</th></tr>"]
+     + "<th>P-value</th><th>P-value (Holm)</th><th>Cliff's &delta;</th><th>Magnitude</th></tr>"]
 for _, r in T.iterrows():
     h.append(f"<tr><td>{r.Metric}</td>" + "".join(f"<td align=right>{r[f'{n} {q}']:,}</td>" for n in ("Agent", "Human")
-             for q in ["Min", "Q1", "Median", "Mean", "Q3", "Max"]) + f"<td>{fp(r['P-value'])}</td><td>{r.Cliffs_delta}</td><td>{r.Magnitude}</td></tr>")
+             for q in ["Min", "Q1", "Median", "Mean", "Q3", "Max"]) + f"<td>{fp(r['P-value'])}</td><td>{fp(r['P-value (Holm)'])}</td><td>{r.Cliffs_delta}</td><td>{r.Magnitude}</td></tr>")
 h.append("</table>")
 open(f"{a.out}/rq4_table.html", "w").write("\n".join(h))
+
+# ---- extra analyses (from rq4_pr_metrics): merged without independent review, code-churn quartiles, per agent
+pop["No_Independent_Review"] = ((pop.Review_Iterations == 0) & (pop.Total_Comments == 0)).astype(int)
+def share(df): return round(100 * df.No_Independent_Review.mean(), 1) if len(df) else np.nan
+nr = []
+for n in ("Agent", "Human"):
+    d = pop[pop.group == n]
+    nr.append({"Group": n, "Merged_PRs": len(d), "Merged_without_independent_review": int(d.No_Independent_Review.sum()), "Share_percent": share(d)})
+NR = pd.DataFrame(nr); NR.to_csv(f"{a.out}/rq4_no_independent_review.csv", index=False)
+print("\nmerged without independent review (no review and no comment by a non-author, non-bot account)"); print(NR.to_string(index=False))
+
+def cmp_metric(d, k):
+    x = d.loc[d.group == "Agent", k].dropna().astype(float); y = d.loc[d.group == "Human", k].dropna().astype(float)
+    if len(x) == 0 or len(y) == 0: return {"Agent_median": np.nan, "Human_median": np.nan, "Cliffs_delta": np.nan, "P-value": np.nan}
+    p = mannwhitneyu(x, y, alternative="two-sided")[1]
+    return {"Agent_median": round(x.median(), 2), "Human_median": round(y.median(), 2), "Cliffs_delta": round(cliffs_delta(y, x), 3), "P-value": p}
+QM = [("Time_To_Merge_h", "Time_To_Merge"), ("Review_Iterations", "Review_Iterations"), ("Total_Comments", "Total_Comments"), ("Reviewer_Responsiveness_h", "Reviewer_Responsiveness")]
+pop["Churn_quartile"] = pd.qcut(pop.Code_Churn, 4, labels=["Q1", "Q2", "Q3", "Q4"])
+qr = []
+for qn, d in pop.groupby("Churn_quartile", observed=True):
+    r = {"Churn_quartile": qn, "Churn_min": int(d.Code_Churn.min()), "Churn_max": int(d.Code_Churn.max()),
+         "Agent_n": int((d.group == "Agent").sum()), "Human_n": int((d.group == "Human").sum()),
+         "Agent_no_independent_review_percent": share(d[d.group == "Agent"]), "Human_no_independent_review_percent": share(d[d.group == "Human"])}
+    for k, lab in QM:
+        for kk, v in cmp_metric(d, k).items(): r[f"{lab}_{kk}"] = v
+    qr.append(r)
+QR = pd.DataFrame(qr); QR.to_csv(f"{a.out}/rq4_by_churn_quartile.csv", index=False)
+print("\ncomparison within code-churn quartiles (quartiles of Code_Churn over all analysed PRs)"); print(QR.to_string(index=False))
+
+ar = []
+for name, d in [(g_, pop[(pop.group == "Agent") & (pop.agent.fillna("") == g_)]) for g_ in sorted(pop.loc[pop.group == "Agent", "agent"].fillna("(unknown)").unique())] + [("Human", pop[pop.group == "Human"])]:
+    if name == "(unknown)": d = pop[(pop.group == "Agent") & (pop.agent.fillna("") == "")]
+    r = {"Group": name, "PRs": len(d), "No_independent_review_percent": share(d)}
+    for k, lab in QM: r[f"{lab}_median"] = round(d[k].median(), 2) if d[k].notna().any() else np.nan
+    ar.append(r)
+AR = pd.DataFrame(ar); AR.to_csv(f"{a.out}/rq4_by_agent.csv", index=False)
+print("\nper-agent medians"); print(AR.to_string(index=False))
 print("done ->", a.out)

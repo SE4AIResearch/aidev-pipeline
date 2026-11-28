@@ -815,7 +815,7 @@ issue_comment,billie-alsup,User,False,0,15,0,1,15,15
 issue_comment,bolt-new-by-stackblitz,Bot,True,13,1,13,1,0,14
 issue_comment,varjolintu,User,False,0,14,0,1,14,14
 issue_comment,dkoch84,User,False,14,0,2,0,0,14
-issue_comment,CLAassistant,User,False,7,6,7,6,0,13
+issue_comment,CLAassistant,User,True,7,6,7,6,0,13
 issue_comment,socket-security,Bot,True,2,11,2,8,0,13
 issue_comment,kkweon,User,False,13,0,7,0,0,13
 issue_comment,larp0,User,False,13,0,2,0,0,13
@@ -959,7 +959,7 @@ issue_comment,MananTank,User,False,0,4,0,4,4,4
 issue_comment,Aetf,User,False,0,4,0,1,0,4
 issue_comment,cono,User,False,0,4,0,1,0,4
 issue_comment,Taijian,User,False,0,4,0,1,0,4
-issue_comment,lightdash-bot,User,False,0,4,0,4,0,4
+issue_comment,lightdash-bot,User,True,0,4,0,4,0,4
 issue_comment,patched-codes,Bot,True,0,4,0,4,0,4
 issue_comment,AutoGPT-Agent,User,False,0,4,0,2,0,4
 issue_comment,jsartisan,User,False,0,4,0,2,4,4
@@ -1077,7 +1077,7 @@ issue_comment,crittermike,User,False,3,0,1,0,0,3
 issue_comment,edsonlcandido,User,False,3,0,1,0,0,3
 issue_comment,elr0berto,User,False,3,0,1,0,0,3
 issue_comment,nagiyu,User,False,3,0,3,0,0,3
-issue_comment,wolfSSL-Bot,User,False,3,0,3,0,0,3
+issue_comment,wolfSSL-Bot,User,True,3,0,3,0,0,3
 issue_comment,nixel2007,User,False,3,0,1,0,0,3
 issue_comment,ryota-murakami,User,False,3,0,2,0,0,3
 issue_comment,horner,User,False,3,0,2,0,0,3
@@ -1590,7 +1590,7 @@ issue_comment,a1291762,User,False,0,1,0,1,1,1
 issue_comment,sandeepdas0407,User,False,1,0,1,0,0,1
 issue_comment,ssilve1989,User,False,1,0,1,0,0,1
 issue_comment,stickerverse,User,False,1,0,1,0,0,1
-issue_comment,botberry,User,False,0,1,0,1,0,1
+issue_comment,botberry,User,True,0,1,0,1,0,1
 issue_comment,taroosg,User,False,1,0,1,0,0,1
 issue_comment,terisuke,User,False,1,0,1,0,0,1
 issue_comment,tetra-mix,User,False,1,0,1,0,0,1
@@ -1664,7 +1664,7 @@ issue_comment,daniellok-db,User,False,0,1,0,1,0,1
 issue_comment,mrserver7,User,False,1,0,1,0,0,1
 issue_comment,msfe,User,False,1,0,1,0,0,1
 issue_comment,mssoftjp,User,False,1,0,1,0,0,1
-issue_comment,owidbot,User,False,1,0,1,0,0,1
+issue_comment,owidbot,User,True,1,0,1,0,0,1
 issue_comment,olafbuitelaar,User,False,0,1,0,1,1,1
 issue_comment,akshat-vijaywargiya,User,False,0,1,0,1,1,1
 issue_comment,pjaworski-rtbh,User,False,0,1,0,1,1,1

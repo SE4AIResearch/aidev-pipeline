@@ -1,0 +1,5 @@
+Group,PRs,No_independent_review_percent,Time_To_Merge_median,Review_Iterations_median,Total_Comments_median,Reviewer_Responsiveness_median
+Copilot,2994,42.7,0.76,0.0,0.0,0.53
+Cursor,115,93.0,0.09,0.0,0.0,2.84
+Devin,3047,74.6,0.46,0.0,0.0,1.02
+Human,1158,29.2,15.55,1.0,0.0,8.74
