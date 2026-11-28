@@ -301,12 +301,16 @@ RQ3_INFO = {
     "rq3_final2_1301973.log": ("Output", "Log of the final RQ3 run."),
 }
 RQ4_INFO = {
-    "rq4_run_all.py": ("Script", "The script that produced every RQ4 file: it reads the fetched GitHub data, computes the ten review-effort metrics per PR, and builds the table with Mann-Whitney U and Cliff's delta."),
+    "rq4_run_all.py": ("Script", "The script that produced every RQ4 file: it reads the fetched GitHub data, computes the ten review-effort metrics per PR (reviews and comments by the PR author and by bots are left out), and builds the table with Mann-Whitney U and Cliff's delta."),
     "rq4_table.html": ("Output", "The RQ4 table (Agent PRs | Human PRs | statistical analysis) as a web page."),
     "rq4_table.csv": ("Output", "The same table as a CSV file, with the number of PRs behind each row."),
     "rq4_pr_metrics.csv": ("Output", "One row per merged PR: group, repository and the ten review-effort metrics."),
     "rq4_fetch.py": ("Script", "Fetches PR details, reviews and comments from GitHub (GraphQL), one token per shard, resumable."),
     "rq4_fetch2.py": ("Script", "Fetches the review-request events from GitHub, used for reviewer responsiveness."),
+    "rq4_fetch3.py": ("Script", "Fetches the author of every issue comment, inline review comment and review from GitHub, used to leave out the PR author and bots."),
+    "rq4_fetch3.sbatch": ("Script", "Slurm job file for rq4_fetch3.py."),
+    "rq4_top_logins.csv": ("Output", "Every reviewer and commenter login with its counts per group, account type and whether it was treated as a bot."),
+    "rq4_v2_run.log": ("Output", "Log of the RQ4 run with reviews and comments by the PR author and by bots left out."),
     "rq4_fetch_extra.py": ("Script", "Fetches PR details for the 108 merged PRs that had no merge date in the database."),
     "rq4_fetch2_extra.py": ("Script", "Fetches the review-request events for those 108 PRs."),
     "rq4_ms_1300664.log": ("Output", "Log of the final RQ4 run."),
