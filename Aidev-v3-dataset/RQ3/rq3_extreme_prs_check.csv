@@ -27,24 +27,24 @@ pr_id,group,repo,language,R_in_counts,refactoring_rows,rows_equal_counts,commits
 2478537850,Human,microsoft/typespec,Java,13016,13016,True,18,73382.0,29,Modify Method Annotation,0.281,10,12009,0.923,1,0,13015,13015,0.0,875,0.0
 2436920877,Human,julep-ai/julep,Python,3299,3299,True,5,334.0,6,Modify Method Annotation,0.607,3,1134,0.344,0,2564,735,735,0.777,1,0.0
 2506199692,Human,julep-ai/julep,Python,3039,3039,True,60,2782.0,17,Modify Method Annotation,0.663,26,1141,0.375,0,1815,1224,1224,0.597,18,0.0
-2550719973,Human,microsoft/ApplicationInsights-JS,TypeScript,2813,2813,True,46,51392.0,22,Move Code,0.898,12,2463,0.876,2534,73,206,206,0.927,18,0.0
-2540272739,Human,gridaco/grida,TypeScript,2517,2517,True,17,13122.0,23,Change Parameter Type,0.583,9,2308,0.917,64,430,2023,2019,0.196,33,0.0
-2593194103,Human,leonardsellem/n8n-mcp-server,TypeScript,2463,2463,True,14,155298.0,30,Move Attribute,0.854,8,2037,0.827,7,12,2444,2443,0.008,239,0.0
-2400813849,Human,julep-ai/julep,Python,1868,1868,True,89,9186.0,14,Modify Method Annotation,0.6,27,990,0.53,0,879,989,989,0.471,27,0.0
 2414045033,Human,tokens-studio/figma-plugin,TypeScript,1699,1699,True,10,891.0,15,Rename Parameter,0.35,7,356,0.21,104,1282,313,313,0.816,3,0.0
-2513667157,Human,promptfoo/promptfoo,TypeScript,1607,1607,True,138,3193.0,16,Replace Anonymous With Lambda,0.907,23,582,0.362,0,1515,92,92,0.943,25,0.0
 2568679622,Human,hotovo/aider-desk,TypeScript,1284,1284,True,3,3693.0,13,Rename Parameter,0.781,2,1188,0.925,0,713,571,571,0.555,13,0.0
+2496802096,Human,julep-ai/julep,Python,883,883,True,25,1189.0,8,Modify Method Annotation,0.787,12,224,0.254,0,469,414,414,0.531,7,0.0
+2600928530,Human,OneKeyHQ/app-monorepo,TypeScript,829,829,True,59,23618.0,30,Rename Parameter,0.242,25,385,0.464,29,158,642,642,0.226,81,0.0
+2423401148,Human,stack-auth/stack-auth,TypeScript,729,729,True,46,4395.0,30,Replace Anonymous With Lambda,0.176,24,286,0.392,57,169,503,496,0.31,50,0.0
+2519061854,Human,julep-ai/julep,Python,720,720,True,23,1958.0,14,Modify Method Annotation,0.551,14,117,0.163,0,523,197,197,0.726,4,0.0
+2271365651,Human,onyx-dot-app/onyx,Python,661,661,True,86,16969.0,32,Change Parameter Type,0.38,40,109,0.165,93,66,502,502,0.241,60,0.0
 2588611363,Human,optiscaler/OptiScaler,C++,286,286,True,7,54120.0,12,Move Attribute,0.559,5,167,0.584,0,0,286,286,0.0,16,0.0
 2564044984,Human,OpenHFT/Chronicle-Wire,Java,191,191,True,80,10480.0,11,Rename Parameter,0.89,14,62,0.325,0,2,189,189,0.01,22,0.0
-2588598717,Human,theturtle32/WebSocket-Node,JavaScript,191,191,True,2,4781.0,4,Replace Variable With Attribute,0.66,1,191,1.0,0,84,107,107,0.44,2,0.0
-2515036792,Human,MikePopoloski/slang,C++,164,164,True,81,4134.0,14,Move And Rename Method,0.409,26,69,0.421,0,2,162,162,0.012,13,0.0
 2554784222,Human,OpenHFT/Chronicle-Wire,Java,132,132,True,35,1460.0,6,Rename Parameter,0.902,8,89,0.674,0,2,130,130,0.015,9,0.0
 2324740335,Human,MikePopoloski/slang,C++,130,130,True,30,41780.0,22,Rename Method,0.131,13,39,0.3,5,8,117,117,0.1,12,0.0
+2297770994,Human,opencv/opencv,C++,113,113,True,26,620.0,5,Change Attribute Type,0.673,7,53,0.469,0,50,63,63,0.442,4,0.0
 2471487480,Human,kiwix/kiwix-android,Kotlin,94,94,True,13,1795.0,19,Add Parameter,0.319,8,29,0.309,0,1,93,93,0.011,31,0.0
-2588957838,Human,theturtle32/WebSocket-Node,JavaScript,43,43,True,1,1312.0,2,Move And Rename Method,0.558,1,43,1.0,0,0,43,43,0.0,5,0.0
 2376571152,Human,prebid/Prebid.js,JavaScript,27,27,True,14,857.0,11,Extract Method,0.222,7,11,0.407,4,1,22,22,0.185,2,0.0
-2447113767,Human,ESPresense/ESPresense,C,19,19,True,1,6191.0,2,Rename Method,0.526,1,19,1.0,0,0,19,19,0.0,3,0.0
-2288589684,Human,ESPresense/ESPresense,C,18,18,True,1,5012.0,2,Rename Method,0.5,1,18,1.0,0,0,18,18,0.0,3,0.0
-2324171754,Human,ESPresense/ESPresense,C,18,18,True,1,5571.0,2,Rename Method,0.5,1,18,1.0,0,0,18,18,0.0,3,0.0
+2334584789,Human,box/box-ui-elements,JavaScript,25,25,True,15,2217.0,9,Add Parameter,0.2,3,13,0.52,0,0,25,25,0.0,8,0.0
+2601475792,Human,dynamoose/dynamoose,JavaScript,21,21,True,11,289.0,4,Change Class Access Modifier,0.762,5,9,0.429,0,0,21,21,0.0,5,0.0
+2425134209,Human,mtrojnar/osslsigncode,C,14,14,True,1,647.0,9,Merge Method,0.214,1,14,1.0,0,0,14,14,0.0,2,0.0
+2555717990,Human,microsoft/etl2pcapng,C,7,7,True,1,1228.0,1,Add Parameter,1.0,1,7,1.0,0,0,7,7,0.0,1,0.0
+2299613217,Human,rsyslog/rsyslog,C,5,5,True,1,154.0,2,Extract Variable,0.6,1,5,1.0,0,1,4,4,0.2,1,0.0
 2298333196,Human,open-ani/animeko,Kotlin,4,4,True,3,270.0,1,Add Parameter,1.0,1,4,1.0,0,0,4,4,0.0,2,0.0
 2260424855,Human,open-ani/animeko,Kotlin,2,2,True,4,302.0,1,Extract Variable,1.0,1,2,1.0,0,0,2,2,0.0,1,0.0
