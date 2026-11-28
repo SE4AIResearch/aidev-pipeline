@@ -1,87 +1,87 @@
-srun: job 1303413 queued and waiting for resources
-srun: job 1303413 has been allocated resources
-population {'Agent': 6188, 'Human': 1164}
-fetched ok: 7317 of 7352
-author data fetched for 7314 of 7317 fetched PRs
+srun: job 1303618 queued and waiting for resources
+srun: job 1303618 has been allocated resources
+population {'Agent': 6188, 'Human': 919}
+fetched ok: 7072 of 7107
+author data fetched for 7069 of 7072 fetched PRs
 3 fetched PRs have no author data (not found on GitHub in the author fetch) and are left out: {'Agent': 3}
-analysed (fetched): {'Agent': 6156, 'Human': 1158}
-review-request events available for 7314 of 7314 analysed PRs
+analysed (fetched): {'Agent': 6156, 'Human': 913}
+review-request events available for 7069 of 7069 analysed PRs
 PRs with more than 100 reviews (only the first 100 are counted): 0
 PRs whose issue comments were not all fetched: 0
           kind                              login account_type  treated_as_bot  Agent_items  Human_items  Agent_prs  Human_prs  items_by_pr_author  items
 inline_comment                  copilot-swe-agent          Bot            True         1175            0        321          0                1175   1175
-inline_comment      copilot-pull-request-reviewer          Bot            True          973           88        343         43                   0   1061
-inline_comment                       coderabbitai          Bot            True           17          554          1         78                   0    571
-inline_comment                      greptile-apps          Bot            True          292          161          4         20                   0    453
+inline_comment      copilot-pull-request-reviewer          Bot            True          973           53        343         27                   0   1026
+inline_comment                      greptile-apps          Bot            True          292          157          4         18                   0    449
 inline_comment                     dvargasfuertes         User           False          328            0         80          0                   0    328
 inline_comment                    simonadomnisoru         User           False          238            0         29          0                   0    238
-inline_comment                       ellipsis-dev          Bot            True            1          230          1         69                   0    231
-inline_comment                 gemini-code-assist          Bot            True           65           67         10          7                   0    132
+inline_comment                       ellipsis-dev          Bot            True            1          214          1         62                   0    215
+inline_comment                 gemini-code-assist          Bot            True           65           65         10          6                   0    130
 inline_comment                           robbiemu         User           False          123            0         16          0                   0    123
-inline_comment                        lucasgomide         User           False            3          113          1         23                  30    116
-inline_comment           github-advanced-security          Bot            True           73           30         22          7                   0    103
-inline_comment                              MH4GF         User           False           17           69          7         26                  18     86
+inline_comment                        lucasgomide         User           False            3          112          1         22                  30    115
+inline_comment           github-advanced-security          Bot            True           73           26         22          4                   0     99
+inline_comment                       coderabbitai          Bot            True           17           70          1         11                   0     87
 inline_comment                           henrikmv         User           False           84            0         16          0                   0     84
-inline_comment                               N2D4         User           False            2           81          1         10                   7     83
+inline_comment                               N2D4         User           False            2           80          1          9                   7     82
 inline_comment                            spillai         User           False           64            1         11          1                   1     65
+inline_comment                         lorenzejay         User           False            0           62          0         23                  18     62
  issue_comment               devin-ai-integration          Bot            True         3462            0       2984          0                3462   3462
  issue_comment                  copilot-swe-agent          Bot            True         2461            0        964          0                2461   2461
- issue_comment                             vercel          Bot            True          966          299        949        296                   0   1265
- issue_comment                     github-actions          Bot            True          311          312        162        160                   0    623
- issue_comment                       coderabbitai          Bot            True          169          147        156        132                   0    316
- issue_comment qodo-free-for-open-source-projects          Bot            True           41          221         20         93                   0    262
- issue_comment                            netlify          Bot            True          189           60        154         36                   0    249
+ issue_comment                             vercel          Bot            True          966          187        949        186                   0   1153
+ issue_comment                     github-actions          Bot            True          311          221        162        124                   0    532
+ issue_comment                            netlify          Bot            True          189           55        154         34                   0    244
  issue_comment                         0xrinegade         User           False          198            0         14          0                   0    198
- issue_comment                             linear          Bot            True          141           53        141         49                   0    194
- issue_comment                      changeset-bot          Bot            True           49          122         49        121                   0    171
+ issue_comment                       coderabbitai          Bot            True          169           28        156         28                   0    197
+ issue_comment                             linear          Bot            True          141           42        141         40                   0    183
  issue_comment                    nathanclevenger         User           False          124            0         81          0                   0    124
+ issue_comment qodo-free-for-open-source-projects          Bot            True           41           80         20         30                   0    121
  issue_comment                             Zero3K         User           False          113            0          7          0                   0    113
- issue_comment                     sonarqubecloud          Bot            True           80           30         76         28                   0    110
- issue_comment                           supabase          Bot            True           44           59         44         58                   0    103
- issue_comment                            codecov          Bot            True           54           35         50         35                   0     89
+ issue_comment                      changeset-bot          Bot            True           49           54         49         53                   0    103
+ issue_comment                     sonarqubecloud          Bot            True           80           23         76         21                   0    103
+ issue_comment                            codecov          Bot            True           54           31         50         31                   0     85
+ issue_comment                           litlfred         User           False           85            0         18          0                   0     85
         review                  copilot-swe-agent          Bot            True         1175            0        321          0                1175   1175
-        review      copilot-pull-request-reviewer          Bot            True          519           80        485         73                   0    599
-        review                       ellipsis-dev          Bot            True            4          284          2         96                   0    288
+        review      copilot-pull-request-reviewer          Bot            True          519           55        485         51                   0    574
+        review                       ellipsis-dev          Bot            True            4          271          2         88                   0    275
         review                     dvargasfuertes         User           False          264            0        116          0                   0    264
-        review                       coderabbitai          Bot            True            3          254          3         90                   0    257
-        review                              MH4GF         User           False           48           73         32         42                  17    121
-        review                        lucasgomide         User           False            3          108          2         26                  30    111
+        review                        lucasgomide         User           False            3          104          2         25                  30    107
         review                    simonadomnisoru         User           False           81            0         32          0                   0     81
-        review                    hoshinotsuyoshi         User           False           27           44         19         21                  10     71
         review                           robbiemu         User           False           67            0         18          0                   0     67
         review                         lorenzejay         User           False            0           61          0         32                  18     61
         review                               75py         User           False           61            0         24          0                   0     61
-        review         entelligence-ai-pr-reviews          Bot            True            0           52          0          7                   0     52
-        review                            elie222         User           False            0           52          0          1                   0     52
+        review                              MH4GF         User           False           48            5         32          4                   0     53
+        review                       coderabbitai          Bot            True            3           48          3         11                   0     51
         review                    nathanclevenger         User           False           51            0         41          0                   0     51
+        review                         izeigerman         User           False            0           50          0          2                   0     50
+        review                       jakub-k-slys         User           False           50            0         28          0                   0     50
+        review                             harupy         User           False            6           44          4          8                   7     50
                          Metric  Agent Min  Agent Q1  Agent Median  Agent Mean  Agent Q3  Agent Max  Agent n  Human Min  Human Q1  Human Median  Human Mean  Human Q3  Human Max  Human n       P-value  P-value (Holm)  Cliffs_delta  Magnitude
-          Time_To_Merge (Hours)        0.0      0.24          0.61       25.72      2.98   11565.25     6156        0.0      1.01         15.55      167.30     74.31   11445.70     1158 1.609755e-145   1.448780e-144        -0.475      Large
-      Description_Length (Char)        0.0    936.75       2278.00     2632.40   3681.25   50362.00     6156        0.0    118.00        550.00     1470.68   1614.00   77791.00     1158 5.928207e-166   5.928207e-165         0.508      Large
-                        Commits        1.0      2.00          3.00        4.39      4.00     142.00     6156        1.0      2.00          4.00        9.41     10.00     224.00     1158  2.228969e-38    1.114485e-37        -0.236      Small
-                  Changed_Files        1.0      3.00          6.00       51.66     11.00   47533.00     6156        1.0      3.00          7.00       28.57     16.00    4768.00     1158  6.488522e-10    1.297704e-09        -0.114 Negligible
-                      Additions        0.0     80.00        260.00     9360.37    834.00 7890056.00     6156        0.0     42.00        156.00     1103.03    561.75  131512.00     1158  2.112037e-15    8.448149e-15         0.147 Negligible
-                      Deletions        0.0      8.00         30.00      499.28    107.00  334123.00     6156        0.0     10.00         37.00      565.63    163.00   57642.00     1158  1.711257e-05    1.711257e-05        -0.080 Negligible
-                     Code_Churn        1.0    113.00        344.00     9859.65   1041.50 7890161.00     6156        1.0     64.25        230.50     1668.66    799.00  137038.00     1158  9.808536e-12    2.942561e-11         0.126 Negligible
-              Review_Iterations        0.0      0.00          0.00        0.58      1.00      36.00     6156        0.0      0.00          1.00        1.88      2.00      52.00     1158 2.004352e-141   1.603481e-140        -0.401     Medium
-                 Total_Comments        0.0      0.00          0.00        0.85      0.00      52.00     6156        0.0      0.00          0.00        2.05      2.00      62.00     1158  6.641125e-39    3.984675e-38        -0.190      Small
-Reviewer_Responsiveness (Hours)        0.0      0.16          0.64       26.08      5.07   11565.06     1880        0.0      0.99          8.74       96.45     48.05    6024.35      780  7.781482e-72    5.447038e-71        -0.441     Medium
+          Time_To_Merge (Hours)        0.0      0.24          0.61       25.72      2.98   11565.25     6156        0.0      0.96         15.02      176.13     75.35    5057.23      913 6.565012e-116   5.908510e-115        -0.469     Medium
+      Description_Length (Char)        0.0    936.75       2278.00     2632.40   3681.25   50362.00     6156        0.0     75.00        404.00     1051.83   1417.00   30003.00      913 6.065881e-182   6.065881e-181         0.589      Large
+                        Commits        1.0      2.00          3.00        4.39      4.00     142.00     6156        1.0      2.00          4.00        8.92     10.00     224.00      913  6.510849e-28    3.255425e-27        -0.221      Small
+                  Changed_Files        1.0      3.00          6.00       51.66     11.00   47533.00     6156        1.0      3.00          6.00       27.10     15.00    4768.00      913  1.216096e-04    2.432193e-04        -0.078 Negligible
+                      Additions        0.0     80.00        260.00     9360.37    834.00 7890056.00     6156        0.0     39.00        144.00      992.43    517.00   41216.00      913  8.265409e-17    3.306163e-16         0.171      Small
+                      Deletions        0.0      8.00         30.00      499.28    107.00  334123.00     6156        0.0     10.00         36.00      521.61    154.00   57642.00      913  4.738945e-04    4.738945e-04        -0.072 Negligible
+                     Code_Churn        1.0    113.00        344.00     9859.65   1041.50 7890161.00     6156        1.0     59.00        210.00     1514.04    755.00   89804.00      913  3.108694e-13    9.326082e-13         0.149      Small
+              Review_Iterations        0.0      0.00          0.00        0.58      1.00      36.00     6156        0.0      0.00          1.00        1.80      2.00      41.00      913 8.862947e-108   7.090358e-107        -0.383     Medium
+                 Total_Comments        0.0      0.00          0.00        0.85      0.00      52.00     6156        0.0      0.00          0.00        2.00      2.00      44.00      913  3.642818e-32    2.185691e-31        -0.189      Small
+Reviewer_Responsiveness (Hours)        0.0      0.16          0.64       26.08      5.07   11565.06     1880        0.0      1.08         10.40      103.84     49.82    6014.82      600  1.755385e-65    1.228769e-64        -0.463     Medium
 
 merged without independent review (no review and no comment by a non-author, non-bot account)
 Group  Merged_PRs  Merged_without_independent_review  Share_percent
 Agent        6156                               3658           59.4
-Human        1158                                338           29.2
+Human         913                                282           30.9
 
 comparison within code-churn quartiles (quartiles of Code_Churn over all analysed PRs)
 Churn_quartile  Churn_min  Churn_max  Agent_n  Human_n  Agent_no_independent_review_percent  Human_no_independent_review_percent  Time_To_Merge_Agent_median  Time_To_Merge_Human_median  Time_To_Merge_Cliffs_delta  Time_To_Merge_P-value  Review_Iterations_Agent_median  Review_Iterations_Human_median  Review_Iterations_Cliffs_delta  Review_Iterations_P-value  Total_Comments_Agent_median  Total_Comments_Human_median  Total_Comments_Cliffs_delta  Total_Comments_P-value  Reviewer_Responsiveness_Agent_median  Reviewer_Responsiveness_Human_median  Reviewer_Responsiveness_Cliffs_delta  Reviewer_Responsiveness_P-value
-            Q1          1        105     1449      392                                 58.4                                 22.4                        0.40                        5.13                      -0.453           2.972866e-43                             0.0                             1.0                          -0.385               4.207088e-39                          0.0                          0.0                       -0.149            4.321134e-09                                  0.55                                  4.07                                -0.335                     3.535187e-15
-            Q2        106        327     1545      273                                 60.5                                 24.9                        0.50                       16.33                      -0.521           6.365589e-43                             0.0                             1.0                          -0.449               1.005704e-42                          0.0                          0.0                       -0.228            2.098267e-14                                  0.67                                 10.74                                -0.457                     7.587516e-21
-            Q3        328       1007     1579      247                                 59.2                                 32.4                        0.65                       18.86                      -0.530           5.490034e-41                             0.0                             1.0                          -0.404               4.739601e-34                          0.0                          0.0                       -0.253            1.312432e-15                                  0.61                                 10.57                                -0.532                     1.412510e-23
-            Q4       1008    7890161     1583      246                                 59.5                                 41.5                        1.13                       35.69                      -0.505           2.881090e-37                             0.0                             1.0                          -0.323               6.075706e-24                          0.0                          0.0                       -0.171            4.419512e-08                                  0.80                                 22.80                                -0.569                     2.442682e-23
+            Q1          1        105     1449      319                                 58.4                                 25.4                        0.40                        4.46                      -0.429           3.533400e-33                             0.0                             1.0                          -0.354               5.263056e-29                          0.0                          0.0                       -0.139            4.092412e-07                                  0.55                                  4.02                                -0.333                     5.257742e-13
+            Q2        106        326     1542      227                                 60.5                                 26.9                        0.50                       14.31                      -0.509           2.377092e-35                             0.0                             1.0                          -0.431               2.138621e-34                          0.0                          0.0                       -0.228            1.332877e-12                                  0.67                                 10.34                                -0.469                     6.347199e-19
+            Q3        327       1013     1590      178                                 59.3                                 36.5                        0.65                       19.30                      -0.531           2.573699e-31                             0.0                             1.0                          -0.357               2.987159e-21                          0.0                          0.0                       -0.247            9.387778e-12                                  0.61                                 15.38                                -0.607                     1.739212e-22
+            Q4       1014    7890161     1575      189                                 59.4                                 39.7                        1.13                       44.93                      -0.546           1.041252e-34                             0.0                             1.0                          -0.344               7.817429e-22                          0.0                          0.0                       -0.198            1.742093e-08                                  0.80                                 26.92                                -0.616                     5.738604e-23
 
 per-agent medians
   Group  PRs  No_independent_review_percent  Time_To_Merge_median  Review_Iterations_median  Total_Comments_median  Reviewer_Responsiveness_median
 Copilot 2994                           42.7                  0.76                       0.0                    0.0                            0.53
  Cursor  115                           93.0                  0.09                       0.0                    0.0                            2.84
   Devin 3047                           74.6                  0.46                       0.0                    0.0                            1.02
-  Human 1158                           29.2                 15.55                       1.0                    0.0                            8.74
-done -> out_v3
+  Human  913                           30.9                 15.02                       1.0                    0.0                           10.40
+done -> rerun_1141/rq4_main
