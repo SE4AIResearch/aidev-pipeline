@@ -178,7 +178,7 @@
         row.append(track, el('div', 'bn', fmt(f[1].analysed) + ' analysed · ' + fmt(f[1].missed) + ' without results (errors or still pending)')); c2.append(row); });
       grid.append(c2);
       var c3 = dashCard('From analysis to the research questions', 'RQ1 to RQ3 use the analysed PRs in which RefactoringMiner found at least one refactoring; RQ4 uses the merged PRs of that set');
-      [['Agent', x.analysed.agent, 10207, 6188], ['Human', x.analysed.human, 1467, 1164]].forEach(function (f) {
+      [['Agent', x.analysed.agent, 10207, 6188], ['Human', x.analysed.human, 1141, 919]].forEach(function (f) {
         var row = el('div', 'fun'); row.append(el('div', 'bl', f[0] + ' · ' + fmt(f[1]) + ' analysed'));
         var track = el('div', 'ftrack'), ok = el('div', 'fok'), miss = el('div', 'fmiss');
         ok.style.width = (100 * f[2] / f[1]) + '%'; miss.style.width = (100 - 100 * f[2] / f[1]) + '%'; track.append(ok, miss);
@@ -389,7 +389,7 @@
       var n2 = function (v) { return v === '' || v === undefined ? '' : Number(v).toFixed(2); };
       var sg = function (v) { if (v === '' || v === undefined) return ''; var x = Number(v); return (x > 0 ? '+' : '') + x.toFixed(2); };
       var hero = el('section', 'hero'); hero.append(el('h1', '', 'RQ3: refactoring operations'),
-        el('p', '', 'How do refactoring operations of AI coding agents differ from those of humans? Seven languages; the PRs with at least one detected refactoring (11,674 PRs: 10,207 Agent and 1,467 Human).')); box.append(hero);
+        el('p', '', 'How do refactoring operations of AI coding agents differ from those of humans? Seven languages; the PRs with at least one detected refactoring (11,348 PRs: 10,207 Agent and 1,141 Human that pass the authorship check).')); box.append(hero);
 
       var how = dashCard('How the tables are built');
       var ul = el('ul', 'howlist');
@@ -496,7 +496,7 @@
 
       var how = dashCard('How the table is built');
       var ul = el('ul', 'howlist');
-      ['Population: the merged Agent and Human PRs among the PRs with at least one detected refactoring (7,352 merged PRs: 6,188 Agent and 1,164 Human). PRs for which GitHub returned no data are left out (35 PRs).',
+      ['Population: the merged Agent and Human PRs among the PRs with at least one detected refactoring (7,107 merged PRs: 6,188 Agent and 919 Human). PRs for which GitHub returned no data are left out (35 PRs).',
        'Data: read from GitHub for every PR (size, commits, reviews, comments and review requests).',
        'Measures follow the replication scripts: time to close = merged minus created (hours); description length = characters; code churn = additions plus deletions; review iterations = number of reviews; total comments = general plus inline review comments; reviewer responsiveness = average hours from a review request (or the PR creation) to each review.',
        'Statistics: Mann–Whitney U test (two-sided) and Cliff’s delta. A positive delta means the Agent values are larger. Magnitude: Negligible below 0.147, Small below 0.33, Medium below 0.474, Large from 0.474.'].forEach(function (t) { ul.append(el('li', '', t)); });

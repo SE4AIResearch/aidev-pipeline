@@ -263,7 +263,7 @@ RQ1_INFO = {
     "rq1_keyword_pr_counts.csv": ("Output", "Every keyword with the number and percentage of Human and Agent PRs that contain it, in the title, the description and both."),
     "rq1_pr_matches.csv": ("Output", "One row per PR: how many distinct keywords and total matches in the title, the description and both, and which keywords matched."),
     "rq1_keyword_hits.csv": ("Output", "Every match: PR, field (title / description / both), keyword and the number of times it occurs."),
-    "rq1_analysed_prs.csv": ("Input", "The 11,674 Agent and Human PRs with at least one detected refactoring that RQ1 searches."),
+    "rq1_analysed_prs.csv": ("Input", "The 11,348 Agent and Human PRs with at least one detected refactoring that RQ1 searches."),
     "rq1_filled_text.csv": ("Input", "GitHub look-up of the PRs whose title or description was empty in the dataset."),
 }
 RQ2_INFO = {
