@@ -1,0 +1,81 @@
+Language,Total PRs,Total commits,Rank,Refactoring type,Count,% of refactorings
+Java,1681,5259,1,Modify Method Annotation,3769,16.0
+Java,1681,5259,2,Add Method Annotation,3045,12.9
+Java,1681,5259,3,Change Parameter Type,2683,11.4
+Java,1681,5259,4,Rename Parameter,2580,10.9
+Java,1681,5259,5,Modify Attribute Annotation,1225,5.2
+Java,1681,5259,6,Add Attribute Annotation,1020,4.3
+Java,1681,5259,7,Rename Method,888,3.8
+Java,1681,5259,8,Remove Attribute Annotation,815,3.4
+Java,1681,5259,9,Move Attribute,605,2.6
+Java,1681,5259,10,Change Variable Type,589,2.5
+Kotlin,578,1794,1,Move Code,454,16.8
+Kotlin,578,1794,2,Add Parameter,366,13.5
+Kotlin,578,1794,3,Extract Variable,169,6.2
+Kotlin,578,1794,4,Rename Method,143,5.3
+Kotlin,578,1794,5,Rename Variable,140,5.2
+Kotlin,578,1794,6,Move Method,127,4.7
+Kotlin,578,1794,7,Remove Parameter,110,4.1
+Kotlin,578,1794,8,Extract And Move Method,107,4.0
+Kotlin,578,1794,9,Change Attribute Type,94,3.5
+Kotlin,578,1794,10,Move Class,88,3.2
+Python,11072,34267,1,Modify Method Annotation,9384,19.5
+Python,11072,34267,2,Rename Variable,4825,10.0
+Python,11072,34267,3,Extract Variable,4021,8.4
+Python,11072,34267,4,Add Parameter,3976,8.3
+Python,11072,34267,5,Change Return Type,3438,7.2
+Python,11072,34267,6,Change Variable Type,3126,6.5
+Python,11072,34267,7,Remove Parameter,1714,3.6
+Python,11072,34267,8,Rename Method,1575,3.3
+Python,11072,34267,9,Rename Parameter,1503,3.1
+Python,11072,34267,10,Add Method Annotation,1458,3.0
+TypeScript,18766,59739,1,Rename Parameter,12997,13.0
+TypeScript,18766,59739,2,Change Parameter Type,12632,12.7
+TypeScript,18766,59739,3,Replace Anonymous With Lambda,9599,9.6
+TypeScript,18766,59739,4,Rename Variable,7071,7.1
+TypeScript,18766,59739,5,Move Code,6965,7.0
+TypeScript,18766,59739,6,Change Attribute Type,6723,6.7
+TypeScript,18766,59739,7,Extract Variable,4427,4.4
+TypeScript,18766,59739,8,Add Parameter,4160,4.2
+TypeScript,18766,59739,9,Move Attribute,4095,4.1
+TypeScript,18766,59739,10,Change Variable Type,3959,4.0
+JavaScript,5980,15947,1,Replace Anonymous With Lambda,2571,15.7
+JavaScript,5980,15947,2,Move Code,1832,11.2
+JavaScript,5980,15947,3,Rename Variable,1640,10.0
+JavaScript,5980,15947,4,Extract Variable,1117,6.8
+JavaScript,5980,15947,5,Move Method,965,5.9
+JavaScript,5980,15947,6,Change Parameter Type,882,5.4
+JavaScript,5980,15947,7,Rename Method,821,5.0
+JavaScript,5980,15947,8,Rename Parameter,782,4.8
+JavaScript,5980,15947,9,Add Parameter,776,4.7
+JavaScript,5980,15947,10,Parameterize Variable,699,4.3
+C,719,2089,1,Extract Variable,1225,35.3
+C,719,2089,2,Inline Variable,856,24.7
+C,719,2089,3,Change Variable Type,320,9.2
+C,719,2089,4,Rename Variable,211,6.1
+C,719,2089,5,Rename Method,159,4.6
+C,719,2089,6,Rename Parameter,73,2.1
+C,719,2089,7,Move Method,65,1.9
+C,719,2089,8,Add Parameter,61,1.8
+C,719,2089,9,Change Parameter Type,61,1.8
+C,719,2089,10,Rename Attribute,51,1.5
+C++,1443,4600,1,Change Variable Type,532,10.5
+C++,1443,4600,2,Rename Method,357,7.0
+C++,1443,4600,3,Add Parameter,355,7.0
+C++,1443,4600,4,Extract Variable,353,6.9
+C++,1443,4600,5,Change Return Type,338,6.6
+C++,1443,4600,6,Change Parameter Type,300,5.9
+C++,1443,4600,7,Change Attribute Type,299,5.9
+C++,1443,4600,8,Rename Variable,296,5.8
+C++,1443,4600,9,Rename Parameter,272,5.3
+C++,1443,4600,10,Remove Parameter,224,4.4
+All languages,40239,123695,1,Rename Parameter,18244,9.2
+All languages,40239,123695,2,Change Parameter Type,17002,8.5
+All languages,40239,123695,3,Rename Variable,14654,7.4
+All languages,40239,123695,4,Modify Method Annotation,13273,6.7
+All languages,40239,123695,5,Replace Anonymous With Lambda,12342,6.2
+All languages,40239,123695,6,Extract Variable,11637,5.8
+All languages,40239,123695,7,Move Code,10202,5.1
+All languages,40239,123695,8,Add Parameter,10088,5.1
+All languages,40239,123695,9,Change Variable Type,8744,4.4
+All languages,40239,123695,10,Change Attribute Type,8293,4.2

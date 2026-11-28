@@ -1,0 +1,155 @@
+language,group,rank,operation,count
+Java,Human,1,Modify Method Annotation,3692
+Java,Human,2,Add Method Annotation,2555
+Java,Human,3,Rename Parameter,2470
+Java,Human,4,Change Parameter Type,2459
+Java,Human,5,Modify Attribute Annotation,1177
+Java,Human,6,Rename Method,694
+Java,Human,7,Add Attribute Annotation,306
+Java,Human,8,Modify Class Annotation,253
+Java,Human,9,Add Parameter,159
+Java,Human,10,Inline Variable,89
+Java,Human,Others,Others,720
+Java,Agent,1,Remove Attribute Annotation,815
+Java,Agent,2,Add Attribute Annotation,714
+Java,Agent,3,Move Attribute,605
+Java,Agent,4,Change Variable Type,532
+Java,Agent,5,Add Method Annotation,490
+Java,Agent,6,Rename Variable,401
+Java,Agent,7,Change Return Type,333
+Java,Agent,8,Remove Method Annotation,331
+Java,Agent,9,Extract Variable,276
+Java,Agent,10,Change Attribute Type,262
+Java,Agent,Others,Others,4293
+Kotlin,Human,1,Add Parameter,34
+Kotlin,Human,2,Change Attribute Access Modifier,13
+Kotlin,Human,3,Rename Variable,11
+Kotlin,Human,4,Remove Parameter,7
+Kotlin,Human,5,Remove Attribute Annotation,6
+Kotlin,Human,6,Change Attribute Type,5
+Kotlin,Human,7,Change Variable Type,4
+Kotlin,Human,8,Remove Method Annotation,3
+Kotlin,Human,9,Move And Inline Method,3
+Kotlin,Human,10,Extract Variable,2
+Kotlin,Human,Others,Others,15
+Kotlin,Agent,1,Move Code,452
+Kotlin,Agent,2,Add Parameter,332
+Kotlin,Agent,3,Extract Variable,167
+Kotlin,Agent,4,Rename Method,141
+Kotlin,Agent,5,Rename Variable,129
+Kotlin,Agent,6,Move Method,125
+Kotlin,Agent,7,Extract And Move Method,106
+Kotlin,Agent,8,Remove Parameter,103
+Kotlin,Agent,9,Change Attribute Type,89
+Kotlin,Agent,10,Move Class,88
+Kotlin,Agent,Others,Others,873
+Python,Human,1,Modify Method Annotation,8517
+Python,Human,2,Change Variable Type,2682
+Python,Human,3,Rename Variable,1736
+Python,Human,4,Add Parameter,1193
+Python,Human,5,Remove Parameter,619
+Python,Human,6,Rename Parameter,600
+Python,Human,7,Extract Variable,598
+Python,Human,8,Change Return Type,596
+Python,Human,9,Remove Method Annotation,561
+Python,Human,10,Rename Method,475
+Python,Human,Others,Others,3618
+Python,Agent,1,Extract Variable,3423
+Python,Agent,2,Rename Variable,3089
+Python,Agent,3,Change Return Type,2842
+Python,Agent,4,Add Parameter,2783
+Python,Agent,5,Rename Method,1100
+Python,Agent,6,Remove Parameter,1095
+Python,Agent,7,Add Method Annotation,1036
+Python,Agent,8,Rename Parameter,903
+Python,Agent,9,Extract Method,887
+Python,Agent,10,Modify Method Annotation,867
+Python,Agent,Others,Others,8827
+TypeScript,Human,1,Change Parameter Type,4846
+TypeScript,Human,2,Rename Parameter,4368
+TypeScript,Human,3,Move Code,3901
+TypeScript,Human,4,Replace Anonymous With Lambda,3643
+TypeScript,Human,5,Move Attribute,2823
+TypeScript,Human,6,Rename Variable,1566
+TypeScript,Human,7,Add Parameter,1503
+TypeScript,Human,8,Change Attribute Type,1212
+TypeScript,Human,9,Move Method,1152
+TypeScript,Human,10,Move Class,1090
+TypeScript,Human,Others,Others,8209
+TypeScript,Agent,1,Rename Parameter,8629
+TypeScript,Agent,2,Change Parameter Type,7786
+TypeScript,Agent,3,Replace Anonymous With Lambda,5956
+TypeScript,Agent,4,Change Attribute Type,5511
+TypeScript,Agent,5,Rename Variable,5505
+TypeScript,Agent,6,Extract Variable,3602
+TypeScript,Agent,7,Change Variable Type,3070
+TypeScript,Agent,8,Move Code,3064
+TypeScript,Agent,9,Add Parameter,2657
+TypeScript,Agent,10,Rename Method,1930
+TypeScript,Agent,Others,Others,17716
+JavaScript,Human,1,Replace Variable With Attribute,128
+JavaScript,Human,2,Rename Variable,78
+JavaScript,Human,3,Move And Rename Method,58
+JavaScript,Human,4,Change Method Access Modifier,54
+JavaScript,Human,5,Replace Anonymous With Lambda,27
+JavaScript,Human,6,Extract Variable,26
+JavaScript,Human,7,Add Parameter,25
+JavaScript,Human,8,Rename Parameter,19
+JavaScript,Human,9,Change Attribute Type,17
+JavaScript,Human,10,Change Class Access Modifier,16
+JavaScript,Human,Others,Others,120
+JavaScript,Agent,1,Replace Anonymous With Lambda,2544
+JavaScript,Agent,2,Move Code,1825
+JavaScript,Agent,3,Rename Variable,1562
+JavaScript,Agent,4,Extract Variable,1091
+JavaScript,Agent,5,Move Method,958
+JavaScript,Agent,6,Change Parameter Type,877
+JavaScript,Agent,7,Rename Method,813
+JavaScript,Agent,8,Rename Parameter,763
+JavaScript,Agent,9,Add Parameter,751
+JavaScript,Agent,10,Parameterize Variable,695
+JavaScript,Agent,Others,Others,3958
+C,Human,1,Rename Method,47
+C,Human,2,Rename Attribute,44
+C,Human,3,Add Parameter,9
+C,Human,4,Extract Variable,6
+C,Human,5,Add Method Modifier,6
+C,Human,6,Remove Method Modifier,6
+C,Human,7,Rename Variable,4
+C,Human,8,Merge Method,3
+C,Human,9,Change Return Type,2
+C,Human,10,Extract Method,2
+C,Human,Others,Others,8
+C,Agent,1,Extract Variable,1219
+C,Agent,2,Inline Variable,854
+C,Agent,3,Change Variable Type,319
+C,Agent,4,Rename Variable,207
+C,Agent,5,Rename Method,112
+C,Agent,6,Rename Parameter,73
+C,Agent,7,Move Method,65
+C,Agent,8,Change Parameter Type,61
+C,Agent,9,Add Parameter,52
+C,Agent,10,Change Return Type,46
+C,Agent,Others,Others,327
+C++,Human,1,Move Attribute,160
+C++,Human,2,Change Attribute Type,135
+C++,Human,3,Change Variable Type,102
+C++,Human,4,Move Method,91
+C++,Human,5,Add Parameter,71
+C++,Human,6,Rename Method,70
+C++,Human,7,Change Parameter Type,69
+C++,Human,8,Move And Rename Method,68
+C++,Human,9,Change Return Type,67
+C++,Human,10,Extract Variable,58
+C++,Human,Others,Others,342
+C++,Agent,1,Change Variable Type,430
+C++,Agent,2,Extract Variable,295
+C++,Agent,3,Rename Method,287
+C++,Agent,4,Add Parameter,284
+C++,Agent,5,Change Return Type,271
+C++,Agent,6,Rename Variable,248
+C++,Agent,7,Rename Parameter,237
+C++,Agent,8,Change Parameter Type,231
+C++,Agent,9,Remove Parameter,186
+C++,Agent,10,Change Attribute Type,164
+C++,Agent,Others,Others,1221

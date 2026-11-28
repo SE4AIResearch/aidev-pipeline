@@ -25,6 +25,7 @@ ap.add_argument("--v3", default=os.path.expanduser("~/aidev/v3"))
 ap.add_argument("--events", default=os.path.expanduser("~/aidev-v6/rq4/rq4_events"), help="dir with rq4ev_*of*.jsonl from rq4_fetch2.py (review_requested events)")
 ap.add_argument("--fetched", default=os.path.expanduser("~/aidev-v6/rq4/rq4_fetch"), help="dir with rq4_*of*.jsonl from rq4_fetch.py")
 ap.add_argument("--authors", default=os.path.expanduser("~/aidev-v6/rq4/rq4_fetch3"), help="dir with rq4c_*of*.jsonl from rq4_fetch3.py (author of every comment and review)")
+ap.add_argument("--human-ids", default="", help="CSV with a pr_id column; if given, the Human group is limited to these PRs")
 ap.add_argument("--out", default="rq4_out")
 a = ap.parse_args()
 os.makedirs(a.out, exist_ok=True)
@@ -41,6 +42,7 @@ AGENT = "coalesce(nullif(agent_resolved,''), agent)" if "agent_resolved" in _pc 
 pop = pd.read_sql(f"""select pr_id,label,repo,pr_number,created_at,merged_at,{AGENT} as agent from pull_requests
  where selected=1 and analysed=1 and status in('ok','partial') and label in('pure_agent','pure_human') and n_ref>0
  and merge_status='merged'""", con)
+if a.human_ids: pop = pop[(pop.label == "pure_agent") | pop.pr_id.isin(pd.read_csv(a.human_ids).pr_id)]
 pop["group"] = pop.label.map({"pure_agent": "Agent", "pure_human": "Human"})
 print("population", pop.groupby("group").size().to_dict())
 recs = {}

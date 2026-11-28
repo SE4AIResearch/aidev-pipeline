@@ -1,4 +1,4 @@
 Step,Agent,Human,Total
 Analysed (Tables 10-12),35922,4317,40239
-With at least one detected refactoring (RQ1 RQ2 RQ3),10207,1467,11674
-Merged among those (RQ4),6188,1164,7352
+With at least one detected refactoring (RQ1 RQ2 RQ3),10207,1141,11348
+Merged among those (RQ4),6188,919,7107

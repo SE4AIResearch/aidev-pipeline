@@ -3,8 +3,6 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2256920866,pure_human,(human table),dataset,dataset,1,1,fix,0,0,,1,1,fix
 2257049791,pure_human,(human table),dataset,dataset,1,1,improv,1,1,fix,2,2,fix|improv
 2257291894,pure_human,(human table),dataset,dataset,0,0,,2,2,chang|refactor,2,2,chang|refactor
-2257440492,pure_human,(human table),dataset,dataset,1,1,fix,6,9,chang|creat|enhanc|fix|improv|simplif,6,10,chang|creat|enhanc|fix|improv|simplif
-2257645991,pure_human,(human table),dataset,dataset,1,1,add,6,10,add|chang|enhanc|fix|improv|introduc,6,11,add|chang|enhanc|fix|improv|introduc
 2257721989,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2257823162,pure_human,(human table),dataset,dataset,1,2,fix,9,19,add|creat|fix|improv|refactor|remov|removed unused|replac|simplif,9,21,add|creat|fix|improv|refactor|remov|removed unused|replac|simplif
 2257909460,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
@@ -16,7 +14,6 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2258774227,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2259303873,pure_human,(human table),dataset,empty,1,1,cleanup,0,0,,1,1,cleanup
 2259356244,pure_human,(human table),dataset,dataset,0,0,,6,20,add|chang|enhanc|extend|introduc|modif,6,20,add|chang|enhanc|extend|introduc|modif
-2259390052,pure_human,(human table),dataset,dataset,2,2,creat|fix,2,2,chang|remov,4,4,chang|creat|fix|remov
 2259409621,pure_human,(human table),dataset,dataset,0,0,,1,1,chang,1,1,chang
 2259551217,pure_human,(human table),dataset,dataset,0,0,,2,2,introduc|modif,2,2,introduc|modif
 2259878216,pure_human,(human table),dataset,dataset,1,1,add,1,2,add,1,3,add
@@ -45,16 +42,12 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2264202697,pure_human,(human table),dataset,dataset,1,1,fix,3,9,add|chang|creat,4,10,add|chang|creat|fix
 2264723790,pure_human,(human table),dataset,dataset,0,0,,9,22,add|chang|fix|inlin|introduc|refactor|remov|replac|split,9,22,add|chang|fix|inlin|introduc|refactor|remov|replac|split
 2264866046,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
-2265140449,pure_human,(human table),dataset,dataset,0,0,,1,1,add,1,1,add
-2265184329,pure_human,(human table),dataset,dataset,0,0,,6,9,add|chang|enhanc|fix|improv|introduc,6,9,add|chang|enhanc|fix|improv|introduc
-2265358590,pure_human,(human table),dataset,dataset,0,0,,4,7,add|chang|creat|fix,4,7,add|chang|creat|fix
 2266185305,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2266301679,pure_human,(human table),dataset,dataset,0,0,,1,1,chang,1,1,chang
 2266521307,pure_human,(human table),dataset,dataset,1,1,fix,1,1,chang,2,2,chang|fix
 2266669110,pure_human,(human table),dataset,dataset,0,0,,2,2,chang|remov,2,2,chang|remov
 2267141880,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2267536574,pure_human,(human table),dataset,dataset,1,1,fix,0,0,,1,1,fix
-2268115815,pure_human,(human table),dataset,dataset,0,0,,5,12,add|enhanc|improv|introduc|refactor,5,12,add|enhanc|improv|introduc|refactor
 2268256983,pure_human,(human table),dataset,dataset,1,1,cleanup,0,0,,1,1,cleanup
 2268390466,pure_human,(human table),dataset,dataset,0,0,,2,2,add|improv,2,2,add|improv
 2268949233,pure_human,(human table),dataset,empty,1,1,reduc,0,0,,1,1,reduc
@@ -65,7 +58,6 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2269372748,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2269574401,pure_human,(human table),dataset,dataset,0,0,,2,4,add|chang,2,4,add|chang
 2270094024,pure_human,(human table),dataset,dataset,0,0,,1,1,chang,1,1,chang
-2270242390,pure_human,(human table),dataset,dataset,1,1,fix,4,4,enhanc|improv|modif|refactor,5,5,enhanc|fix|improv|modif|refactor
 2270252961,pure_human,(human table),dataset,empty,1,1,simplif,0,0,,1,1,simplif
 2270266984,pure_human,(human table),dataset,dataset,1,1,fix,2,9,chang|merg,3,10,chang|fix|merg
 2270437213,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
@@ -74,25 +66,19 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2271255825,pure_human,(human table),dataset,dataset,2,2,add|fix,0,0,,2,2,add|fix
 2271365651,pure_human,(human table),dataset,dataset,0,0,,1,2,chang,1,2,chang
 2271876464,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
-2271997703,pure_human,(human table),dataset,dataset,1,2,fix,2,4,chang|fix,2,6,chang|fix
 2272081298,pure_human,(human table),dataset,empty,1,1,improv,0,0,,1,1,improv
 2272183023,pure_human,(human table),dataset,dataset,1,1,refactor,0,0,,1,1,refactor
 2272445401,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
-2272551087,pure_human,(human table),dataset,dataset,0,0,,6,9,add|chang|code modification|fix|modif|remov,6,9,add|chang|code modification|fix|modif|remov
 2272586142,pure_human,(human table),dataset,dataset,0,0,,1,1,add,1,1,add
-2272661584,pure_human,(human table),dataset,empty,1,1,add,0,0,,1,1,add
 2273136421,pure_human,(human table),dataset,dataset,1,1,add,0,0,,1,1,add
-2273137296,pure_human,(human table),dataset,dataset,1,1,fix,8,9,add|chang|cleaned up|improv|refactor|remov|removed unused|simplif,9,10,add|chang|cleaned up|fix|improv|refactor|remov|removed unused|simplif
 2274590102,pure_human,(human table),dataset,dataset,1,1,fix,1,1,chang,2,2,chang|fix
 2274694131,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2274981373,pure_human,(human table),dataset,empty,1,1,refactor,0,0,,1,1,refactor
-2275186692,pure_human,(human table),dataset,dataset,1,1,fix,1,1,fix,1,2,fix
 2275295938,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2275476543,pure_human,(human table),dataset,dataset,2,2,add|improv,0,0,,2,2,add|improv
 2275685082,pure_human,(human table),dataset,dataset,1,1,add,1,2,add,1,3,add
 2275685120,pure_human,(human table),dataset,dataset,1,1,add,5,9,add|creat|refactor|replac|simplif,5,10,add|creat|refactor|replac|simplif
 2276190602,pure_human,(human table),dataset,dataset,1,1,remove redundant,1,1,chang,2,2,chang|remove redundant
-2276307682,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2276460202,pure_human,(human table),dataset,dataset,2,2,add|chang,1,1,chang,2,3,add|chang
 2276622086,pure_human,(human table),dataset,dataset,1,2,fix,3,6,chang|fix|split,3,8,chang|fix|split
 2276824107,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
@@ -103,10 +89,8 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2278757288,pure_human,(human table),dataset,dataset,0,0,,5,8,add|chang|creat|fix|modif,5,8,add|chang|creat|fix|modif
 2278993963,pure_human,(human table),dataset,dataset,1,1,fix,2,2,chang|fix,2,3,chang|fix
 2279176635,pure_human,(human table),dataset,dataset,1,1,creat,2,6,add|chang,3,7,add|chang|creat
-2279921939,pure_human,(human table),dataset,dataset,0,0,,1,1,fix,1,1,fix
 2279949383,pure_human,(human table),dataset,dataset,1,1,fix,2,2,add|fix,2,3,add|fix
 2280794084,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
-2280976588,pure_human,(human table),dataset,dataset,0,0,,7,13,add|chang|enhanc|improv|introduc|organiz|refactor,7,13,add|chang|enhanc|improv|introduc|organiz|refactor
 2281459728,pure_human,(human table),dataset,dataset,1,1,rewrit,1,1,introduc,2,2,introduc|rewrit
 2281530917,pure_human,(human table),dataset,dataset,1,1,fix,1,1,fix,1,2,fix
 2281631686,pure_human,(human table),dataset,dataset,1,1,fix,3,4,add|chang|fix,3,5,add|chang|fix
@@ -118,14 +102,11 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2282609816,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2282760170,pure_human,(human table),dataset,dataset,1,1,refactor,0,0,,1,1,refactor
 2282844858,pure_human,(human table),dataset,dataset,1,1,enhanc,0,0,,1,1,enhanc
-2283306361,pure_human,(human table),dataset,dataset,1,1,add,3,4,add|chang|enhanc,3,5,add|chang|enhanc
 2283513734,pure_human,(human table),dataset,dataset,1,1,fix,4,12,add|chang|introduc|refactor,5,13,add|chang|fix|introduc|refactor
 2283645764,pure_human,(human table),dataset,dataset,0,0,,2,3,add|chang,2,3,add|chang
 2283939870,pure_human,(human table),dataset,dataset,0,0,,4,10,chang|fix|merg|refactor,4,10,chang|fix|merg|refactor
 2283977260,pure_human,(human table),dataset,dataset,1,1,add,3,4,add|chang|fix,3,5,add|chang|fix
-2284186657,pure_human,(human table),dataset,dataset,0,0,,5,10,add|enhanc|improv|introduc|refin,5,10,add|enhanc|improv|introduc|refin
 2284188781,pure_human,(human table),dataset,empty,1,1,renam,0,0,,1,1,renam
-2284373942,pure_human,(human table),dataset,dataset,1,1,fix,1,1,fix,1,2,fix
 2284670608,pure_human,(human table),dataset,dataset,0,0,,2,9,add|chang,2,9,add|chang
 2285489210,pure_human,(human table),dataset,dataset,1,2,fix,0,0,,1,2,fix
 2285521556,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
@@ -133,22 +114,17 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2285819512,pure_human,(human table),dataset,dataset,1,1,add,3,8,chang|fix|remov,4,9,add|chang|fix|remov
 2285999586,pure_human,(human table),dataset,dataset,1,1,fix,3,5,chang|fix|refin,3,6,chang|fix|refin
 2286020833,pure_human,(human table),dataset,dataset,1,1,fix,3,9,add|chang|fix,3,10,add|chang|fix
-2286029810,pure_human,(human table),dataset,dataset,0,0,,3,3,add|creat|remov,3,3,add|creat|remov
 2286067335,pure_human,(human table),dataset,dataset,1,1,add,6,13,add|chang|enhanc|fix|improv|reduc,6,14,add|chang|enhanc|fix|improv|reduc
 2286123265,pure_human,(human table),dataset,dataset,1,1,remov,0,0,,1,1,remov
 2286295506,pure_human,(human table),dataset,dataset,0,0,,6,10,add|chang|enhanc|improv|introduc|refactor,6,10,add|chang|enhanc|improv|introduc|refactor
-2286332545,pure_human,(human table),dataset,dataset,2,2,add|fix,1,1,add,2,3,add|fix
 2286389086,pure_human,(human table),dataset,empty,2,2,refactor|remov,0,0,,2,2,refactor|remov
 2286429519,pure_human,(human table),dataset,empty,1,1,fix,0,0,,1,1,fix
 2286936119,pure_human,(human table),dataset,dataset,1,2,fix,8,37,add|creat|enhanc|fix|improv|merg|refactor|removed unused,8,39,add|creat|enhanc|fix|improv|merg|refactor|removed unused
 2287250789,pure_human,(human table),dataset,dataset,1,1,add,2,9,chang|merg,3,10,add|chang|merg
-2288132868,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2288142889,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2288274665,pure_human,(human table),dataset,dataset,0,0,,1,1,add,1,1,add
 2288408735,pure_human,(human table),dataset,empty,1,1,fix,0,0,,1,1,fix
-2288589684,pure_human,(human table),dataset,dataset,0,0,,2,3,chang|merg,2,3,chang|merg
 2288842715,pure_human,(human table),dataset,dataset,1,1,creat,0,0,,1,1,creat
-2288951954,pure_human,(human table),dataset,dataset,2,2,add|fix,2,2,add|migrat,3,4,add|fix|migrat
 2290161023,pure_human,(human table),dataset,dataset,1,1,add,4,27,add|chang|merg|remov,4,28,add|chang|merg|remov
 2290337879,pure_human,(human table),dataset,dataset,1,1,add,2,2,add|chang,2,3,add|chang
 2290730629,pure_human,(human table),dataset,dataset,1,1,fix,1,1,inlin,2,2,fix|inlin
@@ -188,7 +164,6 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2299613217,pure_human,(human table),dataset,dataset,1,1,fix,2,4,merg|remov,3,5,fix|merg|remov
 2300177038,pure_human,(human table),dataset,dataset,0,0,,3,9,chang|fix|remov,3,9,chang|fix|remov
 2300522053,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
-2300590541,pure_human,(human table),dataset,dataset,0,0,,5,12,add|chang|modif|remov|simplif,5,12,add|chang|modif|remov|simplif
 2300631587,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2301110022,pure_human,(human table),dataset,dataset,0,0,,1,2,add,1,2,add
 2301608484,pure_human,(human table),dataset,dataset,0,0,,1,1,mov,1,1,mov
@@ -201,15 +176,12 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2303486732,pure_human,(human table),dataset,dataset,0,0,,4,8,add|creat|introduc|remov,4,8,add|creat|introduc|remov
 2303552110,pure_human,(human table),dataset,dataset,1,1,migrat,6,20,add|creat|introduc|migrat|replac|rewrit,6,21,add|creat|introduc|migrat|replac|rewrit
 2303625534,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
-2303689850,pure_human,(human table),dataset,dataset,0,0,,5,7,add|chang|improv|remov|replac,5,7,add|chang|improv|remov|replac
 2304631547,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
-2304707278,pure_human,(human table),dataset,dataset,3,3,creat|improv|organiz,6,24,cleanup|creat|migrat|mov|organiz|remov,7,27,cleanup|creat|improv|migrat|mov|organiz|remov
 2305035806,pure_human,(human table),dataset,dataset,1,1,fix,3,6,add|creat|fix,3,7,add|creat|fix
 2305518056,pure_human,(human table),dataset,empty,1,1,fix,0,0,,1,1,fix
 2305841700,pure_human,(human table),dataset,dataset,0,0,,1,1,add,1,1,add
 2305876655,pure_human,(human table),dataset,dataset,0,0,,5,5,chang|fix|improv|remov|replac,5,5,chang|fix|improv|remov|replac
 2305916890,pure_human,(human table),dataset,dataset,1,1,refactor,8,26,add|chang|creat|enhanc|introduc|merg|refactor|remov,8,27,add|chang|creat|enhanc|introduc|merg|refactor|remov
-2306272041,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2306317457,pure_human,(human table),dataset,dataset,0,0,,3,6,add|chang|fix,3,6,add|chang|fix
 2306317972,pure_human,(human table),dataset,dataset,1,1,add,2,3,add|chang,2,4,add|chang
 2306619796,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
@@ -234,17 +206,10 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2311135244,pure_human,(human table),dataset,dataset,1,1,add,1,1,add,1,2,add
 2311342022,pure_human,(human table),dataset,dataset,1,1,add,1,1,introduc,2,2,add|introduc
 2311458311,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
-2312109055,pure_human,(human table),dataset,dataset,1,1,fix,5,6,chang|fix|improv|refactor|simplif,5,7,chang|fix|improv|refactor|simplif
-2312226914,pure_human,(human table),dataset,empty,1,1,fix,0,0,,1,1,fix
-2312467034,pure_human,(human table),dataset,dataset,0,0,,3,4,add|cleanup|improv,3,4,add|cleanup|improv
 2312748329,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2313076850,pure_human,(human table),dataset,dataset,0,0,,1,1,add,1,1,add
 2313160076,pure_human,(human table),dataset,dataset,1,1,add,1,1,chang,2,2,add|chang
-2313206355,pure_human,(human table),dataset,dataset,1,1,fix,2,2,add|mov,3,3,add|fix|mov
-2313517539,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
-2313518368,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2313901417,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
-2314195759,pure_human,(human table),dataset,dataset,0,0,,1,1,add,1,1,add
 2315421154,pure_human,(human table),dataset,empty,1,1,add,0,0,,1,1,add
 2315525999,pure_human,(human table),dataset,dataset,0,0,,2,5,add|chang,2,5,add|chang
 2315875250,pure_human,(human table),dataset,dataset,1,1,add,1,1,creat,2,2,add|creat
@@ -252,7 +217,6 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2316032183,pure_human,(human table),dataset,dataset,0,0,,2,2,chang|merg,2,2,chang|merg
 2316154792,pure_human,(human table),dataset,dataset,1,1,remov,0,0,,1,1,remov
 2316375877,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
-2316538298,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2317163562,pure_human,(human table),dataset,dataset,1,1,add,5,14,add|chang|creat|enhanc|merg,5,15,add|chang|creat|enhanc|merg
 2317330363,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2317522257,pure_human,(human table),dataset,dataset,2,2,fix|renam,2,2,fix|renam,2,4,fix|renam
@@ -268,7 +232,6 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2319101255,pure_human,(human table),dataset,dataset,0,0,,11,20,add|chang|creat|fix|get rid of|introduc|migrat|modif|organiz|refactor|remov,11,20,add|chang|creat|fix|get rid of|introduc|migrat|modif|organiz|refactor|remov
 2319217002,pure_human,(human table),dataset,dataset,0,0,,1,1,chang,1,1,chang
 2319622722,pure_human,(human table),dataset,dataset,0,0,,4,4,creat|fix|migrat|remov,4,4,creat|fix|migrat|remov
-2320124550,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2320571535,pure_human,(human table),dataset,dataset,1,1,add,1,1,chang,2,2,add|chang
 2320579589,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2320665719,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
@@ -276,20 +239,13 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2321183811,pure_human,(human table),dataset,dataset,1,1,fix,2,5,add|chang,3,6,add|chang|fix
 2321211115,pure_human,(human table),dataset,dataset,2,2,chang|merg,2,3,add|chang,3,5,add|chang|merg
 2321553715,pure_human,(human table),dataset,dataset,1,1,fix,2,5,add|chang,3,6,add|chang|fix
-2321700555,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
-2321754695,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2322265573,pure_human,(human table),dataset,dataset,1,1,add,1,1,add,1,2,add
 2323035316,pure_human,(human table),dataset,empty,1,1,cleanup,0,0,,1,1,cleanup
 2323251053,pure_human,(human table),dataset,dataset,0,0,,2,3,add|fix,2,3,add|fix
-2323389126,pure_human,(human table),dataset,dataset,1,1,introduc,1,1,introduc,1,2,introduc
 2323404912,pure_human,(human table),dataset,dataset,1,1,migrat,1,1,fix,2,2,fix|migrat
 2323645507,pure_human,(human table),dataset,dataset,1,1,refactor,5,6,chang|extract|introduc|merg|reduc,6,7,chang|extract|introduc|merg|reduc|refactor
 2323730539,pure_human,(human table),dataset,dataset,1,1,add,10,17,add|chang|code clarity|enhanc|fix|improv|introduc|migrat|modif|reorganiz,10,18,add|chang|code clarity|enhanc|fix|improv|introduc|migrat|modif|reorganiz
-2324014920,pure_human,(human table),dataset,dataset,1,1,fix,4,6,add|chang|enhanc|fix,4,7,add|chang|enhanc|fix
-2324171754,pure_human,(human table),dataset,dataset,0,0,,1,2,chang,1,2,chang
-2324174386,pure_human,(human table),dataset,dataset,0,0,,2,3,chang|merg,2,3,chang|merg
 2324261949,pure_human,(human table),dataset,dataset,1,1,fix,7,33,add|enhanc|improv|introduc|merg|mov|refactor,8,34,add|enhanc|fix|improv|introduc|merg|mov|refactor
-2324329172,pure_human,(human table),dataset,dataset,1,1,add,4,4,add|enhanc|improv|refin,4,5,add|enhanc|improv|refin
 2324355795,pure_human,(human table),dataset,dataset,0,0,,2,5,add|chang,2,5,add|chang
 2324553396,pure_human,(human table),dataset,dataset,0,0,,10,20,add|chang|enhanc|improv|introduc|organiz|reduc|refactor|removing redundant code|simplif,10,20,add|chang|enhanc|improv|introduc|organiz|reduc|refactor|removing redundant code|simplif
 2324646773,pure_human,(human table),dataset,dataset,1,1,creat,5,15,add|chang|creat|improv|introduc,5,16,add|chang|creat|improv|introduc
@@ -308,23 +264,18 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2328138753,pure_human,(human table),dataset,dataset,0,0,,2,2,fix|improv,2,2,fix|improv
 2328288277,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2328343907,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
-2328702914,pure_human,(human table),dataset,dataset,0,0,,9,18,add|chang|enhanc|fix|improv|introduc|merg|organiz|refactor,9,18,add|chang|enhanc|fix|improv|introduc|merg|organiz|refactor
-2328781622,pure_human,(human table),dataset,dataset,0,0,,5,8,add|chang|creat|fix|modif,5,8,add|chang|creat|fix|modif
 2329301487,pure_human,(human table),dataset,dataset,1,1,fix,3,11,add|chang|fix,3,12,add|chang|fix
 2329309009,pure_human,(human table),dataset,dataset,0,0,,5,28,add|chang|extract|merg|remov,5,28,add|chang|extract|merg|remov
 2329328759,pure_human,(human table),dataset,dataset,0,0,,5,28,add|chang|inlin|merg|remov,5,28,add|chang|inlin|merg|remov
 2329346078,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
-2329360113,pure_human,(human table),dataset,dataset,0,0,,7,9,add|customiz|efficien|enhanc|introduc|reduc|simplif,7,9,add|customiz|efficien|enhanc|introduc|reduc|simplif
 2329914697,pure_human,(human table),dataset,dataset,0,0,,2,5,add|chang,2,5,add|chang
 2330183768,pure_human,(human table),dataset,dataset,0,0,,1,1,add,1,1,add
 2330222158,pure_human,(human table),dataset,dataset,1,1,fix,3,5,fix|merg|replac,3,6,fix|merg|replac
-2330479463,pure_human,(human table),dataset,dataset,1,1,improv,3,4,enhanc|improv|refin,3,5,enhanc|improv|refin
 2330651068,pure_human,(human table),dataset,dataset,0,0,,7,18,add|creat|enhanc|fix|introduc|merg|modif,7,18,add|creat|enhanc|fix|introduc|merg|modif
 2330987167,pure_human,(human table),dataset,dataset,1,1,fix,4,4,add|chang|creat|fix,4,5,add|chang|creat|fix
 2331148392,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2331266758,pure_human,(human table),dataset,dataset,0,0,,8,77,add|chang|creat|enhanc|introduc|merg|refactor|replac,8,77,add|chang|creat|enhanc|introduc|merg|refactor|replac
 2331364117,pure_human,(human table),dataset,dataset,1,1,refactor,1,1,add,2,2,add|refactor
-2331477264,pure_human,(human table),dataset,dataset,0,0,,1,1,add,1,1,add
 2331915065,pure_human,(human table),dataset,dataset,1,1,add,1,1,add,1,2,add
 2332036167,pure_human,(human table),dataset,dataset,0,0,,1,2,add,1,2,add
 2332197870,pure_human,(human table),dataset,dataset,1,1,add,0,0,,1,1,add
@@ -337,12 +288,10 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2333934931,pure_human,(human table),dataset,dataset,1,1,add,4,28,add|chang|merg|remov,4,29,add|chang|merg|remov
 2333997264,pure_human,(human table),dataset,dataset,1,1,add,5,10,add|chang|clean|creat|mov,5,11,add|chang|clean|creat|mov
 2334051357,pure_human,(human table),dataset,dataset,1,1,enhanc,2,3,chang|enhanc,2,4,chang|enhanc
-2334471363,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2334576796,pure_human,(human table),dataset,dataset,0,0,,2,2,chang|remov,2,2,chang|remov
 2334584789,pure_human,(human table),dataset,dataset,1,1,migrat,0,0,,1,1,migrat
 2334756466,pure_human,(human table),dataset,dataset,1,1,fix,8,12,add|creat|enhanc|fix|improv|refin|remov|replac,8,13,add|creat|enhanc|fix|improv|refin|remov|replac
 2334947154,pure_human,(human table),dataset,dataset,1,1,add,2,3,chang|fix,3,4,add|chang|fix
-2335306609,pure_human,(human table),dataset,dataset,0,0,,5,8,add|chang|creat|fix|modif,5,8,add|chang|creat|fix|modif
 2335610924,pure_human,(human table),dataset,dataset,0,0,,2,2,add|modif,2,2,add|modif
 2336377580,pure_human,(human table),dataset,dataset,1,1,reduc,0,0,,1,1,reduc
 2336649960,pure_human,(human table),dataset,dataset,0,0,,6,10,add|chang|clean|cleanup|merg|simplif,6,10,add|chang|clean|cleanup|merg|simplif
@@ -352,45 +301,35 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2337759224,pure_human,(human table),dataset,dataset,1,1,fix,0,0,,1,1,fix
 2337771326,pure_human,(human table),dataset,dataset,2,2,add|modif,9,24,add|creat|enhanc|extract|merg|modif|refactor|removed unused|simplif,9,26,add|creat|enhanc|extract|merg|modif|refactor|removed unused|simplif
 2338146242,pure_human,(human table),dataset,dataset,1,1,refactor,4,6,add|clean|refactor|remov,4,7,add|clean|refactor|remov
-2338301511,pure_human,(human table),dataset,dataset,0,0,,6,8,add|chang|creat|enhanc|introduc|refactor,6,8,add|chang|creat|enhanc|introduc|refactor
 2338454215,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
-2338490717,pure_human,(human table),dataset,dataset,1,1,fix,0,0,,1,1,fix
 2338576026,pure_human,(human table),dataset,dataset,1,1,fix,2,5,add|chang,3,6,add|chang|fix
 2338814541,pure_human,(human table),dataset,dataset,0,0,,1,1,add,1,1,add
-2339003810,pure_human,(human table),dataset,dataset,1,1,add,4,4,clean|enhanc|improv|refin,5,5,add|clean|enhanc|improv|refin
 2339111160,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2339920154,pure_human,(human table),dataset,dataset,1,1,fix,1,1,chang,2,2,chang|fix
 2339999642,pure_human,(human table),dataset,dataset,1,1,extract,2,5,add|extract,2,6,add|extract
 2340196923,pure_human,(human table),dataset,dataset,0,0,,3,10,add|chang|remov,3,10,add|chang|remov
-2340548106,pure_human,(human table),dataset,dataset,0,0,,5,6,enhanc|improv|organiz|refin|simplif,5,6,enhanc|improv|organiz|refin|simplif
 2340789383,pure_human,(human table),dataset,dataset,0,0,,2,5,add|chang,2,5,add|chang
 2340845626,pure_human,(human table),dataset,empty,3,3,add|mov|refactor,0,0,,3,3,add|mov|refactor
 2341061114,pure_human,(human table),dataset,dataset,0,0,,3,7,chang|fix|merg,3,7,chang|fix|merg
 2341398834,pure_human,(human table),dataset,dataset,0,0,,3,4,add|creat|modif,3,4,add|creat|modif
-2341428728,pure_human,(human table),dataset,dataset,1,1,add,1,1,add,1,2,add
 2341605452,pure_human,(human table),dataset,dataset,1,1,fix,0,0,,1,1,fix
 2341621246,pure_human,(human table),dataset,dataset,1,1,add,2,5,add|chang,2,6,add|chang
 2342137052,pure_human,(human table),dataset,dataset,0,0,,3,3,add|chang|organiz,3,3,add|chang|organiz
 2342198131,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2343048840,pure_human,(human table),dataset,dataset,1,1,fix,1,1,fix,1,2,fix
-2343133415,pure_human,(human table),dataset,empty,1,1,add,0,0,,1,1,add
-2343241139,pure_human,(human table),dataset,dataset,0,0,,5,5,add|enhanc|improv|introduc|simplif,5,5,add|enhanc|improv|introduc|simplif
 2343359978,pure_human,(human table),dataset,empty,1,1,improv,0,0,,1,1,improv
 2343922182,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
-2344238227,pure_human,(human table),dataset,dataset,0,0,,3,3,enhanc|fix|improv,3,3,enhanc|fix|improv
 2344813558,pure_human,(human table),dataset,dataset,2,2,add|fix,11,25,add|creat|enhanc|fix|introduc|merg|modif|refactor|remov|removed redundant|renam,11,27,add|creat|enhanc|fix|introduc|merg|modif|refactor|remov|removed redundant|renam
 2344947641,pure_human,(human table),dataset,dataset,0,0,,3,8,add|chang|remov,3,8,add|chang|remov
 2345245386,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2345282461,pure_human,(human table),dataset,dataset,1,1,remov,2,2,chang|fix,3,3,chang|fix|remov
 2345306578,pure_human,(human table),dataset,dataset,1,1,replac,3,8,add|chang|fix,4,9,add|chang|fix|replac
 2345504485,pure_human,(human table),dataset,dataset,0,0,,1,1,add,1,1,add
-2345558913,pure_human,(human table),dataset,empty,1,1,extract,0,0,,1,1,extract
 2345981529,pure_human,(human table),dataset,dataset,0,0,,2,2,add|merg,2,2,add|merg
 2346338850,pure_human,(human table),dataset,empty,1,1,refactor,0,0,,1,1,refactor
 2347445194,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2347483711,pure_human,(human table),dataset,dataset,2,2,add|refactor,0,0,,2,2,add|refactor
 2347595567,pure_human,(human table),dataset,dataset,1,1,fix,0,0,,1,1,fix
-2347982033,pure_human,(human table),dataset,dataset,1,1,add,2,3,add|fix,2,4,add|fix
 2348194449,pure_human,(human table),dataset,dataset,0,0,,4,6,add|creat|modif|renam,4,6,add|creat|modif|renam
 2348777785,pure_human,(human table),dataset,dataset,0,0,,4,9,chang|creat|fix|merg,4,9,chang|creat|fix|merg
 2349121305,pure_human,(human table),dataset,dataset,1,1,remov,1,1,remov,1,2,remov
@@ -405,7 +344,6 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2351363778,pure_human,(human table),dataset,dataset,0,0,,1,1,fix,1,1,fix
 2351543999,pure_human,(human table),dataset,dataset,1,1,improv,3,3,add|chang|refactor,4,4,add|chang|improv|refactor
 2351546487,pure_human,(human table),dataset,dataset,0,0,,1,1,introduc,1,1,introduc
-2351884128,pure_human,(human table),dataset,dataset,0,0,,7,8,add|customiz|enhanc|improv|introduc|refactor|removing unused dependencies,7,8,add|customiz|enhanc|improv|introduc|refactor|removing unused dependencies
 2351923259,pure_human,(human table),dataset,dataset,2,2,fix|improv,7,9,add|clean|encapsulat|fix|improv|reduc|refactor,7,11,add|clean|encapsulat|fix|improv|reduc|refactor
 2352217584,pure_human,(human table),dataset,dataset,0,0,,2,4,chang|merg,2,4,chang|merg
 2352235754,pure_human,(human table),dataset,dataset,1,1,remov,1,1,remov,1,2,remov
@@ -414,12 +352,10 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2352743534,pure_human,(human table),dataset,dataset,1,2,improv,13,84,add|chang|creat|efficien|enhanc|improv|introduc|merg|modif|modulariz|refactor|remov|replac,13,86,add|chang|creat|efficien|enhanc|improv|introduc|merg|modif|modulariz|refactor|remov|replac
 2352938514,pure_human,(human table),dataset,dataset,1,1,fix,5,11,add|chang|creat|fix|remov,5,12,add|chang|creat|fix|remov
 2353118979,pure_human,(human table),dataset,dataset,0,0,,2,2,refactor|remove unused,2,2,refactor|remove unused
-2353411395,pure_human,(human table),dataset,dataset,1,1,add,1,1,add,1,2,add
 2353932762,pure_human,(human table),dataset,empty,1,1,merg,0,0,,1,1,merg
 2354037309,pure_human,(human table),dataset,dataset,1,1,add,0,0,,1,1,add
 2354505944,pure_human,(human table),dataset,dataset,0,0,,2,5,add|chang,2,5,add|chang
 2354845232,pure_human,(human table),dataset,dataset,0,0,,7,9,add|creat|improv|introduc|modif|refactor|remov,7,9,add|creat|improv|introduc|modif|refactor|remov
-2355034156,pure_human,(human table),dataset,dataset,1,1,fix,1,1,fix,1,2,fix
 2355805138,pure_human,(human table),dataset,dataset,0,0,,5,12,add|creat|enhanc|merg|refin,5,12,add|creat|enhanc|merg|refin
 2355891934,pure_human,(human table),dataset,dataset,1,1,add,1,1,fix,2,2,add|fix
 2355949342,pure_human,(human table),dataset,dataset,1,1,add,2,5,add|chang,2,6,add|chang
@@ -432,31 +368,24 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2357894669,pure_human,(human table),dataset,dataset,1,1,refactor,2,2,chang|introduc,3,3,chang|introduc|refactor
 2357935218,pure_human,(human table),dataset,dataset,1,1,enhanc,3,4,add|modif|remov,4,5,add|enhanc|modif|remov
 2357991464,pure_human,(human table),dataset,dataset,1,1,improv,1,2,chang,2,3,chang|improv
-2358007940,pure_human,(human table),dataset,dataset,0,0,,11,21,add|chang|cleanup|creat|efficien|enhanc|improv|introduc|mov|remov|renam,11,21,add|chang|cleanup|creat|efficien|enhanc|improv|introduc|mov|remov|renam
 2358030784,pure_human,(human table),dataset,dataset,1,1,improv,2,2,chang|improv,2,3,chang|improv
 2358069163,pure_human,(human table),dataset,dataset,1,1,fix,6,13,chang|improv|introduc|modif|refactor|replac,7,14,chang|fix|improv|introduc|modif|refactor|replac
 2358893378,pure_human,(human table),dataset,empty,1,1,fix,0,0,,1,1,fix
 2358916441,pure_human,(human table),dataset,empty,1,1,chang,0,0,,1,1,chang
-2358966316,pure_human,(human table),dataset,dataset,1,1,add,9,14,add|enhanc|improv|introduc|refactor|remov|reorganiz|replac|simplif,9,15,add|enhanc|improv|introduc|refactor|remov|reorganiz|replac|simplif
 2359273736,pure_human,(human table),dataset,empty,1,1,fix,0,0,,1,1,fix
 2359697211,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2360210298,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
-2360305997,pure_human,(human table),dataset,dataset,1,1,fix,0,0,,1,1,fix
 2360768678,pure_human,(human table),dataset,dataset,1,1,fix,1,1,chang,2,2,chang|fix
 2361676316,pure_human,(human table),dataset,dataset,0,0,,2,3,chang|fix,2,3,chang|fix
 2361911239,pure_human,(human table),dataset,dataset,0,0,,3,7,add|fix|improv,3,7,add|fix|improv
 2361949938,pure_human,(human table),dataset,dataset,1,1,fix,11,44,add|chang|creat|enhanc|fix|improv|merg|reduc|refin|replac|simplif,11,45,add|chang|creat|enhanc|fix|improv|merg|reduc|refin|replac|simplif
 2362047857,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2362318850,pure_human,(human table),dataset,dataset,1,1,fix,3,4,add|chang|enhanc,4,5,add|chang|enhanc|fix
-2363029047,pure_human,(human table),dataset,dataset,1,1,add,3,6,add|creat|introduc,3,7,add|creat|introduc
 2363191720,pure_human,(human table),dataset,dataset,1,1,add,3,11,add|fix|improv,3,12,add|fix|improv
 2363296852,pure_human,(human table),dataset,dataset,0,0,,3,5,add|creat|modif,3,5,add|creat|modif
 2363467111,pure_human,(human table),dataset,dataset,0,0,,3,5,add|creat|modif,3,5,add|creat|modif
 2363577673,pure_human,(human table),dataset,dataset,1,1,fix,9,25,add|chang|code review|creat|fix|improv|refactor|remov|renam,9,26,add|chang|code review|creat|fix|improv|refactor|remov|renam
-2363843773,pure_human,(human table),dataset,dataset,0,0,,10,26,add|chang|cleanup|enhanc|extract|fix|merg|modif|refactor|removed redundant,10,26,add|chang|cleanup|enhanc|extract|fix|merg|modif|refactor|removed redundant
-2363846965,pure_human,(human table),dataset,dataset,1,1,add,2,2,improved consistency|refactor,3,3,add|improved consistency|refactor
 2363986187,pure_human,(human table),dataset,dataset,1,1,add,2,4,add|chang,2,5,add|chang
-2364156735,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2364953101,pure_human,(human table),dataset,empty,2,2,add|refin,0,0,,2,2,add|refin
 2364987713,pure_human,(human table),dataset,dataset,1,1,add,1,1,add,1,2,add
 2365106128,pure_human,(human table),dataset,dataset,1,1,fix,2,3,merg|remov,3,4,fix|merg|remov
@@ -466,12 +395,9 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2365534722,pure_human,(human table),dataset,dataset,1,1,add,2,3,add|fix,2,4,add|fix
 2366165284,pure_human,(human table),dataset,dataset,1,1,improv,6,8,chang|easy to understand|fix|improv|introduc|replac,6,9,chang|easy to understand|fix|improv|introduc|replac
 2366239167,pure_human,(human table),dataset,dataset,1,2,refactor,1,1,chang,2,3,chang|refactor
-2366807942,pure_human,(human table),dataset,dataset,1,1,add,0,0,,1,1,add
 2366817698,pure_human,(human table),dataset,empty,1,1,improv,0,0,,1,1,improv
-2366839400,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2367079250,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2367479638,pure_human,(human table),dataset,dataset,3,3,chang|creat|fix,1,1,chang,3,4,chang|creat|fix
-2367887564,pure_human,(human table),dataset,dataset,1,1,fix,6,7,enhanc|improv|introduc|merg|removing redundant|simplif,7,8,enhanc|fix|improv|introduc|merg|removing redundant|simplif
 2367908190,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2368306114,pure_human,(human table),dataset,dataset,2,2,fix|refactor,9,11,add|clean|creat|enhanc|extend|fix|improv|introduc|separation of concern,10,13,add|clean|creat|enhanc|extend|fix|improv|introduc|refactor|separation of concern
 2368800162,pure_human,(human table),dataset,dataset,1,1,enhanc,5,10,add|chang|enhanc|extract|improv,5,11,add|chang|enhanc|extract|improv
@@ -487,9 +413,7 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2372752379,pure_human,(human table),dataset,dataset,1,1,add,4,11,add|chang|fix|renam,4,12,add|chang|fix|renam
 2373275700,pure_human,(human table),dataset,dataset,1,1,remov,4,10,chang|fix|merg|remov,4,11,chang|fix|merg|remov
 2373544867,pure_human,(human table),dataset,dataset,0,0,,1,1,add,1,1,add
-2373613888,pure_human,(human table),dataset,dataset,1,1,add,3,3,add|introduc|merg,3,4,add|introduc|merg
 2373925534,pure_human,(human table),dataset,dataset,1,1,fix,1,3,add,2,4,add|fix
-2373978615,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2374138545,pure_human,(human table),dataset,dataset,1,2,refactor,3,3,add|chang|migrat,4,5,add|chang|migrat|refactor
 2374588641,pure_human,(human table),dataset,dataset,1,1,fix,2,6,add|chang,3,7,add|chang|fix
 2375014471,pure_human,(human table),dataset,dataset,1,1,fix,3,4,add|chang|fix,3,5,add|chang|fix
@@ -516,7 +440,6 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2380340722,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2380466737,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2380807513,pure_human,(human table),dataset,dataset,1,1,refactor,3,5,add|chang|split,4,6,add|chang|refactor|split
-2381033827,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2381240700,pure_human,(human table),dataset,empty,1,1,fix,0,0,,1,1,fix
 2381323787,pure_human,(human table),dataset,dataset,1,1,migrat,7,27,add|chang|creat|customiz|introduc|migrat|split,7,28,add|chang|creat|customiz|introduc|migrat|split
 2381336121,pure_human,(human table),dataset,empty,1,1,fix,0,0,,1,1,fix
@@ -526,12 +449,9 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2382711843,pure_human,(human table),dataset,empty,1,1,fix,0,0,,1,1,fix
 2383030495,pure_human,(human table),dataset,dataset,0,0,,1,1,fix,1,1,fix
 2383964014,pure_human,(human table),dataset,dataset,1,1,merg,13,220,add|chang|creat|efficien|enhanc|extend|extract|improv|introduc|merg|migrat|reduc|refactor,13,221,add|chang|creat|efficien|enhanc|extend|extract|improv|introduc|merg|migrat|reduc|refactor
-2384432881,pure_human,(human table),dataset,dataset,1,1,add,10,44,add|chang|creat|enhanc|improv|inlin|merg|migrat|refactor|remov,10,45,add|chang|creat|enhanc|improv|inlin|merg|migrat|refactor|remov
 2385580696,pure_human,(human table),dataset,dataset,1,1,fix,0,0,,1,1,fix
 2385785847,pure_human,(human table),dataset,dataset,1,1,fix,3,10,chang|enhanc|improv,4,11,chang|enhanc|fix|improv
 2385847879,pure_human,(human table),dataset,dataset,1,2,fix,0,0,,1,2,fix
-2386217567,pure_human,(human table),dataset,dataset,1,1,fix,1,1,remov,2,2,fix|remov
-2386236273,pure_human,(human table),dataset,dataset,1,1,inlin,13,19,add|chang|clean|code organization|enhanc|fix|improv|improved code|inlin|introduc|merg|refactor|simplif,13,20,add|chang|clean|code organization|enhanc|fix|improv|improved code|inlin|introduc|merg|refactor|simplif
 2386818820,pure_human,(human table),dataset,dataset,1,1,creat,3,10,add|chang|creat,3,11,add|chang|creat
 2386931064,pure_human,(human table),dataset,dataset,1,1,migrat,1,1,migrat,1,2,migrat
 2387866748,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
@@ -542,34 +462,23 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2389027734,pure_human,(human table),dataset,empty,1,1,replac,0,0,,1,1,replac
 2389122005,pure_human,(human table),dataset,dataset,2,2,fix|remov,0,0,,2,2,fix|remov
 2389128937,pure_human,(human table),dataset,dataset,1,1,chang,4,12,add|chang|remov|renam,4,13,add|chang|remov|renam
-2389217151,pure_human,(human table),dataset,dataset,0,0,,1,1,fix,1,1,fix
 2389324606,pure_human,(human table),dataset,dataset,0,0,,2,2,add|replac,2,2,add|replac
 2389375209,pure_human,(human table),dataset,dataset,1,1,add,0,0,,1,1,add
 2389511160,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2389879736,pure_human,(human table),dataset,dataset,1,1,replac,4,4,encapsulat|extract|improv|replac,4,5,encapsulat|extract|improv|replac
-2389886924,pure_human,(human table),dataset,dataset,2,2,add|migrat,7,57,add|chang|creat|enhanc|merg|migrat|renam,7,59,add|chang|creat|enhanc|merg|migrat|renam
 2389891260,pure_human,(human table),dataset,dataset,1,1,fix,0,0,,1,1,fix
 2390024977,pure_human,(human table),dataset,dataset,1,1,add,1,1,add,1,2,add
-2390046184,pure_human,(human table),dataset,dataset,1,1,add,4,13,add|chang|enhanc|merg,4,14,add|chang|enhanc|merg
 2390050288,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2390220557,pure_human,(human table),dataset,dataset,0,0,,2,2,chang|modif,2,2,chang|modif
-2390380420,pure_human,(human table),dataset,dataset,1,1,fix,11,28,add|chang|enhanc|extend|fix|improv|merg|remov|remove unused|removed unused|simplif,11,29,add|chang|enhanc|extend|fix|improv|merg|remov|remove unused|removed unused|simplif
 2390483014,pure_human,(human table),dataset,dataset,2,2,improv|split,4,7,add|extract|merg|split,5,9,add|extract|improv|merg|split
-2390504844,pure_human,(human table),dataset,dataset,1,1,fix,2,2,enhanc|improv,3,3,enhanc|fix|improv
 2390765352,pure_human,(human table),dataset,dataset,2,7,fix|mov,2,6,fix|mov,2,13,fix|mov
 2391309914,pure_human,(human table),dataset,dataset,2,2,add|creat,5,16,add|chang|creat|introduc|refactor,5,18,add|chang|creat|introduc|refactor
-2391963504,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2392025046,pure_human,(human table),dataset,dataset,1,1,fix,2,3,chang|fix,2,4,chang|fix
 2392189930,pure_human,(human table),dataset,dataset,0,0,,3,8,add|chang|creat,3,8,add|chang|creat
-2392268098,pure_human,(human table),dataset,dataset,2,2,clean|refactor,4,4,refactor|remov|removing redundant|simplif,5,6,clean|refactor|remov|removing redundant|simplif
 2392888093,pure_human,(human table),dataset,dataset,1,1,remov,0,0,,1,1,remov
-2392989866,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2393147939,pure_human,(human table),dataset,dataset,1,1,merg,0,0,,1,1,merg
-2393227088,pure_human,(human table),dataset,dataset,1,1,creat,8,30,add|chang|creat|enhanc|fix|improv|merg|migrat,8,31,add|chang|creat|enhanc|fix|improv|merg|migrat
-2393268832,pure_human,(human table),dataset,dataset,2,2,creat|migrat,6,14,add|chang|creat|enhanc|merg|migrat,6,16,add|chang|creat|enhanc|merg|migrat
 2393881129,pure_human,(human table),dataset,dataset,0,0,,1,1,refactor,1,1,refactor
 2394359557,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
-2394696184,pure_human,(human table),dataset,dataset,1,1,fix,6,9,add|creat|fix|introduc|mov|refactor,6,10,add|creat|fix|introduc|mov|refactor
 2395011561,pure_human,(human table),dataset,dataset,1,1,add,0,0,,1,1,add
 2395441620,pure_human,(human table),dataset,dataset,1,1,replac,0,0,,1,1,replac
 2395675294,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
@@ -584,7 +493,6 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2398108675,pure_human,(human table),dataset,dataset,0,0,,2,2,chang|introduc,2,2,chang|introduc
 2398672334,pure_human,(human table),dataset,dataset,1,1,add,2,3,add|enhanc,2,4,add|enhanc
 2398817362,pure_human,(human table),dataset,dataset,1,1,add,4,11,add|chang|modif|remov,4,12,add|chang|modif|remov
-2398828721,pure_human,(human table),dataset,dataset,1,1,remov,8,12,add|chang|creat|enhanc|fix|improv|introduc|refactor,9,13,add|chang|creat|enhanc|fix|improv|introduc|refactor|remov
 2398850480,pure_human,(human table),dataset,dataset,0,0,,4,6,add|creat|enhanc|modif,4,6,add|creat|enhanc|modif
 2398994327,pure_human,(human table),dataset,empty,1,1,reduc,0,0,,1,1,reduc
 2399029608,pure_human,(human table),dataset,dataset,1,1,improv,13,26,add|chang|clean|cleanup|creat|introduc|migrat|mov|refactor|remov|removes unused|renam|replac,14,27,add|chang|clean|cleanup|creat|improv|introduc|migrat|mov|refactor|remov|removes unused|renam|replac
@@ -594,17 +502,11 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2400203923,pure_human,(human table),dataset,dataset,1,1,add,4,13,add|chang|fix|remov,4,14,add|chang|fix|remov
 2400261241,pure_human,(human table),dataset,dataset,1,1,add,6,13,add|chang|creat|extract|introduc|modif,6,14,add|chang|creat|extract|introduc|modif
 2400393086,pure_human,(human table),dataset,dataset,1,1,add,0,0,,1,1,add
-2400710389,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
-2400813849,pure_human,(human table),dataset,dataset,0,0,,26,360,add|chang|clean|code style|creat|customiz|enhanc|extend|extract|fix|improv|introduc|merg|migrat|modif|organiz|reduc|refactor|refin|remov|removed redundant|removing redundant|renam|replac|simplif|split,26,360,add|chang|clean|code style|creat|customiz|enhanc|extend|extract|fix|improv|introduc|merg|migrat|modif|organiz|reduc|refactor|refin|remov|removed redundant|removing redundant|renam|replac|simplif|split
 2400974536,pure_human,(human table),dataset,dataset,0,0,,3,6,add|chang|fix,3,6,add|chang|fix
-2401274018,pure_human,(human table),dataset,dataset,1,1,remov,8,11,add|chang|creat|fix|modif|refactor|refin|remov,8,12,add|chang|creat|fix|modif|refactor|refin|remov
 2402300777,pure_human,(human table),dataset,dataset,1,1,fix,4,4,chang|changing the name|fix|introduc,4,5,chang|changing the name|fix|introduc
 2402507335,pure_human,(human table),dataset,dataset,1,1,add,7,26,add|chang|creat|enhanc|fix|improv|merg,7,27,add|chang|creat|enhanc|fix|improv|merg
 2402566366,pure_human,(human table),dataset,dataset,0,0,,2,3,chang|remov,2,3,chang|remov
-2402692034,pure_human,(human table),dataset,dataset,2,2,refactor|split,1,1,restructur,3,3,refactor|restructur|split
-2403152419,pure_human,(human table),dataset,dataset,1,1,remov,7,10,add|chang|creat|fix|improv|refactor|remov,7,11,add|chang|creat|fix|improv|refactor|remov
 2403732430,pure_human,(human table),dataset,dataset,1,1,fix,5,12,add|chang|fix|organiz|remov,5,13,add|chang|fix|organiz|remov
-2404580117,pure_human,(human table),dataset,dataset,1,1,fix,2,2,add|chang,3,3,add|chang|fix
 2404610772,pure_human,(human table),dataset,dataset,1,1,replac,0,0,,1,1,replac
 2404831929,pure_human,(human table),dataset,dataset,2,2,add|creat,5,17,add|chang|creat|introduc|renam,5,19,add|chang|creat|introduc|renam
 2404972295,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
@@ -621,14 +523,10 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2408303211,pure_human,(human table),dataset,dataset,0,0,,5,10,add|chang|creat|migrat|modif,5,10,add|chang|creat|migrat|modif
 2408616836,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2408783373,pure_human,(human table),dataset,dataset,2,2,add|migrat,2,2,introduc|migrat,3,4,add|introduc|migrat
-2408802527,pure_human,(human table),dataset,dataset,0,0,,9,12,add|chang|creat|customiz|enhanc|introduc|refactor|refin|renam,9,12,add|chang|creat|customiz|enhanc|introduc|refactor|refin|renam
 2408852397,pure_human,(human table),dataset,dataset,1,1,add,2,2,add|chang,2,3,add|chang
-2408867024,pure_human,(human table),dataset,dataset,2,2,enhanc|fix,9,31,add|chang|creat|enhanc|fix|improv|merg|refactor|replac,9,33,add|chang|creat|enhanc|fix|improv|merg|refactor|replac
 2409316328,pure_human,(human table),dataset,dataset,1,1,extend,2,3,add|chang,3,4,add|chang|extend
 2409498745,pure_human,(human table),dataset,dataset,0,0,,1,2,add,1,2,add
 2409679494,pure_human,(human table),dataset,dataset,1,1,add,1,1,merg,2,2,add|merg
-2409790549,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
-2410005803,pure_human,(human table),dataset,dataset,1,1,chang,1,1,cleaned up,2,2,chang|cleaned up
 2410456032,pure_human,(human table),dataset,dataset,1,1,fix,0,0,,1,1,fix
 2410813192,pure_human,(human table),dataset,dataset,1,1,add,3,4,add|improv|reduc,3,5,add|improv|reduc
 2410964662,pure_human,(human table),dataset,dataset,0,0,,4,10,add|chang|creat|replac,4,10,add|chang|creat|replac
@@ -644,13 +542,11 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2414812043,pure_human,(human table),dataset,dataset,1,1,add,0,0,,1,1,add
 2415207829,pure_human,(human table),dataset,dataset,0,0,,2,2,add|remov,2,2,add|remov
 2415265124,pure_human,(human table),dataset,dataset,1,1,fix,0,0,,1,1,fix
-2416138735,pure_human,(human table),dataset,dataset,1,1,fix,6,6,add|enhanc|introduc|refactor|refin|remov,7,7,add|enhanc|fix|introduc|refactor|refin|remov
 2416306793,pure_human,(human table),dataset,dataset,1,1,fix,2,2,fix|improv,2,3,fix|improv
 2416338655,pure_human,(human table),dataset,dataset,1,1,add,2,2,add|chang,2,3,add|chang
 2416343891,pure_human,(human table),dataset,dataset,0,0,,4,7,add|chang|creat|fix,4,7,add|chang|creat|fix
 2416455786,pure_human,(human table),dataset,dataset,0,0,,1,1,add,1,1,add
 2416987762,pure_human,(human table),dataset,empty,1,1,fix,0,0,,1,1,fix
-2417300798,pure_human,(human table),dataset,dataset,1,1,remov,9,10,chang|efficien|enhanc|fix|improv|reduc|refactor|remov|simplif,9,11,chang|efficien|enhanc|fix|improv|reduc|refactor|remov|simplif
 2417335994,pure_human,(human table),dataset,dataset,0,0,,9,13,add|enhanc|improv|introduc|modif|refactor|remov|removed unused|simplif,9,13,add|enhanc|improv|introduc|modif|refactor|remov|removed unused|simplif
 2417386456,pure_human,(human table),dataset,dataset,1,1,add,2,8,add|chang,2,9,add|chang
 2417540342,pure_human,(human table),dataset,dataset,1,1,add,2,2,add|improv,2,3,add|improv
@@ -662,10 +558,8 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2418213882,pure_human,(human table),dataset,dataset,0,0,,2,3,add|chang,2,3,add|chang
 2418329819,pure_human,(human table),dataset,dataset,1,1,add,0,0,,1,1,add
 2418439701,pure_human,(human table),dataset,dataset,0,0,,2,5,chang|fix,2,5,chang|fix
-2418440768,pure_human,(human table),dataset,dataset,0,0,,8,34,add|chang|creat|enhanc|extend|introduc|merg|migrat,8,34,add|chang|creat|enhanc|extend|introduc|merg|migrat
 2418784872,pure_human,(human table),dataset,dataset,0,0,,1,1,chang,1,1,chang
 2419055321,pure_human,(human table),dataset,dataset,1,1,add,1,1,add,1,2,add
-2419064833,pure_human,(human table),dataset,dataset,0,0,,10,17,add|chang|enhanc|improv|introduc|modif|mov|refactor|refin|reorganiz,10,17,add|chang|enhanc|improv|introduc|modif|mov|refactor|refin|reorganiz
 2419373483,pure_human,(human table),dataset,empty,1,1,add,0,0,,1,1,add
 2419596001,pure_human,(human table),dataset,empty,1,1,add,0,0,,1,1,add
 2419638684,pure_human,(human table),dataset,dataset,0,0,,2,2,add|chang,2,2,add|chang
@@ -676,63 +570,46 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2420444104,pure_human,(human table),dataset,dataset,1,1,fix,2,2,chang|fix,2,3,chang|fix
 2420585927,pure_human,(human table),dataset,dataset,0,0,,3,4,add|chang|customiz,3,4,add|chang|customiz
 2420618919,pure_human,(human table),dataset,empty,1,1,migrat,0,0,,1,1,migrat
-2420633594,pure_human,(human table),dataset,dataset,1,1,merg,6,8,clean up code|code cleanup|creat|remov|remove unused|renam,7,9,clean up code|code cleanup|creat|merg|remov|remove unused|renam
 2421136185,pure_human,(human table),dataset,dataset,1,1,fix,1,1,chang,2,2,chang|fix
 2421225050,pure_human,(human table),dataset,dataset,0,0,,4,7,add|chang|creat|replac,4,7,add|chang|creat|replac
 2421256128,pure_human,(human table),dataset,dataset,1,1,add,0,0,,1,1,add
 2421409042,pure_human,(human table),dataset,dataset,1,1,remov,4,10,chang|fix|merg|remov,4,11,chang|fix|merg|remov
-2421551443,pure_human,(human table),dataset,dataset,1,1,clean,6,6,cleaned up|improv|refactor|refin|removing unused|simplif,7,7,clean|cleaned up|improv|refactor|refin|removing unused|simplif
 2421585261,pure_human,(human table),dataset,dataset,2,3,add|fix,0,0,,2,3,add|fix
 2421987046,pure_human,(human table),dataset,empty,2,2,add|fix,0,0,,2,2,add|fix
-2422031702,pure_human,(human table),dataset,dataset,0,0,,5,23,add|chang|creat|enhanc|merg,5,23,add|chang|creat|enhanc|merg
 2422113911,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2422893059,pure_human,(human table),dataset,dataset,2,2,add|improv,1,1,add,2,3,add|improv
 2423192529,pure_human,(human table),dataset,dataset,1,1,fix,1,1,fix,1,2,fix
 2423401148,pure_human,(human table),dataset,dataset,0,0,,4,9,add|creat|introduc|refactor,4,9,add|creat|introduc|refactor
 2423549474,pure_human,(human table),dataset,empty,1,1,fix,0,0,,1,1,fix
 2423785291,pure_human,(human table),dataset,empty,1,1,fix,0,0,,1,1,fix
-2424067221,pure_human,(human table),dataset,dataset,1,1,merg,0,0,,1,1,merg
 2424508586,pure_human,(human table),dataset,dataset,2,2,creat|fix,4,11,chang|creat|fix|merg,4,13,chang|creat|fix|merg
-2425115860,pure_human,(human table),dataset,dataset,1,1,add,8,22,add|chang|enhanc|introduc|merg|migrat|refactor|remov,8,23,add|chang|enhanc|introduc|merg|migrat|refactor|remov
 2425134209,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2425245696,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2425540038,pure_human,(human table),dataset,dataset,1,1,fix,0,0,,1,1,fix
 2426552480,pure_human,(human table),dataset,dataset,0,0,,1,1,add,1,1,add
 2426624758,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
-2426965457,pure_human,(human table),dataset,dataset,1,1,add,5,23,add|chang|enhanc|extract|merg,5,24,add|chang|enhanc|extract|merg
 2427144857,pure_human,(human table),dataset,dataset,2,2,enhanc|improv,7,16,add|chang|creat|enhanc|fix|improv|replac,7,18,add|chang|creat|enhanc|fix|improv|replac
 2427199466,pure_human,(human table),dataset,dataset,1,1,chang,4,12,add|chang|creat|modif,4,13,add|chang|creat|modif
 2427494322,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2427595507,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2427623189,pure_human,(human table),dataset,dataset,2,2,chang|fix,5,17,add|chang|creat|fix|minor refactor,5,19,add|chang|creat|fix|minor refactor
-2427662341,pure_human,(human table),dataset,dataset,2,2,improv|refactor,8,13,add|clean|enhanc|improv|introduc|organiz|refin|remov,9,15,add|clean|enhanc|improv|introduc|organiz|refactor|refin|remov
-2427808826,pure_human,(human table),dataset,dataset,0,0,,2,3,creat|merg,2,3,creat|merg
 2427815808,pure_human,(human table),dataset,dataset,2,2,creat|fix,5,10,add|chang|creat|fix|modif,5,12,add|chang|creat|fix|modif
 2427830197,pure_human,(human table),dataset,dataset,0,0,,1,2,add,1,2,add
-2428619670,pure_human,(human table),dataset,dataset,1,1,fix,8,8,add|chang|creat|enhanc|fix|improv|introduc|refactor,8,9,add|chang|creat|enhanc|fix|improv|introduc|refactor
 2428652261,pure_human,(human table),dataset,empty,1,1,fix,0,0,,1,1,fix
 2428816418,pure_human,(human table),dataset,dataset,0,0,,2,2,improv|introduc,2,2,improv|introduc
 2429231515,pure_human,(human table),dataset,dataset,1,1,fix,1,2,fix,1,3,fix
-2429640088,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2429861894,pure_human,(human table),dataset,dataset,1,1,fix,0,0,,1,1,fix
-2429889014,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
-2430235639,pure_human,(human table),dataset,dataset,1,1,refactor,7,11,creat|enhanc|improv|introduc|refactor|remov|simplif,7,12,creat|enhanc|improv|introduc|refactor|remov|simplif
 2430313600,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2430314015,pure_human,(human table),dataset,dataset,1,1,add,1,3,creat,2,4,add|creat
 2430346329,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
-2430464925,pure_human,(human table),dataset,dataset,1,1,add,7,30,add|chang|creat|enhanc|introduc|merg|migrat,7,31,add|chang|creat|enhanc|introduc|merg|migrat
-2430727687,pure_human,(human table),dataset,dataset,0,0,,5,8,add|chang|creat|fix|modif,5,8,add|chang|creat|fix|modif
 2431562619,pure_human,(human table),dataset,dataset,1,1,cleanup,1,1,migrat,2,2,cleanup|migrat
 2432097538,pure_human,(human table),dataset,dataset,1,1,add,1,1,add,1,2,add
 2432652514,pure_human,(human table),dataset,empty,2,2,add|replac,0,0,,2,2,add|replac
 2432781617,pure_human,(human table),dataset,dataset,1,1,refactor,1,1,add,2,2,add|refactor
 2432868443,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
-2433002376,pure_human,(human table),dataset,dataset,1,1,merg,0,0,,1,1,merg
 2433102223,pure_human,(human table),dataset,empty,1,1,renam,0,0,,1,1,renam
 2433423724,pure_human,(human table),dataset,dataset,1,1,fix,1,1,remov,2,2,fix|remov
-2433435668,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2433633567,pure_human,(human table),dataset,dataset,1,1,add,0,0,,1,1,add
-2433674364,pure_human,(human table),dataset,dataset,1,1,add,8,20,add|chang|enhanc|introduc|merg|refactor|remov|removed redundant,8,21,add|chang|enhanc|introduc|merg|refactor|remov|removed redundant
 2434015516,pure_human,(human table),dataset,dataset,0,0,,4,29,add|chang|merg|remov,4,29,add|chang|merg|remov
 2434360739,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2434584687,pure_human,(human table),dataset,empty,1,1,refactor,0,0,,1,1,refactor
@@ -743,7 +620,6 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2435186853,pure_human,(human table),dataset,dataset,1,1,fix,3,5,add|chang|fix,3,6,add|chang|fix
 2435457185,pure_human,(human table),dataset,dataset,0,0,,2,3,chang|introduc,2,3,chang|introduc
 2435469767,pure_human,(human table),dataset,dataset,1,1,add,3,9,chang|fix|merg,4,10,add|chang|fix|merg
-2435895059,pure_human,(human table),dataset,dataset,1,1,migrat,9,20,add|chang|creat|enhanc|improv|merg|migrat|refactor|replac,9,21,add|chang|creat|enhanc|improv|merg|migrat|refactor|replac
 2436368201,pure_human,(human table),dataset,dataset,0,0,,5,13,add|chang|creat|introduc|remov,5,13,add|chang|creat|introduc|remov
 2436920877,pure_human,(human table),dataset,dataset,1,1,add,5,23,add|creat|enhanc|introduc|merg,5,24,add|creat|enhanc|introduc|merg
 2437191001,pure_human,(human table),dataset,dataset,1,1,fix,1,1,fix,1,2,fix
@@ -757,38 +633,27 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2439729638,pure_human,(human table),dataset,dataset,1,1,fix,4,4,add|chang|creat|fix,4,5,add|chang|creat|fix
 2439890840,pure_human,(human table),dataset,dataset,1,1,refactor,5,15,add|chang|creat|improv|refactor,5,16,add|chang|creat|improv|refactor
 2440266110,pure_human,(human table),dataset,dataset,1,1,remov,4,7,add|chang|creat|remov,4,8,add|chang|creat|remov
-2440441097,pure_human,(human table),dataset,dataset,0,0,,2,3,add|chang,2,3,add|chang
 2440808816,pure_human,(human table),dataset,empty,1,1,refactor,0,0,,1,1,refactor
 2441329180,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2441330487,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2441758104,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2441847072,pure_human,(human table),dataset,dataset,1,1,add,2,4,add|creat,2,5,add|creat
 2442096129,pure_human,(human table),dataset,empty,1,1,add,0,0,,1,1,add
-2443172805,pure_human,(human table),dataset,dataset,0,0,,15,21,add|chang|cleaned up|creat|customiz|enhanc|extend|fix|improv|introduc|refactor|refin|remov|renam|simplif,15,21,add|chang|cleaned up|creat|customiz|enhanc|extend|fix|improv|introduc|refactor|refin|remov|renam|simplif
 2443588982,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2443896859,pure_human,(human table),dataset,dataset,1,1,add,3,9,add|chang|remov,3,10,add|chang|remov
 2444052038,pure_human,(human table),dataset,dataset,1,1,fix,4,15,add|chang|clean|improv,5,16,add|chang|clean|fix|improv
 2444638585,pure_human,(human table),dataset,dataset,0,0,,8,15,add|chang|clean|creat|enhanc|fix|modif|remov,8,15,add|chang|clean|creat|enhanc|fix|modif|remov
-2445060134,pure_human,(human table),dataset,dataset,0,0,,3,10,add|chang|remov,3,10,add|chang|remov
 2445405546,pure_human,(human table),dataset,dataset,1,1,creat,5,11,chang|creat|easy to understand|fix|merg,5,12,chang|creat|easy to understand|fix|merg
 2445560431,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2445814938,pure_human,(human table),dataset,dataset,1,1,fix,0,0,,1,1,fix
 2445865948,pure_human,(human table),dataset,dataset,2,2,add|fix,4,30,add|chang|merg|remov,5,32,add|chang|fix|merg|remov
 2446358343,pure_human,(human table),dataset,dataset,1,1,fix,1,1,chang,2,2,chang|fix
-2446878923,pure_human,(human table),dataset,empty,2,2,add|mov,0,0,,2,2,add|mov
 2446905064,pure_human,(human table),dataset,dataset,1,1,add,2,3,add|creat,2,4,add|creat
-2447113767,pure_human,(human table),dataset,dataset,0,0,,1,2,chang,1,2,chang
 2447152262,pure_human,(human table),dataset,dataset,0,0,,6,10,add|chang|creat|refin|remov|removes redundant,6,10,add|chang|creat|refin|remov|removes redundant
 2447403860,pure_human,(human table),dataset,dataset,1,1,fix,0,0,,1,1,fix
-2447443387,pure_human,(human table),dataset,dataset,0,0,,5,18,add|chang|creat|enhanc|merg,5,18,add|chang|creat|enhanc|merg
-2447531022,pure_human,(human table),dataset,dataset,2,2,add|migrat,9,40,add|chang|creat|enhanc|improv|introduc|merg|migrat|modif,9,42,add|chang|creat|enhanc|improv|introduc|merg|migrat|modif
-2447704730,pure_human,(human table),dataset,dataset,0,0,,9,16,add|chang|creat|enhanc|fix|introduc|mov|refin|remov,9,16,add|chang|creat|enhanc|fix|introduc|mov|refin|remov
 2447749341,pure_human,(human table),dataset,dataset,1,1,add,2,7,add|chang,2,8,add|chang
 2447961950,pure_human,(human table),dataset,dataset,1,1,fix,2,3,creat|fix,2,4,creat|fix
-2447994117,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
-2448235362,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2448658771,pure_human,(human table),dataset,dataset,1,1,remove redundant,4,4,chang|improv|refactor|remov,5,5,chang|improv|refactor|remov|remove redundant
-2448748294,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2448812092,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2448959577,pure_human,(human table),dataset,dataset,2,2,add|improv,4,6,add|enhanc|improv|introduc,4,8,add|enhanc|improv|introduc
 2449169109,pure_human,(human table),dataset,dataset,0,0,,1,1,chang,1,1,chang
@@ -797,10 +662,8 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2449946956,pure_human,(human table),dataset,dataset,1,1,refactor,1,1,split,2,2,refactor|split
 2450088130,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2450134704,pure_human,(human table),dataset,dataset,1,1,chang,0,0,,1,1,chang
-2450581175,pure_human,(human table),dataset,dataset,1,2,fix,5,5,enhanc|fix|improv|remov|simplif,5,7,enhanc|fix|improv|remov|simplif
 2450599913,pure_human,(human table),dataset,dataset,0,0,,2,2,clean-up|remov,2,2,clean-up|remov
 2450760025,pure_human,(human table),dataset,dataset,1,1,fix,2,3,chang|fix,2,4,chang|fix
-2450858285,pure_human,(human table),dataset,dataset,1,1,add,1,1,add,1,2,add
 2451099910,pure_human,(human table),dataset,dataset,1,1,add,3,3,add|chang|introduc,3,4,add|chang|introduc
 2451100265,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2451443553,pure_human,(human table),dataset,dataset,1,1,add,0,0,,1,1,add
@@ -808,7 +671,6 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2451856591,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2452209048,pure_human,(human table),dataset,dataset,0,0,,7,9,add|chang|enhanc|improv|introduc|remov|replac,7,9,add|chang|enhanc|improv|introduc|remov|replac
 2452623588,pure_human,(human table),dataset,dataset,0,0,,1,1,replac,1,1,replac
-2452731499,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2452743881,pure_human,(human table),dataset,dataset,0,0,,6,13,add|chang|creat|introduc|modif|refactor,6,13,add|chang|creat|introduc|modif|refactor
 2453108245,pure_human,(human table),dataset,dataset,1,1,introduc,3,4,improv|introduc|mov,3,5,improv|introduc|mov
 2453183172,pure_human,(human table),dataset,dataset,0,0,,2,2,chang|improv,2,2,chang|improv
@@ -818,17 +680,13 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2454302586,pure_human,(human table),dataset,dataset,1,1,fix,2,2,add|fix,2,3,add|fix
 2454459441,pure_human,(human table),dataset,dataset,1,1,add,1,2,add,1,3,add
 2454841034,pure_human,(human table),dataset,dataset,1,1,add,7,33,add|chang|creat|enhanc|introduc|merg|migrat,7,34,add|chang|creat|enhanc|introduc|merg|migrat
-2454853459,pure_human,(human table),dataset,dataset,1,1,fix,0,0,,1,1,fix
 2454906586,pure_human,(human table),dataset,dataset,1,1,add,1,1,chang,2,2,add|chang
 2455453004,pure_human,(human table),dataset,dataset,0,0,,2,2,add|enhanc,2,2,add|enhanc
-2455489057,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2455635139,pure_human,(human table),dataset,dataset,1,1,enhanc,5,6,add|chang|enhanc|improv|introduc,5,7,add|chang|enhanc|improv|introduc
-2455756605,pure_human,(human table),dataset,dataset,2,2,improv|refactor,9,15,add|chang|cleanup|enhanc|improv|introduc|merg|refactor|removed unused,9,17,add|chang|cleanup|enhanc|improv|introduc|merg|refactor|removed unused
 2455759309,pure_human,(human table),dataset,dataset,1,1,enhanc,9,20,add|creat|enhanc|fix|improv|introduc|merg|refactor|replac,9,21,add|creat|enhanc|fix|improv|introduc|merg|refactor|replac
 2456129990,pure_human,(human table),dataset,empty,1,1,refactor,0,0,,1,1,refactor
 2456234619,pure_human,(human table),dataset,dataset,1,1,add,1,1,chang,2,2,add|chang
 2456461996,pure_human,(human table),dataset,dataset,1,1,migrat,5,9,chang|creat|fix|migrat|remov,5,10,chang|creat|fix|migrat|remov
-2457057045,pure_human,(human table),dataset,dataset,1,1,add,7,20,add|chang|creat|enhanc|introduc|merg|migrat,7,21,add|chang|creat|enhanc|introduc|merg|migrat
 2457129347,pure_human,(human table),dataset,dataset,1,1,fix,1,1,fix,1,2,fix
 2457374711,pure_human,(human table),dataset,dataset,1,1,refactor,1,1,chang,2,2,chang|refactor
 2457637136,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
@@ -836,7 +694,6 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2458149257,pure_human,(human table),dataset,dataset,1,1,fix,0,0,,1,1,fix
 2458738169,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2460147666,pure_human,(human table),dataset,dataset,0,0,,2,3,introduc|merg,2,3,introduc|merg
-2460326797,pure_human,(human table),dataset,dataset,1,1,refactor,15,44,add|chang|code organization|enhanc|fix|improv|introduc|merg|mov|organiz|refactor|remov|removed redundant|removed unused|reorganiz,15,45,add|chang|code organization|enhanc|fix|improv|introduc|merg|mov|organiz|refactor|remov|removed redundant|removed unused|reorganiz
 2460333618,pure_human,(human table),dataset,dataset,0,0,,3,3,add|creat|fix,3,3,add|creat|fix
 2460512280,pure_human,(human table),dataset,dataset,0,0,,2,2,add|fix,2,2,add|fix
 2460834215,pure_human,(human table),dataset,dataset,1,1,add,2,5,add|fix,2,6,add|fix
@@ -846,55 +703,36 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2461648574,pure_human,(human table),dataset,dataset,0,0,,3,3,add|chang|introduc,3,3,add|chang|introduc
 2461761279,pure_human,(human table),dataset,dataset,0,0,,3,5,add|chang|fix,3,5,add|chang|fix
 2462032838,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
-2462699992,pure_human,(human table),dataset,dataset,2,2,add|creat,7,18,add|chang|creat|enhanc|introduc|merg|modif,7,20,add|chang|creat|enhanc|introduc|merg|modif
-2463084844,pure_human,(human table),dataset,dataset,0,0,,8,21,add|chang|creat|enhanc|fix|introduc|merg|migrat,8,21,add|chang|creat|enhanc|fix|introduc|merg|migrat
-2463192118,pure_human,(human table),dataset,dataset,1,1,fix,6,15,add|chang|enhanc|fix|improv|reduc,6,16,add|chang|enhanc|fix|improv|reduc
-2463296273,pure_human,(human table),dataset,dataset,1,1,add,6,11,add|chang|fix|mov|refactor|refactored code,6,12,add|chang|fix|mov|refactor|refactored code
 2463366494,pure_human,(human table),dataset,dataset,0,0,,3,6,add|creat|replac,3,6,add|creat|replac
-2463457386,pure_human,(human table),dataset,dataset,1,1,add,13,27,add|chang|enhanc|extract|improv|inlin|introduc|merg|modulariz|organiz|refactor|removed redundant code|replac,13,28,add|chang|enhanc|extract|improv|inlin|introduc|merg|modulariz|organiz|refactor|removed redundant code|replac
 2463612620,pure_human,(human table),dataset,dataset,0,0,,3,3,add|enhanc|introduc,3,3,add|enhanc|introduc
 2463841750,pure_human,(human table),dataset,dataset,0,0,,3,5,chang|creat|fix,3,5,chang|creat|fix
 2463958513,pure_human,(human table),dataset,dataset,0,0,,2,3,add|chang,2,3,add|chang
 2464420574,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
-2464579281,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2464811084,pure_human,(human table),dataset,dataset,0,0,,1,1,fix,1,1,fix
-2465030288,pure_human,(human table),dataset,dataset,2,2,improv|refactor,14,30,add|chang|enhanc|extend|fix|improv|merg|migrat|mov|refactor|remov|removed unused|replac|simplif,14,32,add|chang|enhanc|extend|fix|improv|merg|migrat|mov|refactor|remov|removed unused|replac|simplif
 2465058321,pure_human,(human table),dataset,dataset,1,1,add,6,7,add|chang|creat|fix|improv|organiz,6,8,add|chang|creat|fix|improv|organiz
 2465072589,pure_human,(human table),dataset,dataset,1,1,extend,1,1,extend,1,2,extend
 2465092498,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2465429535,pure_human,(human table),dataset,dataset,0,0,,1,2,add,1,2,add
-2465883448,pure_human,(human table),dataset,dataset,1,1,enhanc,5,18,add|chang|enhanc|introduc|merg,5,19,add|chang|enhanc|introduc|merg
 2466393700,pure_human,(human table),dataset,dataset,0,0,,4,4,add|chang|mov|remov,4,4,add|chang|mov|remov
 2466644847,pure_human,(human table),dataset,dataset,1,1,fix,3,5,add|creat|modif,4,6,add|creat|fix|modif
 2466762712,pure_human,(human table),dataset,dataset,1,1,add,5,11,add|creat|enhanc|improv|introduc,5,12,add|creat|enhanc|improv|introduc
-2466954199,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2467087648,pure_human,(human table),dataset,empty,1,1,chang,0,0,,1,1,chang
 2467260872,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2467788242,pure_human,(human table),dataset,dataset,1,1,add,0,0,,1,1,add
-2467929499,pure_human,(human table),dataset,dataset,1,2,fix,4,5,clean|enhanc|fix|improv,4,7,clean|enhanc|fix|improv
 2467978919,pure_human,(human table),dataset,dataset,0,0,,4,6,add|chang|clean|fix,4,6,add|chang|clean|fix
 2468909837,pure_human,(human table),dataset,dataset,2,2,fix|merg,3,3,chang|fix|merg,3,5,chang|fix|merg
 2469470454,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
-2469530816,pure_human,(human table),dataset,dataset,0,0,,9,19,add|creat|customiz|enhanc|improv|introduc|refactor|remov|replac,9,19,add|creat|customiz|enhanc|improv|introduc|refactor|remov|replac
-2469761206,pure_human,(human table),dataset,dataset,1,1,fix,0,0,,1,1,fix
-2469920799,pure_human,(human table),dataset,dataset,1,1,enhanc,9,58,add|chang|creat|enhanc|extract|introduc|merg|modif|organiz,9,59,add|chang|creat|enhanc|extract|introduc|merg|modif|organiz
 2469944485,pure_human,(human table),dataset,empty,1,1,add,0,0,,1,1,add
 2469956965,pure_human,(human table),dataset,dataset,1,1,chang,1,1,chang,1,2,chang
-2470029531,pure_human,(human table),dataset,dataset,1,1,add,1,2,add,1,3,add
-2470029665,pure_human,(human table),dataset,dataset,0,0,,4,4,cleaned up|improv|refactor|simplif,4,4,cleaned up|improv|refactor|simplif
 2470198455,pure_human,(human table),dataset,dataset,1,1,mov,2,10,add|chang,3,11,add|chang|mov
-2470509379,pure_human,(human table),dataset,dataset,1,1,improv,10,33,add|chang|enhanc|extract|improv|introduc|merg|organiz|refactor|replac,10,34,add|chang|enhanc|extract|improv|introduc|merg|organiz|refactor|replac
 2471487480,pure_human,(human table),dataset,dataset,1,1,migrat,4,6,add|introduc|modif|refactor,5,7,add|introduc|migrat|modif|refactor
 2472660496,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
-2472725500,pure_human,(human table),dataset,dataset,0,0,,7,11,add|enhanc|improv|introduc|migrat|modulariz|refactor,7,11,add|enhanc|improv|introduc|migrat|modulariz|refactor
 2472893702,pure_human,(human table),dataset,dataset,0,0,,3,9,chang|fix|merg,3,9,chang|fix|merg
 2474303758,pure_human,(human table),dataset,empty,1,1,fix,0,0,,1,1,fix
 2474418460,pure_human,(human table),dataset,dataset,0,0,,2,5,add|chang,2,5,add|chang
 2474534414,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2474923964,pure_human,(human table),dataset,dataset,0,0,,3,3,add|chang|migrat,3,3,add|chang|migrat
-2475003506,pure_human,(human table),dataset,dataset,1,1,fix,9,16,add|chang|customiz|fix|improv|introduc|modulariz|mov|refactor,9,17,add|chang|customiz|fix|improv|introduc|modulariz|mov|refactor
 2475122226,pure_human,(human table),dataset,dataset,1,1,chang,4,11,add|chang|fix|remov,4,12,add|chang|fix|remov
-2475254791,pure_human,(human table),dataset,dataset,1,1,migrat,12,53,add|chang|creat|enhanc|improv|introduc|merg|migrat|redesign|reduc|refactor|remov,12,54,add|chang|creat|enhanc|improv|introduc|merg|migrat|redesign|reduc|refactor|remov
 2475411025,pure_human,(human table),dataset,empty,1,1,refactor,0,0,,1,1,refactor
 2476004130,pure_human,(human table),dataset,dataset,1,1,add,5,8,add|creat|customiz|introduc|remov,5,9,add|creat|customiz|introduc|remov
 2476426259,pure_human,(human table),dataset,dataset,2,2,add|enhanc,3,4,add|enhanc|introduc,3,6,add|enhanc|introduc
@@ -903,9 +741,7 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2477679801,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2478231534,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2478356468,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
-2478383084,pure_human,(human table),dataset,dataset,3,3,add|organiz|remov,9,77,add|chang|creat|enhanc|merg|organiz|refactor|remov|remove unused,9,80,add|chang|creat|enhanc|merg|organiz|refactor|remov|remove unused
 2478537850,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
-2478866054,pure_human,(human table),dataset,dataset,1,2,organiz,9,31,add|chang|cleaned up|fix|merg|organiz|refactor|remov|simplif,9,33,add|chang|cleaned up|fix|merg|organiz|refactor|remov|simplif
 2478962352,pure_human,(human table),dataset,dataset,1,1,clean,6,12,chang|clean|fix|merg|mov|organiz,6,13,chang|clean|fix|merg|mov|organiz
 2479463053,pure_human,(human table),dataset,dataset,1,1,fix,3,5,creat|fix|organiz,3,6,creat|fix|organiz
 2479984349,pure_human,(human table),dataset,dataset,0,0,,4,13,add|chang|fix|remov,4,13,add|chang|fix|remov
@@ -914,20 +750,15 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2480441972,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2480611839,pure_human,(human table),dataset,dataset,0,0,,5,9,add|enhanc|fix|improv|introduc,5,9,add|enhanc|fix|improv|introduc
 2481035690,pure_human,(human table),dataset,dataset,1,1,fix,0,0,,1,1,fix
-2481080889,pure_human,(human table),dataset,dataset,3,3,organiz|remov|simplif,10,65,add|chang|clean|creat|enhanc|merg|organiz|refactor|remov|remove dependency,11,68,add|chang|clean|creat|enhanc|merg|organiz|refactor|remov|remove dependency|simplif
-2481342788,pure_human,(human table),dataset,dataset,2,2,introduc|refactor,17,67,add|chang|cleaned up|creat|enhanc|extract|fix|improv|introduc|merg|migrat|modulariz|organiz|refactor|remov|remove unused|split,17,69,add|chang|cleaned up|creat|enhanc|extract|fix|improv|introduc|merg|migrat|modulariz|organiz|refactor|remov|remove unused|split
-2481453220,pure_human,(human table),dataset,dataset,0,0,,9,19,add|chang|enhanc|improv|inlin|merg|mov|refactor|remov,9,19,add|chang|enhanc|improv|inlin|merg|mov|refactor|remov
 2481889222,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2482170552,pure_human,(human table),dataset,dataset,0,0,,1,1,add,1,1,add
 2482247793,pure_human,(human table),dataset,dataset,0,0,,4,4,add|chang|creat|remov,4,4,add|chang|creat|remov
 2482501128,pure_human,(human table),dataset,dataset,0,0,,1,1,introduc,1,1,introduc
-2483120959,pure_human,(human table),dataset,dataset,2,2,add|fix,0,0,,2,2,add|fix
 2483312044,pure_human,(human table),dataset,dataset,0,0,,3,8,add|chang|remov,3,8,add|chang|remov
 2484084399,pure_human,(human table),dataset,empty,1,1,fix,0,0,,1,1,fix
 2484321042,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2484533924,pure_human,(human table),dataset,dataset,0,0,,5,9,add|creat|customiz|introduc|modif,5,9,add|creat|customiz|introduc|modif
 2484658525,pure_human,(human table),dataset,dataset,0,0,,2,3,chang|remov,2,3,chang|remov
-2485349212,pure_human,(human table),dataset,dataset,1,1,add,6,11,add|chang|fix|mov|refactor|refactored code,6,12,add|chang|fix|mov|refactor|refactored code
 2485441229,pure_human,(human table),dataset,dataset,1,1,improv,6,6,chang|enhanc|fix|introduc|reduc|refactor,7,7,chang|enhanc|fix|improv|introduc|reduc|refactor
 2485821762,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2486573779,pure_human,(human table),dataset,dataset,0,0,,3,6,chang|creat|remov,3,6,chang|creat|remov
@@ -947,49 +778,35 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2489970694,pure_human,(human table),dataset,dataset,1,1,improv,4,5,chang|fix|improv|introduc,4,6,chang|fix|improv|introduc
 2490183430,pure_human,(human table),dataset,dataset,1,1,add,3,6,add|creat|enhanc,3,7,add|creat|enhanc
 2490479931,pure_human,(human table),dataset,dataset,0,0,,2,2,enhanc|introduc,2,2,enhanc|introduc
-2491043793,pure_human,(human table),dataset,dataset,1,1,organiz,11,44,add|chang|clean|enhanc|fix|merg|migrat|organiz|refactor|remov|simplif,11,45,add|chang|clean|enhanc|fix|merg|migrat|organiz|refactor|remov|simplif
-2491128535,pure_human,(human table),dataset,dataset,0,0,,10,10,add|cleaned up|enhanc|fix|improv|refactor|removed unused|reorganiz|replac|simplif,10,10,add|cleaned up|enhanc|fix|improv|refactor|removed unused|reorganiz|replac|simplif
 2491760053,pure_human,(human table),dataset,empty,1,1,merg,0,0,,1,1,merg
 2491761824,pure_human,(human table),dataset,dataset,1,1,remov,0,0,,1,1,remov
 2492065021,pure_human,(human table),dataset,dataset,2,2,fix|renam,1,1,merg,3,3,fix|merg|renam
 2492492371,pure_human,(human table),dataset,dataset,0,0,,2,3,add|chang,2,3,add|chang
 2492871484,pure_human,(human table),dataset,dataset,1,1,renam,3,4,add|remov|renam,3,5,add|remov|renam
 2492959696,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
-2493175235,pure_human,(human table),dataset,dataset,0,0,,9,18,add|chang|cleanup|enhanc|introduc|merg|modulariz|refactor|remov,9,18,add|chang|cleanup|enhanc|introduc|merg|modulariz|refactor|remov
 2493192326,pure_human,(human table),dataset,dataset,0,0,,2,4,chang|fix,2,4,chang|fix
-2493371231,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2493560461,pure_human,(human table),dataset,dataset,0,0,,5,22,add|creat|customiz|enhanc|merg,5,22,add|creat|customiz|enhanc|merg
 2493648809,pure_human,(human table),dataset,dataset,1,1,add,0,0,,1,1,add
 2493806134,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2494010887,pure_human,(human table),dataset,dataset,1,1,mov,1,1,mov,1,2,mov
-2494027419,pure_human,(human table),dataset,dataset,1,1,replac,4,7,add|mov|refactor|remov,5,8,add|mov|refactor|remov|replac
-2494089419,pure_human,(human table),dataset,dataset,1,1,fix,3,4,creat|fix|merg,3,5,creat|fix|merg
 2494218951,pure_human,(human table),dataset,dataset,1,1,remov,1,1,remov,1,2,remov
 2494441699,pure_human,(human table),dataset,dataset,0,0,,2,5,chang|creat,2,5,chang|creat
 2494763522,pure_human,(human table),dataset,empty,1,1,split,0,0,,1,1,split
 2495170138,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2495870826,pure_human,(human table),dataset,dataset,1,1,fix,4,7,add|chang|fix|merg,4,8,add|chang|fix|merg
 2495943784,pure_human,(human table),dataset,dataset,1,1,fix,2,4,mov|renam,3,5,fix|mov|renam
-2495956871,pure_human,(human table),dataset,dataset,0,0,,4,12,add|enhanc|improv|introduc,4,12,add|enhanc|improv|introduc
 2496520553,pure_human,(human table),dataset,dataset,1,1,chang,1,1,remov,2,2,chang|remov
-2496790216,pure_human,(human table),dataset,dataset,0,0,,4,5,add|creat|fix|refactor,4,5,add|creat|fix|refactor
 2496802096,pure_human,(human table),dataset,dataset,0,0,,8,32,add|creat|customiz|enhanc|merg|migrat|remov|remove dependency,8,32,add|creat|customiz|enhanc|merg|migrat|remov|remove dependency
 2496892442,pure_human,(human table),dataset,dataset,0,0,,3,6,add|chang|fix,3,6,add|chang|fix
 2496934744,pure_human,(human table),dataset,dataset,0,0,,2,2,chang|merg,2,2,chang|merg
 2497277018,pure_human,(human table),dataset,empty,1,1,add,0,0,,1,1,add
 2497387255,pure_human,(human table),dataset,dataset,1,1,remov,0,0,,1,1,remov
 2497413147,pure_human,(human table),dataset,empty,1,1,enhanc,0,0,,1,1,enhanc
-2497441108,pure_human,(human table),dataset,dataset,0,0,,6,10,add|enhanc|fix|improv|introduc|refin,6,10,add|enhanc|fix|improv|introduc|refin
-2498004615,pure_human,(human table),dataset,dataset,1,1,add,6,12,add|chang|enhanc|introduc|merg|refactor,6,13,add|chang|enhanc|introduc|merg|refactor
-2498915494,pure_human,(human table),dataset,dataset,2,2,add|fix,1,1,chang,3,3,add|chang|fix
 2499016179,pure_human,(human table),dataset,dataset,0,0,,10,23,add|chang|cleaned up|cleanup|code quality|creat|enhanc|improv|modif|refactor,10,23,add|chang|cleaned up|cleanup|code quality|creat|enhanc|improv|modif|refactor
 2499208109,pure_human,(human table),dataset,dataset,0,0,,3,4,fix|merg|remov,3,4,fix|merg|remov
-2499334572,pure_human,(human table),dataset,dataset,1,1,chang,0,0,,1,1,chang
 2499368647,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2499489352,pure_human,(human table),dataset,dataset,1,1,add,1,1,add,1,2,add
-2499923149,pure_human,(human table),dataset,dataset,0,0,,2,9,creat|merg,2,9,creat|merg
 2500119444,pure_human,(human table),dataset,dataset,2,2,creat|fix,2,2,refactor|replac,4,4,creat|fix|refactor|replac
-2500257044,pure_human,(human table),dataset,dataset,0,0,,4,7,add|chang|clean code|merg,4,7,add|chang|clean code|merg
 2500452516,pure_human,(human table),dataset,dataset,1,1,refactor,2,2,chang|fix,3,3,chang|fix|refactor
 2500512644,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2500796031,pure_human,(human table),dataset,dataset,1,1,improv,3,4,chang|fix|introduc,4,5,chang|fix|improv|introduc
@@ -1000,7 +817,6 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2502384558,pure_human,(human table),dataset,dataset,0,0,,1,1,modif,1,1,modif
 2503009471,pure_human,(human table),dataset,dataset,2,2,fix|remov,0,0,,2,2,fix|remov
 2503360997,pure_human,(human table),dataset,dataset,1,1,mov,1,1,add,2,2,add|mov
-2503600094,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2503823885,pure_human,(human table),dataset,dataset,0,0,,3,6,add|clean|improv,3,6,add|clean|improv
 2503986210,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2504161646,pure_human,(human table),dataset,dataset,0,0,,3,3,add|chang|creat,3,3,add|chang|creat
@@ -1013,38 +829,26 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2505643359,pure_human,(human table),dataset,dataset,1,1,replac,7,18,add|chang|creat|fix|modif|remov|replac,7,19,add|chang|creat|fix|modif|remov|replac
 2506199692,pure_human,(human table),dataset,dataset,1,1,fix,19,181,add|chang|code formatting|creat|efficien|enhanc|extract|fix|improv|improved code|introduc|merg|migrat|modif|mov|refactor|remov|removed dependency|renam,19,182,add|chang|code formatting|creat|efficien|enhanc|extract|fix|improv|improved code|introduc|merg|migrat|modif|mov|refactor|remov|removed dependency|renam
 2506345036,pure_human,(human table),dataset,dataset,2,2,creat|improv,2,4,creat|organiz,3,6,creat|improv|organiz
-2506352904,pure_human,(human table),dataset,dataset,0,0,,1,1,extend,1,1,extend
-2506398763,pure_human,(human table),dataset,dataset,1,1,fix,10,23,add|chang|creat|enhanc|fix|merg|migrat|modif|refactor|remov,10,24,add|chang|creat|enhanc|fix|merg|migrat|modif|refactor|remov
 2506495465,pure_human,(human table),dataset,dataset,1,1,fix,0,0,,1,1,fix
-2506974828,pure_human,(human table),dataset,dataset,0,0,,10,19,add|chang|code style|fix|improv|introduc|refactor|remov|removed unused dependencies|reorganiz,10,19,add|chang|code style|fix|improv|introduc|refactor|remov|removed unused dependencies|reorganiz
 2508061732,pure_human,(human table),dataset,dataset,0,0,,1,1,fix,1,1,fix
 2508301423,pure_human,(human table),dataset,dataset,1,1,add,2,2,add|cleaned up,2,3,add|cleaned up
 2508359703,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2508388895,pure_human,(human table),dataset,dataset,0,0,,2,2,add|creat,2,2,add|creat
-2508664511,pure_human,(human table),dataset,dataset,0,0,,2,3,add|chang,2,3,add|chang
-2508713269,pure_human,(human table),dataset,dataset,1,1,migrat,11,128,add|chang|enhanc|improv|introduc|merg|migrat|mov|organiz|refactor|remov,11,129,add|chang|enhanc|improv|introduc|merg|migrat|mov|organiz|refactor|remov
 2509164686,pure_human,(human table),dataset,dataset,0,0,,2,4,chang|fix,2,4,chang|fix
 2509265796,pure_human,(human table),dataset,dataset,1,1,add,5,6,add|chang|fix|remov|replac,5,7,add|chang|fix|remov|replac
-2509293532,pure_human,(human table),dataset,dataset,0,0,,10,31,add|chang|enhanc|introduc|merg|modulariz|mov|organiz|refactor|remov,10,31,add|chang|enhanc|introduc|merg|modulariz|mov|organiz|refactor|remov
 2509599018,pure_human,(human table),dataset,dataset,1,1,refactor,3,4,chang|modif|remov,4,5,chang|modif|refactor|remov
-2510412824,pure_human,(human table),dataset,dataset,1,1,fix,2,2,creat|fix,2,3,creat|fix
 2510417155,pure_human,(human table),dataset,dataset,0,0,,2,5,add|fix,2,5,add|fix
 2511347350,pure_human,(human table),dataset,dataset,1,1,fix,2,3,add|fix,2,4,add|fix
-2511573741,pure_human,(human table),dataset,dataset,0,0,,10,14,add|chang|enhanc|extract|fix|improv|introduc|refactor|refin|split,10,14,add|chang|enhanc|extract|fix|improv|introduc|refactor|refin|split
 2511998499,pure_human,(human table),dataset,dataset,0,0,,1,1,fix,1,1,fix
 2512037249,pure_human,(human table),dataset,dataset,1,2,fix,1,1,chang,2,3,chang|fix
 2512266582,pure_human,(human table),dataset,dataset,0,0,,2,2,add|merg,2,2,add|merg
-2512329986,pure_human,(human table),dataset,dataset,0,0,,4,4,add|enhanc|fix|improv,4,4,add|enhanc|fix|improv
 2512709604,pure_human,(human table),dataset,dataset,0,0,,3,17,add|creat|remov,3,17,add|creat|remov
 2512719139,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2512905586,pure_human,(human table),dataset,dataset,0,0,,1,2,chang,1,2,chang
 2513299472,pure_human,(human table),dataset,dataset,1,2,fix,8,17,add|enhanc|fix|merg|migrat|remov|remove unused|rewrit,8,19,add|enhanc|fix|merg|migrat|remov|remove unused|rewrit
-2513471326,pure_human,(human table),dataset,dataset,0,0,,1,1,enhanc,1,1,enhanc
 2513588543,pure_human,(human table),dataset,empty,1,1,improv,0,0,,1,1,improv
-2513667157,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2513949410,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2514803422,pure_human,(human table),dataset,dataset,1,1,add,3,6,add|chang|fix,3,7,add|chang|fix
-2515036792,pure_human,(human table),dataset,dataset,0,0,,9,12,add|chang|clean|cleaned up|creat|reduc|remov|rework|split,9,12,add|chang|clean|cleaned up|creat|reduc|remov|rework|split
 2515872022,pure_human,(human table),dataset,dataset,1,1,add,4,5,add|improv|migrat|renam,4,6,add|improv|migrat|renam
 2516373492,pure_human,(human table),dataset,dataset,0,0,,1,1,merg,1,1,merg
 2516490273,pure_human,(human table),dataset,dataset,1,1,fix,2,3,improv|reduc,3,4,fix|improv|reduc
@@ -1054,31 +858,20 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2518704449,pure_human,(human table),dataset,dataset,0,0,,4,11,add|chang|fix|merg,4,11,add|chang|fix|merg
 2518881728,pure_human,(human table),dataset,empty,2,2,enhanc|fix,0,0,,2,2,enhanc|fix
 2519061854,pure_human,(human table),dataset,dataset,1,1,add,7,30,add|creat|customiz|enhanc|improv|merg|refactor,7,31,add|creat|customiz|enhanc|improv|merg|refactor
-2519208663,pure_human,(human table),dataset,dataset,1,1,fix,1,1,fix,1,2,fix
 2519417853,pure_human,(human table),dataset,dataset,1,1,organiz,5,13,add|chang|fix|organiz|remov,5,14,add|chang|fix|organiz|remov
-2519619953,pure_human,(human table),dataset,dataset,1,1,add,3,4,add|creat|merg,3,5,add|creat|merg
 2519798897,pure_human,(human table),dataset,dataset,1,1,fix,0,0,,1,1,fix
-2519831355,pure_human,(human table),dataset,dataset,0,0,,8,16,chang|creat|efficien|improv|merg|mov|reduc|simplif,8,16,chang|creat|efficien|improv|merg|mov|reduc|simplif
 2520102805,pure_human,(human table),dataset,empty,1,1,add,0,0,,1,1,add
 2520802998,pure_human,(human table),dataset,empty,1,1,add,0,0,,1,1,add
 2520828481,pure_human,(human table),dataset,dataset,0,0,,5,14,add|chang|creat|customiz|remov,5,14,add|chang|creat|customiz|remov
-2521335117,pure_human,(human table),dataset,dataset,1,1,add,0,0,,1,1,add
-2521508003,pure_human,(human table),dataset,dataset,0,0,,1,2,fix,1,2,fix
 2522105162,pure_human,(human table),dataset,dataset,1,1,add,6,8,add|creat|enhanc|improv|introduc|reduc,6,9,add|creat|enhanc|improv|introduc|reduc
-2522536730,pure_human,(human table),dataset,dataset,1,1,improv,1,1,improv,1,2,improv
 2522723078,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2522826360,pure_human,(human table),dataset,dataset,0,0,,2,3,add|refactor,2,3,add|refactor
 2523187375,pure_human,(human table),dataset,empty,1,1,merg,0,0,,1,1,merg
 2523410948,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2523546940,pure_human,(human table),dataset,dataset,1,1,migrat,1,1,migrat,1,2,migrat
 2523648264,pure_human,(human table),dataset,dataset,1,1,fix,0,0,,1,1,fix
-2523890640,pure_human,(human table),dataset,dataset,1,1,chang,6,12,add|chang|creat|enhanc|fix|introduc,6,13,add|chang|creat|enhanc|fix|introduc
-2523942737,pure_human,(human table),dataset,dataset,1,1,fix,7,7,add|cleaned up|code organization|improv|improved code|refactor|removing unused,8,8,add|cleaned up|code organization|fix|improv|improved code|refactor|removing unused
 2523947863,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
-2524300649,pure_human,(human table),dataset,dataset,0,0,,4,7,chang|creat|improv|reduc,4,7,chang|creat|improv|reduc
-2524313861,pure_human,(human table),dataset,dataset,0,0,,5,6,chang|efficien|improv|reduc|split,5,6,chang|efficien|improv|reduc|split
 2524441113,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
-2524876152,pure_human,(human table),dataset,dataset,1,1,add,8,20,add|chang|cleanup|enhanc|improv|merg|modif|refactor,8,21,add|chang|cleanup|enhanc|improv|merg|modif|refactor
 2525207935,pure_human,(human table),dataset,dataset,2,2,chang|remov,7,14,add|chang|improv|reduc|refactor|remov|simplif,7,16,add|chang|improv|reduc|refactor|remov|simplif
 2525223974,pure_human,(human table),dataset,dataset,0,0,,3,5,add|chang|introduc,3,5,add|chang|introduc
 2525276616,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
@@ -1087,9 +880,6 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2526305378,pure_human,(human table),dataset,dataset,1,1,fix,4,11,add|chang|fix|merg,4,12,add|chang|fix|merg
 2526673638,pure_human,(human table),dataset,empty,2,2,extract|refactor,0,0,,2,2,extract|refactor
 2526711771,pure_human,(human table),dataset,dataset,0,0,,1,1,add,1,1,add
-2526815074,pure_human,(human table),dataset,dataset,0,0,,3,6,add|introduc|organiz,3,6,add|introduc|organiz
-2526991567,pure_human,(human table),dataset,dataset,1,1,fix,1,1,fix,1,2,fix
-2527018435,pure_human,(human table),dataset,dataset,1,1,fix,0,0,,1,1,fix
 2527047579,pure_human,(human table),dataset,dataset,1,1,add,3,3,add|chang|mov,3,4,add|chang|mov
 2527349758,pure_human,(human table),dataset,dataset,0,0,,5,5,add|fix|improv|refactor|remov,5,5,add|fix|improv|refactor|remov
 2527529501,pure_human,(human table),dataset,dataset,1,1,rework,0,0,,1,1,rework
@@ -1102,36 +892,19 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2531360504,pure_human,(human table),dataset,dataset,1,1,improv,2,2,add|improv,2,3,add|improv
 2531828881,pure_human,(human table),dataset,dataset,1,1,add,0,0,,1,1,add
 2532214135,pure_human,(human table),dataset,empty,1,1,add,0,0,,1,1,add
-2532228368,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
-2532342351,pure_human,(human table),dataset,dataset,1,1,refactor,8,12,add|chang|cleaned up|code organization|encapsulat|improves code|refactor|remov,8,13,add|chang|cleaned up|code organization|encapsulat|improves code|refactor|remov
-2532398897,pure_human,(human table),dataset,dataset,1,1,fix,5,5,enhanc|fix|improv|introduc|simplif,5,6,enhanc|fix|improv|introduc|simplif
-2532506961,pure_human,(human table),dataset,dataset,0,0,,9,11,add|code style|fix|improv|introduc|migrat|reformat|remov|replac,9,11,add|code style|fix|improv|introduc|migrat|reformat|remov|replac
-2532898150,pure_human,(human table),dataset,dataset,0,0,,2,2,chang|merg,2,2,chang|merg
 2532906268,pure_human,(human table),dataset,dataset,1,2,fix,0,0,,1,2,fix
-2533141282,pure_human,(human table),dataset,dataset,2,2,improv|refactor,9,17,add|chang|cleanup|efficien|fix|improv|introduc|reduc|replac,10,19,add|chang|cleanup|efficien|fix|improv|introduc|reduc|refactor|replac
-2533258945,pure_human,(human table),dataset,dataset,1,1,refactor,1,1,introduc,2,2,introduc|refactor
-2533327793,pure_human,(human table),dataset,dataset,1,1,renam,9,16,add|enhanc|fix|improv|inlin|introduc|organiz|renam|reorder,9,17,add|enhanc|fix|improv|inlin|introduc|organiz|renam|reorder
-2533765515,pure_human,(human table),dataset,dataset,0,0,,7,30,add|chang|creat|enhanc|introduc|merg|migrat,7,30,add|chang|creat|enhanc|introduc|merg|migrat
-2533901937,pure_human,(human table),dataset,dataset,1,1,add,6,12,add|chang|fix|mov|refactor|refactored code,6,13,add|chang|fix|mov|refactor|refactored code
 2535128398,pure_human,(human table),dataset,empty,1,1,chang,0,0,,1,1,chang
 2535646824,pure_human,(human table),dataset,dataset,1,1,clean,3,4,add|chang|fix,4,5,add|chang|clean|fix
-2535711553,pure_human,(human table),dataset,dataset,1,1,add,10,37,add|chang|creat|enhanc|improv|introduc|merg|migrat|refactor|replac,10,38,add|chang|creat|enhanc|improv|introduc|merg|migrat|refactor|replac
 2535720745,pure_human,(human table),dataset,dataset,1,1,fix,1,1,add,2,2,add|fix
-2536104473,pure_human,(human table),dataset,dataset,1,1,mov,8,34,add|chang|creat|enhanc|merg|migrat|mov|remov,8,35,add|chang|creat|enhanc|merg|migrat|mov|remov
 2536136860,pure_human,(human table),dataset,dataset,1,1,decompos,1,5,decompos,1,6,decompos
 2536184715,pure_human,(human table),dataset,dataset,0,0,,3,10,chang|fix|merg,3,10,chang|fix|merg
-2536529812,pure_human,(human table),dataset,dataset,0,0,,9,28,add|chang|efficien|enhanc|extract|introduc|merg|modulariz|refactor,9,28,add|chang|efficien|enhanc|extract|introduc|merg|modulariz|refactor
 2536531508,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
-2536747251,pure_human,(human table),dataset,dataset,0,0,,3,7,add|chang|creat,3,7,add|chang|creat
 2536954288,pure_human,(human table),dataset,dataset,1,1,fix,1,1,introduc,2,2,fix|introduc
 2537364405,pure_human,(human table),dataset,dataset,1,1,fix,0,0,,1,1,fix
 2537411970,pure_human,(human table),dataset,dataset,1,1,add,3,8,add|creat|improv,3,9,add|creat|improv
 2537676431,pure_human,(human table),dataset,empty,1,1,refactor,0,0,,1,1,refactor
 2537847824,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2538254733,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
-2538364130,pure_human,(human table),dataset,dataset,1,1,fix,5,13,add|creat|customiz|fix|modif,5,14,add|creat|customiz|fix|modif
-2538590495,pure_human,(human table),dataset,dataset,1,1,add,5,6,add|enhanc|improv|introduc|organiz,5,7,add|enhanc|improv|introduc|organiz
-2538980518,pure_human,(human table),dataset,dataset,1,1,fix,2,2,creat|fix,2,3,creat|fix
 2539054834,pure_human,(human table),dataset,dataset,1,1,chang,3,7,add|chang|refactor,3,8,add|chang|refactor
 2539193736,pure_human,(human table),dataset,dataset,0,0,,4,10,chang|fix|merg|remov,4,10,chang|fix|merg|remov
 2539272007,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
@@ -1140,26 +913,19 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2539572445,pure_human,(human table),dataset,dataset,0,0,,5,10,add|chang|fix|remov|replac,5,10,add|chang|fix|remov|replac
 2539606738,pure_human,(human table),dataset,dataset,1,1,fix,2,3,add|chang,3,4,add|chang|fix
 2540094792,pure_human,(human table),dataset,dataset,1,1,mov,4,6,fix|migrat|mov|remov,4,7,fix|migrat|mov|remov
-2540272739,pure_human,(human table),dataset,dataset,0,0,,12,18,add|efficien|enhanc|fix|improv|introduc|migrat|refactor|refin|remov|reorganiz|replac,12,18,add|efficien|enhanc|fix|improv|introduc|migrat|refactor|refin|remov|reorganiz|replac
 2540997654,pure_human,(human table),dataset,dataset,1,1,fix,1,1,chang,2,2,chang|fix
-2541060836,pure_human,(human table),dataset,dataset,1,1,add,13,21,add|chang|enhanc|extend|fix|improv|introduc|organiz|reduc|refactor|remov|simplif|split,13,22,add|chang|enhanc|extend|fix|improv|introduc|organiz|reduc|refactor|remov|simplif|split
-2541261925,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2541562020,pure_human,(human table),dataset,dataset,1,1,add,1,1,add,1,2,add
 2541812852,pure_human,(human table),dataset,dataset,1,2,add,2,2,add|chang,2,4,add|chang
-2541881850,pure_human,(human table),dataset,dataset,0,0,,6,7,add|enhanc|fix|improv|introduc|organiz,6,7,add|enhanc|fix|improv|introduc|organiz
 2542040727,pure_human,(human table),dataset,dataset,2,2,add|replac,1,1,replac,2,3,add|replac
 2542555750,pure_human,(human table),dataset,dataset,0,0,,6,11,add|creat|customiz|migrat|remov|replac,6,11,add|creat|customiz|migrat|remov|replac
 2542698947,pure_human,(human table),dataset,dataset,1,1,fix,4,5,add|chang|creat|fix,4,6,add|chang|creat|fix
 2542856266,pure_human,(human table),dataset,dataset,1,1,fix,2,2,creat|fix,2,3,creat|fix
 2542860593,pure_human,(human table),dataset,dataset,0,0,,1,1,add,1,1,add
 2543172477,pure_human,(human table),dataset,dataset,1,1,fix,4,5,creat|customiz|improv|refactor,5,6,creat|customiz|fix|improv|refactor
-2543478032,pure_human,(human table),dataset,dataset,3,3,enhanc|fix|remov,8,10,add|clean|cleanup|enhanc|fix|improv|refactor|remov,8,13,add|clean|cleanup|enhanc|fix|improv|refactor|remov
 2543700258,pure_human,(human table),dataset,dataset,0,0,,3,4,chang|inlin|replac,3,4,chang|inlin|replac
 2543921629,pure_human,(human table),dataset,dataset,1,1,fix,0,0,,1,1,fix
 2544166428,pure_human,(human table),dataset,dataset,0,0,,1,1,introduc,1,1,introduc
-2545018363,pure_human,(human table),dataset,dataset,2,2,improv|merg,8,25,add|chang|enhanc|extend|fix|merg|remov|simplif,9,27,add|chang|enhanc|extend|fix|improv|merg|remov|simplif
 2545376568,pure_human,(human table),dataset,dataset,0,0,,3,4,chang|clean-up|remov,3,4,chang|clean-up|remov
-2545559323,pure_human,(human table),dataset,dataset,1,1,add,0,0,,1,1,add
 2546060944,pure_human,(human table),dataset,dataset,1,1,refactor,8,32,add|chang|creat|customiz|migrat|modif|refactor|remov,8,33,add|chang|creat|customiz|migrat|modif|refactor|remov
 2546230014,pure_human,(human table),dataset,dataset,1,1,improv,9,21,add|chang|clean-up|cleanup|code cleanup|enhanc|improv|refin|removed redundant,9,22,add|chang|clean-up|cleanup|code cleanup|enhanc|improv|refin|removed redundant
 2546347619,pure_human,(human table),dataset,dataset,0,0,,6,17,add|chang|fix|inlin|refactor|remov,6,17,add|chang|fix|inlin|refactor|remov
@@ -1168,7 +934,6 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2546517998,pure_human,(human table),dataset,dataset,0,0,,4,12,chang|extract|fix|merg,4,12,chang|extract|fix|merg
 2546525472,pure_human,(human table),dataset,dataset,1,2,enhanc,0,0,,1,2,enhanc
 2546726071,pure_human,(human table),dataset,dataset,2,2,mov|refactor,1,1,mov,2,3,mov|refactor
-2546735640,pure_human,(human table),dataset,dataset,0,0,,1,1,fix,1,1,fix
 2546758314,pure_human,(human table),dataset,dataset,0,0,,1,1,add,1,1,add
 2546778920,pure_human,(human table),dataset,dataset,1,1,refin,6,15,add|chang|extend|fix|improv|remov,7,16,add|chang|extend|fix|improv|refin|remov
 2546871256,pure_human,(human table),dataset,dataset,1,1,improv,7,11,add|chang|clean-up|fix|introduc|mov|remov,8,12,add|chang|clean-up|fix|improv|introduc|mov|remov
@@ -1177,28 +942,19 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2547500895,pure_human,(human table),dataset,dataset,0,0,,5,6,add|chang|fix|remov|replac,5,6,add|chang|fix|remov|replac
 2547938528,pure_human,(human table),dataset,dataset,0,0,,1,1,fix,1,1,fix
 2549842196,pure_human,(human table),dataset,dataset,0,0,,1,1,chang,1,1,chang
-2549951829,pure_human,(human table),dataset,dataset,0,0,,5,5,add|improv|refactor|replac|simplif,5,5,add|improv|refactor|replac|simplif
 2550110952,pure_human,(human table),dataset,dataset,1,1,remov,3,4,chang|extract|replac,4,5,chang|extract|remov|replac
-2550719973,pure_human,(human table),dataset,empty,1,1,merg,0,0,,1,1,merg
 2550794181,pure_human,(human table),dataset,dataset,0,0,,5,10,add|creat|customiz|enhanc|renam,5,10,add|creat|customiz|enhanc|renam
 2551497414,pure_human,(human table),dataset,dataset,0,0,,3,8,add|chang|remov,3,8,add|chang|remov
 2551498822,pure_human,(human table),dataset,dataset,0,0,,1,1,renam,1,1,renam
-2551575689,pure_human,(human table),dataset,dataset,1,1,fix,8,15,add|clean|enhanc|fix|improv|introduc|refin|replac,8,16,add|clean|enhanc|fix|improv|introduc|refin|replac
 2551608908,pure_human,(human table),dataset,dataset,1,1,add,6,14,add|chang|creat|customiz|refactor|remov,6,15,add|chang|creat|customiz|refactor|remov
-2551797459,pure_human,(human table),dataset,dataset,1,1,add,1,1,add,1,2,add
 2552168164,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2552315306,pure_human,(human table),dataset,dataset,0,0,,7,8,add|chang|creat|enhanc|improv|introduc|mov,7,8,add|chang|creat|enhanc|improv|introduc|mov
 2552324549,pure_human,(human table),dataset,dataset,0,0,,1,1,creat,1,1,creat
 2552458328,pure_human,(human table),dataset,dataset,0,0,,4,10,add|chang|enhanc|remov,4,10,add|chang|enhanc|remov
 2552633641,pure_human,(human table),dataset,dataset,1,1,add,0,0,,1,1,add
-2552723494,pure_human,(human table),dataset,dataset,1,1,add,2,2,add|reduc,2,3,add|reduc
 2553587505,pure_human,(human table),dataset,dataset,1,1,add,4,6,add|chang|fix|introduc,4,7,add|chang|fix|introduc
-2553609498,pure_human,(human table),dataset,dataset,0,0,,1,1,add,1,1,add
-2553627600,pure_human,(human table),dataset,dataset,1,1,fix,10,15,add|clean|enhanc|extract|fix|improv|introduc|refactor|refin|simplif,10,16,add|clean|enhanc|extract|fix|improv|introduc|refactor|refin|simplif
 2553980296,pure_human,(human table),dataset,dataset,0,0,,1,2,remov,1,2,remov
-2554220300,pure_human,(human table),dataset,dataset,1,1,refactor,10,17,add|chang|encapsulat|enhanc|extract|improv|merg|refactor|remov|simplif,10,18,add|chang|encapsulat|enhanc|extract|improv|merg|refactor|remov|simplif
 2554385154,pure_human,(human table),dataset,dataset,1,1,refactor,3,3,chang|introduc|remov,4,4,chang|introduc|refactor|remov
-2554539951,pure_human,(human table),dataset,dataset,0,0,,6,17,add|chang|enhanc|improv|introduc|merg,6,17,add|chang|enhanc|improv|introduc|merg
 2554583815,pure_human,(human table),dataset,dataset,0,0,,7,13,chang|creat|fix|improv|merg|remov|rewrit,7,13,chang|creat|fix|improv|merg|remov|rewrit
 2554623781,pure_human,(human table),dataset,dataset,0,0,,6,14,add|chang|creat|housekeeping|improv|remov,6,14,add|chang|creat|housekeeping|improv|remov
 2554658883,pure_human,(human table),dataset,dataset,0,0,,4,5,add|chang|remov|rewrit,4,5,add|chang|remov|rewrit
@@ -1222,24 +978,17 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2559147084,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2559665796,pure_human,(human table),dataset,dataset,0,0,,5,5,add|chang|clean|inlin|mov,5,5,add|chang|clean|inlin|mov
 2559732794,pure_human,(human table),dataset,dataset,1,1,fix,8,14,add|cleaned up|creat|enhanc|fix|improv|modif|removing redundant,8,15,add|cleaned up|creat|enhanc|fix|improv|modif|removing redundant
-2559740994,pure_human,(human table),dataset,dataset,0,0,,4,4,chang|fix|minor refactor|remov,4,4,chang|fix|minor refactor|remov
-2559832973,pure_human,(human table),dataset,dataset,1,1,fix,6,12,add|creat|fix|improv|modif|remov,6,13,add|creat|fix|improv|modif|remov
-2559873105,pure_human,(human table),dataset,dataset,1,1,fix,12,29,add|chang|cleanup|code formatting|enhanc|extract|fix|improv|improved code|refactor|refin|remov,12,30,add|chang|cleanup|code formatting|enhanc|extract|fix|improv|improved code|refactor|refin|remov
 2559914469,pure_human,(human table),dataset,dataset,0,0,,5,5,add|chang|cleanup|creat|mov,5,5,add|chang|cleanup|creat|mov
 2559941216,pure_human,(human table),dataset,dataset,1,1,cleanup,5,9,add|chang|polish|re-writ|renam,6,10,add|chang|cleanup|polish|re-writ|renam
 2559953155,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2560122629,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2560149533,pure_human,(human table),dataset,dataset,1,1,polish,4,5,add|chang|inlin|renam,5,6,add|chang|inlin|polish|renam
 2560365456,pure_human,(human table),dataset,dataset,2,2,add|polish,4,6,add|chang|inlin|renam,5,8,add|chang|inlin|polish|renam
-2560365679,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2560372363,pure_human,(human table),dataset,dataset,0,0,,8,11,add|chang|clean|clean-up|fix|inlin|polish|rewrit,8,11,add|chang|clean|clean-up|fix|inlin|polish|rewrit
-2560530712,pure_human,(human table),dataset,github,1,1,fix,2,3,fix|renam,2,4,fix|renam
 2561243271,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2561729862,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2561969103,pure_human,(human table),dataset,dataset,1,1,fix,0,0,,1,1,fix
-2562537868,pure_human,(human table),dataset,dataset,0,0,,9,22,add|chang|enhanc|introduc|merg|migrat|refactor|remov|replac,9,22,add|chang|enhanc|introduc|merg|migrat|refactor|remov|replac
 2562810418,pure_human,(human table),dataset,dataset,1,1,extend,1,1,extend,1,2,extend
-2563668066,pure_human,(human table),dataset,dataset,1,1,add,8,15,add|chang|cleanup|enhanc|fix|improv|reduc|remov,8,16,add|chang|cleanup|enhanc|fix|improv|reduc|remov
 2563879374,pure_human,(human table),dataset,dataset,1,1,improv,1,1,add,2,2,add|improv
 2564044984,pure_human,(human table),dataset,github,0,0,,11,18,add|chang|clean|fix|improv|inlin|introduc|mov|polish|remov|rewrit,11,18,add|chang|clean|fix|improv|inlin|introduc|mov|polish|remov|rewrit
 2564154320,pure_human,(human table),dataset,dataset,1,1,add,3,9,add|chang|remov,3,10,add|chang|remov
@@ -1250,48 +999,33 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2565399631,pure_human,(human table),dataset,dataset,1,1,fix,1,1,fix,1,2,fix
 2565527638,pure_human,(human table),dataset,dataset,0,0,,1,2,fix,1,2,fix
 2565794665,pure_human,(human table),dataset,dataset,0,0,,5,14,add|chang|creat|customiz|introduc,5,14,add|chang|creat|customiz|introduc
-2565897351,pure_human,(human table),dataset,dataset,1,1,extract,10,40,add|chang|clean|enhanc|extract|fix|improv|merg|remov|rework,10,41,add|chang|clean|enhanc|extract|fix|improv|merg|remov|rework
 2566068573,pure_human,(human table),dataset,dataset,1,1,add,4,10,add|chang|fix|merg,4,11,add|chang|fix|merg
-2566240535,pure_human,(human table),dataset,dataset,2,2,add|improv,6,7,add|creat|enhanc|fix|improv|introduc,6,9,add|creat|enhanc|fix|improv|introduc
-2566318319,pure_human,(human table),dataset,dataset,1,1,fix,6,9,add|chang|efficien|fix|introduc|refactor,6,10,add|chang|efficien|fix|introduc|refactor
-2566935709,pure_human,(human table),dataset,dataset,1,1,improv,3,5,chang|improv|merg,3,6,chang|improv|merg
 2566956123,pure_human,(human table),dataset,dataset,0,0,,1,1,fix,1,1,fix
 2567130351,pure_human,(human table),dataset,dataset,1,1,fix,2,2,add|chang,3,3,add|chang|fix
 2567658267,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2568173275,pure_human,(human table),dataset,dataset,1,1,fix,0,0,,1,1,fix
 2568276267,pure_human,(human table),dataset,dataset,2,2,extend|fix,7,13,add|chang|creat|customiz|extend|fix|modif,7,15,add|chang|creat|customiz|extend|fix|modif
 2568679622,pure_human,(human table),dataset,dataset,1,1,chang,1,1,fix,2,2,chang|fix
-2568697411,pure_human,(human table),dataset,dataset,1,1,add,1,1,add,1,2,add
 2569040246,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2569179466,pure_human,(human table),dataset,dataset,0,0,,1,1,creat,1,1,creat
 2569571085,pure_human,(human table),dataset,dataset,2,2,fix|reduc,3,3,creat|improv|reduc,4,5,creat|fix|improv|reduc
 2569756202,pure_human,(human table),dataset,empty,1,1,polish,0,0,,1,1,polish
-2571159425,pure_human,(human table),dataset,dataset,0,0,,6,10,add|enhanc|extract|fix|improving consistency|introduc,6,10,add|enhanc|extract|fix|improving consistency|introduc
 2571668210,pure_human,(human table),dataset,dataset,1,1,add,1,2,add,1,3,add
 2571937135,pure_human,(human table),dataset,dataset,0,0,,1,1,chang,1,1,chang
 2572033204,pure_human,(human table),dataset,dataset,1,1,fix,6,17,add|chang|creat|fix|merg|remov,6,18,add|chang|creat|fix|merg|remov
-2572985494,pure_human,(human table),dataset,dataset,2,2,refactor|simplif,10,32,add|chang|enhanc|fix|improv|merg|mov|refactor|remov|renam,11,34,add|chang|enhanc|fix|improv|merg|mov|refactor|remov|renam|simplif
 2573402396,pure_human,(human table),dataset,dataset,0,0,,1,1,organiz,1,1,organiz
 2573768662,pure_human,(human table),dataset,dataset,0,0,,3,9,add|chang|remov,3,9,add|chang|remov
 2574405759,pure_human,(human table),dataset,dataset,2,2,merg|replac,4,13,chang|fix|merg|replac,4,15,chang|fix|merg|replac
-2574474731,pure_human,(human table),dataset,dataset,1,1,fix,1,1,add,2,2,add|fix
 2574573919,pure_human,(human table),dataset,dataset,1,1,add,3,4,add|chang|fix,3,5,add|chang|fix
 2574688862,pure_human,(human table),dataset,dataset,1,1,add,5,10,add|chang|introduc|merg|remov,5,11,add|chang|introduc|merg|remov
 2574861103,pure_human,(human table),dataset,dataset,1,1,fix,3,5,chang|fix|remov,3,6,chang|fix|remov
 2575495733,pure_human,(human table),dataset,dataset,1,1,fix,5,12,add|chang|creat|customiz|fix,5,13,add|chang|creat|customiz|fix
 2575521354,pure_human,(human table),dataset,dataset,1,1,fix,7,10,add|clean|creat|enhanc|fix|replac|rewrit,7,11,add|clean|creat|enhanc|fix|replac|rewrit
-2575610886,pure_human,(human table),dataset,dataset,1,1,fix,3,3,enhanc|fix|improv,3,4,enhanc|fix|improv
 2576026392,pure_human,(human table),dataset,dataset,1,1,add,2,3,add|introduc,2,4,add|introduc
 2576266673,pure_human,(human table),dataset,dataset,0,0,,6,11,add|chang|code modification|fix|modif|remov,6,11,add|chang|code modification|fix|modif|remov
 2576301351,pure_human,(human table),dataset,dataset,1,1,add,7,13,add|chang|clean|creat|customiz|fix|improv,7,14,add|chang|clean|creat|customiz|fix|improv
-2576345996,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
-2576355665,pure_human,(human table),dataset,empty,1,1,improv,0,0,,1,1,improv
 2576376243,pure_human,(human table),dataset,dataset,0,0,,3,4,chang|efficien|fix,3,4,chang|efficien|fix
-2576385020,pure_human,(human table),dataset,empty,1,1,improv,0,0,,1,1,improv
 2577876946,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
-2577891883,pure_human,(human table),dataset,dataset,1,1,migrat,9,29,add|chang|cleaned up|enhanc|introduc|merg|migrat|refactor|remov,9,30,add|chang|cleaned up|enhanc|introduc|merg|migrat|refactor|remov
-2578019772,pure_human,(human table),dataset,dataset,1,1,add,2,5,add|creat,2,6,add|creat
-2578163660,pure_human,(human table),dataset,dataset,1,1,add,2,2,add|organiz,2,3,add|organiz
 2578194357,pure_human,(human table),dataset,dataset,0,0,,1,1,chang,1,1,chang
 2578618188,pure_human,(human table),dataset,empty,1,1,improv,0,0,,1,1,improv
 2579214032,pure_human,(human table),dataset,dataset,1,1,fix,2,3,add|chang,3,4,add|chang|fix
@@ -1300,13 +1034,9 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2579941990,pure_human,(human table),dataset,dataset,1,1,remov,3,6,creat|customiz|remov,3,7,creat|customiz|remov
 2579953738,pure_human,(human table),dataset,dataset,1,1,improv,1,1,improv,1,2,improv
 2579991903,pure_human,(human table),dataset,dataset,1,2,fix,1,1,fix,1,3,fix
-2580095745,pure_human,(human table),dataset,dataset,0,0,,3,9,chang|modif|refactor,3,9,chang|modif|refactor
-2580137342,pure_human,(human table),dataset,dataset,0,0,,14,20,add|chang|cleanup|code clarity|enhanc|improv|merg|migrat|modif|refactor|remov|remove unused|removed unused|some refactor,14,20,add|chang|cleanup|code clarity|enhanc|improv|merg|migrat|modif|refactor|remov|remove unused|removed unused|some refactor
-2580515175,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2580531875,pure_human,(human table),dataset,dataset,1,1,enhanc,8,15,add|efficien|enhanc|improv|introduc|merg|modif|simplif,8,16,add|efficien|enhanc|improv|introduc|merg|modif|simplif
 2580612181,pure_human,(human table),dataset,dataset,1,1,fix,5,10,add|chang|creat|customiz|introduc,6,11,add|chang|creat|customiz|fix|introduc
 2580843042,pure_human,(human table),dataset,dataset,1,1,add,0,0,,1,1,add
-2580988901,pure_human,(human table),dataset,empty,2,2,add|modif,0,0,,2,2,add|modif
 2582168338,pure_human,(human table),dataset,dataset,1,1,add,0,0,,1,1,add
 2582175523,pure_human,(human table),dataset,dataset,1,1,fix,1,1,fix,1,2,fix
 2582437945,pure_human,(human table),dataset,dataset,0,0,,4,10,add|chang|organiz|remov,4,10,add|chang|organiz|remov
@@ -1314,43 +1044,28 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2584734731,pure_human,(human table),dataset,dataset,2,2,creat|mov,9,14,add|chang|clean|creat|enhanc|improv|mov|organiz|remov,9,16,add|chang|clean|creat|enhanc|improv|mov|organiz|remov
 2585070902,pure_human,(human table),dataset,dataset,0,0,,1,2,merg,1,2,merg
 2585293213,pure_human,(human table),dataset,empty,1,1,add,0,0,,1,1,add
-2585777189,pure_human,(human table),dataset,dataset,1,1,fix,1,1,introduc,2,2,fix|introduc
-2585851873,pure_human,(human table),dataset,dataset,1,1,refactor,12,28,add|chang|creat|enhanc|merg|migrat|modif|refactor|remov|replac|simplif|tidyup,12,29,add|chang|creat|enhanc|merg|migrat|modif|refactor|remov|replac|simplif|tidyup
-2586045316,pure_human,(human table),dataset,dataset,1,1,add,11,16,add|chang|code adjustment|creat|enhanc|extract|fix|improv|modif|refin|removed redundant,11,17,add|chang|code adjustment|creat|enhanc|extract|fix|improv|modif|refin|removed redundant
-2586152525,pure_human,(human table),dataset,dataset,1,1,add,3,5,add|fix|improv,3,6,add|fix|improv
-2586452742,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2586543963,pure_human,(human table),dataset,dataset,1,1,chang,0,0,,1,1,chang
 2586695856,pure_human,(human table),dataset,dataset,1,1,add,1,1,add,1,2,add
 2587797965,pure_human,(human table),dataset,empty,1,1,add,0,0,,1,1,add
 2588019871,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2588154590,pure_human,(human table),dataset,dataset,1,1,fix,1,1,fix,1,2,fix
-2588598717,pure_human,(human table),dataset,dataset,2,2,code quality|enhanc,11,13,add|cleaned up|code formatting|code quality|enhanc|extract|fix|mov|remov|replac|simplif,11,15,add|cleaned up|code formatting|code quality|enhanc|extract|fix|mov|remov|replac|simplif
 2588611363,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2588711389,pure_human,(human table),dataset,dataset,0,0,,1,1,improv,1,1,improv
-2588957838,pure_human,(human table),dataset,dataset,0,0,,9,15,chang|clean|extend|improv|modif|mov|organiz|removed unused|replac,9,15,chang|clean|extend|improv|modif|mov|organiz|removed unused|replac
 2588985167,pure_human,(human table),dataset,dataset,0,0,,9,19,add|chang|creat|customiz|introduc|modif|mov|refactor|renam,9,19,add|chang|creat|customiz|introduc|modif|mov|refactor|renam
 2589463647,pure_human,(human table),dataset,dataset,1,1,add,4,10,chang|extend|fix|merg,5,11,add|chang|extend|fix|merg
 2590345700,pure_human,(human table),dataset,dataset,0,0,,1,1,remov,1,1,remov
 2591073348,pure_human,(human table),dataset,dataset,0,0,,2,2,add|efficien,2,2,add|efficien
 2591310316,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2591406037,pure_human,(human table),dataset,dataset,0,0,,5,11,add|chang|fix|migrat|modif,5,11,add|chang|fix|migrat|modif
-2591774807,pure_human,(human table),dataset,dataset,1,1,merg,0,0,,1,1,merg
 2592053669,pure_human,(human table),dataset,dataset,1,1,cleanup,2,3,merg|remov,3,4,cleanup|merg|remov
 2592586534,pure_human,(human table),dataset,dataset,1,1,fix,6,9,chang|enhanc|fix|introduc|remov|renam,6,10,chang|enhanc|fix|introduc|remov|renam
 2592596572,pure_human,(human table),dataset,dataset,1,1,replac,8,17,add|chang|clean|creat|customiz|improv|mov|replac,8,18,add|chang|clean|creat|customiz|improv|mov|replac
-2592722565,pure_human,(human table),dataset,dataset,1,1,add,1,1,add,1,2,add
 2592855470,pure_human,(human table),dataset,dataset,2,2,chang|fix,7,17,add|chang|creat|customiz|fix|renam|replac,7,19,add|chang|creat|customiz|fix|renam|replac
-2593194103,pure_human,(human table),dataset,dataset,1,1,fix,6,18,add|creat|enhanc|fix|improv|introduc,6,19,add|creat|enhanc|fix|improv|introduc
 2593393529,pure_human,(human table),dataset,dataset,1,1,fix,6,9,add|chang|creat|customiz|enhanc|modif,7,10,add|chang|creat|customiz|enhanc|fix|modif
 2594034842,pure_human,(human table),dataset,dataset,0,0,,4,10,add|chang|creat|fix,4,10,add|chang|creat|fix
 2594152725,pure_human,(human table),dataset,dataset,1,1,fix,5,10,add|enhanc|fix|improv|reduc,5,11,add|enhanc|fix|improv|reduc
-2594282097,pure_human,(human table),dataset,dataset,0,0,,11,23,add|chang|enhanc|improv|inlin|merg|migrat|reduc|refactor|remov|replac,11,23,add|chang|enhanc|improv|inlin|merg|migrat|reduc|refactor|remov|replac
 2594304002,pure_human,(human table),dataset,dataset,1,1,add,0,0,,1,1,add
-2594527231,pure_human,(human table),dataset,dataset,0,0,,2,7,add|chang,2,7,add|chang
-2594599096,pure_human,(human table),dataset,dataset,1,1,merg,0,0,,1,1,merg
-2594636668,pure_human,(human table),dataset,dataset,1,1,replac,11,19,add|chang|creat|enhanc|improv|improving code|merg|modif|refactor|remov|replac,11,20,add|chang|creat|enhanc|improv|improving code|merg|modif|refactor|remov|replac
 2595735918,pure_human,(human table),dataset,dataset,1,1,fix,1,1,creat,2,2,creat|fix
-2595805087,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2596211432,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2596703309,pure_human,(human table),dataset,dataset,0,0,,3,9,add|chang|remov,3,9,add|chang|remov
 2596785730,pure_human,(human table),dataset,dataset,1,1,fix,0,0,,1,1,fix
@@ -1359,7 +1074,6 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2597381928,pure_human,(human table),dataset,dataset,0,0,,2,5,add|chang,2,5,add|chang
 2597689933,pure_human,(human table),dataset,dataset,0,0,,5,6,add|chang|creat|customiz|enhanc,5,6,add|chang|creat|customiz|enhanc
 2597986199,pure_human,(human table),dataset,dataset,2,2,clean|fix,2,3,fix|refactor,3,5,clean|fix|refactor
-2598702068,pure_human,(human table),dataset,dataset,0,0,,8,33,add|chang|enhanc|improved consistency|merg|refactor|remov|simplif,8,33,add|chang|enhanc|improved consistency|merg|refactor|remov|simplif
 2599776648,pure_human,(human table),dataset,dataset,0,0,,10,20,add|chang|creat|customiz|fix|improv|refactor|remov|remove unused|replac,10,20,add|chang|creat|customiz|fix|improv|refactor|remov|remove unused|replac
 2599830161,pure_human,(human table),dataset,dataset,0,0,,4,6,add|chang|fix|renam,4,6,add|chang|fix|renam
 2600000601,pure_human,(human table),dataset,dataset,0,0,,1,1,fix,1,1,fix
@@ -1368,52 +1082,31 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2600244688,pure_human,(human table),dataset,dataset,2,2,fix|improv,6,17,add|chang|creat|customiz|fix|remov,7,19,add|chang|creat|customiz|fix|improv|remov
 2600855853,pure_human,(human table),dataset,dataset,1,1,fix,5,6,add|chang|fix|remov|replac,5,7,add|chang|fix|remov|replac
 2600928530,pure_human,(human table),dataset,empty,1,1,fix,0,0,,1,1,fix
-2601011916,pure_human,(human table),dataset,dataset,0,0,,8,17,chang|cleanup|enhanc|fix|improv|organiz|remov|replac,8,17,chang|cleanup|enhanc|fix|improv|organiz|remov|replac
 2601183855,pure_human,(human table),dataset,dataset,1,1,fix,3,10,add|chang|creat,4,11,add|chang|creat|fix
-2601472435,pure_human,(human table),dataset,dataset,0,0,,1,1,add,1,1,add
 2601475792,pure_human,(human table),dataset,dataset,0,0,,3,4,add|chang|modif,3,4,add|chang|modif
 2601712444,pure_human,(human table),dataset,dataset,0,0,,1,1,chang,1,1,chang
 2602135033,pure_human,(human table),dataset,dataset,0,0,,3,4,add|chang|introduc,3,4,add|chang|introduc
-2602737507,pure_human,(human table),dataset,dataset,2,3,fix|redesign,7,30,add|chang|extend|fix|improv|merg|remov,8,33,add|chang|extend|fix|improv|merg|redesign|remov
 2602937074,pure_human,(human table),dataset,dataset,1,2,fix,2,2,chang|introduc,3,4,chang|fix|introduc
 2602999486,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2603053611,pure_human,(human table),dataset,dataset,1,1,enhanc,6,34,add|chang|creat|enhanc|fix|improv,6,35,add|chang|creat|enhanc|fix|improv
-2603266752,pure_human,(human table),dataset,dataset,1,1,add,1,1,add,1,2,add
-2603324859,pure_human,(human table),dataset,dataset,0,0,,1,1,add,1,1,add
-2603356220,pure_human,(human table),dataset,dataset,1,1,add,2,5,add|creat,2,6,add|creat
 2603729434,pure_human,(human table),dataset,dataset,0,0,,3,4,add|creat|organiz,3,4,add|creat|organiz
 2604024784,pure_human,(human table),dataset,dataset,3,3,fix|improv|organiz,6,13,chang|fix|improv|organiz|reduc|remov,6,16,chang|fix|improv|organiz|reduc|remov
 2604239927,pure_human,(human table),dataset,dataset,0,0,,2,3,fix|mov,2,3,fix|mov
-2604496386,pure_human,(human table),dataset,dataset,1,1,fix,4,6,add|chang|creat|modif,5,7,add|chang|creat|fix|modif
 2604844532,pure_human,(human table),dataset,dataset,2,2,chang|fix,1,1,chang,2,3,chang|fix
-2605255758,pure_human,(human table),dataset,dataset,1,1,add,5,6,add|chang|enhanc|improv|introduc,5,7,add|chang|enhanc|improv|introduc
-2606069562,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2606136686,pure_human,(human table),dataset,dataset,0,0,,4,4,add|creat|customiz|remov,4,4,add|creat|customiz|remov
 2606196974,pure_human,(human table),dataset,dataset,1,1,add,4,5,add|creat|customiz|modif,4,6,add|creat|customiz|modif
-2607155075,pure_human,(human table),dataset,dataset,1,1,merg,8,9,add|chang|enhanc|improv|refactor|remov|replac|simplif,9,10,add|chang|enhanc|improv|merg|refactor|remov|replac|simplif
 2607478321,pure_human,(human table),dataset,dataset,1,1,fix,2,3,merg|remov,3,4,fix|merg|remov
 2608060402,pure_human,(human table),dataset,empty,1,1,clean,0,0,,1,1,clean
-2608926391,pure_human,(human table),dataset,dataset,1,1,add,1,2,add,1,3,add
 2609183598,pure_human,(human table),dataset,dataset,1,2,fix,1,1,fix,1,3,fix
 2609228504,pure_human,(human table),dataset,dataset,2,2,migrat|refactor,19,112,add|chang|cleanup|code refactor|creat|customiz|enhanc|extract|fix|improved code|merg|migrat|modif|mov|refactor|remov|removed redundant code|replac|simplif,19,114,add|chang|cleanup|code refactor|creat|customiz|enhanc|extract|fix|improved code|merg|migrat|modif|mov|refactor|remov|removed redundant code|replac|simplif
-2609451219,pure_human,(human table),dataset,dataset,1,1,fix,7,20,add|chang|enhanc|merg|mov|remov|restructur,8,21,add|chang|enhanc|fix|merg|mov|remov|restructur
-2610336375,pure_human,(human table),dataset,dataset,1,1,add,1,6,add,1,7,add
-2610790192,pure_human,(human table),dataset,dataset,1,1,remov,6,6,chang|creat|enhanc|refactor|remov|simplif,6,7,chang|creat|enhanc|refactor|remov|simplif
 2610881440,pure_human,(human table),dataset,empty,2,2,creat|enhanc,0,0,,2,2,creat|enhanc
-2610958081,pure_human,(human table),dataset,dataset,0,0,,15,112,add|chang|code formatting|creat|enhanc|extend|fix|improv|improved code|introduc|merg|migrat|refactor|reformat|remov,15,112,add|chang|code formatting|creat|enhanc|extend|fix|improv|improved code|introduc|merg|migrat|refactor|reformat|remov
-2611004920,pure_human,(human table),dataset,dataset,0,0,,9,22,add|chang|enhanc|extract|merg|migrat|modif|remov|replac,9,22,add|chang|enhanc|extract|merg|migrat|modif|remov|replac
-2611136448,pure_human,(human table),dataset,dataset,1,1,enhanc,8,39,add|chang|creat|enhanc|improv|merg|organiz|replac,8,40,add|chang|creat|enhanc|improv|merg|organiz|replac
 2611318392,pure_human,(human table),dataset,dataset,0,0,,5,8,add|chang|creat|fix|modif,5,8,add|chang|creat|fix|modif
-2611368998,pure_human,(human table),dataset,dataset,2,2,clean|creat,2,4,chang|creat,3,6,chang|clean|creat
-2611510009,pure_human,(human table),dataset,dataset,0,0,,6,9,add|enhanc|extend|fix|improv|introduc,6,9,add|enhanc|extend|fix|improv|introduc
 2611526224,pure_human,(human table),dataset,dataset,1,1,add,6,13,add|cleaned up|creat|customiz|fix|remov,6,14,add|cleaned up|creat|customiz|fix|remov
-2611882222,pure_human,(human table),dataset,dataset,0,0,,5,7,add|chang|enhanc|improv|remov,5,7,add|chang|enhanc|improv|remov
 2612105218,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2612637732,pure_human,(human table),dataset,dataset,0,0,,3,5,add|creat|replac,3,5,add|creat|replac
 2613009440,pure_human,(human table),dataset,dataset,0,0,,2,4,creat|fix,2,4,creat|fix
 2613742300,pure_human,(human table),dataset,dataset,1,1,add,3,5,add|chang|modif,3,6,add|chang|modif
 2614626752,pure_human,(human table),dataset,dataset,1,1,add,2,4,add|extract,2,5,add|extract
-2614648202,pure_human,(human table),dataset,dataset,1,1,migrat,2,9,add|migrat,2,10,add|migrat
 2614681957,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2615181588,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
 2615438276,pure_human,(human table),dataset,dataset,2,2,add|fix,6,12,add|chang|creat|enhanc|extend|introduc,7,14,add|chang|creat|enhanc|extend|fix|introduc
@@ -1421,47 +1114,28 @@ pr_id,label,agent,title_source,description_source,title_distinct,title_total,tit
 2615862197,pure_human,(human table),dataset,dataset,2,2,fix|merg,2,2,add|merg,3,4,add|fix|merg
 2615998564,pure_human,(human table),dataset,dataset,2,2,add|fix,11,20,add|chang|creat|customiz|enhanc|fix|improv|introduc|organiz|refactor|refin,11,22,add|chang|creat|customiz|enhanc|fix|improv|introduc|organiz|refactor|refin
 2616018267,pure_human,(human table),dataset,dataset,1,1,enhanc,6,7,cleaned up|enhanc|fix|improv|organiz|refactor,6,8,cleaned up|enhanc|fix|improv|organiz|refactor
-2616111350,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
-2616159930,pure_human,(human table),dataset,dataset,2,2,improv|refactor,12,17,add|chang|clean|code clean|code organization|extract|improv|improved code|reduc|refactor|refactored code|simplif,12,19,add|chang|clean|code clean|code organization|extract|improv|improved code|reduc|refactor|refactored code|simplif
-2616290996,pure_human,(human table),dataset,dataset,1,1,add,12,172,add|chang|cleaned up|efficien|fix|improv|inlin|merg|mov|reduc|remov|rewrit,12,173,add|chang|cleaned up|efficien|fix|improv|inlin|merg|mov|reduc|remov|rewrit
 2616350431,pure_human,(human table),dataset,dataset,0,0,,2,2,add|chang,2,2,add|chang
-2616518120,pure_human,(human table),dataset,dataset,1,1,fix,5,16,add|chang|fix|merg|replac,5,17,add|chang|fix|merg|replac
-2616632247,pure_human,(human table),dataset,dataset,2,2,refactor|renam,9,16,add|chang|enhanc|improv|improve code clarity|improved code|merg|reduc|renam,10,18,add|chang|enhanc|improv|improve code clarity|improved code|merg|reduc|refactor|renam
 2616748706,pure_human,(human table),dataset,dataset,0,0,,3,9,add|chang|remov,3,9,add|chang|remov
 2617130104,pure_human,(human table),dataset,dataset,1,1,fix,9,14,add|chang|code organization|creat|customiz|improved code|refactor|remov|renam,10,15,add|chang|code organization|creat|customiz|fix|improved code|refactor|remov|renam
-2617294066,pure_human,(human table),dataset,dataset,1,1,chang,14,35,add|chang|efficien|enhanc|fix|improv|introduc|merg|modulariz|mov|reduc|refactor|reorganiz|split,14,36,add|chang|efficien|enhanc|fix|improv|introduc|merg|modulariz|mov|reduc|refactor|reorganiz|split
 2617719726,pure_human,(human table),dataset,dataset,1,1,merg,2,2,chang|merg,2,3,chang|merg
-2617905924,pure_human,(human table),dataset,dataset,1,1,fix,1,2,fix,1,3,fix
 2618077927,pure_human,(human table),dataset,dataset,0,0,,2,3,add|introduc,2,3,add|introduc
 2618367092,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
-2618385104,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
-2618547837,pure_human,(human table),dataset,dataset,0,0,,5,5,add|chang|enhanc|refactor|remov,5,5,add|chang|enhanc|refactor|remov
 2618750948,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
-2618798358,pure_human,(human table),dataset,dataset,1,1,add,6,24,add|creat|fix|migrat|modif|organiz,6,25,add|creat|fix|migrat|modif|organiz
-2618869898,pure_human,(human table),dataset,dataset,1,1,add,2,3,add|creat,2,4,add|creat
 2619081583,pure_human,(human table),dataset,dataset,1,1,fix,9,12,add|chang|enhanc|extend|fix|improv|introduc|modif|refin,9,13,add|chang|enhanc|extend|fix|improv|introduc|modif|refin
 2619492805,pure_human,(human table),dataset,empty,0,0,,0,0,,0,0,
-2620023691,pure_human,(human table),dataset,dataset,0,0,,5,11,add|chang|creat|enhanc|improv,5,11,add|chang|creat|enhanc|improv
-2620341799,pure_human,(human table),dataset,dataset,0,0,,11,36,add|chang|clean|creat|enhanc|extend|fix|improv|introduc|merg|remov,11,36,add|chang|clean|creat|enhanc|extend|fix|improv|introduc|merg|remov
-2621207481,pure_human,(human table),dataset,dataset,0,0,,5,8,add|chang|enhanc|improv|remov,5,8,add|chang|enhanc|improv|remov
 2621223053,pure_human,(human table),dataset,dataset,1,1,migrat,0,0,,1,1,migrat
 2621418019,pure_human,(human table),dataset,dataset,1,1,fix,6,13,add|creat|customiz|extend|fix|modif,6,14,add|creat|customiz|extend|fix|modif
 2621487310,pure_human,(human table),dataset,dataset,1,1,fix,2,2,add|refin,3,3,add|fix|refin
-2621907187,pure_human,(human table),dataset,dataset,1,1,fix,9,14,add|cleaned up|cleanup|fix|improv|refactor|remov|removing redundant|simplif,9,15,add|cleaned up|cleanup|fix|improv|refactor|remov|removing redundant|simplif
 2621937933,pure_human,(human table),dataset,dataset,0,0,,3,6,chang|fix|modif,3,6,chang|fix|modif
-2622440969,pure_human,(human table),dataset,dataset,1,1,add,4,8,add|creat|customiz|remov,4,9,add|creat|customiz|remov
-2622776005,pure_human,(human table),dataset,dataset,1,1,fix,2,2,add|fix,2,3,add|fix
 2622992717,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2623088743,pure_human,(human table),dataset,github,1,1,add,3,11,add|chang|enhanc,3,12,add|chang|enhanc
 2623274858,pure_human,(human table),dataset,dataset,0,0,,9,18,add|chang|creat|customiz|extract|introduc|mov|refactor|removes unused,9,18,add|chang|creat|customiz|extract|introduc|mov|refactor|removes unused
-2623742865,pure_human,(human table),dataset,dataset,1,1,refactor,9,22,add|chang|enhanc|fix|improv|introduc|merg|refactor|replac,9,23,add|chang|enhanc|fix|improv|introduc|merg|refactor|replac
 2623753154,pure_human,(human table),dataset,dataset,0,0,,4,5,add|creat|customiz|modif,4,5,add|creat|customiz|modif
 2623816668,pure_human,(human table),dataset,dataset,1,1,creat,1,1,creat,1,2,creat
 2624060204,pure_human,(human table),dataset,dataset,2,2,add|fix,3,5,add|chang|creat,4,7,add|chang|creat|fix
 2624062464,pure_human,(human table),dataset,dataset,1,1,fix,1,1,fix,1,2,fix
 2624270233,pure_human,(human table),dataset,empty,1,1,fix,0,0,,1,1,fix
 2624575848,pure_human,(human table),dataset,dataset,1,1,fix,0,0,,1,1,fix
-2624694383,pure_human,(human table),dataset,dataset,2,2,add|replac,7,8,add|chang|enhanc|improv|introduc|remov|replac,7,10,add|chang|enhanc|improv|introduc|remov|replac
 2624882530,pure_human,(human table),dataset,dataset,0,0,,0,0,,0,0,
 2624966739,pure_human,(human table),dataset,dataset,0,0,,1,2,chang,1,2,chang
 2625000241,pure_human,(human table),dataset,dataset,1,1,fix,1,1,fix,1,2,fix

@@ -19,5 +19,7 @@ Tables 1-12 are unchanged and describe the 40,431 selected / 40,239 analysed PRs
 | Step | Agent | Human | Total |
 |---|---|---|---|
 | Analysed (Tables 10-12) | 35,922 | 4,317 | 40,239 |
-| With at least one detected refactoring (RQ1, RQ2, RQ3) | 10,207 | 1,467 | 11,674 |
-| Merged among those (RQ4) | 6,188 | 1,164 | 7,352 |
+| With at least one detected refactoring (RQ1, RQ2, RQ3) | 10,207 | 1,141 | 11,348 |
+| Merged among those (RQ4) | 6,188 | 919 | 7,107 |
+
+Human group = the 1,141 PRs that pass the authorship check (human-associated opener, complete commit evidence, no detectable AI-production evidence). The earlier run with all 1,467 Human PRs (1,164 merged) is kept in sensitivity_1467.

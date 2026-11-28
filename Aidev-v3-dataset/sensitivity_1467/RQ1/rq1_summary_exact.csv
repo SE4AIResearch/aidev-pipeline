@@ -1,0 +1,7 @@
+label,field,PRs,PRs_with_match,pct_with_match,avg_distinct_keywords,avg_total_matches
+pure_agent,title,10207,6854,67.1,0.83,0.84
+pure_agent,description,10207,9300,91.1,4.13,8.55
+pure_agent,both,10207,9450,92.6,4.28,9.39
+pure_human,title,1467,829,56.5,0.65,0.67
+pure_human,description,1467,1016,69.3,2.78,6.66
+pure_human,both,1467,1236,84.3,3.09,7.34

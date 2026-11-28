@@ -1,0 +1,6 @@
+Group,PRs,% of total,Merged,Unmerged,Repositories
+Agent,57452,6.1,33322,24130,16248
+Human,6618,0.7,5207,1411,818
+Hybrid (human + agent),562842,59.9,488626,74216,74790
+Unclassified,312497,33.3,270655,41842,34220
+Total,939409,100.0,797810,141599,116425
