@@ -18,7 +18,7 @@ Output files (written to --out)
      rq3_B3_adjusted.csv      comparison inside repositories that have both groups: log(1+R) on Agent, repository fixed effects,
                               standard errors clustered by repository; second model adds PR size and commits
   C  rq3_C_table.csv          uncertainty and outliers: repository bootstrap interval of the difference, after outlier removal,
-                              leave-one-repository-out range, winsorised difference, whether the direction changes
+                              leave-one-PR-out range, winsorised difference, whether the direction changes
   D  rq3_D_table.csv          volume and diversity: mean and median R and D per group, and the Agent minus Human differences with intervals
   E  rq3_E1_repo_overlap.csv  repositories with Agent PRs only, Human PRs only, or both; share of PRs in shared repositories
      rq3_E2_size.csv          PR size (lines added + deleted) and changed files; Spearman correlation of R with size and with commits
@@ -29,8 +29,8 @@ Output files (written to --out)
   rq3_sensitivity_no_partial.csv   the difference with and without 'partial' PRs (some of their commits failed)
   rq3_tables.html             all tables on one page
 
-Run (from ~/aidev-v6)
-  python3 rerun_1141/rq3_run_all.py --human-ids rerun_1141/authorship_check/human_1141_ids.csv --out rerun_1141/rq3_main
+Run (the 1,141 Human PR ids, the 326 excluded PRs with reasons and the script that writes both are in this folder: human_1141_ids.csv, excluded_326.csv, authorship_check.py)
+  python3 rq3_run_all.py --human-ids human_1141_ids.csv --out <output folder>
   Without --human-ids every pure_human PR in the refactoring set (1,467) is used.
 """
 
