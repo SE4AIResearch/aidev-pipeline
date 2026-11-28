@@ -1,4 +1,38 @@
 #!/usr/bin/env python3
+"""
+RQ3: do Agent and Human PRs differ in how many refactorings they contain?
+
+Population
+  PRs with at least one refactoring detected by RefactoringMiner 3.1.6 (n_ref > 0, status ok or partial), in seven languages:
+  Java, Kotlin, Python, TypeScript, JavaScript, C, C++.
+  Agent group: all pure_agent PRs (10,207). Human group: the pure_human PRs listed in --human-ids (1,141 that pass the authorship check).
+
+Counting unit
+  One row per PR. R = refactoring detections in the PR (every detected instance counts). D = number of distinct refactoring types in the PR.
+  Rates per commit use the PR's contributed commits. Comparisons are Agent minus Human, by language and over all languages.
+
+Output files (written to --out)
+  rq3_pr_counts.csv           one row per PR: group, language, R, D, commits, year, fetched PR size and changed files
+  A  rq3_A_top10.csv          the ten most frequent refactoring operations per language and group
+  B  rq3_B_table.csv          refactorings per PR (mean, median, quartiles, IQR) and per commit, by language and group
+     rq3_B3_adjusted.csv      comparison inside repositories that have both groups: log(1+R) on Agent, repository fixed effects,
+                              standard errors clustered by repository; second model adds PR size and commits
+  C  rq3_C_table.csv          uncertainty and outliers: repository bootstrap interval of the difference, after outlier removal,
+                              leave-one-repository-out range, winsorised difference, whether the direction changes
+  D  rq3_D_table.csv          volume and diversity: mean and median R and D per group, and the Agent minus Human differences with intervals
+  E  rq3_E1_repo_overlap.csv  repositories with Agent PRs only, Human PRs only, or both; share of PRs in shared repositories
+     rq3_E2_size.csv          PR size (lines added + deleted) and changed files; Spearman correlation of R with size and with commits
+     rq3_E3_size_strata.csv   mean R of both groups within PR-size quartiles of each language
+  F  rq3_F_balanced.csv       stratified comparison: language x PR-size quartile, equal numbers of Agent and Human PRs drawn in every stratum
+  G  rq3_G_matched.csv        matched comparison: repository x PR-size quartile x commit bin, equal numbers per cell
+     rq3_G_balance.csv        balance of size and commits before and after matching (standardised mean differences)
+  rq3_sensitivity_no_partial.csv   the difference with and without 'partial' PRs (some of their commits failed)
+  rq3_tables.html             all tables on one page
+
+Run (from ~/aidev-v6)
+  python3 rerun_1141/rq3_run_all.py --human-ids rerun_1141/authorship_check/human_1141_ids.csv --out rerun_1141/rq3_main
+  Without --human-ids every pure_human PR in the refactoring set (1,467) is used.
+"""
 
 import argparse, csv, html, math, os, sqlite3, sys
 import numpy as np

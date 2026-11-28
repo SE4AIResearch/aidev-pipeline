@@ -1,0 +1,311 @@
+pr_id,group,repo,type,detections,share
+3234241930,Agent,microsoft/typespec,Remove Attribute Annotation,556,0.21
+3234241930,Agent,microsoft/typespec,Add Attribute Annotation,556,0.21
+3234241930,Agent,microsoft/typespec,Move Attribute,554,0.209
+3234241930,Agent,microsoft/typespec,Remove Method Annotation,253,0.096
+3234241930,Agent,microsoft/typespec,Add Method Annotation,253,0.096
+3234241930,Agent,microsoft/typespec,Move Method,160,0.06
+3234241930,Agent,microsoft/typespec,Rename Variable,81,0.031
+3234241930,Agent,microsoft/typespec,Change Variable Type,79,0.03
+3244702564,Agent,CE1CECL/qemu-vmvga,Extract Variable,1080,0.558
+3244702564,Agent,CE1CECL/qemu-vmvga,Inline Variable,847,0.438
+3244702564,Agent,CE1CECL/qemu-vmvga,Extract Method,5,0.003
+3244702564,Agent,CE1CECL/qemu-vmvga,Change Variable Type,2,0.001
+3018592409,Agent,show-karma/gap-app-v2,Rename Parameter,1696,0.906
+3018592409,Agent,show-karma/gap-app-v2,Change Parameter Type,127,0.068
+3018592409,Agent,show-karma/gap-app-v2,Rename Method,28,0.015
+3018592409,Agent,show-karma/gap-app-v2,Move Method,20,0.011
+3163189958,Agent,remotion-dev/remotion,Change Parameter Type,1745,0.999
+3163189958,Agent,remotion-dev/remotion,Add Parameter,1,0.001
+3225573819,Agent,kedihacker/thecline,Replace Anonymous With Lambda,1118,0.701
+3225573819,Agent,kedihacker/thecline,Move Code,462,0.29
+3225573819,Agent,kedihacker/thecline,Extract Variable,6,0.004
+3225573819,Agent,kedihacker/thecline,Rename Variable,4,0.003
+3225573819,Agent,kedihacker/thecline,Inline Variable,3,0.002
+3225573819,Agent,kedihacker/thecline,Change Variable Type,1,0.001
+3225573819,Agent,kedihacker/thecline,Parameterize Variable,1,0.001
+3234208074,Agent,eghasemy/cncjs,Move Method,652,0.411
+3234208074,Agent,eghasemy/cncjs,Parameterize Variable,400,0.252
+3234208074,Agent,eghasemy/cncjs,Replace Anonymous With Lambda,334,0.211
+3234208074,Agent,eghasemy/cncjs,Rename Variable,67,0.042
+3234208074,Agent,eghasemy/cncjs,Rename Method,67,0.042
+3234208074,Agent,eghasemy/cncjs,Rename Parameter,34,0.021
+3234208074,Agent,eghasemy/cncjs,Add Parameter,16,0.01
+3234208074,Agent,eghasemy/cncjs,Remove Parameter,15,0.009
+2971098544,Agent,joseph-karim/productled-academy,Rename Parameter,1264,0.957
+2971098544,Agent,joseph-karim/productled-academy,Replace Anonymous With Lambda,45,0.034
+2971098544,Agent,joseph-karim/productled-academy,Extract Variable,8,0.006
+2971098544,Agent,joseph-karim/productled-academy,Parameterize Variable,2,0.002
+2971098544,Agent,joseph-karim/productled-academy,Change Attribute Type,1,0.001
+2971098544,Agent,joseph-karim/productled-academy,Change Variable Type,1,0.001
+2780400636,Agent,appsmithorg/appsmith,Replace Anonymous With Lambda,886,0.713
+2780400636,Agent,appsmithorg/appsmith,Rename Parameter,140,0.113
+2780400636,Agent,appsmithorg/appsmith,Change Parameter Type,108,0.087
+2780400636,Agent,appsmithorg/appsmith,Rename Variable,76,0.061
+2780400636,Agent,appsmithorg/appsmith,Inline Variable,7,0.006
+2780400636,Agent,appsmithorg/appsmith,Move Method,6,0.005
+2780400636,Agent,appsmithorg/appsmith,Change Variable Type,5,0.004
+2780400636,Agent,appsmithorg/appsmith,Extract Variable,4,0.003
+3148288584,Agent,zoidsh/meru,Replace Anonymous With Lambda,1080,0.981
+3148288584,Agent,zoidsh/meru,Change Parameter Type,6,0.005
+3148288584,Agent,zoidsh/meru,Parameterize Variable,6,0.005
+3148288584,Agent,zoidsh/meru,Change Variable Type,6,0.005
+3148288584,Agent,zoidsh/meru,Extract Method,2,0.002
+3148288584,Agent,zoidsh/meru,Inline Method,1,0.001
+2773663616,Agent,daimo-eth/daimo,Rename Parameter,507,0.525
+2773663616,Agent,daimo-eth/daimo,Change Parameter Type,257,0.266
+2773663616,Agent,daimo-eth/daimo,Rename Method,154,0.16
+2773663616,Agent,daimo-eth/daimo,Move Method,47,0.049
+3246093297,Agent,eghasemy/cncjs,Move Code,578,0.63
+3246093297,Agent,eghasemy/cncjs,Replace Anonymous With Lambda,297,0.324
+3246093297,Agent,eghasemy/cncjs,Extract Variable,12,0.013
+3246093297,Agent,eghasemy/cncjs,Inline Variable,6,0.007
+3246093297,Agent,eghasemy/cncjs,Parameterize Variable,4,0.004
+3246093297,Agent,eghasemy/cncjs,Rename Variable,4,0.004
+3246093297,Agent,eghasemy/cncjs,Extract And Move Method,4,0.004
+3246093297,Agent,eghasemy/cncjs,Rename Parameter,3,0.003
+3265655164,Agent,athipan1/PaiNaiDee_Backend,Move Attribute,190,0.207
+3265655164,Agent,athipan1/PaiNaiDee_Backend,Change Return Type,165,0.18
+3265655164,Agent,athipan1/PaiNaiDee_Backend,Move Code,138,0.15
+3265655164,Agent,athipan1/PaiNaiDee_Backend,Extract Class,62,0.068
+3265655164,Agent,athipan1/PaiNaiDee_Backend,Move Method,53,0.058
+3265655164,Agent,athipan1/PaiNaiDee_Backend,Add Parameter,50,0.055
+3265655164,Agent,athipan1/PaiNaiDee_Backend,Rename Variable,33,0.036
+3265655164,Agent,athipan1/PaiNaiDee_Backend,Extract Variable,30,0.033
+3239038898,Agent,falkorichter/agentic-archive.is-ifier,Replace Anonymous With Lambda,856,0.986
+3239038898,Agent,falkorichter/agentic-archive.is-ifier,Rename Variable,12,0.014
+3234041053,Agent,alex-baker-cdm/library_demo,Encapsulate Attribute,151,0.219
+3234041053,Agent,alex-baker-cdm/library_demo,Add Attribute Modifier,149,0.217
+3234041053,Agent,alex-baker-cdm/library_demo,Change Attribute Access Modifier,146,0.212
+3234041053,Agent,alex-baker-cdm/library_demo,Remove Attribute Annotation,132,0.192
+3234041053,Agent,alex-baker-cdm/library_demo,Remove Class Annotation,103,0.15
+3234041053,Agent,alex-baker-cdm/library_demo,Remove Parameter Annotation,5,0.007
+3234041053,Agent,alex-baker-cdm/library_demo,Move Class,2,0.003
+3215288960,Agent,Fadil369/HealthLinc,Rename Method,167,0.325
+3215288960,Agent,Fadil369/HealthLinc,Move Class,111,0.216
+3215288960,Agent,Fadil369/HealthLinc,Rename Variable,40,0.078
+3215288960,Agent,Fadil369/HealthLinc,Move Method,39,0.076
+3215288960,Agent,Fadil369/HealthLinc,Move And Rename Class,32,0.062
+3215288960,Agent,Fadil369/HealthLinc,Parameterize Variable,24,0.047
+3215288960,Agent,Fadil369/HealthLinc,Localize Parameter,24,0.047
+3215288960,Agent,Fadil369/HealthLinc,Rename Attribute,22,0.043
+3139734266,Agent,drguilhermecapel/medai,Change Return Type,440,0.94
+3139734266,Agent,drguilhermecapel/medai,Remove Parameter,14,0.03
+3139734266,Agent,drguilhermecapel/medai,Modify Method Annotation,9,0.019
+3139734266,Agent,drguilhermecapel/medai,Extract Superclass,2,0.004
+3139734266,Agent,drguilhermecapel/medai,Extract Variable,1,0.002
+3139734266,Agent,drguilhermecapel/medai,Pull Up Attribute,1,0.002
+3139734266,Agent,drguilhermecapel/medai,Extract And Move Method,1,0.002
+3198859461,Agent,albal/remotehead,Change Variable Type,243,0.711
+3198859461,Agent,albal/remotehead,Rename Variable,99,0.289
+3201742611,Agent,mccormack-harry/insane-advancements,Change Variable Type,88,0.296
+3201742611,Agent,mccormack-harry/insane-advancements,Change Return Type,55,0.185
+3201742611,Agent,mccormack-harry/insane-advancements,Change Attribute Type,44,0.148
+3201742611,Agent,mccormack-harry/insane-advancements,Change Parameter Type,44,0.148
+3201742611,Agent,mccormack-harry/insane-advancements,Rename Variable,33,0.111
+3201742611,Agent,mccormack-harry/insane-advancements,Inline Variable,22,0.074
+3201742611,Agent,mccormack-harry/insane-advancements,Add Method Annotation,11,0.037
+3133118987,Agent,cyrus07424/openDroneDiary,Move Code,237,0.996
+3133118987,Agent,cyrus07424/openDroneDiary,Extract Method,1,0.004
+3222800647,Agent,Szonek/Engine,Remove Parameter,100,0.429
+3222800647,Agent,Szonek/Engine,Rename Method,72,0.309
+3222800647,Agent,Szonek/Engine,Replace Variable With Attribute,47,0.202
+3222800647,Agent,Szonek/Engine,Rename Parameter,7,0.03
+3222800647,Agent,Szonek/Engine,Add Parameter,3,0.013
+3222800647,Agent,Szonek/Engine,Change Variable Type,2,0.009
+3222800647,Agent,Szonek/Engine,Inline Variable,1,0.004
+3222800647,Agent,Szonek/Engine,Extract And Move Method,1,0.004
+3205542333,Agent,whyoleg/cryptography-kotlin,Change Attribute Type,43,0.188
+3205542333,Agent,whyoleg/cryptography-kotlin,Extract And Move Method,27,0.118
+3205542333,Agent,whyoleg/cryptography-kotlin,Move Code,25,0.109
+3205542333,Agent,whyoleg/cryptography-kotlin,Remove Attribute Annotation,20,0.087
+3205542333,Agent,whyoleg/cryptography-kotlin,Rename Attribute,13,0.057
+3205542333,Agent,whyoleg/cryptography-kotlin,Move Attribute,13,0.057
+3205542333,Agent,whyoleg/cryptography-kotlin,Remove Method Annotation,12,0.052
+3205542333,Agent,whyoleg/cryptography-kotlin,Add Parameter,12,0.052
+2833618378,Agent,ohhmm/openmind,Change Return Type,82,0.385
+2833618378,Agent,ohhmm/openmind,Move Code,65,0.305
+2833618378,Agent,ohhmm/openmind,Change Method Access Modifier,13,0.061
+2833618378,Agent,ohhmm/openmind,Change Variable Type,9,0.042
+2833618378,Agent,ohhmm/openmind,Rename Parameter,7,0.033
+2833618378,Agent,ohhmm/openmind,Change Attribute Access Modifier,7,0.033
+2833618378,Agent,ohhmm/openmind,Extract Variable,7,0.033
+2833618378,Agent,ohhmm/openmind,Extract And Move Method,5,0.023
+3214078210,Agent,Zero3K/Tardsplaya,Rename Variable,30,0.234
+3214078210,Agent,Zero3K/Tardsplaya,Split Conditional,13,0.102
+3214078210,Agent,Zero3K/Tardsplaya,Change Variable Type,13,0.102
+3214078210,Agent,Zero3K/Tardsplaya,Add Parameter,12,0.094
+3214078210,Agent,Zero3K/Tardsplaya,Merge Conditional,11,0.086
+3214078210,Agent,Zero3K/Tardsplaya,Extract Variable,10,0.078
+3214078210,Agent,Zero3K/Tardsplaya,Inline Variable,9,0.07
+3214078210,Agent,Zero3K/Tardsplaya,Extract And Move Method,7,0.055
+2975788107,Agent,vmillet-dev/tripr-app,Move Method,26,0.228
+2975788107,Agent,vmillet-dev/tripr-app,Add Parameter,22,0.193
+2975788107,Agent,vmillet-dev/tripr-app,Remove Parameter,20,0.175
+2975788107,Agent,vmillet-dev/tripr-app,Move Attribute,14,0.123
+2975788107,Agent,vmillet-dev/tripr-app,Change Attribute Type,5,0.044
+2975788107,Agent,vmillet-dev/tripr-app,Rename Attribute,5,0.044
+2975788107,Agent,vmillet-dev/tripr-app,Extract Class,4,0.035
+2975788107,Agent,vmillet-dev/tripr-app,Change Variable Type,3,0.026
+3200313027,Agent,tobilou-udla/copys13,Rename Parameter,27,0.297
+3200313027,Agent,tobilou-udla/copys13,Rename Method,27,0.297
+3200313027,Agent,tobilou-udla/copys13,Rename Variable,11,0.121
+3200313027,Agent,tobilou-udla/copys13,Change Parameter Type,9,0.099
+3200313027,Agent,tobilou-udla/copys13,Change Variable Type,6,0.066
+3200313027,Agent,tobilou-udla/copys13,Move Attribute,4,0.044
+3200313027,Agent,tobilou-udla/copys13,Remove Parameter,4,0.044
+3200313027,Agent,tobilou-udla/copys13,Merge Class,1,0.011
+2478537850,Human,microsoft/typespec,Modify Method Annotation,3655,0.281
+2478537850,Human,microsoft/typespec,Add Method Annotation,2522,0.194
+2478537850,Human,microsoft/typespec,Change Parameter Type,2419,0.186
+2478537850,Human,microsoft/typespec,Rename Parameter,1670,0.128
+2478537850,Human,microsoft/typespec,Modify Attribute Annotation,1177,0.09
+2478537850,Human,microsoft/typespec,Rename Method,681,0.052
+2478537850,Human,microsoft/typespec,Add Attribute Annotation,298,0.023
+2478537850,Human,microsoft/typespec,Modify Class Annotation,253,0.019
+2436920877,Human,julep-ai/julep,Modify Method Annotation,2003,0.607
+2436920877,Human,julep-ai/julep,Change Variable Type,1149,0.348
+2436920877,Human,julep-ai/julep,Inline Variable,48,0.015
+2436920877,Human,julep-ai/julep,Rename Variable,48,0.015
+2436920877,Human,julep-ai/julep,Extract Variable,48,0.015
+2436920877,Human,julep-ai/julep,Extract And Move Method,3,0.001
+2506199692,Human,julep-ai/julep,Modify Method Annotation,2015,0.663
+2506199692,Human,julep-ai/julep,Change Variable Type,682,0.224
+2506199692,Human,julep-ai/julep,Rename Variable,247,0.081
+2506199692,Human,julep-ai/julep,Extract Variable,37,0.012
+2506199692,Human,julep-ai/julep,Inline Variable,33,0.011
+2506199692,Human,julep-ai/julep,Rename Parameter,7,0.002
+2506199692,Human,julep-ai/julep,Add Parameter,3,0.001
+2506199692,Human,julep-ai/julep,Remove Parameter,3,0.001
+2414045033,Human,tokens-studio/figma-plugin,Rename Parameter,594,0.35
+2414045033,Human,tokens-studio/figma-plugin,Replace Anonymous With Lambda,434,0.255
+2414045033,Human,tokens-studio/figma-plugin,Move Method,235,0.138
+2414045033,Human,tokens-studio/figma-plugin,Merge Conditional,85,0.05
+2414045033,Human,tokens-studio/figma-plugin,Change Variable Type,85,0.05
+2414045033,Human,tokens-studio/figma-plugin,Parameterize Variable,76,0.045
+2414045033,Human,tokens-studio/figma-plugin,Extract Variable,60,0.035
+2414045033,Human,tokens-studio/figma-plugin,Rename Variable,43,0.025
+2568679622,Human,hotovo/aider-desk,Rename Parameter,1003,0.781
+2568679622,Human,hotovo/aider-desk,Change Parameter Type,96,0.075
+2568679622,Human,hotovo/aider-desk,Move Method,86,0.067
+2568679622,Human,hotovo/aider-desk,Replace Anonymous With Lambda,62,0.048
+2568679622,Human,hotovo/aider-desk,Merge Parameter,13,0.01
+2568679622,Human,hotovo/aider-desk,Add Parameter,9,0.007
+2568679622,Human,hotovo/aider-desk,Remove Parameter,4,0.003
+2568679622,Human,hotovo/aider-desk,Rename Method,3,0.002
+2496802096,Human,julep-ai/julep,Modify Method Annotation,695,0.787
+2496802096,Human,julep-ai/julep,Rename Variable,174,0.197
+2496802096,Human,julep-ai/julep,Extract Variable,7,0.008
+2496802096,Human,julep-ai/julep,Inline Variable,2,0.002
+2496802096,Human,julep-ai/julep,Rename Attribute,2,0.002
+2496802096,Human,julep-ai/julep,Add Parameter,1,0.001
+2496802096,Human,julep-ai/julep,Rename Method,1,0.001
+2496802096,Human,julep-ai/julep,Invert Condition,1,0.001
+2600928530,Human,OneKeyHQ/app-monorepo,Rename Parameter,201,0.242
+2600928530,Human,OneKeyHQ/app-monorepo,Change Parameter Type,193,0.233
+2600928530,Human,OneKeyHQ/app-monorepo,Replace Anonymous With Lambda,169,0.204
+2600928530,Human,OneKeyHQ/app-monorepo,Add Parameter,62,0.075
+2600928530,Human,OneKeyHQ/app-monorepo,Move Code,33,0.04
+2600928530,Human,OneKeyHQ/app-monorepo,Rename Method,29,0.035
+2600928530,Human,OneKeyHQ/app-monorepo,Remove Parameter,29,0.035
+2600928530,Human,OneKeyHQ/app-monorepo,Change Variable Type,21,0.025
+2423401148,Human,stack-auth/stack-auth,Replace Anonymous With Lambda,128,0.176
+2423401148,Human,stack-auth/stack-auth,Rename Parameter,101,0.139
+2423401148,Human,stack-auth/stack-auth,Change Parameter Type,91,0.125
+2423401148,Human,stack-auth/stack-auth,Rename Method,77,0.106
+2423401148,Human,stack-auth/stack-auth,Move Code,60,0.082
+2423401148,Human,stack-auth/stack-auth,Change Return Type,59,0.081
+2423401148,Human,stack-auth/stack-auth,Rename Variable,39,0.053
+2423401148,Human,stack-auth/stack-auth,Add Parameter,27,0.037
+2519061854,Human,julep-ai/julep,Modify Method Annotation,397,0.551
+2519061854,Human,julep-ai/julep,Rename Variable,270,0.375
+2519061854,Human,julep-ai/julep,Extract Variable,20,0.028
+2519061854,Human,julep-ai/julep,Add Method Annotation,8,0.011
+2519061854,Human,julep-ai/julep,Remove Method Annotation,7,0.01
+2519061854,Human,julep-ai/julep,Add Parameter,6,0.008
+2519061854,Human,julep-ai/julep,Change Return Type,3,0.004
+2519061854,Human,julep-ai/julep,Remove Parameter,2,0.003
+2271365651,Human,onyx-dot-app/onyx,Change Parameter Type,251,0.38
+2271365651,Human,onyx-dot-app/onyx,Move Code,110,0.166
+2271365651,Human,onyx-dot-app/onyx,Add Parameter,49,0.074
+2271365651,Human,onyx-dot-app/onyx,Rename Parameter,44,0.067
+2271365651,Human,onyx-dot-app/onyx,Move Attribute,29,0.044
+2271365651,Human,onyx-dot-app/onyx,Rename Variable,27,0.041
+2271365651,Human,onyx-dot-app/onyx,Remove Parameter,21,0.032
+2271365651,Human,onyx-dot-app/onyx,Rename Method,20,0.03
+2588611363,Human,optiscaler/OptiScaler,Move Attribute,160,0.559
+2588611363,Human,optiscaler/OptiScaler,Move Method,54,0.189
+2588611363,Human,optiscaler/OptiScaler,Move Class,42,0.147
+2588611363,Human,optiscaler/OptiScaler,Change Attribute Type,14,0.049
+2588611363,Human,optiscaler/OptiScaler,Extract Class,7,0.024
+2588611363,Human,optiscaler/OptiScaler,Add Parameter,2,0.007
+2588611363,Human,optiscaler/OptiScaler,Replace Variable With Attribute,2,0.007
+2588611363,Human,optiscaler/OptiScaler,Merge Class,1,0.003
+2564044984,Human,OpenHFT/Chronicle-Wire,Rename Parameter,170,0.89
+2564044984,Human,OpenHFT/Chronicle-Wire,Rename Variable,9,0.047
+2564044984,Human,OpenHFT/Chronicle-Wire,Change Return Type,3,0.016
+2564044984,Human,OpenHFT/Chronicle-Wire,Add Thrown Exception Type,2,0.01
+2564044984,Human,OpenHFT/Chronicle-Wire,Change Parameter Type,1,0.005
+2564044984,Human,OpenHFT/Chronicle-Wire,Extract Method,1,0.005
+2564044984,Human,OpenHFT/Chronicle-Wire,Add Method Annotation,1,0.005
+2564044984,Human,OpenHFT/Chronicle-Wire,Remove Parameter,1,0.005
+2554784222,Human,OpenHFT/Chronicle-Wire,Rename Parameter,119,0.902
+2554784222,Human,OpenHFT/Chronicle-Wire,Rename Variable,7,0.053
+2554784222,Human,OpenHFT/Chronicle-Wire,Add Method Annotation,2,0.015
+2554784222,Human,OpenHFT/Chronicle-Wire,Remove Method Annotation,2,0.015
+2554784222,Human,OpenHFT/Chronicle-Wire,Add Attribute Modifier,1,0.008
+2554784222,Human,OpenHFT/Chronicle-Wire,Remove Attribute Modifier,1,0.008
+2324740335,Human,MikePopoloski/slang,Rename Method,17,0.131
+2324740335,Human,MikePopoloski/slang,Move Method,13,0.1
+2324740335,Human,MikePopoloski/slang,Change Variable Type,11,0.085
+2324740335,Human,MikePopoloski/slang,Change Attribute Type,10,0.077
+2324740335,Human,MikePopoloski/slang,Rename Parameter,10,0.077
+2324740335,Human,MikePopoloski/slang,Extract And Move Method,10,0.077
+2324740335,Human,MikePopoloski/slang,Change Attribute Access Modifier,7,0.054
+2324740335,Human,MikePopoloski/slang,Parameterize Variable,7,0.054
+2297770994,Human,opencv/opencv,Change Attribute Type,76,0.673
+2297770994,Human,opencv/opencv,Add Parameter,22,0.195
+2297770994,Human,opencv/opencv,Extract Variable,10,0.088
+2297770994,Human,opencv/opencv,Invert Condition,4,0.035
+2297770994,Human,opencv/opencv,Extract Method,1,0.009
+2471487480,Human,kiwix/kiwix-android,Add Parameter,30,0.319
+2471487480,Human,kiwix/kiwix-android,Change Attribute Access Modifier,13,0.138
+2471487480,Human,kiwix/kiwix-android,Rename Variable,11,0.117
+2471487480,Human,kiwix/kiwix-android,Remove Parameter,7,0.074
+2471487480,Human,kiwix/kiwix-android,Remove Attribute Annotation,6,0.064
+2471487480,Human,kiwix/kiwix-android,Change Attribute Type,5,0.053
+2471487480,Human,kiwix/kiwix-android,Change Variable Type,4,0.043
+2471487480,Human,kiwix/kiwix-android,Move And Inline Method,3,0.032
+2376571152,Human,prebid/Prebid.js,Extract Method,6,0.222
+2376571152,Human,prebid/Prebid.js,Extract Variable,4,0.148
+2376571152,Human,prebid/Prebid.js,Replace Anonymous With Lambda,3,0.111
+2376571152,Human,prebid/Prebid.js,Move Code,3,0.111
+2376571152,Human,prebid/Prebid.js,Localize Parameter,3,0.111
+2376571152,Human,prebid/Prebid.js,Move Method,2,0.074
+2376571152,Human,prebid/Prebid.js,Rename Variable,2,0.074
+2376571152,Human,prebid/Prebid.js,Parameterize Variable,1,0.037
+2334584789,Human,box/box-ui-elements,Add Parameter,5,0.2
+2334584789,Human,box/box-ui-elements,Remove Parameter,5,0.2
+2334584789,Human,box/box-ui-elements,Change Variable Type,4,0.16
+2334584789,Human,box/box-ui-elements,Parameterize Variable,3,0.12
+2334584789,Human,box/box-ui-elements,Change Type Declaration Kind,3,0.12
+2334584789,Human,box/box-ui-elements,Move Method,2,0.08
+2334584789,Human,box/box-ui-elements,Reorder Parameter,1,0.04
+2334584789,Human,box/box-ui-elements,Change Parameter Type,1,0.04
+2601475792,Human,dynamoose/dynamoose,Change Class Access Modifier,16,0.762
+2601475792,Human,dynamoose/dynamoose,Change Attribute Type,2,0.095
+2601475792,Human,dynamoose/dynamoose,Change Type Declaration Kind,2,0.095
+2601475792,Human,dynamoose/dynamoose,Move Code,1,0.048
+2425134209,Human,mtrojnar/osslsigncode,Merge Method,3,0.214
+2425134209,Human,mtrojnar/osslsigncode,Replace Conditional With Ternary,2,0.143
+2425134209,Human,mtrojnar/osslsigncode,Inline Variable,2,0.143
+2425134209,Human,mtrojnar/osslsigncode,Rename Variable,2,0.143
+2425134209,Human,mtrojnar/osslsigncode,Extract Variable,1,0.071
+2425134209,Human,mtrojnar/osslsigncode,Change Variable Type,1,0.071
+2425134209,Human,mtrojnar/osslsigncode,Rename Method,1,0.071
+2425134209,Human,mtrojnar/osslsigncode,Extract Method,1,0.071
+2555717990,Human,microsoft/etl2pcapng,Add Parameter,7,1.0
+2299613217,Human,rsyslog/rsyslog,Extract Variable,3,0.6
+2299613217,Human,rsyslog/rsyslog,Rename Variable,2,0.4
+2298333196,Human,open-ani/animeko,Add Parameter,4,1.0
+2260424855,Human,open-ani/animeko,Extract Variable,2,1.0
