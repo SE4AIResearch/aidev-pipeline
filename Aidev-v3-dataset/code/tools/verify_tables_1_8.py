@@ -89,7 +89,7 @@ def lang_table(n, cat, topn):
 
 # ---- Tables 3 / 6
 def commit_table(n, cat):
-    s = df[(df.category == cat) & (df.status == 'ok') & df.nc.notna()].copy()
+    s = df[(df.category == cat) & df.status.isin(['ok', 'partial']) & df.nc.notna()].copy()
     s['b'] = s.nc.map(lambda c: 1 if c == 1 else 2 if 2 <= c <= 5 else 3 if 6 <= c <= 20 else 4 if 21 <= c <= 50 else 5)
     names = {1: '1 commit', 2: '2–5 commits', 3: '6–20 commits', 4: '21–50 commits', 5: 'Not in a size bucket'}
     rows = [[names[b], len(t), pct(len(t), len(s)), t.repo.nunique()] for b, t in sorted(s.groupby('b'), key=lambda z: z[0])]

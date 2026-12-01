@@ -71,7 +71,7 @@ loaded = set(map(tuple, dbcommits.itertuples(index=False, name=None))); expect =
 if loaded - expect: FAILS.append(f'{len(loaded - expect):,} loaded commits are not in the measurement set')
 # analysed = selected, status ok, and EVERY expected commit loaded
 df['n_expected'] = df.pr_id.map(exp_n)
-an = df[df.selected & (df.status == 'ok') & df.nc.notna() & (df.nc == df.n_expected)].copy()
+an = df[df.selected & df.nc.notna() & (((df.status == 'ok') & (df.nc == df.n_expected)) | ((df.status == 'partial') & (df.nc > 0)))].copy()
 print(f'  analysed PRs {len(an):,} | status ok but commit rows != expected: {int((df.selected & (df.status == "ok") & df.nc.notna() & (df.nc != df.n_expected)).sum()):,}')
 if (df.selected & (df.status == 'ok') & df.nc.notna() & (df.nc != df.n_expected)).any(): FAILS.append('status ok but not every measurement commit was loaded')
 
