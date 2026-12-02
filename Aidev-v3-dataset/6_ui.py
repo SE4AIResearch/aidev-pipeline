@@ -255,8 +255,8 @@ def _fast(qs):
         msf = bool(toks)
         cnt = "SUM(n)" if simple else "COUNT(*)"
 
-        def group(key):
-            w, a = where(None, ms=msf)                              # every count is taken inside the current result, so each filter adds up to the total
+        def group(key, skip=None):
+            w, a = where(skip, ms=msf)                              # every count is taken inside the current result, so each filter adds up to the total; skip=key leaves that filter out (multi-select)
             return {r[0]: r[1] for r in m.execute(f"SELECT p.{key}, {cnt} FROM {src_t} p{w} GROUP BY 1", a)}
 
         w, a = where(ms=msf)
@@ -294,7 +294,7 @@ def _fast(qs):
         ag = with_none(group("agent"))
         agent_items = [{"name": k, "n": ag[k]} for k in sorted(ag, key=lambda k: (k == NOTREC, AGENT_ORDER.index(k) if k in AGENT_ORDER else 99, k))]
         chosen_all = chosen["language"]
-        lg = with_none(group("language"))
+        lg = with_none(group("language", "language"))      # counts without the language filter itself, so more languages can be added
         ranked = sorted(lg.items(), key=lambda kv: (kv[0] == NOTREC, -kv[1], kv[0]))
         keep = [kv for kv in ranked[:40]] + [kv for kv in ranked[40:] if kv[0] in chosen["language"]]
         lang_items = [{"name": k, "n": n} for k, n in keep]
