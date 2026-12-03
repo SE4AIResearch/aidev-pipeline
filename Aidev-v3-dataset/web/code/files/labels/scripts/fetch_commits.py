@@ -39,7 +39,7 @@ class Gh:
             except urllib.error.HTTPError as e:
                 if e.code == 401: log("token rejected (401): stopping this worker"); sys.exit(2)
                 wait = int(e.headers.get("Retry-After") or 0) or min(30 * (t + 1), 300)
-                if e.code in (403, 429, 502, 503, 504): log("http", e.code, "- waiting", wait, "s"); time.sleep(wait); continue
+                if e.code in (403, 429, 500, 502, 503, 504): log("http", e.code, "- waiting", wait, "s"); time.sleep(wait); continue
                 raise
             except Exception as e:
                 log("net error", type(e).__name__, "- retry"); time.sleep(10 * (t + 1)); continue
@@ -145,6 +145,7 @@ def main():
     ap.add_argument("--of", type=int, default=1); ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--batch", type=int, default=25); ap.add_argument("--tokens", default=os.path.expanduser("~/.gh_tokens"))
     ap.add_argument("--scope", choices=["all", "candidates", "rest"], default="candidates", help="candidates = PRs that can be pure_agent/dataset_human (full query); rest = all other PRs (light query, cheap); all = both")
+    ap.add_argument("--part", type=int, default=0); ap.add_argument("--parts", type=int, default=1); ap.add_argument("--suffix", default="")
     ap.add_argument("--retry", action="store_true", help="also retry PRs recorded as not_found")
     ap.add_argument("--overrides", help="identity_map.json with validated extra mappings")
     a = ap.parse_args()
@@ -152,34 +153,50 @@ def main():
     toks = [t.strip() for t in open(a.tokens) if t.strip()]
     gh = Gh(toks[a.token_index % len(toks)])
     os.makedirs(a.out, exist_ok=True)
-    path = os.path.join(a.out, f"commits_v2_{a.shard}of{a.of}.jsonl")
+    path = os.path.join(a.out, f"commits_v2_{a.shard}of{a.of}{a.suffix}.jsonl")
     final = {"ok", "not_found"} if not a.retry else {"ok"}
     done = set()
-    if os.path.exists(path):
-        for l in open(path):
+    import glob as _g
+    for rp in sorted(_g.glob(os.path.join(a.out, f"commits_v2_{a.shard}of{a.of}*.jsonl"))):
+        for l in open(rp):
             try:
                 j = json.loads(l)
                 if j.get("status") in final: done.add(str(j["pr_id"]))
             except Exception: pass
+    if os.path.exists(path):
         with open(path, "rb") as fb:
             fb.seek(0, 2)
             if fb.tell():
                 fb.seek(-1, 2)
                 if fb.read(1) != b"\n":
                     with open(path, "a") as fa: fa.write("\n")
-    rows = []
+    rows, bad = [], []
     with gzip.open(a.input, "rt", encoding="utf-8", newline="") as f:
         for i, r in enumerate(csv.DictReader(f)):
-            if i % a.of == a.shard and str(r["pr_id"]) not in done and (a.scope == "all" or (candidate(r, rs) == (a.scope == "candidates"))):
+            if i % a.of == a.shard and (i // a.of) % a.parts == a.part and str(r["pr_id"]) not in done and (a.scope == "all" or (candidate(r, rs) == (a.scope == "candidates"))):
+                if not (r.get("owner") and r.get("repo") and str(r.get("number") or "").isdigit()):
+                    bad.append(r); continue
                 rows.append(r)
                 if a.limit and len(rows) >= a.limit: break
+    if bad:
+        with open(path, "a", encoding="utf-8") as ob:
+            for r in bad:
+                if r.get("pr_id"): ob.write(json.dumps({"pr_id": r["pr_id"], "status": "not_found", "schema": 2, "note": "unparsable input row (missing owner/repo/number)"}) + "\n")
+        log(f"skipped {len(bad)} unparsable input rows")
     qcommit = COMMIT_LIGHT if a.scope == "rest" else COMMIT_FULL
     log(f"shard {a.shard}/{a.of}: {len(rows)} PRs to fetch ({len(done)} already final)")
     t0, n = time.time(), 0
     with open(path, "a", encoding="utf-8") as out:
-        for s in range(0, len(rows), a.batch):
-            batch = rows[s:s + a.batch]
-            d = gh.run(build(batch, qcommit))
+        pending = [rows[s:s + a.batch] for s in range(0, len(rows), a.batch)]
+        pending.reverse(); it = 0
+        while pending:
+            batch = pending.pop()
+            d = gh.run(build(batch, qcommit), tries=(8 if len(batch) == 1 else 3))
+            if d is None and len(batch) > 1:
+                h = (len(batch) + 1) // 2
+                log('batch of', len(batch), 'failed, splitting')
+                pending.append(batch[h:]); pending.append(batch[:h])
+                continue
             if d is None:
                 for r in batch: out.write(json.dumps({"pr_id": r["pr_id"], "status": "error", "schema": 2, "note": "request failed"}) + "\n")
                 continue
@@ -195,8 +212,8 @@ def main():
                 else:
                     rec = res
                 out.write(json.dumps(rec) + "\n")
-            out.flush(); n += len(batch)
-            if (s // a.batch) % 20 == 0:
+            out.flush(); n += len(batch); it += 1
+            if it % 20 == 0:
                 rate = n / max(time.time() - t0, 1) * 3600
                 log(f"{n}/{len(rows)} done, ~{int(rate)} PRs/hour, ETA {(len(rows)-n)/max(rate,1):.1f} h | rate-limit left {gh.last.get('remaining')}, batch query cost {gh.batch_cost}")
     log("shard finished")
