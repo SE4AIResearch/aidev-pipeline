@@ -20,7 +20,7 @@ run_workers fc                                                                  
 run_workers fp                                                                               # 2b. parent counts for records collected before parents were requested for all commits (no-op otherwise)
 python3 classify.py --input "$W/prs.csv.gz" --fetched "$W/out_v2" --check --check-all || { echo "PRs still missing: rerun this script (add --retry to fetch_commits for not_found)"; exit 1; }
 python3 classify.py --input "$W/prs.csv.gz" --fetched "$W/out_v2" --dataset-commits "$W/pr_commits.csv.gz" --strict \
-  --result "$W/v3_classified.csv" --summary "$W/v3_classification_summary.txt" --commit-audit "$W/v3_commit_audit.csv.gz" --unmapped "$W/v3_unmapped_accounts.csv"   # 3.
+  --result "$W/v3_classified.csv" --summary "$W/v3_classification_summary.txt" --commit-audit "$W/v3_commit_audit.csv.gz" --unmapped "$W/v3_unmapped_accounts.csv" --rm-commits "$W/v3_rm_commits.csv.gz"   # 3.
 python3 verify_output.py --classified "$W/v3_classified.csv" --audit "$W/v3_commit_audit.csv.gz" --strict   # 3b. independent check, must say VERIFIED
 run_workers fs                                                                              # 4.
 python3 fetch_status.py --input "$W/prs.csv.gz" --out "$W/status_out" --check
