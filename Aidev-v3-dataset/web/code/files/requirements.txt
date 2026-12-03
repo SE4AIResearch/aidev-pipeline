@@ -1,4 +1,4 @@
-# Tested versions (macOS, Python 3.13). Python 3.9+ is required.
+# Tested versions (macOS, Python 3.13). These versions need Python 3.11 or newer.
 pandas==3.1.0
 numpy==2.5.4
 scipy==1.18.1

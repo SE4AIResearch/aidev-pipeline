@@ -33,6 +33,9 @@ bash run_route_a.sh
 It downloads everything into `~/aidev-v3-replication`, runs every step of
 [route A](#5-route-a--reproduce-the-published-results) and ends with **PASS** or **FAIL** for every output file.
 
+**Run time:** about **3 minutes** on a laptop (tested on a MacBook Air with Python 3.13), plus the download time for
+about 0.2 GB from the website and the two AIDev files from Hugging Face. Every step prints its elapsed time.
+
 ---
 
 ## 2. Which route do you need?
@@ -52,8 +55,8 @@ It downloads everything into `~/aidev-v3-replication`, runs every step of
 
 | Needed for | Requirement |
 |---|---|
-| All routes | Python 3.9 or newer, `curl`, `unzip`, `gunzip`, about 3 GB of free disk space |
-| All routes | Python packages from `requirements.txt` (tested: Python 3.13, pandas 3.1.0, numpy 2.5.4, scipy 1.18.1, pyarrow 26.0.0) |
+| All routes | **Python 3.11 or newer** (tested on 3.13), `curl`, `unzip`, `gunzip`, about 3 GB of free disk space |
+| All routes | Python packages from `requirements.txt` (tested: pandas 3.1.0, numpy 2.5.4, scipy 1.18.1, pyarrow 26.0.0; these versions need Python 3.11+) |
 | Routes B and C | GitHub tokens, one per line in `~/.gh_tokens` |
 | Route C | Java and a Slurm cluster |
 
@@ -71,7 +74,7 @@ pip install -r requirements.txt
 
 | File | Contents | Download |
 |---|---|---|
-| `aidev-v3-code.zip` | All scripts, this guide (`Guide.md`), `run_route_a.sh`, `requirements.txt`, `SHA256SUMS.txt`, and the published outputs in `reference/` | [aidev-v3-code.zip](https://aidev-v3.onrender.com/code/aidev-v3-code.zip) |
+| `aidev-v3-code.zip` | All scripts, this guide (`Guide.md`), `run_route_a.sh`, `requirements.txt`, `SHA256SUMS.txt`, and the published outputs in `reference/` | [aidev-v3-code.zip](https://aidev-v3.onrender.com/code/aidev-v3-code.zip) · [checksum](https://aidev-v3.onrender.com/code/files/aidev-v3-code.zip.sha256) |
 | `v3_full.db.gz` | The **full** study database: all 939,409 AIDev v3 PRs, their labels, the RefactoringMiner runs, commits and 199,084 refactorings | [v3_full.db.gz](https://aidev-v3.onrender.com/download/v3_full.db.gz) |
 | `aidev_github_data.zip` | The frozen GitHub data used in the paper (PR size, PR details and reviews, review-request events, comment and review authors) | [aidev_github_data.zip](https://aidev-v3.onrender.com/code/files/data/aidev_github_data.zip) |
 | `all_pull_request.parquet`<br>`human_pull_request.parquet` | PR titles and descriptions from the AIDev dataset (Hugging Face `hao-li/AIDev`, revision `68ed5f4b80d27a9e057fc57567f38bd322ac73ec`) | [Hugging Face](https://huggingface.co/datasets/hao-li/AIDev/tree/68ed5f4b80d27a9e057fc57567f38bd322ac73ec) |
@@ -83,13 +86,16 @@ population, so they cannot reproduce the totals of Tables 1–12.
 **Which AIDev files?** Only the two parquet files above, from the pinned revision. Other AIDev files (for example the
 commit parquet) are not needed.
 
-**Checksums.** `SHA256SUMS.txt` lists the SHA-256 checksum of every input file. `run_route_a.sh` checks them automatically.
+**Checksums.** The SHA-256 of `aidev-v3-code.zip` is published next to its download button and in
+[`aidev-v3-code.zip.sha256`](https://aidev-v3.onrender.com/code/files/aidev-v3-code.zip.sha256) (a zip cannot contain its own
+checksum). Inside the zip, `SHA256SUMS.txt` lists the SHA-256 of every other input file (the database, the GitHub data
+and the two AIDev files). `run_route_a.sh` checks all of them automatically.
 
 ---
 
 ## 5. Route A — reproduce the published results
 
-`run_route_a.sh` runs all of the steps below in order. They are shown here one by one so each can be understood or run
+`run_route_a.sh` runs all of the steps below in order (about 3 minutes plus downloads). They are shown here one by one so each can be understood or run
 on its own. Every step writes only inside `$R`.
 
 ### Step 0 — Set the folders
@@ -115,6 +121,7 @@ SITE=https://aidev-v3.onrender.com
 HF=https://huggingface.co/datasets/hao-li/AIDev/resolve/68ed5f4b80d27a9e057fc57567f38bd322ac73ec
 
 curl -L -o aidev-v3-code.zip      $SITE/code/aidev-v3-code.zip
+curl -L -o aidev-v3-code.zip.sha256  $SITE/code/files/aidev-v3-code.zip.sha256
 curl -L -o v3_full.db.gz          $SITE/download/v3_full.db.gz
 curl -L -o aidev_github_data.zip  $SITE/code/files/data/aidev_github_data.zip
 curl -L -o $V/all_pull_request.parquet    $HF/all_pull_request.parquet
@@ -124,6 +131,7 @@ curl -L -o $V/human_pull_request.parquet  $HF/human_pull_request.parquet
 ### Step 2 — Unpack and verify
 
 ```bash
+shasum -a 256 -c aidev-v3-code.zip.sha256     # must print: aidev-v3-code.zip: OK (Linux: sha256sum -c)
 unzip -q aidev-v3-code.zip -d code_tmp && mv code_tmp/aidev-v6 $C && rmdir code_tmp
 gunzip -c v3_full.db.gz > $DB
 unzip -q aidev_github_data.zip -d $G      # creates rq3_size/ rq4_fetch/ rq4_events/ rq4_fetch3/
@@ -234,29 +242,35 @@ G=$R/github_data_new
 mkdir -p $G
 cd $C
 
-shards() { for K in $(seq 0 $((N-1))); do "$@" --token-index $K --shard $K --of $N & done; wait; }
+# start one process per token, wait for EACH of them, and fail if any shard failed
+shards() {
+  local pids=() rc=0 K p
+  for K in $(seq 0 $((N-1))); do "$@" --token-index $K --shard $K --of $N & pids+=($!); done
+  for p in "${pids[@]}"; do wait "$p" || rc=1; done
+  if [ $rc -eq 0 ]; then echo "OK: all $N shards finished"; else echo "FAILED: a shard failed - run this step again (it resumes)"; fi
+  return $rc
+}
 ```
 
 ### The six collection steps, in order
 
+1. PR details, reviews and comments (`rq4_fetch/`)
+2. The same for the 108 merged PRs that have no merge date in the database
+3. Review-request events (`rq4_events/`)
+4. Review-request events for the same 108 PRs
+5. Author of every comment and review (`rq4_fetch3/`); it reads the output of steps 1 and 2
+6. PR size for the PRs not already in `rq4_fetch/` (`rq3_size/`)
+
+The steps are joined with `&&`, so the sequence stops at the first step that fails:
+
 ```bash
-# 1. PR details, reviews and comments
-shards python3 rq4/rq4_fetch.py --db $DB --out $G/rq4_fetch
-
-# 2. The same for the 108 merged PRs that have no merge date in the database
-python3 rq4/rq4_fetch_extra.py --db $DB --out $G/rq4_fetch --token-index 0 --shard 0 --of 1
-
-# 3. Review-request events
-shards python3 rq4/rq4_fetch2.py --db $DB --out $G/rq4_events
-
-# 4. Review-request events for the same 108 PRs
-python3 rq4/rq4_fetch2_extra.py --db $DB --out $G/rq4_events --token-index 0 --shard 0 --of 1
-
-# 5. Author of every comment and review (reads the output of steps 1 and 2)
-shards python3 rq4/rq4_fetch3.py --db $DB --fetched $G/rq4_fetch --out $G/rq4_fetch3
-
-# 6. PR size for the PRs not already in rq4_fetch
-shards python3 rq3/rq3_size_fetch.py --db $DB --skip $G/rq4_fetch --out $G/rq3_size
+shards  python3 rq4/rq4_fetch.py        --db $DB --out $G/rq4_fetch                                   && \
+python3 rq4/rq4_fetch_extra.py          --db $DB --out $G/rq4_fetch  --token-index 0 --shard 0 --of 1  && \
+shards  python3 rq4/rq4_fetch2.py       --db $DB --out $G/rq4_events                                  && \
+python3 rq4/rq4_fetch2_extra.py         --db $DB --out $G/rq4_events --token-index 0 --shard 0 --of 1  && \
+shards  python3 rq4/rq4_fetch3.py       --db $DB --fetched $G/rq4_fetch --out $G/rq4_fetch3           && \
+shards  python3 rq3/rq3_size_fetch.py   --db $DB --skip $G/rq4_fetch --out $G/rq3_size                && \
+echo "ALL SIX STEPS FINISHED"
 ```
 
 Then run steps 7 and 8 of route A with `G=$R/github_data_new`. Every fetch script lists its options with `--help`.
@@ -303,15 +317,36 @@ cp $R/labels_work/snapshot/snapshot.db $V3_DATA/refminer_v3.db
 
 ### Step C4 — Run RefactoringMiner and load the results
 
+First edit the two Slurm files for your cluster. The lines marked `# EDIT FOR YOUR CLUSTER` in
+`pipeline/run_refminer.sbatch` and `pipeline/run_refminer_rerun.sbatch` set the partition, the Java module, the folder
+of a recent `git` (`gitbin`) and the Python environment.
+
 ```bash
-bash   $C/pipeline/2_setup_refminer.sh
-sbatch --wait $C/pipeline/run_refminer.sbatch     # one task per shard; safe to restart
-python3 $C/pipeline/4_build_db.py                  # loads the results into $V3_DATA/refminer_v3.db
+cd $C/pipeline
+mkdir -p logs                                              # the jobs write their logs here
+bash 2_setup_refminer.sh
+
+# first run: every selected PR (10 shards, limits: 900 s per PR, 300 s per commit, 50 commits per PR)
+J=$(sbatch --parsable --wait run_refminer.sbatch)
+sacct -j $J -X -n --format=JobID,State | grep -v COMPLETED   # must print nothing; if a shard failed, submit again (it resumes)
+
+# rerun: only the PRs that timed out or were skipped, with no PR time limit and no commit limit
+J=$(sbatch --parsable --wait run_refminer_rerun.sbatch)
+sacct -j $J -X -n --format=JobID,State | grep -v COMPLETED   # must print nothing
+
+python3 4_build_db.py                                      # loads the results into $V3_DATA/refminer_v3.db
 ```
+
+> `4_build_db.py` prints `analysed (every measurement commit loaded) …`: **40,239** in the study. A rebuild can end up
+> slightly different, because repositories and commits can change or disappear on GitHub.
 
 ### Step C5 — Tables and research questions
 
 Run steps 3–9 of route A with `DB=$V3_DATA/refminer_v3.db` (and the route B data for RQ3 and RQ4).
+
+> RQ1 and RQ2 read the `excluded_326.csv` that ships next to their scripts, not the output of the authorship check.
+> After a rebuild, run the authorship check (step 6) first, then copy its `excluded_326.csv` into `$C/rq1/` and
+> `$C/rq2/` before running RQ1 and RQ2.
 
 ---
 

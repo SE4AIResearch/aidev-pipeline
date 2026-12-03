@@ -3,7 +3,7 @@
 # Writes only inside $R. Safe to re-run: files already downloaded are reused.
 set -euo pipefail
 R=${R:-$HOME/aidev-v3-replication}            # everything goes here
-PY=${PY:-python3}                             # Python 3.9+ with requirements.txt installed
+PY=${PY:-python3}                             # Python 3.11+ (tested on 3.13) with requirements.txt installed
 SITE=${SITE:-https://aidev-v3.onrender.com}   # project website
 HF=${HF:-https://huggingface.co/datasets/hao-li/AIDev/resolve/68ed5f4b80d27a9e057fc57567f38bd322ac73ec}  # AIDev release used in the study
 C=$R/code; V=$R/aidev_v3; DB=$R/v3_full.db; G=$R/github_data; O=$R/out
@@ -13,12 +13,14 @@ cd "$R"; T0=$SECONDS; step() { echo; echo "[$1] $2   (elapsed $(( (SECONDS-T0)/6
 step 1/9 "download the code, the full database, the frozen GitHub data and the two AIDev files"
 get() { [ -s "$2" ] || curl -fL --retry 3 -o "$2.part" "$1" && { [ -s "$2" ] || mv "$2.part" "$2"; }; }
 get "$SITE/code/aidev-v3-code.zip"            aidev-v3-code.zip
+rm -f aidev-v3-code.zip.sha256 && get "$SITE/code/files/aidev-v3-code.zip.sha256" aidev-v3-code.zip.sha256
 get "$SITE/download/v3_full.db.gz"            v3_full.db.gz
 get "$SITE/code/files/data/aidev_github_data.zip" aidev_github_data.zip
 get "$HF/all_pull_request.parquet"            "$V/all_pull_request.parquet"
 get "$HF/human_pull_request.parquet"          "$V/human_pull_request.parquet"
 
 step 2/9 "unpack and check the files against SHA256SUMS.txt"
+$PY -c "import hashlib,sys; w=open('aidev-v3-code.zip.sha256').read().split()[0]; h=hashlib.sha256(open('aidev-v3-code.zip','rb').read()).hexdigest(); print('OK       aidev-v3-code.zip' if h==w else 'MISMATCH aidev-v3-code.zip (delete it and run again)'); sys.exit(h!=w)"
 rm -rf "$C" code_tmp && unzip -q aidev-v3-code.zip -d code_tmp && mv code_tmp/aidev-v6 "$C" && rmdir code_tmp
 $PY - "$C/SHA256SUMS.txt" "$R" "$V" <<'EOF'
 import hashlib, os, sys
