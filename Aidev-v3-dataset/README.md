@@ -33,5 +33,6 @@ RQ1, RQ2 and RQ3 use one population: the **11,348 PRs** (10,207 Agent, 1,141 Hum
 - `code/tools/` snapshot, table-building, verification and comparison tools.
 - `docs/earlier_notes/` the earlier run plan and review response (written before the re-run).
 
-## Not in this folder (on JARVIS, in `~/aidev-v6/pipeline/data/`)
-The database `refminer_v3.db` and the RefactoringMiner run files `runs/shard_*.jsonl` are too large for this folder and stay on JARVIS.
+## Reproducing the results
+Follow `Guide.md`. The full database (`v3_full.db.gz`), the frozen GitHub data and all the code can be downloaded from the
+website's Replication Package tab (https://aidev-v3.onrender.com). The RefactoringMiner run files (`runs/shard_*.jsonl`) are not part of the release.
