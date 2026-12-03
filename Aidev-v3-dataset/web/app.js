@@ -209,12 +209,12 @@
   function pipelineDiagram() {
     var fl = el('div', 'rpflow');
     function bx(x, y, n, a, b2, w) { w = w || 118; return '<g><rect x="' + x + '" y="' + y + '" width="' + w + '" height="62" rx="10" class="rpbox"/><circle cx="' + (x + 16) + '" cy="' + (y + 16) + '" r="10" class="rpdot"/><text x="' + (x + 16) + '" y="' + (y + 20) + '" text-anchor="middle" class="rpn">' + n + '</text><text x="' + (x + w / 2) + '" y="' + (y + 40) + '" text-anchor="middle" class="rpt">' + a + '</text><text x="' + (x + w / 2) + '" y="' + (y + 55) + '" text-anchor="middle" class="rps">' + b2 + '</text></g>'; }
-    var sv = '<svg viewBox="0 0 680 246" role="img" aria-label="Pipeline from dataset to research questions"><defs><marker id="rpar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="rparr"/></marker></defs>';
+    var sv = '<svg viewBox="0 0 680 222" role="img" aria-label="Pipeline from dataset to research questions"><defs><marker id="rpar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="rparr"/></marker></defs>';
     var xs = [0, 140, 280, 420, 560];
     [['1', 'Dataset', 'Hugging Face'], ['2', 'Classify', 'Agent / Human'], ['3', 'Select', '40,431 PRs'], ['4', 'RefactoringMiner', 'every commit'], ['5', 'Database', '40,239 analysed']].forEach(function (b, n) { sv += bx(xs[n], 8, b[0], b[1], b[2]); if (n < 4) sv += '<line x1="' + (xs[n] + 118) + '" y1="39" x2="' + (xs[n + 1] - 2) + '" y2="39" class="rpln" marker-end="url(#rpar)"/>'; });
     var x6 = [0, 115, 230, 345, 460, 575];
     [['6a', 'Tables 1-12', 'Statistics'], ['6b', 'RQ1', 'keywords'], ['6c', 'RQ2', 'quality, smells'], ['6d', 'Authorship', '1,141 Human PRs'], ['6e', 'RQ3', 'operations'], ['6f', 'RQ4', 'review effort']].forEach(function (b, n) { sv += '<path d="M619,70 L619,100 L' + (x6[n] + 52) + ',100 L' + (x6[n] + 52) + ',150" class="rpln" fill="none" marker-end="url(#rpar)"/>' + bx(x6[n], 152, b[0], b[1], b[2], 104); });
-    sv += '<text x="340" y="238" text-anchor="middle" class="rps">RQ1 to RQ3 use the same 11,348 PRs. Run 6d before 6e and 6f (they need its Human list).</text></svg>';
+    sv += '</svg>';
     fl.innerHTML = sv; return fl;
   }
 
