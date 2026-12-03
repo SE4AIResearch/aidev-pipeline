@@ -30,6 +30,11 @@ RQ1, RQ2 and RQ3 use one population: the **11,348 PRs** (10,207 Agent, 1,141 Hum
 - `code/classification/` the agent / human / hybrid / unclassified classification scripts and their tests.
 - `code/sql/` the 12 table queries; `./run_all.sh <database> <output folder>` rebuilds all 12 CSV files.
 - `code/tools/` snapshot, table-building, verification and comparison tools.
+- `results_keep_structure/` sensitivity check for RQ1 and RQ2: the same analysis run on the full description text, with headings and checklists kept.
+- `sensitivity_1467/` sensitivity check: all four RQs run on the 1,467 Human PRs before the authorship check (the main results use 1,141).
+- `web/` the website's pages (HTML, JavaScript, CSS) and the code files it serves.
+- `6_ui.py` the code behind the website (https://aidev-v3.onrender.com): serves the pages, the search and the downloads.
+- `common.py` shared helper functions for the RefactoringMiner pipeline, used by `3_run_refminer.py`, `4_build_db.py` and `6_ui.py`.
 
 ## Reproducing the results
 Follow `Guide.md`. The full database (`v3_full.db.gz`), the frozen GitHub data and all the code can be downloaded from the
