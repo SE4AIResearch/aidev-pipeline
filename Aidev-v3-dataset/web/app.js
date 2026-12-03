@@ -775,7 +775,7 @@
         if (f.csv) { right.append(el('span', 'dlsize', size(f.size_csv))); var b2 = el('a', 'btn', 'CSV'); b2.href = '/download/' + encodeURIComponent(f.csv); b2.setAttribute('download', f.csv); right.append(b2); }
         row.append(info, right); return row; }
       var c = dashCard('1. Databases', 'The study data as SQLite databases and CSV files. Pick the one that fits what you want to do.');
-      c.append(el('div', 'dbnote', 'Every database comes in two forms. SQLite (.db.gz): unzip it (for example: gunzip v3_full.db.gz) and open it with any SQLite tool or Python\u2019s sqlite3. CSV: one row per refactoring with its pull request, made from the same SQLite file; it opens directly in Excel or any spreadsheet.'));
+      c.append(el('div', 'dbnote', 'Every database comes in two forms with the same data. SQLite (.db.gz): unzip it (for example: gunzip v3_full.db.gz) and open it with any SQLite tool or Python\u2019s sqlite3. CSV (.zip): one CSV file per table of that SQLite file, with every row and column; the files open directly in Excel or any spreadsheet.'));
       var GRP = [
         ['Full database', 'Every pull request in AIDev v3 with its label and every refactoring RefactoringMiner found. Start here to explore the data or build your own analysis.', function (f) { return f.key === 'full'; }],
         ['Analysed pull requests', 'Only the pull requests RefactoringMiner analysed successfully, with their refactorings.', function (f) { return f.key === 'analysed'; }],
@@ -848,8 +848,6 @@
   document.querySelectorAll('#f-max button').forEach(function (b) { b.onclick = function () {
     state.max = b.dataset.v; document.querySelectorAll('#f-max button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); state.offset = 0; run(); }; });
   $('#side-toggle').onclick = function () { var on = $('#side').classList.toggle('open'); this.setAttribute('aria-expanded', on ? 'true' : 'false'); };
-  ['Extract Method', 'Rename Method', 'Move Class', 'Inline Method', 'Extract Variable', 'Pull Up Method'].forEach(function (t) {
-    var c = el('button', 'chip', t); c.type = 'button'; c.onclick = function () { $('#q').value = t; state.offset = 0; run(); }; $('#chips').append(c); });
   ['#view-stats', '#view-research', '#view-database'].forEach(function (s) {          // the other pages fill in after a fetch: animate what appears
     var n = $(s), t = null; if (!n) return;
     new MutationObserver(function () { clearTimeout(t); t = setTimeout(function () { liven(n); }, 60); }).observe(n, { childList: true, subtree: true }); });
