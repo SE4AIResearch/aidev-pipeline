@@ -25,14 +25,20 @@ RQ1, RQ2 and RQ3 use one population: the **11,348 PRs** (10,207 Agent, 1,141 Hum
 
 ## Folders
 - `RQ1/` to `RQ4/` the research-question scripts and results (above).
-- `tables/` Tables 1-12 as CSV, plus `AIDev_v3_tables_1-12.xlsx` (one tab per table and a summary tab) and `CHANGES.md` (which tables changed and by how much).
-- `outputs/` the status summary and the PRs-used summary above.
+- `tables/` Tables 1-12 as CSV, plus `CHANGES.md` (which tables changed and by how much).
 - `code/pipeline/` the RefactoringMiner runner (`3_run_refminer.py`), database loader (`4_build_db.py`), Slurm job files, and the viewer.
 - `code/classification/` the agent / human / hybrid / unclassified classification scripts and their tests.
 - `code/sql/` the 12 table queries; `./run_all.sh <database> <output folder>` rebuilds all 12 CSV files.
 - `code/tools/` snapshot, table-building, verification and comparison tools.
-- `docs/earlier_notes/` the earlier run plan and review response (written before the re-run).
 
 ## Reproducing the results
 Follow `Guide.md`. The full database (`v3_full.db.gz`), the frozen GitHub data and all the code can be downloaded from the
 website's Replication Package tab (https://aidev-v3.onrender.com). The RefactoringMiner run files (`runs/shard_*.jsonl`) are not part of the release.
+
+## Working checks (top level, not needed to reproduce the results)
+These one-off checks were used while building the dataset. `Guide.md` does not use them.
+- `check_human.py`: looks at the Human PR table of AIDev v3 on Hugging Face and counts how many Human PRs fall in the curated repositories and in repositories with more than 100 stars.
+- `find_111.py`: compares the curated `pull_request` table with `all_pull_request` and finds PRs that are in `all_pull_request` (same repositories) but not in the curated table.
+- `extra_prs_not_in_curated.csv`: the PRs found by `find_111.py`.
+- `compare_curated.py`: compares `pull_request.parquet` between AIDev releases on Hugging Face (the paper's release, 33,596 PRs, and v3, 33,707 PRs) and lists the PRs that were added or removed.
+- `fp_check.py`: checks the RQ2 keyword search for false matches of "refactor" that come only from checklist lines (unchecked boxes) or Copilot tip text, for the Agent PRs and both Human sets (1,467 and 1,141).
