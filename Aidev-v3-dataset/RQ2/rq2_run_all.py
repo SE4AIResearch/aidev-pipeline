@@ -111,6 +111,9 @@ def empty(x):
 ids = pd.read_csv(os.path.join(A.rq1, "rq1_analysed_prs.csv"))[["pr_id", "label", "agent", "repo", "pr_number"]]
 _nr = pd.read_csv(os.path.join(A.rq1, 'rq1_analysed_prs.csv'), usecols=['pr_id', 'n_ref'])
 ids = ids if A.all_prs else ids[ids.pr_id.isin(_nr[_nr.n_ref > 0].pr_id)]
+_d = os.path.dirname(os.path.abspath(__file__)); _ex = next((p for p in (os.path.join(_d, 'excluded_326.csv'), os.path.join(A.rq1, 'excluded_326.csv'), os.path.join(_d, '..', 'RQ3', 'excluded_326.csv'), os.path.join(_d, '..', 'rq3', 'excluded_326.csv')) if os.path.exists(p)), None)
+if not _ex: raise SystemExit('excluded_326.csv not found: put it next to rq2_run_all.py')
+ids = ids[~ids.pr_id.isin(pd.read_csv(_ex).pr_id)]  # drop the 326 excluded Human PRs
 ids["_key"] = ids["repo"].str.lower() + "#" + ids["pr_number"].astype(str)
 _c = ids.groupby("_key").label.nunique()
 assert (_c <= 1).all(), "same repo+PR number has conflicting labels: " + ", ".join(_c[_c > 1].index[:5])

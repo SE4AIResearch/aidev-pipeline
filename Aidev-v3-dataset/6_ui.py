@@ -641,7 +641,7 @@ def pr_detail(pr_id, db, q=""):
 
 
 DL_DIR = DATA / "downloads"                    # the SQLite downloads of the Database tab (made by build_downloads.py)
-DL_NAME = re.compile(r"^v3_[a-z0-9_]+\.db\.gz$")
+DL_NAME = re.compile(r"^v3_[a-z0-9_]+\.(db\.gz|csv)$")
 
 
 def downloads():
@@ -657,7 +657,13 @@ def downloads():
     for m in items:
         f = DL_DIR / m.get("file", "")
         if DL_NAME.match(m.get("file", "")) and f.is_file():
-            out.append(dict(m, size_gz=f.stat().st_size))
+            e = dict(m, size_gz=f.stat().st_size)
+            c = DL_DIR / str(m.get("csv", ""))
+            if m.get("csv") and DL_NAME.match(m["csv"]) and c.is_file():
+                e["size_csv"] = c.stat().st_size
+            else:
+                e.pop("csv", None)
+            out.append(e)
     return dict(available=bool(out), files=out)
 
 
@@ -714,7 +720,7 @@ def make_handler(db):
                     f = DL_DIR / name
                     if not DL_NAME.match(name) or not f.is_file():
                         return self.js({"error": "not found"}, 404)
-                    return self.send_file(f, "application/gzip", name)
+                    return self.send_file(f, "text/csv; charset=utf-8" if name.endswith(".csv") else "application/gzip", name)
                 m = re.match(r"^/code/(.+)$", u.path)  # CODE_ROUTE
                 if m:
                     from urllib.parse import unquote

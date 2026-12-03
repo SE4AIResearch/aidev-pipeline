@@ -65,7 +65,7 @@ pop = pop[pop.pr_id.isin(recs) & pop.pr_id.isin(au)].copy()
 print("analysed (fetched):", pop.groupby("group").size().to_dict())
 if pop.group.nunique() < 2: sys.exit("one group has no fetched PRs yet - run rq4_fetch.py first")
 pop["created"] = pd.to_datetime(pop.created_at, utc=True, errors="coerce")
-pop["merged_at"] = [m if m else recs[p].get("merged_at") for m, p in zip(pop.merged_at, pop.pr_id)]
+pop["merged_at"] = [m if isinstance(m, str) and m else recs[p].get("merged_at") for m, p in zip(pop.merged_at, pop.pr_id)]  # works with any pandas version (missing = None or NaN)
 pop["merged"] = pd.to_datetime(pop.merged_at, utc=True, errors="coerce")
 pop["Time_To_Merge_h"] = (pop.merged - pop.created).dt.total_seconds() / 3600
 R = pop.pr_id.map(recs)

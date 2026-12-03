@@ -264,3 +264,33 @@ body { background-image: radial-gradient(900px 340px at 50% -80px, rgba(94,164,1
 .scopt{margin-left:6px;font-size:11px;color:var(--muted,#8a97a8)}
 .scdl{text-align:right;white-space:nowrap}.scdl .btn{padding:3px 10px;font-size:12.5px}
 /* dbpage-end */
+
+/* db-single */
+#db-list > * + * { margin-top: 22px; }
+#db-list .dcard > h3 { font-size: 21px; letter-spacing: -.01em; }
+#db-list .dcard > .dsub { font-size: 14px; }
+.dbnote{margin:10px 0 2px;padding:10px 14px;border-radius:10px;font-size:13px;line-height:1.5;background:rgba(42,157,143,.10);border:1px solid rgba(42,157,143,.25)}
+.dbgroup{margin-top:26px}
+.dbghead{padding:0 0 10px 12px;border-left:3px solid #2a9d8f;margin-bottom:10px}
+.dbgtitle{font-size:16px;font-weight:700;letter-spacing:.01em;color:#5fc3b5}
+.dbgcap{margin-top:3px;font-size:13px;color:var(--muted,#8a97a8)}
+.dllist{display:grid;gap:10px}
+.dlrow.dbfile{border:1px solid rgba(127,140,160,.22);border-top:1px solid rgba(127,140,160,.22);border-radius:12px;padding:14px 16px;background:rgba(127,127,127,.06)}
+.dlrow.dbfile:hover{border-color:rgba(42,157,143,.55);background:rgba(42,157,143,.06)}
+.dbfile .dlname strong{font-size:16px}
+.dbfile .dldesc{margin-top:4px;font-size:13.5px}
+.dbfile .dlsize{font-size:12.5px;color:var(--muted,#8a97a8);margin-right:10px}
+.dbmeta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.dbchip{display:inline-flex;gap:5px;font-size:12px;padding:2px 9px;border-radius:999px;background:rgba(127,127,127,.14)}
+.dbk{color:var(--muted,#8a97a8)}.dbv{font-weight:700;font-variant-numeric:tabular-nums}
+.dbmeta .rpfile{font-size:11.5px;opacity:.75}
+.scstep{margin-top:14px;padding:14px 16px;border:1px solid rgba(127,140,160,.22);border-radius:12px;background:rgba(127,127,127,.06)}
+.scstep:first-of-type{margin-top:18px}
+.scsthead{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.scnum{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:#2a9d8f;color:#fff}
+.sctitle strong{font-size:16px;margin-right:8px;color:#5fc3b5}.scsub{font-size:13px;color:var(--muted,#8a97a8)}
+.scrow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0 4px 38px;border-top:1px dashed rgba(127,140,160,.18);margin-top:8px}
+.scsthead + .scrow{border-top:0;margin-top:0}
+.scinfo{min-width:0}.scinfo .rpfile{font-size:13.5px;font-weight:600}.scinfo .dldesc{margin-top:4px}
+@media (max-width:700px){.scrow{flex-direction:column;align-items:flex-start;padding-left:0}}
+/* /db-single */

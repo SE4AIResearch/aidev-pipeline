@@ -759,106 +759,62 @@
     fetch('/api/downloads').then(function (r) { return r.json(); }).then(function (d) {
       box.dataset.loaded = '1';
       if (!d.available) { box.replaceChildren(el('div', 'empty', 'The database files are not on this server yet.')); return; }
-      /* db-sections */
-      var c = dashCard('SQLite downloads', 'Pick the file that matches what you want to study.');
+      /* db-single: one page, 1. databases, 2. scripts (no Reproduce) */
+      function sizeTxt(f) { return size(f.size_gz); }
+      function meta(f) {
+        var m = el('div', 'dbmeta'), both = f.key === 'full' || f.key === 'analysed' || f.key.indexOf('rq') === 0 || f.key.indexOf('lang_') === 0;
+        [['PRs', fmt(f.prs)]].concat(both ? [['Agent', fmt(f.agent_prs)], ['Human', fmt(f.human_prs)]] : []).concat([['Refactorings', fmt(f.refactorings)]]).forEach(function (x) {
+          var s2 = el('span', 'dbchip'); s2.append(el('span', 'dbk', x[0]), el('span', 'dbv', x[1])); m.append(s2); });
+        m.append(el('code', 'rpfile', f.file)); return m; }
       function drow(f) {
-        var row = el('div', 'dlrow'), info = el('div', 'dlinfo');
-        var nm = el('div', 'dlname'); nm.append(el('strong', '', f.title), ' ', el('span', 'dlcount', fmt(f.prs) + ' PRs'));
-        info.append(nm, el('div', 'dldesc', f.description),
-          el('div', 'dldesc', fmt(f.refactorings) + ' refactorings' + (f.key === 'full' || f.key === 'analysed' || f.key.indexOf('rq') === 0 ? ' · Agent ' + fmt(f.agent_prs) + ' · Human ' + fmt(f.human_prs) : '') + ' · ' + f.file));
-        var right = el('div', 'dlright'); right.append(el('span', 'dlsize', size(f.size_gz)));
-        var a = el('a', 'btn primary', 'Download'); a.href = '/download/' + encodeURIComponent(f.file); a.setAttribute('download', f.file); right.append(a);
+        var row = el('div', 'dlrow dbfile'), info = el('div', 'dlinfo');
+        info.append(el('div', 'dlname', ''), el('div', 'dldesc', f.description), meta(f));
+        info.firstChild.append(el('strong', '', f.title));
+        var right = el('div', 'dlright'); right.append(el('span', 'dlsize', sizeTxt(f)));
+        var a = el('a', 'btn primary', f.csv ? 'SQLite' : 'Download'); a.href = '/download/' + encodeURIComponent(f.file); a.setAttribute('download', f.file); right.append(a);
+        if (f.csv) { right.append(el('span', 'dlsize', size(f.size_csv))); var b2 = el('a', 'btn', 'CSV'); b2.href = '/download/' + encodeURIComponent(f.csv); b2.setAttribute('download', f.csv); right.append(b2); }
         row.append(info, right); return row; }
+      var c = dashCard('1. Databases', 'The study data as SQLite databases and CSV files. Pick the one that fits what you want to do.');
+      c.append(el('div', 'dbnote', 'Every database comes in two forms. SQLite (.db.gz): unzip it (for example: gunzip v3_full.db.gz) and open it with any SQLite tool or Python\u2019s sqlite3. CSV: one row per refactoring with its pull request, made from the same SQLite file; it opens directly in Excel or any spreadsheet.'));
       var GRP = [
-        ['Everything', 'Start here if you want the whole dataset: every PR with its refactorings, to explore or build your own analysis.', function (f) { return f.key === 'full'; }],
-        ['Analysed PRs', 'Only the PRs that RefactoringMiner analysed successfully: the clean base for any refactoring analysis.', function (f) { return f.key === 'analysed'; }],
-        ['By research question', 'The exact PRs behind each research question, so you can reproduce its tables. Smaller and faster to open.', function (f) { return f.key.indexOf('rq') === 0; }]
+        ['Full database', 'Every pull request in AIDev v3 with its label and every refactoring RefactoringMiner found. Start here to explore the data or build your own analysis.', function (f) { return f.key === 'full'; }],
+        ['Analysed pull requests', 'Only the pull requests RefactoringMiner analysed successfully, with their refactorings.', function (f) { return f.key === 'analysed'; }],
+        ['One database per research question', 'Exactly the pull requests each research question uses, so its tables can be recomputed. Smaller and quicker to open.', function (f) { return f.key.indexOf('rq') === 0; }],
+        ['One database per language', 'Every PR of one RefactoringMiner language with all its refactorings, as SQLite and as CSV.', function (f) { return f.key.indexOf('lang_') === 0; }],
+        ['Agent or Human only', 'One group at a time, all of it or only the merged or unmerged pull requests.', function (f) { return /^(agent|human)/.test(f.key); }]
       ];
       var used = {};
       GRP.forEach(function (g) {
         var fl = d.files.filter(function (f) { if (used[f.key] || !g[2](f)) return false; used[f.key] = 1; return true; });
         if (!fl.length) return;
-        c.append(el('div', 'dlhead', g[0]), el('div', 'dlcap', g[1]));
-        var list = el('div', 'dllist'); fl.forEach(function (f) { list.append(drow(f)); }); c.append(list); });
+        var grp = el('div', 'dbgroup'), gh = el('div', 'dbghead'); gh.append(el('div', 'dbgtitle', g[0]), el('div', 'dbgcap', g[1])); grp.append(gh);
+        var list = el('div', 'dllist'); fl.forEach(function (f) { list.append(drow(f)); }); grp.append(list); c.append(grp); });
       var rest = d.files.filter(function (f) { return !used[f.key]; });
-      if (rest.length) { c.append(el('div', 'dlhead', 'Other files')); var l2 = el('div', 'dllist'); rest.forEach(function (f) { l2.append(drow(f)); }); c.append(l2); }
-      box.replaceChildren(c);
-      /* dbpage */
-      (function () {
-      function buildReproduce(goScripts) {
-              var r = dashCard('Reproduce the analyses', 'Rebuild the study from the public dataset, one step at a time. Each step names the file to run, what it needs and what it gives.');
-              function code(txt) {
-                var w = el('div', 'rpcode'), pre = el('pre', '', txt), b = el('button', 'btn rpcopy', 'Copy');
-                b.onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }, function () {}); };
-                w.append(pre, b); return w; }
-              function rich(t) { var sp = el('span', 'rpval'); t.split('`').forEach(function (x, n) { if (n % 2) sp.append(el('code', 'rpfile', x)); else if (x) sp.append(document.createTextNode(x)); }); return sp; }
-              function row(label, t) { var d = el('div', 'rprow'); d.append(el('span', 'rplab ' + label.toLowerCase(), label), rich(t)); return d; }
-              function card(n, title, run, needs, gives, cmd, dls) {
-                var c = el('div', 'rpcard'), h = el('div', 'rphead');
-                h.append(el('span', 'rpnum', String(n)), el('strong', '', title)); c.append(h, row('Run', run), row('Needs', needs), row('Gives', gives));
-                if (dls) { var dd = el('div', 'rpdl'); dls.forEach(function (f) { var a = el('a', 'btn', f); a.href = '/reproduce/' + f; a.setAttribute('download', f); dd.append(a); }); c.append(dd); }
-                if (cmd) { var dt = el('details', 'rpdet'); dt.append(el('summary', '', 'Show the command'), code(cmd)); c.append(dt); }
-                return c; }
-              var top = el('div', 'rpdl'), g = el('a', 'btn', 'Download the guide (REPRODUCE.md)'); g.href = '/code/REPRODUCE.md'; g.setAttribute('download', 'REPRODUCE.md'); top.append(g);
-              var gs = el('button', 'btn', 'Get the scripts'); gs.onclick = function () { goScripts(); }; top.append(gs); r.append(top);
-              r.append(el('div', 'rpnote', 'Short on time? Download a database in Downloads and start at step 6. Run every command from ~/aidev-v6 (unzip the scripts there).'));
+      if (rest.length) { var og = el('div', 'dbgroup'), oh = el('div', 'dbghead'); oh.append(el('div', 'dbgtitle', 'Other files')); og.append(oh); var l2 = el('div', 'dllist'); rest.forEach(function (f) { l2.append(drow(f)); }); og.append(l2); c.append(og); }
 
-              r.append(el('div', 'dlhead', 'Steps 1 to 5: build the database'));
-              r.append(card(1, 'Get the main dataset', 'Download from Hugging Face, `hao-li/AIDev`', 'Nothing', '`all_pull_request.parquet`, `human_pull_request.parquet`, `pr_commits.parquet` (939,409 PRs)'));
-              r.append(el('div', 'rparrow', '↓'));
-              r.append(card(2, 'Classify every PR as Agent, Human, Hybrid or Unclassified', '`labels/scripts/run_labels.sh`', 'the 3 parquet files from step 1, GitHub tokens (`~/.gh_tokens`)', '`v3_classified_merge.csv` (one label per PR), `v3_rm_commits.csv.gz` (commits to analyse)', 'cd labels/scripts\nV=~/aidev-v3-data N=9 W=~/labels_work bash run_labels.sh'));
-              r.append(el('div', 'rparrow', '↓'));
-              r.append(card(3, 'Select the PRs for RefactoringMiner', '`tools/build_snapshot.py`', 'the two files from step 2', '`refminer_v3.db` with 40,431 selected PRs (36,062 Agent, 4,369 Human)', 'python3 tools/build_snapshot.py --labels ~/labels_work/v3_classified_merge.csv \\\n  --rm-commits ~/labels_work/v3_rm_commits.csv.gz \\\n  --db pipeline/data/refminer_v3.db --out ~/labels_work/snapshot'));
-              r.append(el('div', 'rparrow', '↓'));
-              r.append(card(4, 'Run RefactoringMiner 3.1.6 on every selected commit', '`pipeline/2_setup_refminer.sh` once, then `pipeline/run_refminer.sbatch` (it runs `3_run_refminer.py`)', '`refminer_v3.db` from step 3, Java 17 or newer, git', 'one result file per PR in `pipeline/data/raw/`', 'cd pipeline && bash 2_setup_refminer.sh\nsbatch run_refminer.sbatch          # 10 shards, resumable\nsbatch run_refminer_rerun.sbatch    # PRs that timed out, no limits\n# what runs for every commit:\nRefactoringMiner -c <clone folder> <commit sha> -json <output>.json'));
-              r.append(el('div', 'rparrow', '↓'));
-              r.append(card(5, 'Load the results into the database', '`pipeline/4_build_db.py`', 'the result files from step 4', '`refminer_v3.db` filled: 40,239 analysed (99.53%), 192 errors. This is the database in the Downloads tab.', 'cd pipeline && python3 4_build_db.py'));
-
-              r.append(el('div', 'dlhead', 'Step 6: use the database'));
-              r.append(el('div', 'dlcap', 'Each can be run on its own. Run 6d (authorship check) before 6e and 6f: it makes the Human list of 1,141 PRs.'));
-              var grid = el('div', 'rpgrid');
-              grid.append(card('6a', 'Statistics tables', '`tools/build_tables.py`', '`refminer_v3.db`', '`table_01` to `table_12` (CSV)', 'python3 tools/build_tables.py --db pipeline/data/refminer_v3.db --out ~/tables'));
-              grid.append(card('6b', 'RQ1 keywords', '`rq1/rq1_run_all.py`', '`refminer_v3.db`, the parquet files, the released `rq1_analysed_prs.csv` and `rq1_filled_text.csv`', '`rq1_summary.csv`, `rq1_keyword_hits.csv`, `rq1_keyword_table.html`', 'python3 rq1/rq1_run_all.py --db pipeline/data/refminer_v3.db --v3 ~/aidev-v3-data --out rq1/out --no-github'));
-              grid.append(card('6c', 'RQ2 quality and smells', '`rq2/rq2_run_all.py`', 'the folder `rq1/out` from RQ1', '`rq2_keyword_table.html` and the CSV tables', 'python3 rq2/rq2_run_all.py --v3 ~/aidev-v3-data --rq1 rq1/out --out rq2/out'));
-              grid.append(card('6d', 'Authorship check', '`rq3/authorship_check.py`', '`refminer_v3.db`', '`human_1141_ids.csv` (1,141 PRs), `excluded_326.csv` (with the reason)', 'python3 rq3/authorship_check.py --db pipeline/data/refminer_v3.db --out ~/authorship'));
-              grid.append(card('6e', 'RQ3 refactoring operations', '`rq3/rq3_run_all.py`', '`refminer_v3.db`, `human_1141_ids.csv`, PR sizes from GitHub (`rq4_fetch`, `rq3_size`; fetch with `rq3_size_fetch.sbatch`)', '`rq3_tables.html`, `rq3_pr_counts.csv`, tables A to G (CSV)', 'python3 rq3/rq3_run_all.py --db pipeline/data/refminer_v3.db --v3 ~/aidev-v3-data \\\n  --human-ids ~/authorship/human_1141_ids.csv \\\n  --size-dirs rq4/rq4_fetch,rq3/rq3_size --out rq3/out'));
-              grid.append(card('6f', 'RQ4 review effort', '`rq4/rq4_run_all.py`', '`refminer_v3.db`, `human_1141_ids.csv`, GitHub data from `rq4_fetch.sbatch`, `rq4_fetch2.sbatch`, `rq4_fetch3.sbatch` (run in that order)', '`rq4_table.csv`, `rq4_pr_metrics.csv` and the churn, per-agent and no-review tables', 'cd rq4\nsbatch --export=ALL,N=16 rq4_fetch.sbatch\nsbatch --export=ALL,N=16 rq4_fetch2.sbatch\nsbatch --export=ALL,N=16 rq4_fetch3.sbatch\npython3 rq4_run_all.py --db ../pipeline/data/refminer_v3.db --v3 ~/aidev-v3-data \\\n  --fetched rq4_fetch --events rq4_events --authors rq4_fetch3 \\\n  --human-ids ~/authorship/human_1141_ids.csv --out out'));
-              r.append(grid);
-              r.append(el('div', 'rpnote', 'Versions used: Python 3.9.18 \u00b7 numpy 2.0.2 \u00b7 pandas 2.3.3 \u00b7 pyarrow 21.0.0 \u00b7 scipy 1.13.1 \u00b7 SQLite 3.34.1 \u00b7 git 2.43.0 \u00b7 Java 23 \u00b7 RefactoringMiner 3.1.6'));
-              return r; }
-
-      function buildScripts() {
-              var CAT = {"steps": [["c", "Classify the PRs", "How every PR became Agent, Human, Hybrid or Unclassified"], ["s", "Select the PRs", "The PRs RefactoringMiner analyses"], ["r", "Run RefactoringMiner", "Finds the refactorings in every selected commit"], ["1", "RQ1", "Refactoring keywords in titles and descriptions"], ["2", "RQ2", "Quality attributes and code smells"], ["a", "Authorship check", "Run before RQ3 and RQ4"], ["3", "RQ3", "Refactoring operations"], ["4", "RQ4", "Code review effort"]], "scripts": [["c", "labels/scripts/run_labels.sh", "M", "Runs the whole classification in order. Start here.", ""], ["c", "labels/scripts/classify.py", "M", "The rules: Agent, Human, Hybrid or Unclassified.", ""], ["s", "tools/build_snapshot.py", "M", "Selects the PRs and builds the database.", ""], ["r", "pipeline/3_run_refminer.py", "M", "Clones each repository and runs RefactoringMiner on every commit.", ""], ["1", "rq1/rq1_run_all.py", "M", "Counts refactoring keywords in titles and descriptions.", ""], ["2", "rq2/rq2_run_all.py", "M", "Finds quality attributes and code smells in the text.", ""], ["a", "rq3/authorship_check.py", "M", "Makes the list of 1,141 Human PRs used by RQ3 and RQ4.", ""], ["3", "rq3/rq3_run_all.py", "M", "Compares refactoring operations per PR and per commit.", ""], ["4", "rq4/rq4_run_all.py", "M", "Computes the review-effort measures and statistics.", ""]]};
-              var r = dashCard('Scripts', 'The main script of each step, in the order they run. The zip holds these plus the small helper files they call. Unzip it to ~/aidev-v6.');
-              var top = el('div', 'rpdl'), g = el('a', 'btn primary', 'Download the code (aidev-v3-code.zip)'); g.href = '/code/aidev-v3-code.zip'; g.setAttribute('download', 'aidev-v3-code.zip'); top.append(g); r.append(top);
-              var wrap = el('div', 'scwrap'); r.append(wrap);
-              function draw() {
-                var tb = el('table', 'sctable'), th = el('thead'), hr = el('tr');
-                ['Script', 'What it does', ''].forEach(function (h) { hr.append(el('th', '', h)); }); th.append(hr); tb.append(th);
-                var body = el('tbody');
-                CAT.steps.forEach(function (st) {
-                  var rows = CAT.scripts.filter(function (x) { return x[0] === st[0] && true; });
-                  if (!rows.length) return;
-                  var h = el('tr', 'scgroup'), td = el('td'); td.colSpan = 3; td.append(el('strong', '', st[1]), document.createTextNode(' · ' + st[2])); h.append(td); body.append(h);
-                  rows.forEach(function (x) {
-                    var tr = el('tr'), c2 = el('td'), c3 = el('td', 'scdl'), many = / to /.test(x[1]), href = many ? '/code/sql_tables.zip' : '/code/files/' + x[1], fn = many ? 'sql_tables.zip' : x[1].split('/').pop();
-                    c2.append(el('code', 'rpfile', x[1]));
-                    if (x[2] === 'O') c2.append(el('span', 'scopt', 'optional'));
-                    var a = el('a', 'btn', many ? 'Download all 12 (zip)' : 'Download'); a.href = href; a.setAttribute('download', fn); c3.append(a);
-                    tr.append(c2, el('td', '', x[3]), c3); body.append(tr); }); });
-                tb.append(body); wrap.replaceChildren(tb); }
-              draw();
-              r.append(el('div', 'rpnote', 'Needs Python 3.9 with numpy, pandas, pyarrow and scipy. GitHub steps need tokens in ~/.gh_tokens. RefactoringMiner needs Java and, for the full run, a Slurm cluster.'));
-              return r; }
-      
-        var panels = [], tabs = [];
-        function show(i) { panels.forEach(function (p, n) { p.hidden = n !== i; tabs[n].classList.toggle('on', n === i); tabs[n].setAttribute('aria-selected', n === i ? 'true' : 'false'); }); }
-        var nav = el('div', 'dbnav'); nav.setAttribute('role', 'tablist');
-        var repro = buildReproduce(function () { show(2); window.scrollTo({ top: 0 }); }), scripts = buildScripts();
-        [['Downloads', c], ['Reproduce', repro], ['Scripts', scripts]].forEach(function (x, n) {
-          var b = el('button', 'dbtab', x[0]); b.type = 'button'; b.setAttribute('role', 'tab'); b.onclick = function () { show(n); }; nav.append(b); tabs.push(b); panels.push(x[1]); });
-        box.replaceChildren.apply(box, [nav].concat(panels)); show(0);
-      })(); /* /dbpage */
+      var CAT = {"steps": [["c", "Classify the PRs", "How every PR became Agent, Human, Hybrid or Unclassified"], ["s", "Select the PRs", "The PRs RefactoringMiner analyses"], ["r", "Run RefactoringMiner", "Finds the refactorings in every selected commit"], ["1", "RQ1", "Refactoring keywords in titles and descriptions"], ["2", "RQ2", "Quality attributes and code smells"], ["a", "Authorship check", "Run before RQ3 and RQ4"], ["3", "RQ3", "Refactoring operations"], ["4", "RQ4", "Code review effort"]], "scripts": [["c", "labels/scripts/run_labels.sh", "M", "Runs the whole classification in order. Start here.", ""], ["c", "labels/scripts/classify.py", "M", "The rules: Agent, Human, Hybrid or Unclassified.", ""], ["s", "tools/build_snapshot.py", "M", "Selects the PRs and builds the database.", ""], ["r", "pipeline/3_run_refminer.py", "M", "Clones each repository and runs RefactoringMiner on every commit.", ""], ["1", "rq1/rq1_run_all.py", "M", "Counts refactoring keywords in titles and descriptions.", ""], ["1", "rq1/rq1_filled_text.csv", "D", "Saved PR text for titles and descriptions that are empty in AIDev v3 (used with --no-github).", ""], ["1", "rq1/excluded_326.csv", "D", "The 326 Human PRs left out of the study. Keep it next to the script.", ""], ["2", "rq2/rq2_run_all.py", "M", "Finds quality attributes and code smells in the text.", ""], ["2", "rq2/excluded_326.csv", "D", "The 326 Human PRs left out of the study. Keep it next to the script.", ""], ["a", "rq3/authorship_check.py", "M", "Makes the list of 1,141 Human PRs used by RQ3 and RQ4.", ""], ["a", "rq3/human_1141_ids.csv", "D", "The 1,141 Human PRs, as written by authorship_check.py.", ""], ["a", "rq3/excluded_326.csv", "D", "The 326 Human PRs left out, with the reason for each.", ""], ["3", "rq3/rq3_run_all.py", "M", "Compares refactoring operations per PR and per commit.", ""], ["3", "data/aidev_github_data.zip", "D", "PR size and review data fetched from GitHub, used by RQ3 and RQ4.", ""], ["4", "rq4/rq4_run_all.py", "M", "Computes the review-effort measures and statistics.", ""], ["4", "data/aidev_github_data.zip", "D", "Review data fetched from GitHub (same zip as RQ3).", ""]]};
+      var sc = dashCard('2. Scripts', 'The main script of every step, in the order they run. The zip holds all of them plus the small helper files they call.');
+      var top = el('div', 'rpdl'), g = el('a', 'btn primary', 'Download all the code (aidev-v3-code.zip)'); g.href = '/code/aidev-v3-code.zip'; g.setAttribute('download', 'aidev-v3-code.zip'); top.append(g); sc.append(top);
+      CAT.steps.forEach(function (st, i) {
+        var rows = CAT.scripts.filter(function (x) { return x[0] === st[0]; });
+        if (!rows.length) return;
+        var sec = el('div', 'scstep'), hd = el('div', 'scsthead');
+        hd.append(el('span', 'scnum', String(i + 1)), el('div', 'sctitle', '')); hd.lastChild.append(el('strong', '', st[1]), el('span', 'scsub', st[2])); sec.append(hd);
+        rows.forEach(function (x) {
+          var r = el('div', 'scrow'), l = el('div', 'scinfo'), many = / to /.test(x[1]), href = many ? '/code/sql_tables.zip' : '/code/files/' + x[1], fn = many ? 'sql_tables.zip' : x[1].split('/').pop();
+          l.append(el('code', 'rpfile', x[1]), el('div', 'dldesc', x[3]));
+          var a = el('a', 'btn', many ? 'Download all 12 (zip)' : 'Download'); a.href = href; a.setAttribute('download', fn);
+          r.append(l, a); sec.append(r); });
+        /* rq1-run */ if (st[0] === '1') { var hr = el('div', 'rpnote'); hr.style.paddingLeft = '38px';
+          hr.append(el('strong', '', 'How to run: '), document.createTextNode('put rq1_filled_text.csv in your output folder and run '), el('code', '', 'python3 rq1_run_all.py --db refminer_v3.db --v3 <folder with the AIDev v3 all_pull_request.parquet> --out <output folder> --no-github'), document.createTextNode('.'));
+          var hr2 = el('div', 'rpnote', 'It writes every RQ1 result file to the output folder; excluded_326.csv must be next to the script.'); hr2.style.paddingLeft = '38px'; sec.append(hr, hr2); }
+        /* rq-run */ var RUN = {"2": ["run RQ1 first, then run ", "python3 rq2_run_all.py --v3 <folder with the AIDev v3 all_pull_request.parquet and human_pull_request.parquet> --rq1 <RQ1 output folder> --out <output folder>", "It writes every RQ2 result file to the output folder; excluded_326.csv must be next to the script."], "a": ["run ", "python3 authorship_check.py --db refminer_v3.db --out <folder>", "It writes human_1141_ids.csv and excluded_326.csv, which RQ3 and RQ4 use."], "3": ["unzip aidev_github_data.zip, then run ", "python3 rq3_run_all.py --db refminer_v3.db --v3 <AIDev v3 folder> --human-ids human_1141_ids.csv --size-dirs <unzipped>/rq4_fetch,<unzipped>/rq3_size --out <output folder>", "It writes every RQ3 result file to the output folder."], "4": ["unzip aidev_github_data.zip, then run ", "python3 rq4_run_all.py --db refminer_v3.db --v3 <AIDev v3 folder> --fetched <unzipped>/rq4_fetch --events <unzipped>/rq4_events --authors <unzipped>/rq4_fetch3 --human-ids human_1141_ids.csv --out <output folder>", "It writes every RQ4 result file to the output folder."]};
+        if (RUN[st[0]]) { var q = RUN[st[0]], n1 = el('div', 'rpnote'), n2 = el('div', 'rpnote', q[2]); n1.style.paddingLeft = n2.style.paddingLeft = '38px';
+          n1.append(el('strong', '', 'How to run: '), document.createTextNode(q[0]), el('code', '', q[1]), document.createTextNode('.')); sec.append(n1, n2); }
+        sc.append(sec); });
+      sc.append(el('div', 'rpnote', 'Needs Python 3.9 with numpy, pandas, pyarrow and scipy. The GitHub steps need tokens in ~/.gh_tokens. RefactoringMiner needs Java and, for the full run, a Slurm cluster.'));
+      box.replaceChildren(c, sc);
+      /* /db-single */
     }).catch(function (e) { box.replaceChildren(el('div', 'empty', 'Could not load the database files: ' + e)); });
   }
 
