@@ -1,0 +1,4 @@
+label,field,PRs,PRs_with_match,pct_with_match,avg_distinct_keywords,avg_total_matches
+pure_agent,title,257227,179837,69.9,0.88,0.89
+pure_agent,description,257227,246257,95.7,4.45,9.5
+pure_agent,both,257227,252001,98.0,4.68,10.4

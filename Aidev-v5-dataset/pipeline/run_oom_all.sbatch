@@ -1,0 +1,16 @@
+#!/bin/bash
+#SBATCH --job-name=rm-v5-full
+#SBATCH --partition=compute-v2
+#SBATCH --array=0,1,2,3,4,5,7,10,11,12,14,15,16,18,20,22,23,24,25,27,28,30,32,33,34,35,36,37,38,39,40,41,42,43,44,46,47,48,49,50,52,53,54,55,56,59,61,63,68%12
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=32G
+#SBATCH --time=1-00:00:00
+#SBATCH --output=/home/vsanghra/aidev-v5-run/full/v5/pipeline/logs/rm5_%A_%a.log
+export PATH=$HOME/gitbin:$PATH GIT_EXEC_PATH=$HOME/gitbin/core
+module load java/mysql-connector-j-9.0.0/jdk23
+source ~/aidev/.venv/bin/activate 2>/dev/null
+export V3_DATA=$HOME/aidev-v5-run/full/v5/pipeline/data
+export V3_CLONES=/local/$USER/rm_clones_v5full_$USER
+mkdir -p /local/$USER/jtmp_$SLURM_JOB_ID && export TMPDIR=/local/$USER/jtmp_$SLURM_JOB_ID JAVA_TOOL_OPTIONS="-Djava.io.tmpdir=$TMPDIR" && trap "rm -rf $TMPDIR" EXIT
+cd $HOME/aidev-v5-run/full/v5/pipeline
+python3 3_run_refminer.py --shard $SLURM_ARRAY_TASK_ID --of 96 --workers 3 --timeout 900 --commit-timeout 300

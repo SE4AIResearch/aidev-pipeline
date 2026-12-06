@@ -1,0 +1,81 @@
+Language,Total PRs,Total commits,Rank,Refactoring type,Count,% of refactorings
+Java,44897,129510,1,Change Variable Type,15927,7.3
+Java,44897,129510,2,Rename Variable,11220,5.2
+Java,44897,129510,3,Extract Variable,10571,4.9
+Java,44897,129510,4,Add Method Annotation,10265,4.7
+Java,44897,129510,5,Add Parameter,8268,3.8
+Java,44897,129510,6,Rename Parameter,8192,3.8
+Java,44897,129510,7,Add Class Annotation,7877,3.6
+Java,44897,129510,8,Move Class,7700,3.5
+Java,44897,129510,9,Change Parameter Type,7684,3.5
+Java,44897,129510,10,Extract Method,7454,3.4
+Kotlin,20457,56738,1,Add Parameter,10595,17.4
+Kotlin,20457,56738,2,Move Class,4316,7.1
+Kotlin,20457,56738,3,Extract Variable,4274,7.0
+Kotlin,20457,56738,4,Move Code,4083,6.7
+Kotlin,20457,56738,5,Extract Method,2686,4.4
+Kotlin,20457,56738,6,Remove Parameter,2679,4.4
+Kotlin,20457,56738,7,Rename Variable,2529,4.1
+Kotlin,20457,56738,8,Move Method,2342,3.8
+Kotlin,20457,56738,9,Rename Method,2130,3.5
+Kotlin,20457,56738,10,Change Attribute Type,1963,3.2
+Python,282822,795870,1,Rename Variable,83494,12.3
+Python,282822,795870,2,Extract Variable,79270,11.7
+Python,282822,795870,3,Add Parameter,77118,11.4
+Python,282822,795870,4,Change Return Type,61350,9.1
+Python,282822,795870,5,Rename Parameter,27341,4.0
+Python,282822,795870,6,Move Method,25674,3.8
+Python,282822,795870,7,Rename Method,25242,3.7
+Python,282822,795870,8,Extract Method,24241,3.6
+Python,282822,795870,9,Add Method Annotation,21508,3.2
+Python,282822,795870,10,Remove Parameter,20967,3.1
+TypeScript,318570,871792,1,Rename Parameter,344034,28.1
+TypeScript,318570,871792,2,Change Parameter Type,158710,12.9
+TypeScript,318570,871792,3,Rename Variable,88317,7.2
+TypeScript,318570,871792,4,Extract Variable,63414,5.2
+TypeScript,318570,871792,5,Replace Anonymous With Lambda,56621,4.6
+TypeScript,318570,871792,6,Add Parameter,54680,4.5
+TypeScript,318570,871792,7,Change Attribute Type,53540,4.4
+TypeScript,318570,871792,8,Change Variable Type,44055,3.6
+TypeScript,318570,871792,9,Move Code,37818,3.1
+TypeScript,318570,871792,10,Rename Method,30359,2.5
+JavaScript,167500,435473,1,Rename Parameter,64218,17.0
+JavaScript,167500,435473,2,Rename Variable,51683,13.7
+JavaScript,167500,435473,3,Extract Variable,38465,10.2
+JavaScript,167500,435473,4,Replace Anonymous With Lambda,22302,5.9
+JavaScript,167500,435473,5,Add Parameter,21374,5.6
+JavaScript,167500,435473,6,Move Code,19381,5.1
+JavaScript,167500,435473,7,Rename Method,18223,4.8
+JavaScript,167500,435473,8,Extract Method,15105,4.0
+JavaScript,167500,435473,9,Move Method,10907,2.9
+JavaScript,167500,435473,10,Extract And Move Method,10475,2.8
+C,19649,60754,1,Change Variable Type,4280,8.9
+C,19649,60754,2,Extract Variable,4202,8.7
+C,19649,60754,3,Change Parameter Type,3886,8.1
+C,19649,60754,4,Rename Variable,3823,8.0
+C,19649,60754,5,Move Method,3804,7.9
+C,19649,60754,6,Add Parameter,3703,7.7
+C,19649,60754,7,Change Attribute Type,2308,4.8
+C,19649,60754,8,Rename Method,2103,4.4
+C,19649,60754,9,Move Attribute,1969,4.1
+C,19649,60754,10,Inline Variable,1810,3.8
+C++,40901,126215,1,Extract Variable,19743,18.0
+C++,40901,126215,2,Change Variable Type,10569,9.6
+C++,40901,126215,3,Rename Variable,8106,7.4
+C++,40901,126215,4,Change Parameter Type,7574,6.9
+C++,40901,126215,5,Change Attribute Type,6239,5.7
+C++,40901,126215,6,Add Parameter,5891,5.4
+C++,40901,126215,7,Inline Variable,5063,4.6
+C++,40901,126215,8,Move Method,5019,4.6
+C++,40901,126215,9,Rename Method,4823,4.4
+C++,40901,126215,10,Change Return Type,4762,4.3
+All languages,894796,2476352,1,Rename Parameter,450863,16.6
+All languages,894796,2476352,2,Rename Variable,249172,9.2
+All languages,894796,2476352,3,Extract Variable,219939,8.1
+All languages,894796,2476352,4,Change Parameter Type,191940,7.1
+All languages,894796,2476352,5,Add Parameter,181629,6.7
+All languages,894796,2476352,6,Change Return Type,94987,3.5
+All languages,894796,2476352,7,Rename Method,89931,3.3
+All languages,894796,2476352,8,Change Variable Type,89438,3.3
+All languages,894796,2476352,9,Replace Anonymous With Lambda,86192,3.2
+All languages,894796,2476352,10,Change Attribute Type,78299,2.9

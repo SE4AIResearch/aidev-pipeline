@@ -1,0 +1,86 @@
+rows: 257227 | unique pr_id: 257227 | unique repo+PR number: 257227 | duplicates dropped: 0
+analysed PRs: 257227 {'pure_agent': 257227}
+still empty: titles 0 | descriptions 48 (matched on what exists)
+entries: {'Internal Quality Attribute': 12, 'External Quality Attribute': 32, 'Code Smell': 32}
+5000 PRs searched
+10000 PRs searched
+15000 PRs searched
+20000 PRs searched
+25000 PRs searched
+30000 PRs searched
+35000 PRs searched
+40000 PRs searched
+45000 PRs searched
+50000 PRs searched
+55000 PRs searched
+60000 PRs searched
+65000 PRs searched
+70000 PRs searched
+75000 PRs searched
+80000 PRs searched
+85000 PRs searched
+90000 PRs searched
+95000 PRs searched
+100000 PRs searched
+105000 PRs searched
+110000 PRs searched
+115000 PRs searched
+120000 PRs searched
+125000 PRs searched
+130000 PRs searched
+135000 PRs searched
+140000 PRs searched
+145000 PRs searched
+150000 PRs searched
+155000 PRs searched
+160000 PRs searched
+165000 PRs searched
+170000 PRs searched
+175000 PRs searched
+180000 PRs searched
+185000 PRs searched
+190000 PRs searched
+195000 PRs searched
+200000 PRs searched
+205000 PRs searched
+210000 PRs searched
+215000 PRs searched
+220000 PRs searched
+225000 PRs searched
+230000 PRs searched
+235000 PRs searched
+240000 PRs searched
+245000 PRs searched
+250000 PRs searched
+255000 PRs searched
+
+                     group                                who       field    PRs  PRs_with_match  pct_with_match  avg_distinct_entries
+Internal Quality Attribute                              Agent       title 257227            4814             1.9                  0.02
+Internal Quality Attribute                              Agent description 257227           65821            25.6                  0.30
+Internal Quality Attribute                              Agent        both 257227           66464            25.8                  0.30
+External Quality Attribute                              Agent       title 257227           17605             6.8                  0.07
+External Quality Attribute                              Agent description 257227          119400            46.4                  0.83
+External Quality Attribute                              Agent        both 257227          122659            47.7                  0.85
+                Code Smell                              Agent       title 257227            1243             0.5                  0.00
+                Code Smell                              Agent description 257227            8263             3.2                  0.03
+                Code Smell                              Agent        both 257227            8622             3.4                  0.04
+Internal Quality Attribute Agent (non-empty description only)       title 257179            4813             1.9                  0.02
+Internal Quality Attribute Agent (non-empty description only) description 257179           65821            25.6                  0.30
+Internal Quality Attribute Agent (non-empty description only)        both 257179           66463            25.8                  0.30
+External Quality Attribute Agent (non-empty description only)       title 257179           17601             6.8                  0.07
+External Quality Attribute Agent (non-empty description only) description 257179          119400            46.4                  0.83
+External Quality Attribute Agent (non-empty description only)        both 257179          122655            47.7                  0.85
+                Code Smell Agent (non-empty description only)       title 257179            1243             0.5                  0.00
+                Code Smell Agent (non-empty description only) description 257179            8263             3.2                  0.03
+                Code Smell Agent (non-empty description only)        both 257179            8622             3.4                  0.04
+Internal title       Agent  top 5: dependency 2,552, size 960, messaging 363, complexity 333, abstraction 283
+Internal description Agent  top 5: dependency 35,361, size 25,729, complexity 5,248, messaging 3,728, abstraction 2,177
+Internal both        Agent  top 5: dependency 35,716, size 25,835, complexity 5,289, messaging 3,829, abstraction 2,247
+External title       Agent  top 5: performance 3,926, functionality 3,081, compatibility 2,212, configurability 1,528, accessibility 1,480
+External description Agent  top 5: compatibility 41,194, functionality 37,724, performance 26,816, configurability 14,201, accessibility 13,021
+External both        Agent  top 5: compatibility 41,802, functionality 38,768, performance 27,606, configurability 14,763, accessibility 13,177
+Code Sme title       Agent  top 5: duplicate code 598, dead code 394, redundancy 70, antipattern 65, technical debt 60
+Code Sme description Agent  top 5: duplicate code 3,570, dead code 1,895, technical debt 748, data class 727, redundancy 634
+Code Sme both        Agent  top 5: duplicate code 3,716, dead code 2,077, technical debt 762, data class 729, redundancy 669
+
+written to /mmfs1/home/vsanghra/aidev-v5-dataset/RQ2 : rq2_pr_matches.csv, rq2_keyword_hits.csv, rq2_keyword_pr_counts.csv, rq2_summary.csv, rq2_keyword_table.html/.csv

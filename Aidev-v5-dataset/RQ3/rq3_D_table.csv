@@ -1,0 +1,9 @@
+language,Agent_PRs,Agent_mean_R,Agent_median_R,Agent_mean_D,Agent_median_D,Agent_IQR_D
+Java,14618,14.9,4.0,3.68,2.0,4.0
+Kotlin,7102,8.59,3.0,2.93,2.0,3.0
+Python,83482,8.1,3.0,2.61,2.0,2.0
+TypeScript,94496,12.97,3.0,2.8,2.0,3.0
+JavaScript,42971,8.81,3.0,2.42,2.0,2.0
+C,4461,10.77,3.0,2.66,2.0,2.0
+C++,10097,10.85,3.0,2.66,2.0,2.0
+All languages,257227,10.56,3.0,2.72,2.0,2.0

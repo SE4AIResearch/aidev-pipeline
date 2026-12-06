@@ -1,0 +1,9 @@
+language,PRs_agent,partial_agent,mean_R_all,mean_R_ok_only
+Java,14618,42,14.902,14.101
+Kotlin,7102,78,8.588,8.474
+Python,83482,317,8.098,8.069
+TypeScript,94496,1074,12.973,12.861
+JavaScript,42971,625,8.809,8.713
+C,4461,18,10.769,10.58
+C++,10097,52,10.851,10.777
+All languages,257227,2206,10.562,10.438

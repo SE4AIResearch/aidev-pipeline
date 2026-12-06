@@ -1,0 +1,4 @@
+data/refminer_v5.db
+data/v5_pr_text.parquet
+__pycache__/
+.DS_Store

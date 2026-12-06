@@ -1,0 +1,5 @@
+Churn_quartile,Churn_min,Churn_max,Agent_n,Agent_no_independent_review_percent,Time_To_Merge_Agent_median,Review_Iterations_Agent_median,Total_Comments_Agent_median,Reviewer_Responsiveness_Agent_median
+Q1,0,115,47253,66.9,0.31,0.0,0.0,0.24
+Q2,116,349,46991,65.5,0.42,0.0,0.0,0.33
+Q3,350,1036,47139,61.7,0.55,0.0,0.0,0.41
+Q4,1037,8925534,47096,55.1,0.83,0.0,0.0,0.54

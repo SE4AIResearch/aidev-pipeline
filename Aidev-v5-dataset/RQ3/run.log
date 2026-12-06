@@ -1,0 +1,59 @@
+analysed PRs: 257227 {'pure_agent': 257227}
+rows: 257227 | unique pr_id: 257227 | unique repo+PR number: 257227
+no duplicate PRs
+RQ3 PRs (seven languages): 257227 {'TypeScript': 94496, 'Python': 83482, 'JavaScript': 42971, 'Java': 14618, 'C++': 10097, 'Kotlin': 7102, 'C': 4461}
+check: PRs where refactoring rows differ from n_ref: 0 | commits rows differ from n_commits: 0
+PR size found for 256403 of 257227 PRs
+
+B table:
+     language group    PRs  mean_per_PR  median_per_PR  Q1   Q3  IQR  refactorings  commits  refactorings_per_commit
+         Java Agent  14618        14.90            4.0 2.0 11.0  9.0        217832    56607                    3.848
+       Kotlin Agent   7102         8.59            3.0 1.0  8.0  7.0         60990    25494                    2.392
+       Python Agent  83482         8.10            3.0 1.0  7.0  6.0        676066   318778                    2.121
+   TypeScript Agent  94496        12.97            3.0 1.0  8.0  7.0       1225913   356419                    3.440
+   JavaScript Agent  42971         8.81            3.0 1.0  6.0  5.0        378511   151506                    2.498
+            C Agent   4461        10.77            3.0 1.0  7.0  6.0         48042    19543                    2.458
+          C++ Agent  10097        10.85            3.0 1.0  8.0  7.0        109563    43918                    2.495
+All languages Agent 257227        10.56            3.0 1.0  7.0  6.0       2716917   972265                    2.794
+
+D table:
+     language  Agent_PRs  Agent_mean_R  Agent_median_R  Agent_mean_D  Agent_median_D  Agent_IQR_D
+         Java      14618         14.90             4.0          3.68             2.0          4.0
+       Kotlin       7102          8.59             3.0          2.93             2.0          3.0
+       Python      83482          8.10             3.0          2.61             2.0          2.0
+   TypeScript      94496         12.97             3.0          2.80             2.0          3.0
+   JavaScript      42971          8.81             3.0          2.42             2.0          2.0
+            C       4461         10.77             3.0          2.66             2.0          2.0
+          C++      10097         10.85             3.0          2.66             2.0          2.0
+All languages     257227         10.56             3.0          2.72             2.0          2.0
+
+E2 PR size:
+     language group    PRs  PRs_with_size  size_median  size_mean  size_Q1  size_Q3  changed_files_median  spearman_R_vs_size  spearman_R_vs_commits
+         Java Agent  14618          14527        316.0     1830.0     98.0   887.50                   7.0               0.356                  0.187
+       Kotlin Agent   7102           7099        236.0      956.6     83.0   692.00                   6.0               0.414                  0.251
+       Python Agent  83482          83203        365.0     2612.2    119.0  1059.00                   5.0               0.321                  0.166
+   TypeScript Agent  94496          94117        367.0     3461.9    116.0  1197.00                   6.0               0.285                  0.203
+   JavaScript Agent  42971          42914        325.0     3243.4    115.0  1008.00                   5.0               0.280                  0.165
+            C Agent   4461           4461        335.0     1993.2    112.0   926.00                   6.0               0.320                  0.087
+          C++ Agent  10097          10082        313.0     2860.6    100.0   896.75                   6.0               0.321                  0.190
+All languages Agent 257227         256403        348.0     2938.6    114.0  1063.00                   5.0               0.303                  0.183
+
+sensitivity (no partial):
+     language  PRs_agent  partial_agent  mean_R_all  mean_R_ok_only
+         Java      14618             42      14.902          14.101
+       Kotlin       7102             78       8.588           8.474
+       Python      83482            317       8.098           8.069
+   TypeScript      94496           1074      12.973          12.861
+   JavaScript      42971            625       8.809           8.713
+            C       4461             18      10.769          10.580
+          C++      10097             52      10.851          10.777
+All languages     257227           2206      10.562          10.438
+A Java       top 5: Change Variable Type 15,927, Rename Variable 11,220, Extract Variable 10,571, Add Method Annotation 10,265, Add Parameter 8,268
+A Kotlin     top 5: Add Parameter 10,595, Move Class 4,316, Extract Variable 4,274, Move Code 4,083, Extract Method 2,686
+A Python     top 5: Rename Variable 83,494, Extract Variable 79,270, Add Parameter 77,118, Change Return Type 61,350, Rename Parameter 27,341
+A TypeScript top 5: Rename Parameter 344,034, Change Parameter Type 158,710, Rename Variable 88,317, Extract Variable 63,414, Replace Anonymous With Lambda 56,621
+A JavaScript top 5: Rename Parameter 64,218, Rename Variable 51,683, Extract Variable 38,465, Replace Anonymous With Lambda 22,302, Add Parameter 21,374
+A C          top 5: Change Variable Type 4,280, Extract Variable 4,202, Change Parameter Type 3,886, Rename Variable 3,823, Move Method 3,804
+A C++        top 5: Extract Variable 19,743, Change Variable Type 10,569, Rename Variable 8,106, Change Parameter Type 7,574, Change Attribute Type 6,239
+
+written to /mmfs1/home/vsanghra/aidev-v5-dataset/RQ3 : rq3_pr_counts.csv rq3_A_top10.csv rq3_B_table.csv rq3_D_table.csv rq3_E2_size.csv rq3_sensitivity_no_partial.csv rq3_tables.html

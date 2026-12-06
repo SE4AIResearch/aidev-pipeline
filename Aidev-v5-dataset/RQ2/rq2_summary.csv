@@ -1,0 +1,19 @@
+group,who,field,PRs,PRs_with_match,pct_with_match,avg_distinct_entries
+Internal Quality Attribute,Agent,title,257227,4814,1.9,0.02
+Internal Quality Attribute,Agent,description,257227,65821,25.6,0.3
+Internal Quality Attribute,Agent,both,257227,66464,25.8,0.3
+External Quality Attribute,Agent,title,257227,17605,6.8,0.07
+External Quality Attribute,Agent,description,257227,119400,46.4,0.83
+External Quality Attribute,Agent,both,257227,122659,47.7,0.85
+Code Smell,Agent,title,257227,1243,0.5,0.0
+Code Smell,Agent,description,257227,8263,3.2,0.03
+Code Smell,Agent,both,257227,8622,3.4,0.04
+Internal Quality Attribute,Agent (non-empty description only),title,257179,4813,1.9,0.02
+Internal Quality Attribute,Agent (non-empty description only),description,257179,65821,25.6,0.3
+Internal Quality Attribute,Agent (non-empty description only),both,257179,66463,25.8,0.3
+External Quality Attribute,Agent (non-empty description only),title,257179,17601,6.8,0.07
+External Quality Attribute,Agent (non-empty description only),description,257179,119400,46.4,0.83
+External Quality Attribute,Agent (non-empty description only),both,257179,122655,47.7,0.85
+Code Smell,Agent (non-empty description only),title,257179,1243,0.5,0.0
+Code Smell,Agent (non-empty description only),description,257179,8263,3.2,0.03
+Code Smell,Agent (non-empty description only),both,257179,8622,3.4,0.04

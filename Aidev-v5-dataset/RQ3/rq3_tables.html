@@ -1,0 +1,90 @@
+<!doctype html><meta charset="utf-8"><title>RQ3 refactoring operations (v5, Agent PRs)</title><style>body{font-family:Georgia,serif;margin:24px;color:#111}h2{margin-top:32px}table{border-collapse:collapse;font-size:13px;margin-bottom:12px}th{background:#000;color:#fff;padding:5px 10px}td{padding:2px 10px}tr:nth-child(even) td{background:#eee}td.n,th.n{text-align:right}</style>
+<h2>Analysis A: top 10 refactoring operations</h2>
+<h3>Java</h3><table><tr><th></th><th colspan=2>Agent PRs (14,618)</th></tr><tr><th>Rank</th><th>Operation</th><th class=n>Count</th></tr>
+<tr><td>1</td><td>Change Variable Type</td><td class=n>15,927</td></tr>
+<tr><td>2</td><td>Rename Variable</td><td class=n>11,220</td></tr>
+<tr><td>3</td><td>Extract Variable</td><td class=n>10,571</td></tr>
+<tr><td>4</td><td>Add Method Annotation</td><td class=n>10,265</td></tr>
+<tr><td>5</td><td>Add Parameter</td><td class=n>8,268</td></tr>
+<tr><td>6</td><td>Rename Parameter</td><td class=n>8,192</td></tr>
+<tr><td>7</td><td>Add Class Annotation</td><td class=n>7,877</td></tr>
+<tr><td>8</td><td>Move Class</td><td class=n>7,700</td></tr>
+<tr><td>9</td><td>Change Parameter Type</td><td class=n>7,684</td></tr>
+<tr><td>10</td><td>Extract Method</td><td class=n>7,454</td></tr>
+<tr><td></td><td>Others</td><td class=n>122,674</td></tr></table>
+<h3>Kotlin</h3><table><tr><th></th><th colspan=2>Agent PRs (7,102)</th></tr><tr><th>Rank</th><th>Operation</th><th class=n>Count</th></tr>
+<tr><td>1</td><td>Add Parameter</td><td class=n>10,595</td></tr>
+<tr><td>2</td><td>Move Class</td><td class=n>4,316</td></tr>
+<tr><td>3</td><td>Extract Variable</td><td class=n>4,274</td></tr>
+<tr><td>4</td><td>Move Code</td><td class=n>4,083</td></tr>
+<tr><td>5</td><td>Extract Method</td><td class=n>2,686</td></tr>
+<tr><td>6</td><td>Remove Parameter</td><td class=n>2,679</td></tr>
+<tr><td>7</td><td>Rename Variable</td><td class=n>2,529</td></tr>
+<tr><td>8</td><td>Move Method</td><td class=n>2,342</td></tr>
+<tr><td>9</td><td>Rename Method</td><td class=n>2,130</td></tr>
+<tr><td>10</td><td>Change Attribute Type</td><td class=n>1,963</td></tr>
+<tr><td></td><td>Others</td><td class=n>23,393</td></tr></table>
+<h3>Python</h3><table><tr><th></th><th colspan=2>Agent PRs (83,482)</th></tr><tr><th>Rank</th><th>Operation</th><th class=n>Count</th></tr>
+<tr><td>1</td><td>Rename Variable</td><td class=n>83,494</td></tr>
+<tr><td>2</td><td>Extract Variable</td><td class=n>79,270</td></tr>
+<tr><td>3</td><td>Add Parameter</td><td class=n>77,118</td></tr>
+<tr><td>4</td><td>Change Return Type</td><td class=n>61,350</td></tr>
+<tr><td>5</td><td>Rename Parameter</td><td class=n>27,341</td></tr>
+<tr><td>6</td><td>Move Method</td><td class=n>25,674</td></tr>
+<tr><td>7</td><td>Rename Method</td><td class=n>25,242</td></tr>
+<tr><td>8</td><td>Extract Method</td><td class=n>24,241</td></tr>
+<tr><td>9</td><td>Add Method Annotation</td><td class=n>21,508</td></tr>
+<tr><td>10</td><td>Remove Parameter</td><td class=n>20,967</td></tr>
+<tr><td></td><td>Others</td><td class=n>229,861</td></tr></table>
+<h3>TypeScript</h3><table><tr><th></th><th colspan=2>Agent PRs (94,496)</th></tr><tr><th>Rank</th><th>Operation</th><th class=n>Count</th></tr>
+<tr><td>1</td><td>Rename Parameter</td><td class=n>344,034</td></tr>
+<tr><td>2</td><td>Change Parameter Type</td><td class=n>158,710</td></tr>
+<tr><td>3</td><td>Rename Variable</td><td class=n>88,317</td></tr>
+<tr><td>4</td><td>Extract Variable</td><td class=n>63,414</td></tr>
+<tr><td>5</td><td>Replace Anonymous With Lambda</td><td class=n>56,621</td></tr>
+<tr><td>6</td><td>Add Parameter</td><td class=n>54,680</td></tr>
+<tr><td>7</td><td>Change Attribute Type</td><td class=n>53,540</td></tr>
+<tr><td>8</td><td>Change Variable Type</td><td class=n>44,055</td></tr>
+<tr><td>9</td><td>Move Code</td><td class=n>37,818</td></tr>
+<tr><td>10</td><td>Rename Method</td><td class=n>30,359</td></tr>
+<tr><td></td><td>Others</td><td class=n>294,365</td></tr></table>
+<h3>JavaScript</h3><table><tr><th></th><th colspan=2>Agent PRs (42,971)</th></tr><tr><th>Rank</th><th>Operation</th><th class=n>Count</th></tr>
+<tr><td>1</td><td>Rename Parameter</td><td class=n>64,218</td></tr>
+<tr><td>2</td><td>Rename Variable</td><td class=n>51,683</td></tr>
+<tr><td>3</td><td>Extract Variable</td><td class=n>38,465</td></tr>
+<tr><td>4</td><td>Replace Anonymous With Lambda</td><td class=n>22,302</td></tr>
+<tr><td>5</td><td>Add Parameter</td><td class=n>21,374</td></tr>
+<tr><td>6</td><td>Move Code</td><td class=n>19,381</td></tr>
+<tr><td>7</td><td>Rename Method</td><td class=n>18,223</td></tr>
+<tr><td>8</td><td>Extract Method</td><td class=n>15,105</td></tr>
+<tr><td>9</td><td>Move Method</td><td class=n>10,907</td></tr>
+<tr><td>10</td><td>Extract And Move Method</td><td class=n>10,475</td></tr>
+<tr><td></td><td>Others</td><td class=n>106,378</td></tr></table>
+<h3>C</h3><table><tr><th></th><th colspan=2>Agent PRs (4,461)</th></tr><tr><th>Rank</th><th>Operation</th><th class=n>Count</th></tr>
+<tr><td>1</td><td>Change Variable Type</td><td class=n>4,280</td></tr>
+<tr><td>2</td><td>Extract Variable</td><td class=n>4,202</td></tr>
+<tr><td>3</td><td>Change Parameter Type</td><td class=n>3,886</td></tr>
+<tr><td>4</td><td>Rename Variable</td><td class=n>3,823</td></tr>
+<tr><td>5</td><td>Move Method</td><td class=n>3,804</td></tr>
+<tr><td>6</td><td>Add Parameter</td><td class=n>3,703</td></tr>
+<tr><td>7</td><td>Change Attribute Type</td><td class=n>2,308</td></tr>
+<tr><td>8</td><td>Rename Method</td><td class=n>2,103</td></tr>
+<tr><td>9</td><td>Move Attribute</td><td class=n>1,969</td></tr>
+<tr><td>10</td><td>Inline Variable</td><td class=n>1,810</td></tr>
+<tr><td></td><td>Others</td><td class=n>16,154</td></tr></table>
+<h3>C++</h3><table><tr><th></th><th colspan=2>Agent PRs (10,097)</th></tr><tr><th>Rank</th><th>Operation</th><th class=n>Count</th></tr>
+<tr><td>1</td><td>Extract Variable</td><td class=n>19,743</td></tr>
+<tr><td>2</td><td>Change Variable Type</td><td class=n>10,569</td></tr>
+<tr><td>3</td><td>Rename Variable</td><td class=n>8,106</td></tr>
+<tr><td>4</td><td>Change Parameter Type</td><td class=n>7,574</td></tr>
+<tr><td>5</td><td>Change Attribute Type</td><td class=n>6,239</td></tr>
+<tr><td>6</td><td>Add Parameter</td><td class=n>5,891</td></tr>
+<tr><td>7</td><td>Inline Variable</td><td class=n>5,063</td></tr>
+<tr><td>8</td><td>Move Method</td><td class=n>5,019</td></tr>
+<tr><td>9</td><td>Rename Method</td><td class=n>4,823</td></tr>
+<tr><td>10</td><td>Change Return Type</td><td class=n>4,762</td></tr>
+<tr><td></td><td>Others</td><td class=n>31,774</td></tr></table>
+<h2>Analysis B: refactorings per PR and per commit</h2><p>Includes only PRs with at least one detected refactoring (n_ref > 0).</p><table><tr><th>language</th><th>group</th><th>PRs</th><th>mean_per_PR</th><th>median_per_PR</th><th>Q1</th><th>Q3</th><th>IQR</th><th>refactorings</th><th>commits</th><th>refactorings_per_commit</th></tr><tr><td class=n>Java</td><td class=n>Agent</td><td class=n>14,618</td><td class=n>14.9</td><td class=n>4.0</td><td class=n>2.0</td><td class=n>11.0</td><td class=n>9.0</td><td class=n>217,832</td><td class=n>56,607</td><td class=n>3.848</td></tr><tr><td class=n>Kotlin</td><td class=n>Agent</td><td class=n>7,102</td><td class=n>8.59</td><td class=n>3.0</td><td class=n>1.0</td><td class=n>8.0</td><td class=n>7.0</td><td class=n>60,990</td><td class=n>25,494</td><td class=n>2.392</td></tr><tr><td class=n>Python</td><td class=n>Agent</td><td class=n>83,482</td><td class=n>8.1</td><td class=n>3.0</td><td class=n>1.0</td><td class=n>7.0</td><td class=n>6.0</td><td class=n>676,066</td><td class=n>318,778</td><td class=n>2.121</td></tr><tr><td class=n>TypeScript</td><td class=n>Agent</td><td class=n>94,496</td><td class=n>12.97</td><td class=n>3.0</td><td class=n>1.0</td><td class=n>8.0</td><td class=n>7.0</td><td class=n>1,225,913</td><td class=n>356,419</td><td class=n>3.44</td></tr><tr><td class=n>JavaScript</td><td class=n>Agent</td><td class=n>42,971</td><td class=n>8.81</td><td class=n>3.0</td><td class=n>1.0</td><td class=n>6.0</td><td class=n>5.0</td><td class=n>378,511</td><td class=n>151,506</td><td class=n>2.498</td></tr><tr><td class=n>C</td><td class=n>Agent</td><td class=n>4,461</td><td class=n>10.77</td><td class=n>3.0</td><td class=n>1.0</td><td class=n>7.0</td><td class=n>6.0</td><td class=n>48,042</td><td class=n>19,543</td><td class=n>2.458</td></tr><tr><td class=n>C++</td><td class=n>Agent</td><td class=n>10,097</td><td class=n>10.85</td><td class=n>3.0</td><td class=n>1.0</td><td class=n>8.0</td><td class=n>7.0</td><td class=n>109,563</td><td class=n>43,918</td><td class=n>2.495</td></tr><tr><td class=n>All languages</td><td class=n>Agent</td><td class=n>257,227</td><td class=n>10.56</td><td class=n>3.0</td><td class=n>1.0</td><td class=n>7.0</td><td class=n>6.0</td><td class=n>2,716,917</td><td class=n>972,265</td><td class=n>2.794</td></tr></table>
+<h2>Analysis D: volume (R) and refactoring-type diversity (D = number of distinct refactoring types) per PR</h2><p>Diversity partly reflects volume: a PR cannot contain more distinct types than refactorings.</p><table><tr><th>language</th><th>Agent_PRs</th><th>Agent_mean_R</th><th>Agent_median_R</th><th>Agent_mean_D</th><th>Agent_median_D</th><th>Agent_IQR_D</th></tr><tr><td class=n>Java</td><td class=n>14,618</td><td class=n>14.9</td><td class=n>4.0</td><td class=n>3.68</td><td class=n>2.0</td><td class=n>4.0</td></tr><tr><td class=n>Kotlin</td><td class=n>7,102</td><td class=n>8.59</td><td class=n>3.0</td><td class=n>2.93</td><td class=n>2.0</td><td class=n>3.0</td></tr><tr><td class=n>Python</td><td class=n>83,482</td><td class=n>8.1</td><td class=n>3.0</td><td class=n>2.61</td><td class=n>2.0</td><td class=n>2.0</td></tr><tr><td class=n>TypeScript</td><td class=n>94,496</td><td class=n>12.97</td><td class=n>3.0</td><td class=n>2.8</td><td class=n>2.0</td><td class=n>3.0</td></tr><tr><td class=n>JavaScript</td><td class=n>42,971</td><td class=n>8.81</td><td class=n>3.0</td><td class=n>2.42</td><td class=n>2.0</td><td class=n>2.0</td></tr><tr><td class=n>C</td><td class=n>4,461</td><td class=n>10.77</td><td class=n>3.0</td><td class=n>2.66</td><td class=n>2.0</td><td class=n>2.0</td></tr><tr><td class=n>C++</td><td class=n>10,097</td><td class=n>10.85</td><td class=n>3.0</td><td class=n>2.66</td><td class=n>2.0</td><td class=n>2.0</td></tr><tr><td class=n>All languages</td><td class=n>257,227</td><td class=n>10.56</td><td class=n>3.0</td><td class=n>2.72</td><td class=n>2.0</td><td class=n>2.0</td></tr></table>
+<h2>Analysis E2: PR size</h2><p>Size = lines added + deleted (GitHub). Spearman = rank correlation of refactorings per PR with size / with commits.</p><table><tr><th>language</th><th>group</th><th>PRs</th><th>PRs_with_size</th><th>size_median</th><th>size_mean</th><th>size_Q1</th><th>size_Q3</th><th>changed_files_median</th><th>spearman_R_vs_size</th><th>spearman_R_vs_commits</th></tr><tr><td class=n>Java</td><td class=n>Agent</td><td class=n>14,618</td><td class=n>14,527</td><td class=n>316.0</td><td class=n>1830.0</td><td class=n>98.0</td><td class=n>887.5</td><td class=n>7.0</td><td class=n>0.356</td><td class=n>0.187</td></tr><tr><td class=n>Kotlin</td><td class=n>Agent</td><td class=n>7,102</td><td class=n>7,099</td><td class=n>236.0</td><td class=n>956.6</td><td class=n>83.0</td><td class=n>692.0</td><td class=n>6.0</td><td class=n>0.414</td><td class=n>0.251</td></tr><tr><td class=n>Python</td><td class=n>Agent</td><td class=n>83,482</td><td class=n>83,203</td><td class=n>365.0</td><td class=n>2612.2</td><td class=n>119.0</td><td class=n>1059.0</td><td class=n>5.0</td><td class=n>0.321</td><td class=n>0.166</td></tr><tr><td class=n>TypeScript</td><td class=n>Agent</td><td class=n>94,496</td><td class=n>94,117</td><td class=n>367.0</td><td class=n>3461.9</td><td class=n>116.0</td><td class=n>1197.0</td><td class=n>6.0</td><td class=n>0.285</td><td class=n>0.203</td></tr><tr><td class=n>JavaScript</td><td class=n>Agent</td><td class=n>42,971</td><td class=n>42,914</td><td class=n>325.0</td><td class=n>3243.4</td><td class=n>115.0</td><td class=n>1008.0</td><td class=n>5.0</td><td class=n>0.28</td><td class=n>0.165</td></tr><tr><td class=n>C</td><td class=n>Agent</td><td class=n>4,461</td><td class=n>4,461</td><td class=n>335.0</td><td class=n>1993.2</td><td class=n>112.0</td><td class=n>926.0</td><td class=n>6.0</td><td class=n>0.32</td><td class=n>0.087</td></tr><tr><td class=n>C++</td><td class=n>Agent</td><td class=n>10,097</td><td class=n>10,082</td><td class=n>313.0</td><td class=n>2860.6</td><td class=n>100.0</td><td class=n>896.75</td><td class=n>6.0</td><td class=n>0.321</td><td class=n>0.19</td></tr><tr><td class=n>All languages</td><td class=n>Agent</td><td class=n>257,227</td><td class=n>256,403</td><td class=n>348.0</td><td class=n>2938.6</td><td class=n>114.0</td><td class=n>1063.0</td><td class=n>5.0</td><td class=n>0.303</td><td class=n>0.183</td></tr></table>
+<h2>Sensitivity: without 'partial' PRs</h2><p>Partial = some of the PR's commits could not be analysed; mean R with and without them.</p><table><tr><th>language</th><th>PRs_agent</th><th>partial_agent</th><th>mean_R_all</th><th>mean_R_ok_only</th></tr><tr><td class=n>Java</td><td class=n>14,618</td><td class=n>42</td><td class=n>14.902</td><td class=n>14.101</td></tr><tr><td class=n>Kotlin</td><td class=n>7,102</td><td class=n>78</td><td class=n>8.588</td><td class=n>8.474</td></tr><tr><td class=n>Python</td><td class=n>83,482</td><td class=n>317</td><td class=n>8.098</td><td class=n>8.069</td></tr><tr><td class=n>TypeScript</td><td class=n>94,496</td><td class=n>1,074</td><td class=n>12.973</td><td class=n>12.861</td></tr><tr><td class=n>JavaScript</td><td class=n>42,971</td><td class=n>625</td><td class=n>8.809</td><td class=n>8.713</td></tr><tr><td class=n>C</td><td class=n>4,461</td><td class=n>18</td><td class=n>10.769</td><td class=n>10.58</td></tr><tr><td class=n>C++</td><td class=n>10,097</td><td class=n>52</td><td class=n>10.851</td><td class=n>10.777</td></tr><tr><td class=n>All languages</td><td class=n>257,227</td><td class=n>2,206</td><td class=n>10.562</td><td class=n>10.438</td></tr></table>

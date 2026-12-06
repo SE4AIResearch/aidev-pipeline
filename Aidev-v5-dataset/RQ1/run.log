@@ -1,0 +1,137 @@
+analysed 894,796 | text rows 894,796 | RQ1 set (n_ref > 0) 257,227 | no text row 0 | empty title 1 | empty description 48
+analysed PRs: 257227 {'pure_agent': 257227}
+RefactoringMiner status of these PRs: {'ok': 886792, 'partial': 8004}
+rows: 257227 | unique pr_id: 257227 | unique repo+PR number: 257227
+no duplicate PRs
+empty in dataset: title 1 | description 48
+GitHub look-up 25 / 49
+GitHub look-up 49 / 49
+text from GitHub: 1 titles, 0 descriptions | still empty: 0 titles, 48 descriptions
+keywords: 472
+5000 PRs searched
+10000 PRs searched
+15000 PRs searched
+20000 PRs searched
+25000 PRs searched
+30000 PRs searched
+35000 PRs searched
+40000 PRs searched
+45000 PRs searched
+50000 PRs searched
+55000 PRs searched
+60000 PRs searched
+65000 PRs searched
+70000 PRs searched
+75000 PRs searched
+80000 PRs searched
+85000 PRs searched
+90000 PRs searched
+95000 PRs searched
+100000 PRs searched
+105000 PRs searched
+110000 PRs searched
+115000 PRs searched
+120000 PRs searched
+125000 PRs searched
+130000 PRs searched
+135000 PRs searched
+140000 PRs searched
+145000 PRs searched
+150000 PRs searched
+155000 PRs searched
+160000 PRs searched
+165000 PRs searched
+170000 PRs searched
+175000 PRs searched
+180000 PRs searched
+185000 PRs searched
+190000 PRs searched
+195000 PRs searched
+200000 PRs searched
+205000 PRs searched
+210000 PRs searched
+215000 PRs searched
+220000 PRs searched
+225000 PRs searched
+230000 PRs searched
+235000 PRs searched
+240000 PRs searched
+245000 PRs searched
+250000 PRs searched
+255000 PRs searched
+
+                                  label       field    PRs  PRs_with_match  pct_with_match  avg_distinct_keywords  avg_total_matches
+                             pure_agent       title 257227          180666            70.2                   0.91               0.93
+                             pure_agent description 257227          247035            96.0                   4.62              10.57
+                             pure_agent        both 257227          252501            98.2                   4.85              11.50
+pure_agent (non-empty description only)       title 257179          180644            70.2                   0.91               0.93
+pure_agent (non-empty description only) description 257179          247035            96.1                   4.62              10.58
+pure_agent (non-empty description only)        both 257179          252479            98.2                   4.85              11.50
+            pure_agent (n_ref > 0 only)       title 257227          180666            70.2                   0.91               0.93
+            pure_agent (n_ref > 0 only) description 257227          247035            96.0                   4.62              10.57
+            pure_agent (n_ref > 0 only)        both 257227          252501            98.2                   4.85              11.50
+Title                  Agent  top 5: fix 73,156, add 66,157, refactor 15,798, improv 10,987, remov 9,107
+Description            Agent  top 5: add 188,133, creat 147,515, chang 109,396, fix 89,435, remov 72,799
+Title and Description  Agent  top 5: add 197,466, creat 147,883, fix 114,056, chang 109,633, remov 73,677
+5000 PRs searched (exact)
+10000 PRs searched (exact)
+15000 PRs searched (exact)
+20000 PRs searched (exact)
+25000 PRs searched (exact)
+30000 PRs searched (exact)
+35000 PRs searched (exact)
+40000 PRs searched (exact)
+45000 PRs searched (exact)
+50000 PRs searched (exact)
+55000 PRs searched (exact)
+60000 PRs searched (exact)
+65000 PRs searched (exact)
+70000 PRs searched (exact)
+75000 PRs searched (exact)
+80000 PRs searched (exact)
+85000 PRs searched (exact)
+90000 PRs searched (exact)
+95000 PRs searched (exact)
+100000 PRs searched (exact)
+105000 PRs searched (exact)
+110000 PRs searched (exact)
+115000 PRs searched (exact)
+120000 PRs searched (exact)
+125000 PRs searched (exact)
+130000 PRs searched (exact)
+135000 PRs searched (exact)
+140000 PRs searched (exact)
+145000 PRs searched (exact)
+150000 PRs searched (exact)
+155000 PRs searched (exact)
+160000 PRs searched (exact)
+165000 PRs searched (exact)
+170000 PRs searched (exact)
+175000 PRs searched (exact)
+180000 PRs searched (exact)
+185000 PRs searched (exact)
+190000 PRs searched (exact)
+195000 PRs searched (exact)
+200000 PRs searched (exact)
+205000 PRs searched (exact)
+210000 PRs searched (exact)
+215000 PRs searched (exact)
+220000 PRs searched (exact)
+225000 PRs searched (exact)
+230000 PRs searched (exact)
+235000 PRs searched (exact)
+240000 PRs searched (exact)
+245000 PRs searched (exact)
+250000 PRs searched (exact)
+255000 PRs searched (exact)
+
+main vs exact matching:
+     label       field    PRs  pct_with_match_main  pct_with_match_exact  avg_distinct_keywords_main  avg_distinct_keywords_exact  avg_total_matches_main  avg_total_matches_exact
+pure_agent       title 257227                 70.2                  69.9                        0.91                         0.88                    0.93                     0.89
+pure_agent description 257227                 96.0                  95.7                        4.62                         4.45                   10.57                     9.50
+pure_agent        both 257227                 98.2                  98.0                        4.85                         4.68                   11.50                    10.40
+exact Title                  Agent  top 5: fix 72,781, add 63,993, refactor 15,378, improv 10,684, remov 8,226
+exact Description            Agent  top 5: add 177,349, creat 142,634, chang 107,707, fix 86,806, remov 67,447
+exact Title and Description  Agent  top 5: add 187,496, creat 143,014, fix 111,840, chang 107,941, remov 68,349
+
+written to /mmfs1/home/vsanghra/aidev-v5-dataset/RQ1 : rq1_analysed_prs.csv, rq1_pr_matches.csv, rq1_keyword_hits.csv, rq1_summary.csv, rq1_keyword_pr_counts.csv, rq1_keyword_table.html, rq1_keyword_table.csv, rq1_pr_matches_exact.csv, rq1_summary_exact.csv, rq1_keyword_pr_counts_exact.csv, rq1_summary_main_vs_exact.csv
