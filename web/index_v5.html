@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RefactoringMiner on AIDev v5</title>
+  <link rel="stylesheet" href="/v5/static/style.css">
+  <link rel="stylesheet" href="/v5/static/extra.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <div class="brand"><span class="logo" aria-hidden="true">&#9670;</span> AIDev v5 <span class="sub">Refactorings</span></div>
+      <div class="vswitch" role="group" aria-label="Dataset version"><a href="/">v3</a><a href="/v5/" class="on" aria-current="page">v5</a></div>
+      <nav class="nav" aria-label="Sections"><a href="#browse" id="nav-browse" class="on">Browse</a><a href="#results" id="nav-results">Overview</a><a href="#stats" id="nav-stats">Statistics</a><a href="#research" id="nav-research">Results</a><a href="#database" id="nav-database">Replication Package</a></nav>
+      <div class="total"><div id="total-main"></div><div id="total-sub"></div></div>
+    </div>
+  </header>
+
+  <main class="wrap shell">
+    <aside id="side" class="side" aria-label="Filters">
+      <div class="side-head"><h2>Filters</h2><button type="button" id="f-clear" class="linkbtn">Clear all</button></div>
+
+      <div class="fgroup" role="group" aria-labelledby="l-scope">
+        <div class="flabel" id="l-scope">Search in</div>
+        <label class="frow"><input type="checkbox" id="in-repo" checked><span class="t">Repository / title</span></label>
+        <label class="frow"><input type="checkbox" id="in-file" checked><span class="t">File name</span></label>
+        <label class="frow"><input type="checkbox" id="in-desc" checked><span class="t">Refactoring description</span></label>
+      </div>
+      <div class="fgroup" hidden><div class="flabel">Who wrote the PR</div><div id="f-label-list"></div></div>
+      <div class="fgroup"><div class="flabel">Agent</div><div id="f-agent-list"></div></div>
+      <div class="fgroup"><div class="flabel">Language</div><div id="f-language-list"></div></div>
+      <div class="fgroup"><div class="flabel">Refactoring type</div>
+        <input type="search" id="find-type" class="ffind" placeholder="Find" aria-label="Find a refactoring type">
+        <div id="f-type-list" class="flist scroll"></div></div>
+      <div class="fgroup"><div class="flabel">Minimum refactorings</div>
+        <div class="segs" id="f-min">
+          <button type="button" data-v="" aria-pressed="true">Any</button>
+          <button type="button" data-v="1" aria-pressed="false">1+</button>
+          <button type="button" data-v="5" aria-pressed="false">5+</button>
+          <button type="button" data-v="20" aria-pressed="false">20+</button>
+          <button type="button" data-v="100" aria-pressed="false">100+</button>
+        </div></div>
+      <div class="fgroup"><div class="flabel">Maximum refactorings</div>
+        <div class="segs" id="f-max">
+          <button type="button" data-v="" aria-pressed="true">Any</button>
+          <button type="button" data-v="5" aria-pressed="false">&le;5</button>
+          <button type="button" data-v="20" aria-pressed="false">&le;20</button>
+          <button type="button" data-v="100" aria-pressed="false">&le;100</button>
+          <button type="button" data-v="500" aria-pressed="false">&le;500</button>
+        </div></div>
+      <div class="fgroup"><div class="flabel">Run status</div><div id="f-status-list"></div></div>
+    </aside>
+
+    <div class="main" id="view-browse">
+      <section class="hero">
+        <h1>Refactorings in Agent PRs</h1>
+        <p>AIDev v5 &middot; Agent PRs only &middot; Java, Kotlin, Python, TypeScript, JavaScript, C, C++. Search a repository, a file or a description.</p>
+        <form id="form" class="searchbar" role="search" autocomplete="off">
+          <input id="q" type="search" placeholder="e.g. extract method, utils.py, owner/repo" aria-label="Search" autofocus>
+          <button type="submit">Search</button>
+        </form>
+      </section>
+
+      <div class="listtools">
+        <button type="button" id="side-toggle" class="btn side-toggle" aria-expanded="false" aria-controls="side">Filters <span id="side-n" class="side-n"></span></button>
+        <label>Sort <select id="f-sort"><option value="ref">Most refactorings</option><option value="commits">Most commits</option><option value="repo">Repository A-Z</option></select></label>
+        <label>Show <select id="f-limit"><option>10</option><option selected>15</option><option>25</option><option>50</option><option>100</option><option>150</option><option>200</option><option>250</option><option>300</option><option value="5000">Max</option></select></label>
+      </div>
+
+      <div class="layout">
+        <section id="results" class="results" aria-live="polite"></section>
+        <aside id="preview" class="preview" aria-label="Pull request"></aside>
+      </div>
+    </div>
+  </main>
+
+  <main class="wrap resview" id="view-results" hidden>
+    <section class="hero"><h1>Overview</h1></section>
+    <div id="dash"></div>
+  </main>
+
+  <main class="wrap resview" id="view-stats" hidden>
+    <div id="stats-tables">
+      <section class="hero"><h1>Statistics</h1>
+        <p>The six tables of the v5 study (Agent PRs only), from the dataset split to the RefactoringMiner results. They keep the numbers of the v3 tables they match.</p></section>
+      <nav class="stjump" id="stjump" aria-label="Jump to a table"></nav>
+      <div id="sttables"></div>
+    </div>
+  </main>
+
+  <main class="wrap resview" id="view-research" hidden>
+    <nav class="subtabs" aria-label="Research questions"><a href="#research-rq1" id="sub-rq1">RQ1</a><a href="#research-rq2" id="sub-rq2">RQ2</a><a href="#research-rq3" id="sub-rq3">RQ3</a><a href="#research-rq4" id="sub-rq4">RQ4</a></nav>
+    <div id="stats-rq1" hidden></div>
+    <div id="stats-rq2" hidden></div>
+    <div id="stats-rq3" hidden></div>
+    <div id="stats-rq4" hidden></div>
+  </main>
+  <main class="wrap resview" id="view-database" hidden>
+    <section class="hero"><h1>Replication Package</h1>
+      <p>The v5 databases and the scripts behind every step of the v5 study.</p></section>
+    <div id="db-list"></div>
+  </main>
+  <script src="/v5/static/app_v5.js"></script>
+</body>
+</html>

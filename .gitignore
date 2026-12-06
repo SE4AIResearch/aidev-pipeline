@@ -1,6 +1,6 @@
-pipeline/data/*
-!pipeline/data/stats.json
-*.db
 __pycache__/
+!pipeline/data/stats.json
 .DS_Store
+*.db
+pipeline/data/*
 results/v3_classified_merge.csv

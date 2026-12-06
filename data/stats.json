@@ -1,0 +1,2937 @@
+[
+ {
+  "n": 1,
+  "title": "v3 Dataset split (classification)",
+  "cols": [
+   "Group",
+   "PRs",
+   "% of total",
+   "Merged",
+   "Unmerged",
+   "Repositories"
+  ],
+  "rows": [
+   [
+    "Agent",
+    "57,452",
+    "6.1%",
+    "33,322",
+    "24,130",
+    "16,248"
+   ],
+   [
+    "Human",
+    "6,618",
+    "0.7%",
+    "5,207",
+    "1,411",
+    "818"
+   ],
+   [
+    "Hybrid (human + agent)",
+    "562,842",
+    "59.9%",
+    "488,626",
+    "74,216",
+    "74,790"
+   ],
+   [
+    "Unclassified",
+    "312,497",
+    "33.3%",
+    "270,655",
+    "41,842",
+    "34,220"
+   ],
+   [
+    "Total",
+    "939,409",
+    "100%",
+    "797,810",
+    "141,599",
+    "116,213"
+   ]
+  ],
+  "bold": [
+   4
+  ],
+  "subs": [],
+  "note": "Of 939,409 PRs, 6.1% are Agent (an agent opened the PR and every contributed commit, merge commits included, is primary-authored by that agent) and 0.7% are Human (the dataset's Human label). 59.9% are Hybrid (human and agent contributions) and 33.3% are Unclassified because the evidence is not sufficient. Tables 1-8 describe the source dataset records; a PR that appears under two dataset ids is counted twice here and once in the selected cohorts (Tables 9-12)."
+ },
+ {
+  "n": 2,
+  "title": "Human PRs",
+  "cols": [
+   "Language",
+   "PRs",
+   "% of human",
+   "Merged",
+   "Unmerged",
+   "% merged",
+   "Repositories"
+  ],
+  "rows": [
+   [
+    "TypeScript",
+    "2,408",
+    "36.4%",
+    "1,934",
+    "474",
+    "80.3%",
+    "221"
+   ],
+   [
+    "Python",
+    "1,423",
+    "21.5%",
+    "1,076",
+    "347",
+    "75.6%",
+    "164"
+   ],
+   [
+    "C#",
+    "554",
+    "8.4%",
+    "473",
+    "81",
+    "85.4%",
+    "77"
+   ],
+   [
+    "Rust",
+    "439",
+    "6.6%",
+    "349",
+    "90",
+    "79.5%",
+    "47"
+   ],
+   [
+    "Go",
+    "345",
+    "5.2%",
+    "254",
+    "91",
+    "73.6%",
+    "70"
+   ],
+   [
+    "Ruby",
+    "264",
+    "4.0%",
+    "202",
+    "62",
+    "76.5%",
+    "9"
+   ],
+   [
+    "JavaScript",
+    "230",
+    "3.5%",
+    "174",
+    "56",
+    "75.7%",
+    "33"
+   ],
+   [
+    "All other languages",
+    "955",
+    "14.4%",
+    "745",
+    "210",
+    "78.0%",
+    "197"
+   ],
+   [
+    "Total",
+    "6,618",
+    "100%",
+    "5,207",
+    "1,411",
+    "78.7%",
+    "818"
+   ]
+  ],
+  "bold": [
+   8
+  ],
+  "subs": [],
+  "note": "The 6,618 Human PRs come from 818 repositories. TypeScript and Python make up 57.9% of the PRs, and 78.7% were merged."
+ },
+ {
+  "n": 3,
+  "title": "Human PRs by commit",
+  "cols": [
+   "PR size / commit measure",
+   "PRs / value",
+   "% of PRs",
+   "Repositories"
+  ],
+  "rows": [
+   [
+    "1 commit",
+    "2,258",
+    "52.3%",
+    "385"
+   ],
+   [
+    "2–5 commits",
+    "1,358",
+    "31.5%",
+    "284"
+   ],
+   [
+    "6–20 commits",
+    "552",
+    "12.8%",
+    "170"
+   ],
+   [
+    "21–50 commits",
+    "109",
+    "2.5%",
+    "58"
+   ],
+   [
+    "Not in a size bucket",
+    "40",
+    "0.9%",
+    "33"
+   ],
+   [
+    "Total PRs",
+    "4,317",
+    "100%",
+    "495"
+   ],
+   [
+    "Commit measure",
+    "Value",
+    "",
+    "Repositories"
+   ],
+   [
+    "Total commits",
+    "18,296",
+    "–",
+    "495"
+   ],
+   [
+    "Commits per PR (mean)",
+    "4.2",
+    "–",
+    "–"
+   ]
+  ],
+  "bold": [
+   5
+  ],
+  "subs": [
+   6
+  ],
+  "note": "Human PRs analysed by RefactoringMiner: 4,317 PRs hold 18,296 measurement commits (4.2 per PR) in 495 repositories. Only single-parent contributed commits are counted; merge commits are excluded by parent count. PRs with more than 50 commits are listed under 'Not in a size bucket'. A repository can appear in several size rows."
+ },
+ {
+  "n": 4,
+  "title": "Human PRs, merged vs unmerged",
+  "cols": [
+   "Status",
+   "PRs",
+   "%",
+   "Repositories"
+  ],
+  "rows": [
+   [
+    "Merged",
+    "5,207",
+    "78.7%",
+    "699"
+   ],
+   [
+    "Unmerged",
+    "1,411",
+    "21.3%",
+    "416"
+   ],
+   [
+    "Total",
+    "6,618",
+    "100%",
+    "818"
+   ]
+  ],
+  "bold": [
+   2
+  ],
+  "subs": [],
+  "note": "78.7% of the 6,618 Human PRs were merged. Merge status is the current status on GitHub."
+ },
+ {
+  "n": 5,
+  "title": "Agent PRs",
+  "cols": [
+   "Language",
+   "PRs",
+   "% of agent",
+   "Merged",
+   "Unmerged",
+   "% merged",
+   "Repositories"
+  ],
+  "rows": [
+   [
+    "TypeScript",
+    "16,567",
+    "28.8%",
+    "10,307",
+    "6,260",
+    "62.2%",
+    "3,250"
+   ],
+   [
+    "Python",
+    "9,731",
+    "16.9%",
+    "6,024",
+    "3,707",
+    "61.9%",
+    "2,528"
+   ],
+   [
+    "JavaScript",
+    "5,784",
+    "10.1%",
+    "3,627",
+    "2,157",
+    "62.7%",
+    "1,824"
+   ],
+   [
+    "(unknown)",
+    "3,795",
+    "6.6%",
+    "935",
+    "2,860",
+    "24.6%",
+    "2,048"
+   ],
+   [
+    "C#",
+    "3,263",
+    "5.7%",
+    "1,813",
+    "1,450",
+    "55.6%",
+    "842"
+   ],
+   [
+    "HTML",
+    "3,071",
+    "5.3%",
+    "1,939",
+    "1,132",
+    "63.1%",
+    "989"
+   ],
+   [
+    "Go",
+    "2,083",
+    "3.6%",
+    "1,064",
+    "1,019",
+    "51.1%",
+    "650"
+   ],
+   [
+    "Java",
+    "1,516",
+    "2.6%",
+    "722",
+    "794",
+    "47.6%",
+    "524"
+   ],
+   [
+    "Rust",
+    "1,401",
+    "2.4%",
+    "840",
+    "561",
+    "60.0%",
+    "364"
+   ],
+   [
+    "C++",
+    "1,349",
+    "2.3%",
+    "772",
+    "577",
+    "57.2%",
+    "344"
+   ],
+   [
+    "All other languages",
+    "8,892",
+    "15.5%",
+    "5,279",
+    "3,613",
+    "59.4%",
+    "2,885"
+   ],
+   [
+    "Total",
+    "57,452",
+    "100%",
+    "33,322",
+    "24,130",
+    "58.0%",
+    "16,248"
+   ]
+  ],
+  "bold": [
+   11
+  ],
+  "subs": [],
+  "note": "The 57,452 Agent PRs come from 16,248 repositories; 58.0% were merged overall. “(unknown)” means the dataset has no repository language for the PR."
+ },
+ {
+  "n": 6,
+  "title": "Agent PRs by commit",
+  "cols": [
+   "PR size / commit measure",
+   "PRs / value",
+   "% of PRs",
+   "Repositories"
+  ],
+  "rows": [
+   [
+    "1 commit",
+    "11,909",
+    "33.2%",
+    "3,879"
+   ],
+   [
+    "2–5 commits",
+    "21,220",
+    "59.1%",
+    "6,558"
+   ],
+   [
+    "6–20 commits",
+    "2,487",
+    "6.9%",
+    "1,217"
+   ],
+   [
+    "21–50 commits",
+    "243",
+    "0.7%",
+    "168"
+   ],
+   [
+    "Not in a size bucket",
+    "63",
+    "0.2%",
+    "43"
+   ],
+   [
+    "Total PRs",
+    "35,922",
+    "100%",
+    "8,833"
+   ],
+   [
+    "Commit measure",
+    "Value",
+    "",
+    "Repositories"
+   ],
+   [
+    "Total commits",
+    "105,399",
+    "–",
+    "8,833"
+   ],
+   [
+    "Commits per PR (mean)",
+    "2.9",
+    "–",
+    "–"
+   ]
+  ],
+  "bold": [
+   5
+  ],
+  "subs": [
+   6
+  ],
+  "note": "Agent PRs analysed by RefactoringMiner: 35,922 PRs hold 105,399 measurement commits (2.9 per PR) in 8,833 repositories. Merge commits are excluded by parent count. PRs with more than 50 commits are listed under 'Not in a size bucket'."
+ },
+ {
+  "n": 7,
+  "title": "Agent PRs, merged vs unmerged",
+  "cols": [
+   "Status",
+   "PRs",
+   "%",
+   "Repositories"
+  ],
+  "rows": [
+   [
+    "Merged",
+    "33,322",
+    "58.0%",
+    "8,602"
+   ],
+   [
+    "Unmerged",
+    "24,130",
+    "42.0%",
+    "10,805"
+   ],
+   [
+    "Total",
+    "57,452",
+    "100%",
+    "16,248"
+   ]
+  ],
+  "bold": [
+   2
+  ],
+  "subs": [],
+  "note": "58.0% of the 57,452 Agent PRs were merged. Merge status is the current status on GitHub."
+ },
+ {
+  "n": 8,
+  "title": "Agent and Human PRs by language",
+  "cols": [
+   "Language",
+   "Agent",
+   "Human",
+   "Total",
+   "Repositories"
+  ],
+  "rows": [
+   [
+    "TypeScript",
+    "16,567",
+    "2,408",
+    "18,975",
+    "3,363"
+   ],
+   [
+    "Python",
+    "9,731",
+    "1,423",
+    "11,154",
+    "2,650"
+   ],
+   [
+    "JavaScript",
+    "5,784",
+    "230",
+    "6,014",
+    "1,844"
+   ],
+   [
+    "(unknown)",
+    "3,795",
+    "53",
+    "3,848",
+    "2,052"
+   ],
+   [
+    "C#",
+    "3,263",
+    "554",
+    "3,817",
+    "860"
+   ],
+   [
+    "HTML",
+    "3,071",
+    "38",
+    "3,109",
+    "995"
+   ],
+   [
+    "Go",
+    "2,083",
+    "345",
+    "2,428",
+    "693"
+   ],
+   [
+    "Java",
+    "1,516",
+    "170",
+    "1,686",
+    "542"
+   ],
+   [
+    "Rust",
+    "1,401",
+    "439",
+    "1,840",
+    "396"
+   ],
+   [
+    "C++",
+    "1,349",
+    "124",
+    "1,473",
+    "372"
+   ],
+   [
+    "C",
+    "649",
+    "92",
+    "741",
+    "229"
+   ],
+   [
+    "All other languages",
+    "8,243",
+    "742",
+    "8,985",
+    "2,745"
+   ],
+   [
+    "Total",
+    "57,452",
+    "6,618",
+    "64,070",
+    "16,741"
+   ]
+  ],
+  "bold": [
+   12
+  ],
+  "subs": [],
+  "note": "Agent and Human records together: 64,070 PRs from 16,741 repositories, by repository language."
+ },
+ {
+  "n": 9,
+  "title": "PRs selected for RefactoringMiner",
+  "cols": [
+   "Language",
+   "Agent",
+   "Human",
+   "Total",
+   "Repositories"
+  ],
+  "rows": [
+   [
+    "TypeScript",
+    "16,499",
+    "2,365",
+    "18,864",
+    "3,351"
+   ],
+   [
+    "Python",
+    "9,713",
+    "1,379",
+    "11,092",
+    "2,641"
+   ],
+   [
+    "JavaScript",
+    "5,776",
+    "227",
+    "6,003",
+    "1,840"
+   ],
+   [
+    "Java",
+    "1,512",
+    "170",
+    "1,682",
+    "540"
+   ],
+   [
+    "C++",
+    "1,348",
+    "124",
+    "1,472",
+    "372"
+   ],
+   [
+    "C",
+    "649",
+    "90",
+    "739",
+    "229"
+   ],
+   [
+    "Kotlin",
+    "565",
+    "14",
+    "579",
+    "205"
+   ],
+   [
+    "Total",
+    "36,062",
+    "4,369",
+    "40,431",
+    "9,178"
+   ]
+  ],
+  "bold": [
+   7
+  ],
+  "subs": [],
+  "note": "RefactoringMiner was run on 40,431 unique PRs from 9,178 repositories (36,062 Agent, 4,369 Human): PRs with a complete, snapshot-consistent commit set and at least one eligible single-parent commit, in the seven supported languages. Hybrid and Unclassified PRs are not analysed."
+ },
+ {
+  "n": 10,
+  "title": "RefactoringMiner results per language, Human",
+  "cols": [
+   "Language",
+   "Total PRs",
+   "Total commits",
+   "Rank",
+   "Refactoring type",
+   "Count",
+   "% of refactorings"
+  ],
+  "rows": [
+   [
+    "Java",
+    "170",
+    "1,113",
+    "1",
+    "Modify Method Annotation",
+    "3,692",
+    "25.3%"
+   ],
+   [
+    "Java",
+    "170",
+    "1,113",
+    "2",
+    "Add Method Annotation",
+    "2,555",
+    "17.5%"
+   ],
+   [
+    "Java",
+    "170",
+    "1,113",
+    "3",
+    "Rename Parameter",
+    "2,470",
+    "16.9%"
+   ],
+   [
+    "Java",
+    "170",
+    "1,113",
+    "4",
+    "Change Parameter Type",
+    "2,459",
+    "16.9%"
+   ],
+   [
+    "Java",
+    "170",
+    "1,113",
+    "5",
+    "Modify Attribute Annotation",
+    "1,177",
+    "8.1%"
+   ],
+   [
+    "Java",
+    "170",
+    "1,113",
+    "6",
+    "Rename Method",
+    "694",
+    "4.8%"
+   ],
+   [
+    "Java",
+    "170",
+    "1,113",
+    "7",
+    "Add Attribute Annotation",
+    "306",
+    "2.1%"
+   ],
+   [
+    "Java",
+    "170",
+    "1,113",
+    "8",
+    "Modify Class Annotation",
+    "253",
+    "1.7%"
+   ],
+   [
+    "Java",
+    "170",
+    "1,113",
+    "9",
+    "Add Parameter",
+    "159",
+    "1.1%"
+   ],
+   [
+    "Java",
+    "170",
+    "1,113",
+    "10",
+    "Inline Variable",
+    "89",
+    "0.6%"
+   ],
+   [
+    "Kotlin",
+    "14",
+    "47",
+    "1",
+    "Add Parameter",
+    "34",
+    "33.0%"
+   ],
+   [
+    "Kotlin",
+    "14",
+    "47",
+    "2",
+    "Change Attribute Access Modifier",
+    "13",
+    "12.6%"
+   ],
+   [
+    "Kotlin",
+    "14",
+    "47",
+    "3",
+    "Rename Variable",
+    "11",
+    "10.7%"
+   ],
+   [
+    "Kotlin",
+    "14",
+    "47",
+    "4",
+    "Remove Parameter",
+    "7",
+    "6.8%"
+   ],
+   [
+    "Kotlin",
+    "14",
+    "47",
+    "5",
+    "Remove Attribute Annotation",
+    "6",
+    "5.8%"
+   ],
+   [
+    "Kotlin",
+    "14",
+    "47",
+    "6",
+    "Change Attribute Type",
+    "5",
+    "4.9%"
+   ],
+   [
+    "Kotlin",
+    "14",
+    "47",
+    "7",
+    "Change Variable Type",
+    "4",
+    "3.9%"
+   ],
+   [
+    "Kotlin",
+    "14",
+    "47",
+    "8",
+    "Move And Inline Method",
+    "3",
+    "2.9%"
+   ],
+   [
+    "Kotlin",
+    "14",
+    "47",
+    "9",
+    "Remove Method Annotation",
+    "3",
+    "2.9%"
+   ],
+   [
+    "Kotlin",
+    "14",
+    "47",
+    "10",
+    "Add Method Annotation",
+    "2",
+    "1.9%"
+   ],
+   [
+    "Python",
+    "1,376",
+    "5,859",
+    "1",
+    "Modify Method Annotation",
+    "8,517",
+    "40.2%"
+   ],
+   [
+    "Python",
+    "1,376",
+    "5,859",
+    "2",
+    "Change Variable Type",
+    "2,682",
+    "12.7%"
+   ],
+   [
+    "Python",
+    "1,376",
+    "5,859",
+    "3",
+    "Rename Variable",
+    "1,736",
+    "8.2%"
+   ],
+   [
+    "Python",
+    "1,376",
+    "5,859",
+    "4",
+    "Add Parameter",
+    "1,193",
+    "5.6%"
+   ],
+   [
+    "Python",
+    "1,376",
+    "5,859",
+    "5",
+    "Remove Parameter",
+    "619",
+    "2.9%"
+   ],
+   [
+    "Python",
+    "1,376",
+    "5,859",
+    "6",
+    "Rename Parameter",
+    "600",
+    "2.8%"
+   ],
+   [
+    "Python",
+    "1,376",
+    "5,859",
+    "7",
+    "Extract Variable",
+    "598",
+    "2.8%"
+   ],
+   [
+    "Python",
+    "1,376",
+    "5,859",
+    "8",
+    "Change Return Type",
+    "596",
+    "2.8%"
+   ],
+   [
+    "Python",
+    "1,376",
+    "5,859",
+    "9",
+    "Remove Method Annotation",
+    "561",
+    "2.6%"
+   ],
+   [
+    "Python",
+    "1,376",
+    "5,859",
+    "10",
+    "Rename Method",
+    "475",
+    "2.2%"
+   ],
+   [
+    "TypeScript",
+    "2,334",
+    "9,640",
+    "1",
+    "Change Parameter Type",
+    "4,846",
+    "14.1%"
+   ],
+   [
+    "TypeScript",
+    "2,334",
+    "9,640",
+    "2",
+    "Rename Parameter",
+    "4,368",
+    "12.7%"
+   ],
+   [
+    "TypeScript",
+    "2,334",
+    "9,640",
+    "3",
+    "Move Code",
+    "3,901",
+    "11.4%"
+   ],
+   [
+    "TypeScript",
+    "2,334",
+    "9,640",
+    "4",
+    "Replace Anonymous With Lambda",
+    "3,643",
+    "10.6%"
+   ],
+   [
+    "TypeScript",
+    "2,334",
+    "9,640",
+    "5",
+    "Move Attribute",
+    "2,823",
+    "8.2%"
+   ],
+   [
+    "TypeScript",
+    "2,334",
+    "9,640",
+    "6",
+    "Rename Variable",
+    "1,566",
+    "4.6%"
+   ],
+   [
+    "TypeScript",
+    "2,334",
+    "9,640",
+    "7",
+    "Add Parameter",
+    "1,503",
+    "4.4%"
+   ],
+   [
+    "TypeScript",
+    "2,334",
+    "9,640",
+    "8",
+    "Change Attribute Type",
+    "1,212",
+    "3.5%"
+   ],
+   [
+    "TypeScript",
+    "2,334",
+    "9,640",
+    "9",
+    "Move Method",
+    "1,152",
+    "3.4%"
+   ],
+   [
+    "TypeScript",
+    "2,334",
+    "9,640",
+    "10",
+    "Move Class",
+    "1,090",
+    "3.2%"
+   ],
+   [
+    "JavaScript",
+    "222",
+    "749",
+    "1",
+    "Replace Variable With Attribute",
+    "128",
+    "22.5%"
+   ],
+   [
+    "JavaScript",
+    "222",
+    "749",
+    "2",
+    "Rename Variable",
+    "78",
+    "13.7%"
+   ],
+   [
+    "JavaScript",
+    "222",
+    "749",
+    "3",
+    "Move And Rename Method",
+    "58",
+    "10.2%"
+   ],
+   [
+    "JavaScript",
+    "222",
+    "749",
+    "4",
+    "Change Method Access Modifier",
+    "54",
+    "9.5%"
+   ],
+   [
+    "JavaScript",
+    "222",
+    "749",
+    "5",
+    "Replace Anonymous With Lambda",
+    "27",
+    "4.8%"
+   ],
+   [
+    "JavaScript",
+    "222",
+    "749",
+    "6",
+    "Extract Variable",
+    "26",
+    "4.6%"
+   ],
+   [
+    "JavaScript",
+    "222",
+    "749",
+    "7",
+    "Add Parameter",
+    "25",
+    "4.4%"
+   ],
+   [
+    "JavaScript",
+    "222",
+    "749",
+    "8",
+    "Rename Parameter",
+    "19",
+    "3.3%"
+   ],
+   [
+    "JavaScript",
+    "222",
+    "749",
+    "9",
+    "Change Attribute Type",
+    "17",
+    "3.0%"
+   ],
+   [
+    "JavaScript",
+    "222",
+    "749",
+    "10",
+    "Change Class Access Modifier",
+    "16",
+    "2.8%"
+   ],
+   [
+    "C",
+    "80",
+    "161",
+    "1",
+    "Rename Method",
+    "47",
+    "34.3%"
+   ],
+   [
+    "C",
+    "80",
+    "161",
+    "2",
+    "Rename Attribute",
+    "44",
+    "32.1%"
+   ],
+   [
+    "C",
+    "80",
+    "161",
+    "3",
+    "Add Parameter",
+    "9",
+    "6.6%"
+   ],
+   [
+    "C",
+    "80",
+    "161",
+    "4",
+    "Add Method Modifier",
+    "6",
+    "4.4%"
+   ],
+   [
+    "C",
+    "80",
+    "161",
+    "5",
+    "Extract Variable",
+    "6",
+    "4.4%"
+   ],
+   [
+    "C",
+    "80",
+    "161",
+    "6",
+    "Remove Method Modifier",
+    "6",
+    "4.4%"
+   ],
+   [
+    "C",
+    "80",
+    "161",
+    "7",
+    "Rename Variable",
+    "4",
+    "2.9%"
+   ],
+   [
+    "C",
+    "80",
+    "161",
+    "8",
+    "Merge Method",
+    "3",
+    "2.2%"
+   ],
+   [
+    "C",
+    "80",
+    "161",
+    "9",
+    "Change Return Type",
+    "2",
+    "1.5%"
+   ],
+   [
+    "C",
+    "80",
+    "161",
+    "10",
+    "Extract Method",
+    "2",
+    "1.5%"
+   ],
+   [
+    "C++",
+    "121",
+    "727",
+    "1",
+    "Move Attribute",
+    "160",
+    "13.0%"
+   ],
+   [
+    "C++",
+    "121",
+    "727",
+    "2",
+    "Change Attribute Type",
+    "135",
+    "10.9%"
+   ],
+   [
+    "C++",
+    "121",
+    "727",
+    "3",
+    "Change Variable Type",
+    "102",
+    "8.3%"
+   ],
+   [
+    "C++",
+    "121",
+    "727",
+    "4",
+    "Move Method",
+    "91",
+    "7.4%"
+   ],
+   [
+    "C++",
+    "121",
+    "727",
+    "5",
+    "Add Parameter",
+    "71",
+    "5.8%"
+   ],
+   [
+    "C++",
+    "121",
+    "727",
+    "6",
+    "Rename Method",
+    "70",
+    "5.7%"
+   ],
+   [
+    "C++",
+    "121",
+    "727",
+    "7",
+    "Change Parameter Type",
+    "69",
+    "5.6%"
+   ],
+   [
+    "C++",
+    "121",
+    "727",
+    "8",
+    "Move And Rename Method",
+    "68",
+    "5.5%"
+   ],
+   [
+    "C++",
+    "121",
+    "727",
+    "9",
+    "Change Return Type",
+    "67",
+    "5.4%"
+   ],
+   [
+    "C++",
+    "121",
+    "727",
+    "10",
+    "Extract Variable",
+    "58",
+    "4.7%"
+   ],
+   [
+    "All languages",
+    "4,317",
+    "18,296",
+    "1",
+    "Modify Method Annotation",
+    "12,235",
+    "17.0%"
+   ],
+   [
+    "All languages",
+    "4,317",
+    "18,296",
+    "2",
+    "Change Parameter Type",
+    "7,664",
+    "10.6%"
+   ],
+   [
+    "All languages",
+    "4,317",
+    "18,296",
+    "3",
+    "Rename Parameter",
+    "7,492",
+    "10.4%"
+   ],
+   [
+    "All languages",
+    "4,317",
+    "18,296",
+    "4",
+    "Move Code",
+    "4,067",
+    "5.6%"
+   ],
+   [
+    "All languages",
+    "4,317",
+    "18,296",
+    "5",
+    "Change Variable Type",
+    "3,741",
+    "5.2%"
+   ],
+   [
+    "All languages",
+    "4,317",
+    "18,296",
+    "6",
+    "Replace Anonymous With Lambda",
+    "3,678",
+    "5.1%"
+   ],
+   [
+    "All languages",
+    "4,317",
+    "18,296",
+    "7",
+    "Rename Variable",
+    "3,513",
+    "4.9%"
+   ],
+   [
+    "All languages",
+    "4,317",
+    "18,296",
+    "8",
+    "Move Attribute",
+    "3,050",
+    "4.2%"
+   ],
+   [
+    "All languages",
+    "4,317",
+    "18,296",
+    "9",
+    "Add Parameter",
+    "2,994",
+    "4.2%"
+   ],
+   [
+    "All languages",
+    "4,317",
+    "18,296",
+    "10",
+    "Add Method Annotation",
+    "2,986",
+    "4.1%"
+   ]
+  ],
+  "bold": [
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   76,
+   77,
+   78,
+   79
+  ],
+  "subs": [],
+  "note": "Human PRs analysed by RefactoringMiner: 4,317 PRs with 18,296 measurement commits in 7 languages. Each language lists its 10 most frequent refactoring types with the count and the share of that language's refactorings; the most frequent type overall is Modify Method Annotation (17.0%). Analysed PRs are those RefactoringMiner finished, including PRs where some commits could not be processed (they count on the commits that passed). PRs with an error or still pending are not zero-refactoring PRs and are not counted."
+ },
+ {
+  "n": 11,
+  "title": "RefactoringMiner results per language, Agent",
+  "cols": [
+   "Language",
+   "Total PRs",
+   "Total commits",
+   "Rank",
+   "Refactoring type",
+   "Count",
+   "% of refactorings"
+  ],
+  "rows": [
+   [
+    "Java",
+    "1,511",
+    "4,146",
+    "1",
+    "Remove Attribute Annotation",
+    "815",
+    "9.0%"
+   ],
+   [
+    "Java",
+    "1,511",
+    "4,146",
+    "2",
+    "Add Attribute Annotation",
+    "714",
+    "7.9%"
+   ],
+   [
+    "Java",
+    "1,511",
+    "4,146",
+    "3",
+    "Move Attribute",
+    "605",
+    "6.7%"
+   ],
+   [
+    "Java",
+    "1,511",
+    "4,146",
+    "4",
+    "Change Variable Type",
+    "532",
+    "5.9%"
+   ],
+   [
+    "Java",
+    "1,511",
+    "4,146",
+    "5",
+    "Add Method Annotation",
+    "490",
+    "5.4%"
+   ],
+   [
+    "Java",
+    "1,511",
+    "4,146",
+    "6",
+    "Rename Variable",
+    "401",
+    "4.4%"
+   ],
+   [
+    "Java",
+    "1,511",
+    "4,146",
+    "7",
+    "Change Return Type",
+    "333",
+    "3.7%"
+   ],
+   [
+    "Java",
+    "1,511",
+    "4,146",
+    "8",
+    "Remove Method Annotation",
+    "331",
+    "3.7%"
+   ],
+   [
+    "Java",
+    "1,511",
+    "4,146",
+    "9",
+    "Extract Variable",
+    "276",
+    "3.0%"
+   ],
+   [
+    "Java",
+    "1,511",
+    "4,146",
+    "10",
+    "Change Attribute Type",
+    "262",
+    "2.9%"
+   ],
+   [
+    "Kotlin",
+    "564",
+    "1,747",
+    "1",
+    "Move Code",
+    "452",
+    "17.4%"
+   ],
+   [
+    "Kotlin",
+    "564",
+    "1,747",
+    "2",
+    "Add Parameter",
+    "332",
+    "12.7%"
+   ],
+   [
+    "Kotlin",
+    "564",
+    "1,747",
+    "3",
+    "Extract Variable",
+    "167",
+    "6.4%"
+   ],
+   [
+    "Kotlin",
+    "564",
+    "1,747",
+    "4",
+    "Rename Method",
+    "141",
+    "5.4%"
+   ],
+   [
+    "Kotlin",
+    "564",
+    "1,747",
+    "5",
+    "Rename Variable",
+    "129",
+    "5.0%"
+   ],
+   [
+    "Kotlin",
+    "564",
+    "1,747",
+    "6",
+    "Move Method",
+    "125",
+    "4.8%"
+   ],
+   [
+    "Kotlin",
+    "564",
+    "1,747",
+    "7",
+    "Extract And Move Method",
+    "106",
+    "4.1%"
+   ],
+   [
+    "Kotlin",
+    "564",
+    "1,747",
+    "8",
+    "Remove Parameter",
+    "103",
+    "4.0%"
+   ],
+   [
+    "Kotlin",
+    "564",
+    "1,747",
+    "9",
+    "Change Attribute Type",
+    "89",
+    "3.4%"
+   ],
+   [
+    "Kotlin",
+    "564",
+    "1,747",
+    "10",
+    "Move Class",
+    "88",
+    "3.4%"
+   ],
+   [
+    "Python",
+    "9,696",
+    "28,408",
+    "1",
+    "Extract Variable",
+    "3,423",
+    "12.7%"
+   ],
+   [
+    "Python",
+    "9,696",
+    "28,408",
+    "2",
+    "Rename Variable",
+    "3,089",
+    "11.5%"
+   ],
+   [
+    "Python",
+    "9,696",
+    "28,408",
+    "3",
+    "Change Return Type",
+    "2,842",
+    "10.6%"
+   ],
+   [
+    "Python",
+    "9,696",
+    "28,408",
+    "4",
+    "Add Parameter",
+    "2,783",
+    "10.4%"
+   ],
+   [
+    "Python",
+    "9,696",
+    "28,408",
+    "5",
+    "Rename Method",
+    "1,100",
+    "4.1%"
+   ],
+   [
+    "Python",
+    "9,696",
+    "28,408",
+    "6",
+    "Remove Parameter",
+    "1,095",
+    "4.1%"
+   ],
+   [
+    "Python",
+    "9,696",
+    "28,408",
+    "7",
+    "Add Method Annotation",
+    "1,036",
+    "3.9%"
+   ],
+   [
+    "Python",
+    "9,696",
+    "28,408",
+    "8",
+    "Rename Parameter",
+    "903",
+    "3.4%"
+   ],
+   [
+    "Python",
+    "9,696",
+    "28,408",
+    "9",
+    "Extract Method",
+    "887",
+    "3.3%"
+   ],
+   [
+    "Python",
+    "9,696",
+    "28,408",
+    "10",
+    "Modify Method Annotation",
+    "867",
+    "3.2%"
+   ],
+   [
+    "TypeScript",
+    "16,432",
+    "50,099",
+    "1",
+    "Rename Parameter",
+    "8,629",
+    "13.2%"
+   ],
+   [
+    "TypeScript",
+    "16,432",
+    "50,099",
+    "2",
+    "Change Parameter Type",
+    "7,786",
+    "11.9%"
+   ],
+   [
+    "TypeScript",
+    "16,432",
+    "50,099",
+    "3",
+    "Replace Anonymous With Lambda",
+    "5,956",
+    "9.1%"
+   ],
+   [
+    "TypeScript",
+    "16,432",
+    "50,099",
+    "4",
+    "Change Attribute Type",
+    "5,511",
+    "8.4%"
+   ],
+   [
+    "TypeScript",
+    "16,432",
+    "50,099",
+    "5",
+    "Rename Variable",
+    "5,505",
+    "8.4%"
+   ],
+   [
+    "TypeScript",
+    "16,432",
+    "50,099",
+    "6",
+    "Extract Variable",
+    "3,602",
+    "5.5%"
+   ],
+   [
+    "TypeScript",
+    "16,432",
+    "50,099",
+    "7",
+    "Change Variable Type",
+    "3,070",
+    "4.7%"
+   ],
+   [
+    "TypeScript",
+    "16,432",
+    "50,099",
+    "8",
+    "Move Code",
+    "3,064",
+    "4.7%"
+   ],
+   [
+    "TypeScript",
+    "16,432",
+    "50,099",
+    "9",
+    "Add Parameter",
+    "2,657",
+    "4.1%"
+   ],
+   [
+    "TypeScript",
+    "16,432",
+    "50,099",
+    "10",
+    "Rename Method",
+    "1,930",
+    "2.9%"
+   ],
+   [
+    "JavaScript",
+    "5,758",
+    "15,198",
+    "1",
+    "Replace Anonymous With Lambda",
+    "2,544",
+    "16.1%"
+   ],
+   [
+    "JavaScript",
+    "5,758",
+    "15,198",
+    "2",
+    "Move Code",
+    "1,825",
+    "11.5%"
+   ],
+   [
+    "JavaScript",
+    "5,758",
+    "15,198",
+    "3",
+    "Rename Variable",
+    "1,562",
+    "9.9%"
+   ],
+   [
+    "JavaScript",
+    "5,758",
+    "15,198",
+    "4",
+    "Extract Variable",
+    "1,091",
+    "6.9%"
+   ],
+   [
+    "JavaScript",
+    "5,758",
+    "15,198",
+    "5",
+    "Move Method",
+    "958",
+    "6.0%"
+   ],
+   [
+    "JavaScript",
+    "5,758",
+    "15,198",
+    "6",
+    "Change Parameter Type",
+    "877",
+    "5.5%"
+   ],
+   [
+    "JavaScript",
+    "5,758",
+    "15,198",
+    "7",
+    "Rename Method",
+    "813",
+    "5.1%"
+   ],
+   [
+    "JavaScript",
+    "5,758",
+    "15,198",
+    "8",
+    "Rename Parameter",
+    "763",
+    "4.8%"
+   ],
+   [
+    "JavaScript",
+    "5,758",
+    "15,198",
+    "9",
+    "Add Parameter",
+    "751",
+    "4.7%"
+   ],
+   [
+    "JavaScript",
+    "5,758",
+    "15,198",
+    "10",
+    "Parameterize Variable",
+    "695",
+    "4.4%"
+   ],
+   [
+    "C",
+    "639",
+    "1,928",
+    "1",
+    "Extract Variable",
+    "1,219",
+    "36.6%"
+   ],
+   [
+    "C",
+    "639",
+    "1,928",
+    "2",
+    "Inline Variable",
+    "854",
+    "25.6%"
+   ],
+   [
+    "C",
+    "639",
+    "1,928",
+    "3",
+    "Change Variable Type",
+    "319",
+    "9.6%"
+   ],
+   [
+    "C",
+    "639",
+    "1,928",
+    "4",
+    "Rename Variable",
+    "207",
+    "6.2%"
+   ],
+   [
+    "C",
+    "639",
+    "1,928",
+    "5",
+    "Rename Method",
+    "112",
+    "3.4%"
+   ],
+   [
+    "C",
+    "639",
+    "1,928",
+    "6",
+    "Rename Parameter",
+    "73",
+    "2.2%"
+   ],
+   [
+    "C",
+    "639",
+    "1,928",
+    "7",
+    "Move Method",
+    "65",
+    "1.9%"
+   ],
+   [
+    "C",
+    "639",
+    "1,928",
+    "8",
+    "Change Parameter Type",
+    "61",
+    "1.8%"
+   ],
+   [
+    "C",
+    "639",
+    "1,928",
+    "9",
+    "Add Parameter",
+    "52",
+    "1.6%"
+   ],
+   [
+    "C",
+    "639",
+    "1,928",
+    "10",
+    "Change Return Type",
+    "46",
+    "1.4%"
+   ],
+   [
+    "C++",
+    "1,322",
+    "3,873",
+    "1",
+    "Change Variable Type",
+    "430",
+    "11.2%"
+   ],
+   [
+    "C++",
+    "1,322",
+    "3,873",
+    "2",
+    "Extract Variable",
+    "295",
+    "7.7%"
+   ],
+   [
+    "C++",
+    "1,322",
+    "3,873",
+    "3",
+    "Rename Method",
+    "287",
+    "7.4%"
+   ],
+   [
+    "C++",
+    "1,322",
+    "3,873",
+    "4",
+    "Add Parameter",
+    "284",
+    "7.4%"
+   ],
+   [
+    "C++",
+    "1,322",
+    "3,873",
+    "5",
+    "Change Return Type",
+    "271",
+    "7.0%"
+   ],
+   [
+    "C++",
+    "1,322",
+    "3,873",
+    "6",
+    "Rename Variable",
+    "248",
+    "6.4%"
+   ],
+   [
+    "C++",
+    "1,322",
+    "3,873",
+    "7",
+    "Rename Parameter",
+    "237",
+    "6.1%"
+   ],
+   [
+    "C++",
+    "1,322",
+    "3,873",
+    "8",
+    "Change Parameter Type",
+    "231",
+    "6.0%"
+   ],
+   [
+    "C++",
+    "1,322",
+    "3,873",
+    "9",
+    "Remove Parameter",
+    "186",
+    "4.8%"
+   ],
+   [
+    "C++",
+    "1,322",
+    "3,873",
+    "10",
+    "Change Attribute Type",
+    "164",
+    "4.3%"
+   ],
+   [
+    "All languages",
+    "35,922",
+    "105,399",
+    "1",
+    "Rename Variable",
+    "11,141",
+    "8.8%"
+   ],
+   [
+    "All languages",
+    "35,922",
+    "105,399",
+    "2",
+    "Rename Parameter",
+    "10,752",
+    "8.5%"
+   ],
+   [
+    "All languages",
+    "35,922",
+    "105,399",
+    "3",
+    "Extract Variable",
+    "10,073",
+    "7.9%"
+   ],
+   [
+    "All languages",
+    "35,922",
+    "105,399",
+    "4",
+    "Change Parameter Type",
+    "9,338",
+    "7.4%"
+   ],
+   [
+    "All languages",
+    "35,922",
+    "105,399",
+    "5",
+    "Replace Anonymous With Lambda",
+    "8,664",
+    "6.8%"
+   ],
+   [
+    "All languages",
+    "35,922",
+    "105,399",
+    "6",
+    "Add Parameter",
+    "7,094",
+    "5.6%"
+   ],
+   [
+    "All languages",
+    "35,922",
+    "105,399",
+    "7",
+    "Change Attribute Type",
+    "6,817",
+    "5.4%"
+   ],
+   [
+    "All languages",
+    "35,922",
+    "105,399",
+    "8",
+    "Move Code",
+    "6,135",
+    "4.8%"
+   ],
+   [
+    "All languages",
+    "35,922",
+    "105,399",
+    "9",
+    "Change Return Type",
+    "5,179",
+    "4.1%"
+   ],
+   [
+    "All languages",
+    "35,922",
+    "105,399",
+    "10",
+    "Change Variable Type",
+    "5,003",
+    "3.9%"
+   ]
+  ],
+  "bold": [
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   76,
+   77,
+   78,
+   79
+  ],
+  "subs": [],
+  "note": "Agent PRs analysed by RefactoringMiner: 35,922 PRs with 105,399 measurement commits in 7 languages. Each language lists its 10 most frequent refactoring types with the count and the share of that language's refactorings; the most frequent type overall is Rename Variable (8.8%). Analysed PRs are those RefactoringMiner finished, including PRs where some commits could not be processed (they count on the commits that passed). PRs with an error or still pending are not zero-refactoring PRs and are not counted."
+ },
+ {
+  "n": 12,
+  "title": "RefactoringMiner results per language, combined (Agent and Human)",
+  "cols": [
+   "Language",
+   "Total PRs",
+   "Total commits",
+   "Rank",
+   "Refactoring type",
+   "Count",
+   "% of refactorings"
+  ],
+  "rows": [
+   [
+    "Java",
+    "1,681",
+    "5,259",
+    "1",
+    "Modify Method Annotation",
+    "3,769",
+    "16.0%"
+   ],
+   [
+    "Java",
+    "1,681",
+    "5,259",
+    "2",
+    "Add Method Annotation",
+    "3,045",
+    "12.9%"
+   ],
+   [
+    "Java",
+    "1,681",
+    "5,259",
+    "3",
+    "Change Parameter Type",
+    "2,683",
+    "11.4%"
+   ],
+   [
+    "Java",
+    "1,681",
+    "5,259",
+    "4",
+    "Rename Parameter",
+    "2,580",
+    "10.9%"
+   ],
+   [
+    "Java",
+    "1,681",
+    "5,259",
+    "5",
+    "Modify Attribute Annotation",
+    "1,225",
+    "5.2%"
+   ],
+   [
+    "Java",
+    "1,681",
+    "5,259",
+    "6",
+    "Add Attribute Annotation",
+    "1,020",
+    "4.3%"
+   ],
+   [
+    "Java",
+    "1,681",
+    "5,259",
+    "7",
+    "Rename Method",
+    "888",
+    "3.8%"
+   ],
+   [
+    "Java",
+    "1,681",
+    "5,259",
+    "8",
+    "Remove Attribute Annotation",
+    "815",
+    "3.4%"
+   ],
+   [
+    "Java",
+    "1,681",
+    "5,259",
+    "9",
+    "Move Attribute",
+    "605",
+    "2.6%"
+   ],
+   [
+    "Java",
+    "1,681",
+    "5,259",
+    "10",
+    "Change Variable Type",
+    "589",
+    "2.5%"
+   ],
+   [
+    "Kotlin",
+    "578",
+    "1,794",
+    "1",
+    "Move Code",
+    "454",
+    "16.8%"
+   ],
+   [
+    "Kotlin",
+    "578",
+    "1,794",
+    "2",
+    "Add Parameter",
+    "366",
+    "13.5%"
+   ],
+   [
+    "Kotlin",
+    "578",
+    "1,794",
+    "3",
+    "Extract Variable",
+    "169",
+    "6.2%"
+   ],
+   [
+    "Kotlin",
+    "578",
+    "1,794",
+    "4",
+    "Rename Method",
+    "143",
+    "5.3%"
+   ],
+   [
+    "Kotlin",
+    "578",
+    "1,794",
+    "5",
+    "Rename Variable",
+    "140",
+    "5.2%"
+   ],
+   [
+    "Kotlin",
+    "578",
+    "1,794",
+    "6",
+    "Move Method",
+    "127",
+    "4.7%"
+   ],
+   [
+    "Kotlin",
+    "578",
+    "1,794",
+    "7",
+    "Remove Parameter",
+    "110",
+    "4.1%"
+   ],
+   [
+    "Kotlin",
+    "578",
+    "1,794",
+    "8",
+    "Extract And Move Method",
+    "107",
+    "4.0%"
+   ],
+   [
+    "Kotlin",
+    "578",
+    "1,794",
+    "9",
+    "Change Attribute Type",
+    "94",
+    "3.5%"
+   ],
+   [
+    "Kotlin",
+    "578",
+    "1,794",
+    "10",
+    "Move Class",
+    "88",
+    "3.2%"
+   ],
+   [
+    "Python",
+    "11,072",
+    "34,267",
+    "1",
+    "Modify Method Annotation",
+    "9,384",
+    "19.5%"
+   ],
+   [
+    "Python",
+    "11,072",
+    "34,267",
+    "2",
+    "Rename Variable",
+    "4,825",
+    "10.0%"
+   ],
+   [
+    "Python",
+    "11,072",
+    "34,267",
+    "3",
+    "Extract Variable",
+    "4,021",
+    "8.4%"
+   ],
+   [
+    "Python",
+    "11,072",
+    "34,267",
+    "4",
+    "Add Parameter",
+    "3,976",
+    "8.3%"
+   ],
+   [
+    "Python",
+    "11,072",
+    "34,267",
+    "5",
+    "Change Return Type",
+    "3,438",
+    "7.2%"
+   ],
+   [
+    "Python",
+    "11,072",
+    "34,267",
+    "6",
+    "Change Variable Type",
+    "3,126",
+    "6.5%"
+   ],
+   [
+    "Python",
+    "11,072",
+    "34,267",
+    "7",
+    "Remove Parameter",
+    "1,714",
+    "3.6%"
+   ],
+   [
+    "Python",
+    "11,072",
+    "34,267",
+    "8",
+    "Rename Method",
+    "1,575",
+    "3.3%"
+   ],
+   [
+    "Python",
+    "11,072",
+    "34,267",
+    "9",
+    "Rename Parameter",
+    "1,503",
+    "3.1%"
+   ],
+   [
+    "Python",
+    "11,072",
+    "34,267",
+    "10",
+    "Add Method Annotation",
+    "1,458",
+    "3.0%"
+   ],
+   [
+    "TypeScript",
+    "18,766",
+    "59,739",
+    "1",
+    "Rename Parameter",
+    "12,997",
+    "13.0%"
+   ],
+   [
+    "TypeScript",
+    "18,766",
+    "59,739",
+    "2",
+    "Change Parameter Type",
+    "12,632",
+    "12.7%"
+   ],
+   [
+    "TypeScript",
+    "18,766",
+    "59,739",
+    "3",
+    "Replace Anonymous With Lambda",
+    "9,599",
+    "9.6%"
+   ],
+   [
+    "TypeScript",
+    "18,766",
+    "59,739",
+    "4",
+    "Rename Variable",
+    "7,071",
+    "7.1%"
+   ],
+   [
+    "TypeScript",
+    "18,766",
+    "59,739",
+    "5",
+    "Move Code",
+    "6,965",
+    "7.0%"
+   ],
+   [
+    "TypeScript",
+    "18,766",
+    "59,739",
+    "6",
+    "Change Attribute Type",
+    "6,723",
+    "6.7%"
+   ],
+   [
+    "TypeScript",
+    "18,766",
+    "59,739",
+    "7",
+    "Extract Variable",
+    "4,427",
+    "4.4%"
+   ],
+   [
+    "TypeScript",
+    "18,766",
+    "59,739",
+    "8",
+    "Add Parameter",
+    "4,160",
+    "4.2%"
+   ],
+   [
+    "TypeScript",
+    "18,766",
+    "59,739",
+    "9",
+    "Move Attribute",
+    "4,095",
+    "4.1%"
+   ],
+   [
+    "TypeScript",
+    "18,766",
+    "59,739",
+    "10",
+    "Change Variable Type",
+    "3,959",
+    "4.0%"
+   ],
+   [
+    "JavaScript",
+    "5,980",
+    "15,947",
+    "1",
+    "Replace Anonymous With Lambda",
+    "2,571",
+    "15.7%"
+   ],
+   [
+    "JavaScript",
+    "5,980",
+    "15,947",
+    "2",
+    "Move Code",
+    "1,832",
+    "11.2%"
+   ],
+   [
+    "JavaScript",
+    "5,980",
+    "15,947",
+    "3",
+    "Rename Variable",
+    "1,640",
+    "10.0%"
+   ],
+   [
+    "JavaScript",
+    "5,980",
+    "15,947",
+    "4",
+    "Extract Variable",
+    "1,117",
+    "6.8%"
+   ],
+   [
+    "JavaScript",
+    "5,980",
+    "15,947",
+    "5",
+    "Move Method",
+    "965",
+    "5.9%"
+   ],
+   [
+    "JavaScript",
+    "5,980",
+    "15,947",
+    "6",
+    "Change Parameter Type",
+    "882",
+    "5.4%"
+   ],
+   [
+    "JavaScript",
+    "5,980",
+    "15,947",
+    "7",
+    "Rename Method",
+    "821",
+    "5.0%"
+   ],
+   [
+    "JavaScript",
+    "5,980",
+    "15,947",
+    "8",
+    "Rename Parameter",
+    "782",
+    "4.8%"
+   ],
+   [
+    "JavaScript",
+    "5,980",
+    "15,947",
+    "9",
+    "Add Parameter",
+    "776",
+    "4.7%"
+   ],
+   [
+    "JavaScript",
+    "5,980",
+    "15,947",
+    "10",
+    "Parameterize Variable",
+    "699",
+    "4.3%"
+   ],
+   [
+    "C",
+    "719",
+    "2,089",
+    "1",
+    "Extract Variable",
+    "1,225",
+    "35.3%"
+   ],
+   [
+    "C",
+    "719",
+    "2,089",
+    "2",
+    "Inline Variable",
+    "856",
+    "24.7%"
+   ],
+   [
+    "C",
+    "719",
+    "2,089",
+    "3",
+    "Change Variable Type",
+    "320",
+    "9.2%"
+   ],
+   [
+    "C",
+    "719",
+    "2,089",
+    "4",
+    "Rename Variable",
+    "211",
+    "6.1%"
+   ],
+   [
+    "C",
+    "719",
+    "2,089",
+    "5",
+    "Rename Method",
+    "159",
+    "4.6%"
+   ],
+   [
+    "C",
+    "719",
+    "2,089",
+    "6",
+    "Rename Parameter",
+    "73",
+    "2.1%"
+   ],
+   [
+    "C",
+    "719",
+    "2,089",
+    "7",
+    "Move Method",
+    "65",
+    "1.9%"
+   ],
+   [
+    "C",
+    "719",
+    "2,089",
+    "8",
+    "Add Parameter",
+    "61",
+    "1.8%"
+   ],
+   [
+    "C",
+    "719",
+    "2,089",
+    "9",
+    "Change Parameter Type",
+    "61",
+    "1.8%"
+   ],
+   [
+    "C",
+    "719",
+    "2,089",
+    "10",
+    "Rename Attribute",
+    "51",
+    "1.5%"
+   ],
+   [
+    "C++",
+    "1,443",
+    "4,600",
+    "1",
+    "Change Variable Type",
+    "532",
+    "10.5%"
+   ],
+   [
+    "C++",
+    "1,443",
+    "4,600",
+    "2",
+    "Rename Method",
+    "357",
+    "7.0%"
+   ],
+   [
+    "C++",
+    "1,443",
+    "4,600",
+    "3",
+    "Add Parameter",
+    "355",
+    "7.0%"
+   ],
+   [
+    "C++",
+    "1,443",
+    "4,600",
+    "4",
+    "Extract Variable",
+    "353",
+    "6.9%"
+   ],
+   [
+    "C++",
+    "1,443",
+    "4,600",
+    "5",
+    "Change Return Type",
+    "338",
+    "6.6%"
+   ],
+   [
+    "C++",
+    "1,443",
+    "4,600",
+    "6",
+    "Change Parameter Type",
+    "300",
+    "5.9%"
+   ],
+   [
+    "C++",
+    "1,443",
+    "4,600",
+    "7",
+    "Change Attribute Type",
+    "299",
+    "5.9%"
+   ],
+   [
+    "C++",
+    "1,443",
+    "4,600",
+    "8",
+    "Rename Variable",
+    "296",
+    "5.8%"
+   ],
+   [
+    "C++",
+    "1,443",
+    "4,600",
+    "9",
+    "Rename Parameter",
+    "272",
+    "5.3%"
+   ],
+   [
+    "C++",
+    "1,443",
+    "4,600",
+    "10",
+    "Remove Parameter",
+    "224",
+    "4.4%"
+   ],
+   [
+    "All languages",
+    "40,239",
+    "123,695",
+    "1",
+    "Rename Parameter",
+    "18,244",
+    "9.2%"
+   ],
+   [
+    "All languages",
+    "40,239",
+    "123,695",
+    "2",
+    "Change Parameter Type",
+    "17,002",
+    "8.5%"
+   ],
+   [
+    "All languages",
+    "40,239",
+    "123,695",
+    "3",
+    "Rename Variable",
+    "14,654",
+    "7.4%"
+   ],
+   [
+    "All languages",
+    "40,239",
+    "123,695",
+    "4",
+    "Modify Method Annotation",
+    "13,273",
+    "6.7%"
+   ],
+   [
+    "All languages",
+    "40,239",
+    "123,695",
+    "5",
+    "Replace Anonymous With Lambda",
+    "12,342",
+    "6.2%"
+   ],
+   [
+    "All languages",
+    "40,239",
+    "123,695",
+    "6",
+    "Extract Variable",
+    "11,637",
+    "5.8%"
+   ],
+   [
+    "All languages",
+    "40,239",
+    "123,695",
+    "7",
+    "Move Code",
+    "10,202",
+    "5.1%"
+   ],
+   [
+    "All languages",
+    "40,239",
+    "123,695",
+    "8",
+    "Add Parameter",
+    "10,088",
+    "5.1%"
+   ],
+   [
+    "All languages",
+    "40,239",
+    "123,695",
+    "9",
+    "Change Variable Type",
+    "8,744",
+    "4.4%"
+   ],
+   [
+    "All languages",
+    "40,239",
+    "123,695",
+    "10",
+    "Change Attribute Type",
+    "8,293",
+    "4.2%"
+   ]
+  ],
+  "bold": [
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   76,
+   77,
+   78,
+   79
+  ],
+  "subs": [],
+  "note": "Agent and Human PRs analysed by RefactoringMiner: 40,239 PRs with 123,695 measurement commits in 7 languages. Each language lists its 10 most frequent refactoring types with the count and the share of that language's refactorings; the most frequent type overall is Rename Parameter (9.2%). Analysed PRs are those RefactoringMiner finished, including PRs where some commits could not be processed (they count on the commits that passed). PRs with an error or still pending are not zero-refactoring PRs and are not counted."
+ },
+{"n": 13, "title": "Data used by each research question", "cols": ["RQ", "Source (table / file)", "Agent PRs", "Human PRs"], "rows": [["RQ1, RQ2", "pull_requests (selected, analysed, n_ref > 0) → rq1_analysed_prs.csv", "10,207", "1,141"], ["RQ3", "pull_requests (selected, analysed, n_ref > 0), refactorings, commits → rq3_pr_counts.csv", "10,207", "1,141"], ["RQ4", "same selection, merged PRs only, with the review data fetched from GitHub → rq4_pr_metrics.csv", "6,156", "913"]], "bold": [], "subs": [], "note": "RQ1 to RQ3 use the same 11,348 PRs (10,207 Agent and 1,141 Human that pass the authorship check). RQ4 uses the merged PRs among them (6,188 Agent, 919 Human); 38 of these (32 Agent, 6 Human) had no review data on GitHub and are left out, which gives 6,156 and 913. Duplicate PRs: the PR table has 939,409 rows with unique PR ids, but 56 repository + PR-number pairs occur twice under different ids and labels (34 hybrid/human, 17 agent/human, 5 human/unclassified). A PR is never counted twice. The selected sample (40,431 PRs) and the refactoring set (11,348 PRs) contain every repository + PR number once. For 15 of the pairs the sample holds a row, always the human-labelled one; 6 of them reached the earlier refactoring set, and all 6 are among the 326 Human PRs removed by the authorship check, so none is in the current set or in RQ4. The RQ3 script checks this and stops if a PR appears twice with conflicting labels."}
+]
