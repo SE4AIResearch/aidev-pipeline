@@ -132,7 +132,9 @@
     var my = ++seq;
     var slow = firstLoad ? setTimeout(function () { loadNote(true); }, 800) : null;
     var done = function () { if (slow) { clearTimeout(slow); slow = null; } if (firstLoad) { firstLoad = false; loadNote(false); } };
-    fetch(B + '/api/search?' + params().toString()).then(function (r) { return r.json(); }).then(function (d) { done(); if (my === seq) render(d); }).catch(function (e) {
+    fetch(B + '/api/search?' + params().toString()).then(function (r) { return r.json(); }).then(function (d) {
+      if (d && d.loading) { if (my === seq) { loadNote(true); setTimeout(function () { if (my === seq) { seq--; run(); } }, 5000); } return; }   // the server is still opening the search index: ask again in 5 s
+      done(); if (my === seq) render(d); }).catch(function (e) {
       done();
       var box = $('#results'); box.replaceChildren(); var d = el('div', 'empty'); d.append(el('h3', '', 'Could not load results'), el('div', '', String(e))); box.append(d);
     });
@@ -245,7 +247,8 @@
       var grid = el('div', 'dgrid');
       var c1 = dashCard('Which agents opened the pull requests', 'All ' + fmt(x.total.prs) + ' Agent PRs, by agent');
       var sp = el('div', 'bars'); c1.append(sp); grid.append(c1);
-      getJson(B + '/api/search?limit=1&label=pure_agent').then(function (s) {
+      var agentsOnce = function () { getJson(B + '/api/search?limit=1&label=pure_agent').then(function (s) {
+        if (s && s.loading) { setTimeout(agentsOnce, 5000); return; }      // still opening the search index: ask again in 5 s
         var ag = ((s && s.facets && s.facets.agent) || []).filter(function (r) { return r.n > 0; }).sort(function (p, q) { return q.n - p.n; });
         if (!ag.length) { sp.append(el('div', 'empty', 'The agent counts are not available yet.')); return; }
         var mx = ag[0].n, tot = ag.reduce(function (t, r) { return t + r.n; }, 0);
@@ -253,7 +256,8 @@
           var line = el('div', 'bline'), tr = el('div', 'btrack'), f = el('div', 'bfill n'); f.style.width = Math.max(r.n / mx * 100, 0.8) + '%'; tr.append(f);
           line.append(tr, el('span', 'bv', fmt(r.n) + ' · ' + (100 * r.n / tot).toFixed(1) + '%')); row.append(line); sp.append(row); });
         liven(box);
-      });
+      }); };
+      agentsOnce();
       var c2 = dashCard('From selection to analysis', 'PRs selected for RefactoringMiner and how many were analysed');
       var f0 = x.funnel.agent, tot = f0.selected, row = el('div', 'fun'); row.append(el('div', 'bl', 'Agent · ' + fmt(tot) + ' selected'));
       var track = el('div', 'ftrack'), ok = el('div', 'fok'), miss = el('div', 'fmiss');

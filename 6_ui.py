@@ -122,6 +122,14 @@ MAX_LIMIT = 5000                             # the page's "Max" option shows up 
 IDX = {"key": None, "con": None, "ready": False, "building": False, "lock": threading.RLock(), "meta": None}
 
 
+def index_meta(m):
+    """The header numbers, read from the index's pre-counted cube in a moment (v5: counting the 6 GB database takes minutes)."""
+    by = {r[0]: r[1] for r in m.execute("SELECT label, SUM(n) FROM cube GROUP BY 1")}
+    an = m.execute("SELECT COALESCE(SUM(n), 0) FROM cube WHERE an = 1").fetchone()[0]
+    refs = m.execute("SELECT COALESCE(MAX(rowid), 0) FROM rtxt").fetchone()[0]
+    return dict(total=sum(by.values()), by_label=by, selected=an, rm_version=RM_VERSION, analysed=an, refactorings=refs)
+
+
 def build_index(db):
     """Copy the few small columns the Browse page needs into memory (about 250 MB): a narrow PR table, the distinct
     (PR, refactoring type) pairs, lower-cased text for searching, and a pre-counted 'cube' that answers every filter count at once."""
@@ -143,7 +151,10 @@ def build_index(db):
                     if m.execute("SELECT v FROM idx_key").fetchone()[0] == skey:
                         m.row_factory = sqlite3.Row
                         m.execute("ATTACH DATABASE ? AS src", (f"file:{db}?mode=ro",))
-                        con = connect(db); IDX["meta"] = meta(con, db); con.close()
+                        if V5:                                    # v5: counts from the small index tables, not a full scan of the big database
+                            IDX["meta"] = index_meta(m)
+                        else:
+                            con = connect(db); IDX["meta"] = meta(con, db); con.close()
                         old = IDX["con"]; _TK.clear(); _SEARCH.clear()
                         IDX.update(key=key, con=m, ready=True)
                         if old is not None:
@@ -188,9 +199,12 @@ def build_index(db):
                 m = sqlite3.connect(f"file:{ifile}?mode=ro", uri=True, check_same_thread=False)
                 m.row_factory = sqlite3.Row
                 m.execute("ATTACH DATABASE ? AS src", (f"file:{db}?mode=ro",))
-            con = connect(db)
-            IDX["meta"] = meta(con, db)
-            con.close()
+            if V5:
+                IDX["meta"] = index_meta(m)
+            else:
+                con = connect(db)
+                IDX["meta"] = meta(con, db)
+                con.close()
             old = IDX["con"]
             _TK.clear(); _SEARCH.clear()
             IDX.update(key=key, con=m, ready=True)
@@ -363,7 +377,10 @@ def search(qs, db):
     key = (tuple(sorted(qs.items())), Path(db).stat().st_mtime)
     if key in _SEARCH:
         return _SEARCH[key]
-    val = _fast(qs) if (IDX["ready"] and IDX["key"] and IDX["key"][0] == str(Path(db))) else _search(qs, db)
+    ready = IDX["ready"] and IDX["key"] and IDX["key"][0] == str(Path(db))
+    if V5 and not ready:                                             # v5: never scan the big database; the page waits and asks again
+        return dict(loading=True)
+    val = _fast(qs) if ready else _search(qs, db)
     if len(_SEARCH) > 80:
         _SEARCH.pop(next(iter(_SEARCH)))
     _SEARCH[key] = val
