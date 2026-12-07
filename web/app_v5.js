@@ -95,7 +95,7 @@
   var RMV = '';
   function header(m) {
     if (m.rm_version) RMV = 'RefactoringMiner ' + m.rm_version;
-    $('#total-main').textContent = fmt(m.total) + ' Agent PRs in v5';
+    $('#total-main').textContent = fmt(m.total) + ' PRs in v5';
     $('#total-sub').textContent = RMV;
   }
 
@@ -234,7 +234,7 @@
     getStats().then(function (d) {
       var x = d.dash, box = $('#dash'); box.replaceChildren();
       if (!x || x.error || !x.split) { box.append(el('div', 'empty', 'No statistics found yet. Put stats.json next to the v5 database.')); return; }
-      dashLoaded = true; $('#total-main').textContent = fmt(x.total.prs) + ' Agent PRs in v5'; $('#total-sub').textContent = fmt(x.total.repos) + ' repositories' + (RMV ? ' · ' + RMV : '');
+      dashLoaded = true; $('#total-main').textContent = fmt(x.dataset ? x.dataset.prs : x.total.prs) + ' PRs in v5'; $('#total-sub').textContent = fmt(x.dataset ? x.dataset.repos : x.total.repos) + ' repositories' + (RMV ? ' · ' + RMV : '');
       var kp = el('div', 'kpis');
       [['Agent PRs in v5', fmt(x.total.prs), fmt(x.total.repos) + ' repositories'], ['Merged', fmt(x.total.merged), (100 * x.total.merged / x.total.prs).toFixed(1) + '% of the PRs'],
        ['Selected for RefactoringMiner', fmt(x.selected.prs), fmt(x.selected.repos) + ' repositories'],
@@ -245,7 +245,7 @@
       var grid = el('div', 'dgrid');
       var c1 = dashCard('Which agents opened the pull requests', 'All ' + fmt(x.total.prs) + ' Agent PRs, by agent');
       var sp = el('div', 'bars'); c1.append(sp); grid.append(c1);
-      getJson(B + '/api/search?limit=1').then(function (s) {
+      getJson(B + '/api/search?limit=1&label=pure_agent').then(function (s) {
         var ag = ((s && s.facets && s.facets.agent) || []).filter(function (r) { return r.n > 0; }).sort(function (p, q) { return q.n - p.n; });
         if (!ag.length) { sp.append(el('div', 'empty', 'The agent counts are not available yet.')); return; }
         var mx = ag[0].n, tot = ag.reduce(function (t, r) { return t + r.n; }, 0);
