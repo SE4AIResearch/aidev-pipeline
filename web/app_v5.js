@@ -121,9 +121,19 @@
     if (!still) select(d.rows[0].pr_id); else if (!$('#preview').children.length) select(state.sel);
   }
 
+  // first visit: the data can take a while to load, so say so if the first answer is slow
+  var firstLoad = true;
+  function loadNote(show) {
+    var n = $('#loadnote');
+    if (!n && show) { n = el('div', 'loadnote', 'This is a large dataset, so the first load can take up to about 2 minutes. Please keep this page open.'); n.id = 'loadnote'; n.setAttribute('role', 'status'); $('#form').after(n); }
+    if (n) n.hidden = !show;
+  }
   function run() {
     var my = ++seq;
-    fetch(B + '/api/search?' + params().toString()).then(function (r) { return r.json(); }).then(function (d) { if (my === seq) render(d); }).catch(function (e) {
+    var slow = firstLoad ? setTimeout(function () { loadNote(true); }, 800) : null;
+    var done = function () { if (slow) { clearTimeout(slow); slow = null; } if (firstLoad) { firstLoad = false; loadNote(false); } };
+    fetch(B + '/api/search?' + params().toString()).then(function (r) { return r.json(); }).then(function (d) { done(); if (my === seq) render(d); }).catch(function (e) {
+      done();
       var box = $('#results'); box.replaceChildren(); var d = el('div', 'empty'); d.append(el('h3', '', 'Could not load results'), el('div', '', String(e))); box.append(d);
     });
   }

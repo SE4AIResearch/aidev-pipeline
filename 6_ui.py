@@ -864,7 +864,7 @@ def make_handler(db):
                 r = c.getresponse()
             except OSError:
                 msg = ("<!doctype html><meta charset=utf-8><title>AIDev v5</title><body style='font:16px system-ui;padding:40px'>"
-                       "<h2>AIDev v5 is starting</h2><p>The v5 section is loading its data. Try again in a minute.</p><p><a href='/'>Back to v3</a></p>")
+                       "<meta http-equiv='refresh' content='20'><h2>AIDev v5 is starting</h2><p>The v5 section is loading its data. This is a large dataset, so it can take a few minutes; this page reloads by itself.</p><p><a href='/'>Back to v3</a></p>")
                 return self.send(503, msg.encode(), "text/html; charset=utf-8", {"Retry-After": "30"})
             try:
                 self.send_response(r.status)
