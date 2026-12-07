@@ -516,13 +516,15 @@ def make_dash_v5(tables):
     T = {t["n"]: t for t in tables}
     out = {}
     try:
-        t1 = T[1]
+        t1 = T[1]                                    # the whole AIDev v5 split (Agent, Hybrid, Unclassified, Total); this study uses the Agent row
         ri = t1["cols"].index("Repositories")
         mi = t1["cols"].index("Merged")
         tot = t1["rows"][-1]
-        total = _num(tot[1])
-        out["split"] = [dict(name=r[0], n=_num(r[1]), pct=round(100.0 * _num(r[1]) / total, 1), repos=_num(r[ri]), merged=_num(r[mi])) for r in t1["rows"][:-1]]
-        out["total"] = dict(prs=total, repos=_num(tot[ri]), merged=_num(tot[mi]))
+        ag = next((r for r in t1["rows"] if str(r[0]).startswith("Agent")), tot)
+        dtotal = _num(tot[1])
+        out["split"] = [dict(name=r[0], n=_num(r[1]), pct=round(100.0 * _num(r[1]) / dtotal, 1), repos=_num(r[ri]), merged=_num(r[mi])) for r in t1["rows"][:-1]]
+        out["dataset"] = dict(prs=dtotal, repos=_num(tot[ri]), merged=_num(tot[mi]))
+        out["total"] = dict(prs=_num(ag[1]), repos=_num(ag[ri]), merged=_num(ag[mi]))
         t9 = T[9]
         out["selected"] = dict(prs=_num(t9["rows"][-1][1]), repos=_num(t9["rows"][-1][2]))
         a = _num(next(r for r in T[11]["rows"] if r[0] == "All languages")[1])

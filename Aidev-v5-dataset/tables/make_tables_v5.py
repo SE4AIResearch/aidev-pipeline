@@ -1,5 +1,6 @@
-"""Writes the six v5 tables (CSV) from the v5 database: 1, 5, 6, 7, 9, 11 (same queries as v3; the Human tables 2, 3, 4, 10
-do not apply, and 8 and 12 equal 5 and 11 without a Human group). Usage, from ~/aidev-v5-dataset:
+"""Writes the v5 tables (CSV) from the v5 database: 5, 6, 7, 9, 11 (same queries as v3; the Human tables 2, 3, 4, 10
+do not apply, and 8 and 12 equal 5 and 11 without a Human group). Table 1 (the whole AIDev v5 split) is not in the database,
+which holds only the Agent PRs: it comes from table_01_dataset_split.py, run on the raw AIDev v5 files. Usage, from ~/aidev-v5-dataset:
   python3 tables/make_tables_v5.py data/refminer_v5.db tables/output"""
 import csv, glob, os, sqlite3, sys
 db, out = sys.argv[1], sys.argv[2]

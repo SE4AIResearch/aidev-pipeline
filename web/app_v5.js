@@ -222,7 +222,7 @@
     function bx(xx, y, n, a, b2, w) { w = w || 118; return '<g><rect x="' + xx + '" y="' + y + '" width="' + w + '" height="62" rx="10" class="rpbox"/><circle cx="' + (xx + 16) + '" cy="' + (y + 16) + '" r="10" class="rpdot"/><text x="' + (xx + 16) + '" y="' + (y + 20) + '" text-anchor="middle" class="rpn">' + n + '</text><text x="' + (xx + w / 2) + '" y="' + (y + 40) + '" text-anchor="middle" class="rpt">' + a + '</text><text x="' + (xx + w / 2) + '" y="' + (y + 55) + '" text-anchor="middle" class="rps">' + b2 + '</text></g>'; }
     var sv = '<svg viewBox="0 0 680 222" role="img" aria-label="Pipeline from dataset to research questions"><defs><marker id="rpar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="rparr"/></marker></defs>';
     var xs = [0, 140, 280, 420, 560];
-    [['1', 'Dataset', 'AIDev v5'], ['2', 'Agent PRs', fmt(x.total.prs)], ['3', 'Select', fmt(x.selected.prs) + ' PRs'], ['4', 'RefactoringMiner', 'every commit'], ['5', 'Database', fmt(x.analysed.agent) + ' analysed']].forEach(function (b, n) { sv += bx(xs[n], 8, b[0], b[1], b[2]); if (n < 4) sv += '<line x1="' + (xs[n] + 118) + '" y1="39" x2="' + (xs[n + 1] - 2) + '" y2="39" class="rpln" marker-end="url(#rpar)"/>'; });
+    [['1', 'Dataset', x.dataset ? fmt(x.dataset.prs) + ' PRs' : 'AIDev v5'], ['2', 'Agent PRs', fmt(x.total.prs)], ['3', 'Select', fmt(x.selected.prs) + ' PRs'], ['4', 'RefactoringMiner', 'every commit'], ['5', 'Database', fmt(x.analysed.agent) + ' analysed']].forEach(function (b, n) { sv += bx(xs[n], 8, b[0], b[1], b[2]); if (n < 4) sv += '<line x1="' + (xs[n] + 118) + '" y1="39" x2="' + (xs[n + 1] - 2) + '" y2="39" class="rpln" marker-end="url(#rpar)"/>'; });
     var x6 = [20, 150, 280, 410, 540];
     [['6a', 'Tables', 'Statistics'], ['6b', 'RQ1', 'keywords'], ['6c', 'RQ2', 'quality, smells'], ['6d', 'RQ3', 'operations'], ['6e', 'RQ4', 'review effort']].forEach(function (b, n) { sv += '<path d="M619,70 L619,100 L' + (x6[n] + 57) + ',100 L' + (x6[n] + 57) + ',150" class="rpln" fill="none" marker-end="url(#rpar)"/>' + bx(x6[n], 152, b[0], b[1], b[2], 114); });
     sv += '</svg>';
@@ -266,7 +266,7 @@
         var sec = dashCard('How the numbers connect');
         var ol = el('ol', 'howlist');
         var li0 = el('li'); li0.append(el('b', '', fmt(x.total.prs) + ' Agent pull requests in v5. '),
-          fmt(x.total.merged) + ' merged · ' + fmt(x.total.prs - x.total.merged) + ' unmerged. AIDev v5 is used for Agent PRs only, so there is no Human group.');
+          (x.dataset ? 'AIDev v5 holds ' + fmt(x.dataset.prs) + ' PRs in all; ' + (100 * x.total.prs / x.dataset.prs).toFixed(1) + '% are Agent PRs, the rest Hybrid or Unclassified (there is no Human group). ' : '') + 'Of the Agent PRs, ' + fmt(x.total.merged) + ' were merged · ' + fmt(x.total.prs - x.total.merged) + ' unmerged. This study uses the Agent PRs only.');
         ol.append(li0);
         var li1 = el('li'); li1.append(el('b', '', 'Selected ' + fmt(x.selected.prs) + ', analysed ' + fmt(x.analysed.agent) + '. '),
           'The selected PRs are the Agent PRs in Java, Kotlin, Python, TypeScript, JavaScript, C or C++ repositories. The remaining ' + fmt(f0.missed) + ' have no refactoring data (the clone or the PR could not be fetched, RefactoringMiner failed, or the run timed out), so they are left out of every analysis.');
@@ -381,7 +381,7 @@
 
   /* stats-lines (v5: Agent PRs only; the table numbers follow the v3 tables they match) */
   var STLINE = {
-    1: 'How many PRs AIDev v5 holds (Agent PRs only), how many were merged, and in how many repositories.',
+    1: 'How the whole AIDev v5 dataset splits into Agent, Hybrid and Unclassified PRs, how many were merged, and in how many repositories. This study uses the Agent PRs.',
     5: 'The Agent PRs by programming language, with how many were merged and how many were not.',
     6: 'How big the analysed Agent PRs are, counted in commits, and the average number of commits per PR.',
     7: 'How many Agent PRs were merged and how many were not.',
