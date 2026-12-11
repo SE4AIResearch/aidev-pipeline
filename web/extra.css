@@ -308,3 +308,5 @@ body { background-image: radial-gradient(900px 340px at 50% -80px, rgba(94,164,1
 .loadnote { margin: 12px auto 0; max-width: 760px; padding: 10px 14px; border-radius: 10px; background: rgba(127,196,184,.14); border: 1px solid rgba(127,196,184,.45); font-size: 14px; text-align: center; }
 .loadnote::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: -1px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: lnspin .8s linear infinite; }
 @keyframes lnspin { to { transform: rotate(360deg); } }
+
+.hero p.hero-note { max-width: 900px; margin: -10px auto 18px; font-size: 14px; font-style: italic; }
