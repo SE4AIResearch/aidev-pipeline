@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """v5 version of rq3_size_fetch.py (same GitHub GraphQL query: additions, deletions, changedFiles, commits), for the v5 RQ3 PRs:
-Agent PRs, analysed, n_ref > 0, in the seven RQ3 languages. Run from ~/aidev-v5-dataset. Resumable: PRs already written are skipped."""
+Agent PRs, analysed, n_ref > 0, in the seven RQ3 languages. Run from the Aidev-v5-dataset folder. Resumable: PRs already written are skipped."""
 import argparse, json, os, sqlite3, sys, time, urllib.request, urllib.error
 
 def log(*a): print(time.strftime("%H:%M:%S"), *a, file=sys.stderr, flush=True)
@@ -51,6 +51,13 @@ def main():
                 if j.get("status") in ("ok", "not_found"): done.add(str(j["pr_id"]))
             except Exception: pass
         if os.path.getsize(path) and open(path, "rb").read()[-1:] != b"\n": open(path, "a").write("\n")
+    import glob as _g
+    for _f in _g.glob(os.path.join(a.out, '*.jsonl')):   # PRs fetched by any earlier part are done too
+        if os.path.abspath(_f) == os.path.abspath(path): continue
+        for l in open(_f):
+            try: j = json.loads(l)
+            except Exception: continue
+            if j.get('status') in ("ok", "not_found"): done.add(str(j['pr_id']))
     con = sqlite3.connect(a.db)
     rows = con.execute("""select pr_id,repo,pr_number from pull_requests where selected=1 and analysed=1
       and status in('ok','partial') and label='pure_agent' and n_ref>0

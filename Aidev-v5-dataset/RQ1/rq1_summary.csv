@@ -1,10 +1,10 @@
 label,field,PRs,PRs_with_match,pct_with_match,avg_distinct_keywords,avg_total_matches
-pure_agent,title,257227,180666,70.2,0.91,0.93
-pure_agent,description,257227,247035,96.0,4.62,10.57
-pure_agent,both,257227,252501,98.2,4.85,11.5
-pure_agent (non-empty description only),title,257179,180644,70.2,0.91,0.93
-pure_agent (non-empty description only),description,257179,247035,96.1,4.62,10.58
-pure_agent (non-empty description only),both,257179,252479,98.2,4.85,11.5
-pure_agent (n_ref > 0 only),title,257227,180666,70.2,0.91,0.93
-pure_agent (n_ref > 0 only),description,257227,247035,96.0,4.62,10.57
-pure_agent (n_ref > 0 only),both,257227,252501,98.2,4.85,11.5
+pure_agent,title,261986,184040,70.2,0.91,0.93
+pure_agent,description,261986,251566,96.0,4.63,10.59
+pure_agent,both,261986,257150,98.2,4.85,11.51
+pure_agent (non-empty description only),title,261935,184016,70.3,0.91,0.93
+pure_agent (non-empty description only),description,261935,251566,96.0,4.63,10.59
+pure_agent (non-empty description only),both,261935,257126,98.2,4.85,11.52
+pure_agent (n_ref > 0 only),title,261986,184040,70.2,0.91,0.93
+pure_agent (n_ref > 0 only),description,261986,251566,96.0,4.63,10.59
+pure_agent (n_ref > 0 only),both,261986,257150,98.2,4.85,11.51

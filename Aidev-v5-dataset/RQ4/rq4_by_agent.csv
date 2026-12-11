@@ -1,7 +1,7 @@
-Group,PRs,No_independent_review_percent,Time_To_Merge_median,Review_Iterations_median,Total_Comments_median,Reviewer_Responsiveness_median
-Claude_Code,5,20.0,9.35,5.0,14.0,1.92
-Codegen,69,79.7,0.14,0.0,0.0,0.14
-Copilot,149738,56.8,0.55,0.0,0.0,0.34
-Cursor,323,84.8,0.22,0.0,0.0,1.0
-Devin,7894,73.4,0.44,0.0,0.0,1.24
-Jules,30450,86.1,0.18,0.0,0.0,0.46
+Group,PRs,small_sample,No_independent_review_percent,Time_To_Merge_median,Review_Iterations_median,Total_Comments_median,Reviewer_Responsiveness_median
+Claude_Code,5,yes,20.0,9.35,5.0,14.0,1.92
+Codegen,69,yes,79.7,0.14,0.0,0.0,0.14
+Copilot,152722,no,56.8,0.55,0.0,0.0,0.34
+Cursor,330,no,84.2,0.23,0.0,0.0,1.15
+Devin,8011,no,73.6,0.44,0.0,0.0,1.24
+Jules,30867,no,86.2,0.18,0.0,0.0,0.45

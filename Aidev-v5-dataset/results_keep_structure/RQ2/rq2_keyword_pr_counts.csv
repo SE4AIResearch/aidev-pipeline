@@ -1,0 +1,77 @@
+group,keyword,terms,Agent title,Agent title %,Agent description,Agent description %,Agent both,Agent both %
+Internal Quality Attribute,inheritance,inheritance,131,0.1,1099,0.4,1124,0.4
+Internal Quality Attribute,abstraction,abstraction,284,0.1,2414,0.9,2460,0.9
+Internal Quality Attribute,complexity,complexity,335,0.1,5729,2.2,5764,2.2
+Internal Quality Attribute,composition,composition,122,0.0,1858,0.7,1878,0.7
+Internal Quality Attribute,coupling,coupling,48,0.0,1232,0.5,1245,0.5
+Internal Quality Attribute,encapsulation,encapsulation,52,0.0,525,0.2,536,0.2
+Internal Quality Attribute,design size,design size,0,0.0,0,0.0,0,0.0
+Internal Quality Attribute,polymorphism,polymorphism,7,0.0,74,0.0,75,0.0
+Internal Quality Attribute,cohesion,cohesion,13,0.0,178,0.1,180,0.1
+Internal Quality Attribute,dependency,dependency | dependencies,2589,1.0,41635,15.9,41878,16.0
+Internal Quality Attribute,messaging,messaging,371,0.1,4093,1.6,4188,1.6
+Internal Quality Attribute,size,size,979,0.4,27966,10.7,28036,10.7
+External Quality Attribute,compatibility,compatibility | compatib,2243,0.9,47988,18.3,48472,18.5
+External Quality Attribute,performance,performance,3983,1.5,32008,12.2,32583,12.4
+External Quality Attribute,readability,readability | readab,400,0.2,8563,3.3,8679,3.3
+External Quality Attribute,stability,stability,544,0.2,4664,1.8,4864,1.9
+External Quality Attribute,usability,usability | usab,123,0.0,3299,1.3,3351,1.3
+External Quality Attribute,flexibility,flexibility | flexib,256,0.1,5385,2.1,5440,2.1
+External Quality Attribute,extensibility,extensibility | extensib,118,0.0,2646,1.0,2680,1.0
+External Quality Attribute,efficiency,efficiency | effeciency,275,0.1,3690,1.4,3776,1.4
+External Quality Attribute,accuracy,accuracy,416,0.2,5479,2.1,5615,2.1
+External Quality Attribute,accessibility,accessibility | accessib,1501,0.6,14992,5.7,15081,5.8
+External Quality Attribute,robustness,robustness,561,0.2,3375,1.3,3623,1.4
+External Quality Attribute,testability,testability | testab,104,0.0,2752,1.1,2798,1.1
+External Quality Attribute,correctness,correctness,305,0.1,5704,2.2,5817,2.2
+External Quality Attribute,scalability,scalability | scalab,142,0.1,3469,1.3,3498,1.3
+External Quality Attribute,configurability,configurability | configurab,1548,0.6,15059,5.7,15541,5.9
+External Quality Attribute,simplicity,simplicity,20,0.0,900,0.3,913,0.3
+External Quality Attribute,reusability,reusability | reusab,384,0.1,6835,2.6,6937,2.6
+External Quality Attribute,reliability,reliability | reliab,641,0.2,10998,4.2,11181,4.3
+External Quality Attribute,modularity,modularity | modular,1380,0.5,5993,2.3,6293,2.4
+External Quality Attribute,maintainability,maintainability | maintainab,472,0.2,11672,4.5,11759,4.5
+External Quality Attribute,traceability,traceability | traceab,38,0.0,713,0.3,717,0.3
+External Quality Attribute,interoperability,interoperability | interoperab,7,0.0,182,0.1,184,0.1
+External Quality Attribute,fault-tolerance,fault-tolerance | fault tolerance | fault-tolerant | fault tolerant,18,0.0,210,0.1,215,0.1
+External Quality Attribute,repeatability,repeatability | repeatab,8,0.0,247,0.1,249,0.1
+External Quality Attribute,understandability,understandability | understandab,0,0.0,187,0.1,187,0.1
+External Quality Attribute,effectiveness,effectiveness | effectivesness,13,0.0,587,0.2,589,0.2
+External Quality Attribute,productivity,productivity,43,0.0,511,0.2,516,0.2
+External Quality Attribute,modifiability,modifiability | modifiab,3,0.0,55,0.0,56,0.0
+External Quality Attribute,functionality,functionality,3139,1.2,46338,17.7,47209,18.0
+External Quality Attribute,reproducibility,reproducibility | reproducib,64,0.0,1522,0.6,1530,0.6
+External Quality Attribute,adaptability,adaptability | adaptab,5,0.0,121,0.0,122,0.0
+External Quality Attribute,manageability,manageability | manageab,5,0.0,375,0.1,378,0.1
+Code Smell,duplicate code,duplicate code | duplicated code | code duplication,606,0.2,4176,1.6,4306,1.6
+Code Smell,redundancy,redundancy,70,0.0,706,0.3,734,0.3
+Code Smell,code repetition,code repetition,0,0.0,15,0.0,15,0.0
+Code Smell,dead code,dead code | unnesssary code | unnecessary code,400,0.2,2332,0.9,2445,0.9
+Code Smell,data class,data class,14,0.0,783,0.3,785,0.3
+Code Smell,long method,long method,1,0.0,34,0.0,34,0.0
+Code Smell,switch statement,switch statement,8,0.0,326,0.1,327,0.1
+Code Smell,lazy class,lazy class,0,0.0,2,0.0,2,0.0
+Code Smell,too many parameters,too many parameters,0,0.0,21,0.0,21,0.0
+Code Smell,primitive obsession,primitive obsession,1,0.0,8,0.0,8,0.0
+Code Smell,feature envy,feature envy,1,0.0,2,0.0,2,0.0
+Code Smell,blob class,blob class,0,0.0,0,0.0,0,0.0
+Code Smell,blob operation,blob operation,1,0.0,20,0.0,20,0.0
+Code Smell,useless class,useless class,0,0.0,0,0.0,0,0.0
+Code Smell,antipattern,antipattern | anti-pattern | anti pattern,68,0.0,734,0.3,753,0.3
+Code Smell,design flaw,design flaw,3,0.0,30,0.0,31,0.0
+Code Smell,code smell,code smell,29,0.0,230,0.1,237,0.1
+Code Smell,temporary field,temporary field,0,0.0,2,0.0,2,0.0
+Code Smell,old comment,old comment,0,0.0,9,0.0,9,0.0
+Code Smell,large class,large class,2,0.0,30,0.0,31,0.0
+Code Smell,long parameter list,long parameter list,0,0.0,13,0.0,13,0.0
+Code Smell,data clumps,data clumps,13,0.0,23,0.0,23,0.0
+Code Smell,refused bequest,refused bequest,0,0.0,0,0.0,0,0.0
+Code Smell,divergent change,divergent change,0,0.0,3,0.0,3,0.0
+Code Smell,shotgun surgery,shotgun surgery | shotgan surgery,0,0.0,2,0.0,2,0.0
+Code Smell,speculative generality,speculative generality,0,0.0,4,0.0,4,0.0
+Code Smell,message chain,message chain,1,0.0,6,0.0,7,0.0
+Code Smell,inappropriate intimacy,inappropriate intimacy | inapproperiate intimacy,0,0.0,0,0.0,0,0.0
+Code Smell,middle man,middle man | middleman | middle-man,1,0.0,14,0.0,14,0.0
+Code Smell,incomplete library class,incomplete library class,0,0.0,0,0.0,0,0.0
+Code Smell,technical debt,technical debt,62,0.0,818,0.3,827,0.3
+Code Smell,complex class,complex class,0,0.0,18,0.0,18,0.0

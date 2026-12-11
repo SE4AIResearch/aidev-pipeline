@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """v5 version of rq4_fetch2.py (same GitHub GraphQL query and fields) for the v5 RQ4 PRs: Agent PRs, analysed, n_ref > 0, merge_status = merged.
-Run from ~/aidev-v5-dataset. Sharded, one token per shard, resumable."""
+Run from the Aidev-v5-dataset folder. Sharded, one token per shard, resumable."""
 """RQ4 pass 2: review-request events (needed for her reviewer_workload_hours) for the merged Agent/Human PRs.
 Tokens: ~/.gh_tokens (one per line, never printed). Sharded (one token per shard), resumable.
   python3 rq4_fetch.py --db refminer_v3.db --out rq4_fetch --token-index K --shard K --of N
@@ -61,6 +61,13 @@ def main():
                 if j.get("status") in ("ok", "not_found"): done.add(str(j["pr_id"]))
             except Exception: pass
         if os.path.getsize(path) and open(path, "rb").read()[-1:] != b"\n": open(path, "a").write("\n")
+    import glob as _g
+    for _f in _g.glob(os.path.join(a.out, '*.jsonl')):   # PRs fetched by any earlier part are done too
+        if os.path.abspath(_f) == os.path.abspath(path): continue
+        for l in open(_f):
+            try: j = json.loads(l)
+            except Exception: continue
+            if j.get('status') in ("ok", "not_found"): done.add(str(j['pr_id']))
     con = sqlite3.connect(a.db)
     rows = con.execute("""select pr_id,repo,pr_number from pull_requests where selected=1 and analysed=1
       and status in('ok','partial') and label='pure_agent' and n_ref>0 and merge_status='merged'

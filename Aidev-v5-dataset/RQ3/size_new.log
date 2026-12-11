@@ -1,0 +1,18 @@
+18:16:07 0 PRs already have size from RQ4
+18:16:07 shard 0/1: 4759 PRs to fetch (257227 done)
+18:16:18 http 502 wait 30
+18:16:58 http 502 wait 60
+18:18:03 20/4759 ~621 PRs/h, limit left 4985
+18:18:46 http 502 wait 30
+18:19:52 420/4759 ~6719 PRs/h, limit left 4956
+18:21:15 820/4759 ~9600 PRs/h, limit left 4941
+18:22:30 1220/4759 ~11485 PRs/h, limit left 4925
+18:23:46 1620/4759 ~12714 PRs/h, limit left 4913
+18:24:51 2020/4759 ~13887 PRs/h, limit left 4965
+18:26:06 2420/4759 ~14557 PRs/h, limit left 4884
+18:27:12 2820/4759 ~15271 PRs/h, limit left 4866
+18:28:29 3220/4759 ~15633 PRs/h, limit left 4848
+18:29:42 3620/4759 ~15991 PRs/h, limit left 4832
+18:31:03 4020/4759 ~16161 PRs/h, limit left 4819
+18:32:27 4420/4759 ~16248 PRs/h, limit left 4806
+18:33:25 shard finished

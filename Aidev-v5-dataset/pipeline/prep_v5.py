@@ -4,13 +4,15 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--mode", choices=["pilot", "full"], required=True)
 ap.add_argument("--project", required=True); ap.add_argument("--work", required=True)
 ap.add_argument("--repos", type=int, default=1000)
+ap.add_argument("--raw", default=os.environ.get("AIDEV_V5_RAW"), help="folder with the AIDev v5 parquet files (all_pull_request.parquet, all_repository.parquet); default <project>/data/aidev_v5")
+ap.add_argument("--labels", default=os.environ.get("AIDEV_V5_LABELS"), help="folder with the classification output g*_classified.csv; default <project>/data/classify_out")
 a = ap.parse_args()
 LANGS = ["Java", "Kotlin", "Python", "TypeScript", "JavaScript", "C", "C++"]
 REQUIRED = ["pr_id","github_url","category","subtype","reason","evidence_source","completeness","snapshot_consistent","schema_version","head_oid","base_oid","collected_at",
             "opener_agent","rm_measurement","n_contributed","n_merge_commits","n_rm_eligible","merge_status","classification_version"]
 OPTIONAL = ["reason","ai_evidence","merge_source","n_commits"]
-H = os.path.expanduser("~/aidev/v5/"); C = os.path.expanduser("~/labels_v5_work/classify_out/")
 proj = os.path.abspath(a.project)
+H = os.path.join(a.raw or os.path.join(proj, "data", "aidev_v5"), ""); C = os.path.join(a.labels or os.path.join(proj, "data", "classify_out"), "")
 os.environ["V3_DATA"] = os.path.join(proj, "pipeline", "data")
 sys.path.insert(0, os.path.join(proj, "pipeline"))
 import common

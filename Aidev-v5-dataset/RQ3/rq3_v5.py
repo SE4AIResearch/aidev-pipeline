@@ -16,10 +16,13 @@ Output files (written to --out)
   D  rq3_D_table.csv              volume (R) and diversity (D): mean and median per language
   E  rq3_E2_size.csv              PR size (lines added + deleted) and changed files; Spearman correlation of R with size and with commits
   rq3_sensitivity_no_partial.csv  mean R with and without 'partial' PRs (some of their commits failed)
+  rq3_by_agent.csv                PRs, mean and median R per agent (agent_resolved, the same field as RQ4); agents with fewer than 100 PRs are flagged
+  rq3_repeat_sensitivity.csv      repeated-detection sensitivity (as v3): mean R counting each (type, description, files) once, and mean R without the largest PR
+  rq3_biggest_prs.csv             biggest-PR check (as v3): the 25 largest PRs by size and the 25 with the most refactorings, with their GitHub links
   rq3_tables.html                 all tables on one page
 Left out (they compare Agent with Human, and v5 has no Human group): B3, C, E1, E3, F, G.
 
-Run from ~/aidev-v5-dataset:  python3 RQ3/rq3_v5.py --out RQ3
+Run from the Aidev-v5-dataset folder:  python3 RQ3/rq3_v5.py --out RQ3
 """
 import argparse, glob, html, json, os, sqlite3, sys
 import numpy as np
@@ -36,7 +39,9 @@ LANGS = ["Java", "Kotlin", "Python", "TypeScript", "JavaScript", "C", "C++"]
 
 # ---------------------------------------------------------------- population and per-PR counts (same as v3)
 con = sqlite3.connect(A.db)
-pr = pd.read_sql_query("""SELECT pr_id,label,agent,repo,pr_number,language,created_at,status,n_commits,n_ref FROM pull_requests
+_pc = {r[1] for r in con.execute("pragma table_info(pull_requests)")}
+AGENT = "coalesce(nullif(agent_resolved,''), agent)" if "agent_resolved" in _pc else "agent"   # same agent field as RQ4
+pr = pd.read_sql_query(f"""SELECT pr_id,label,{AGENT} AS agent,pr_url,repo,pr_number,language,created_at,status,n_commits,n_ref FROM pull_requests
     WHERE selected=1 AND analysed=1 AND status IN ('ok','partial') AND label = 'pure_agent' AND n_ref > 0 ORDER BY pr_id""", con)
 print("analysed PRs:", len(pr), pr.label.value_counts().to_dict(), flush=True)
 pr["_key"] = pr["repo"].str.lower() + "#" + pr["pr_number"].astype(str)
@@ -54,8 +59,9 @@ pr = pr[pr.language.isin(LANGS)].copy()
 pr["group"] = "Agent"
 print("RQ3 PRs (seven languages):", len(pr), pr.language.value_counts().to_dict(), flush=True)
 
-ref = pd.read_sql_query("SELECT pr_id,type FROM refactorings", con)
+ref = pd.read_sql_query("SELECT pr_id,type,description,left_file,right_file FROM refactorings", con)
 ref = ref[ref.pr_id.isin(pr.pr_id)]
+ref[["description", "left_file", "right_file"]] = ref[["description", "left_file", "right_file"]].fillna("")
 cm = pd.read_sql_query("SELECT pr_id,COUNT(*) AS commits FROM commits GROUP BY pr_id", con)
 con.close()
 g = ref.groupby("pr_id").type.agg(R="size", D="nunique")
@@ -76,7 +82,7 @@ for d_ in [x.strip() for x in A.size_dirs.split(",") if x.strip()]:
 pr["size"] = pr.pr_id.map(lambda i: sz.get(i, (np.nan, np.nan))[0])
 pr["files"] = pr.pr_id.map(lambda i: sz.get(i, (np.nan, np.nan))[1])
 print("PR size found for", int(pr["size"].notna().sum()), "of", len(pr), "PRs", flush=True)
-pr.drop(columns=["label", "pr_number", "n_commits", "n_ref"]).to_csv(P("rq3_pr_counts.csv"), index=False)
+pr.drop(columns=["label", "pr_number", "n_commits", "n_ref", "pr_url"]).to_csv(P("rq3_pr_counts.csv"), index=False)
 
 sel = lambda df, lang: df[df.language == lang]
 iqr = lambda x: float(np.percentile(x, 75) - np.percentile(x, 25)) if len(x) else float("nan")
@@ -137,6 +143,35 @@ for lang in LANGS + ["All languages"]:
                   mean_R_all=round(d.R.mean(), 3) if len(d) else None, mean_R_ok_only=round(f.R.mean(), 3) if len(f) else None))
 St = pd.DataFrame(S); St.to_csv(P("rq3_sensitivity_no_partial.csv"), index=False)
 
+# ---------------------------------------------------------------- per agent (agent_resolved), with n; small agents flagged
+SMALL = 100
+AG = []
+for name, d in pr.groupby(pr.agent.fillna("(unknown)")):
+    AG.append(dict(agent=name, PRs=len(d), small_sample="yes" if len(d) < SMALL else "no", mean_R=round(d.R.mean(), 2), median_R=float(d.R.median()),
+                   mean_D=round(d.D.mean(), 2), refactorings_per_commit=round(d.R.sum() / d.commits.sum(), 3) if d.commits.sum() else None))
+AGt = pd.DataFrame(AG).sort_values("PRs", ascending=False); AGt.to_csv(P("rq3_by_agent.csv"), index=False)
+
+# ---------------------------------------------------------------- repeated-detection sensitivity (as v3 rq3_extreme_prs_check.py, Agent only)
+uq = ref.drop_duplicates(["pr_id", "type", "description", "left_file", "right_file"]).groupby("pr_id").size().rename("uniq")
+dd = pr.merge(uq, left_on="pr_id", right_index=True, how="left"); dd["uniq"] = dd.uniq.fillna(0)
+RS = []
+for lang in LANGS + ["All languages"]:
+    x = dd if lang == "All languages" else sel(dd, lang)
+    if not len(x): continue
+    hi = x.sort_values(["R", "pr_id"], ascending=[False, True])
+    RS.append(dict(language=lang, group="Agent", PRs=len(x), mean_R=round(x.R.mean(), 2), mean_R_distinct=round(x.uniq.mean(), 2),
+                   repeated_share=round(1 - x.uniq.sum() / x.R.sum(), 4) if x.R.sum() else None,
+                   mean_R_without_top1=round(hi.R.iloc[1:].mean(), 2) if len(x) > 1 else None, top1_R=int(hi.R.iloc[0]),
+                   top1_share_of_group_total=round(hi.R.iloc[0] / x.R.sum(), 3) if x.R.sum() else None))
+RSt = pd.DataFrame(RS); RSt.to_csv(P("rq3_repeat_sensitivity.csv"), index=False)
+
+# ---------------------------------------------------------------- biggest-PR check (as v3 rq3_biggest_prs.py)
+TOP = 25
+bc = ["agent", "repo", "language", "R", "D", "commits", "size", "pr_url"]
+BG = pd.concat([pr.dropna(subset=["size"]).sort_values(["size", "R"], ascending=False).head(TOP)[bc].assign(list="top_by_size"),
+                pr.sort_values(["R", "size"], ascending=False).head(TOP)[bc].assign(list="top_by_refactorings")]).rename(columns={"pr_url": "url"})
+BG.to_csv(P("rq3_biggest_prs.csv"), index=False)
+
 # ---------------------------------------------------------------- HTML page with all tables
 CSS = ("body{font-family:Georgia,serif;margin:24px;color:#111}h2{margin-top:32px}table{border-collapse:collapse;font-size:13px;margin-bottom:12px}"
        "th{background:#000;color:#fff;padding:5px 10px}td{padding:2px 10px}tr:nth-child(even) td{background:#eee}td.n,th.n{text-align:right}")
@@ -156,11 +191,16 @@ h.append(table(Bt, "Analysis B: refactorings per PR and per commit", "Includes o
 h.append(table(Dt, "Analysis D: volume (R) and refactoring-type diversity (D = number of distinct refactoring types) per PR", "Diversity partly reflects volume: a PR cannot contain more distinct types than refactorings."))
 h.append(table(E2t, "Analysis E2: PR size", "Size = lines added + deleted (GitHub). Spearman = rank correlation of refactorings per PR with size / with commits."))
 h.append(table(St, "Sensitivity: without 'partial' PRs", "Partial = some of the PR's commits could not be analysed; mean R with and without them."))
+h.append(table(AGt, "Per agent", f"Agent = agent_resolved (the same field as RQ4). small_sample = yes for agents with fewer than {SMALL} PRs; compare those rows with care."))
+h.append(table(RSt, "Sensitivity: repeated detections", "mean_R_distinct counts each (type, description, files) once per PR; mean_R_without_top1 leaves out the PR with the most refactorings."))
+h.append(table(BG, "Biggest-PR check", f"The {TOP} largest PRs by size (lines added + deleted) and the {TOP} with the most refactorings."))
 open(P("rq3_tables.html"), "w", encoding="utf-8").write("\n".join(h))
 
 print("\nB table:\n" + Bt.to_string(index=False))
 print("\nD table:\n" + Dt.to_string(index=False))
 print("\nE2 PR size:\n" + E2t.to_string(index=False))
 print("\nsensitivity (no partial):\n" + St.to_string(index=False))
+print("\nper agent:\n" + AGt.to_string(index=False))
+print("\nrepeated detections:\n" + RSt.to_string(index=False))
 for lang in LANGS: print(f"A {lang:10s} top 5:", ", ".join(f"{k} {v:,}" for k, v in A_tab[lang][0][:5]))
-print("\nwritten to", os.path.abspath(A.out), ": rq3_pr_counts.csv rq3_A_top10.csv rq3_B_table.csv rq3_D_table.csv rq3_E2_size.csv rq3_sensitivity_no_partial.csv rq3_tables.html")
+print("\nwritten to", os.path.abspath(A.out), ": rq3_pr_counts.csv rq3_A_top10.csv rq3_B_table.csv rq3_D_table.csv rq3_E2_size.csv rq3_sensitivity_no_partial.csv rq3_by_agent.csv rq3_repeat_sensitivity.csv rq3_biggest_prs.csv rq3_tables.html")

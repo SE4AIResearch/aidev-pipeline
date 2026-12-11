@@ -1,0 +1,9 @@
+language,group,PRs,mean_R,mean_R_distinct,repeated_share,mean_R_without_top1,top1_R,top1_share_of_group_total
+Java,Agent,14676,20.45,19.74,0.0348,18.78,24662,0.082
+Kotlin,Agent,7150,8.74,8.08,0.0759,8.66,641,0.01
+Python,Agent,83812,9.23,8.49,0.0801,9.01,19195,0.025
+TypeScript,Agent,97113,23.56,12.19,0.4826,22.82,71638,0.031
+JavaScript,Agent,44391,11.62,7.93,0.3175,11.45,7302,0.014
+C,Agent,4507,15.08,11.66,0.2266,14.04,4662,0.069
+C++,Agent,10337,14.4,12.09,0.1602,12.75,17103,0.115
+All languages,Agent,261986,15.87,10.58,0.333,15.59,71638,0.017

@@ -1,0 +1,10 @@
+label,field,PRs,PRs_with_match,pct_with_match,avg_distinct_keywords,avg_total_matches
+pure_agent,title,261986,184043,70.2,0.91,0.93
+pure_agent,description,261986,258232,98.6,5.36,13.07
+pure_agent,both,261986,259228,98.9,5.54,14.0
+pure_agent (non-empty description only),title,261935,184019,70.3,0.91,0.93
+pure_agent (non-empty description only),description,261935,258232,98.6,5.36,13.07
+pure_agent (non-empty description only),both,261935,259204,99.0,5.54,14.0
+pure_agent (n_ref > 0 only),title,261986,184043,70.2,0.91,0.93
+pure_agent (n_ref > 0 only),description,261986,258232,98.6,5.36,13.07
+pure_agent (n_ref > 0 only),both,261986,259228,98.9,5.54,14.0

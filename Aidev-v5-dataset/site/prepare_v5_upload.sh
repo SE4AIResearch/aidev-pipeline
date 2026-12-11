@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Builds everything the v5 section of the website reads from the Render disk, in ~/Desktop/v5_site_upload:
+# Builds everything the v5 section of the website reads from the Render disk, in $STAGE (default: v5_site_upload next to Aidev-v5-dataset):
 #   stats.json, RQ1-RQ4 (outputs and scripts; files over 5 MB gzipped), code/ (aidev-v5-code.zip and the single scripts),
 #   downloads/ (the v5 databases). The v5 database itself is uploaded separately (see upload_v5.sh).
 # Run on the Mac:  bash prepare_v5_upload.sh
 set -euo pipefail
-SRC=~/Desktop/aidev-v5-dataset
 HERE="$(cd "$(dirname "$0")" && pwd)"
-STAGE=~/Desktop/v5_site_upload
+SRC="${SRC:-$(dirname "$HERE")}"           # the Aidev-v5-dataset folder
+STAGE="${STAGE:-$(dirname "$SRC")/v5_site_upload}"
 PY=python3
 cd "$SRC"
 

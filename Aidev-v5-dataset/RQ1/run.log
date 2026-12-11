@@ -1,12 +1,12 @@
-analysed 894,796 | text rows 894,796 | RQ1 set (n_ref > 0) 257,227 | no text row 0 | empty title 1 | empty description 48
-analysed PRs: 257227 {'pure_agent': 257227}
-RefactoringMiner status of these PRs: {'ok': 886792, 'partial': 8004}
-rows: 257227 | unique pr_id: 257227 | unique repo+PR number: 257227
+analysed PRs: 261986 {'pure_agent': 261986}
+RefactoringMiner status of these PRs: {'ok': 892043, 'partial': 9700}
+rows: 261986 | unique pr_id: 261986 | unique repo+PR number: 261986
 no duplicate PRs
-empty in dataset: title 1 | description 48
-GitHub look-up 25 / 49
-GitHub look-up 49 / 49
-text from GitHub: 1 titles, 0 descriptions | still empty: 0 titles, 48 descriptions
+empty in dataset: title 1 | description 51
+GitHub look-up 25 / 52
+GitHub look-up 50 / 52
+GitHub look-up 52 / 52
+text from GitHub: 1 titles, 0 descriptions | still empty: 0 titles, 51 descriptions
 keywords: 472
 5000 PRs searched
 10000 PRs searched
@@ -59,20 +59,21 @@ keywords: 472
 245000 PRs searched
 250000 PRs searched
 255000 PRs searched
+260000 PRs searched
 
                                   label       field    PRs  PRs_with_match  pct_with_match  avg_distinct_keywords  avg_total_matches
-                             pure_agent       title 257227          180666            70.2                   0.91               0.93
-                             pure_agent description 257227          247035            96.0                   4.62              10.57
-                             pure_agent        both 257227          252501            98.2                   4.85              11.50
-pure_agent (non-empty description only)       title 257179          180644            70.2                   0.91               0.93
-pure_agent (non-empty description only) description 257179          247035            96.1                   4.62              10.58
-pure_agent (non-empty description only)        both 257179          252479            98.2                   4.85              11.50
-            pure_agent (n_ref > 0 only)       title 257227          180666            70.2                   0.91               0.93
-            pure_agent (n_ref > 0 only) description 257227          247035            96.0                   4.62              10.57
-            pure_agent (n_ref > 0 only)        both 257227          252501            98.2                   4.85              11.50
-Title                  Agent  top 5: fix 73,156, add 66,157, refactor 15,798, improv 10,987, remov 9,107
-Description            Agent  top 5: add 188,133, creat 147,515, chang 109,396, fix 89,435, remov 72,799
-Title and Description  Agent  top 5: add 197,466, creat 147,883, fix 114,056, chang 109,633, remov 73,677
+                             pure_agent       title 261986          184040            70.2                   0.91               0.93
+                             pure_agent description 261986          251566            96.0                   4.63              10.59
+                             pure_agent        both 261986          257150            98.2                   4.85              11.51
+pure_agent (non-empty description only)       title 261935          184016            70.3                   0.91               0.93
+pure_agent (non-empty description only) description 261935          251566            96.0                   4.63              10.59
+pure_agent (non-empty description only)        both 261935          257126            98.2                   4.85              11.52
+            pure_agent (n_ref > 0 only)       title 261986          184040            70.2                   0.91               0.93
+            pure_agent (n_ref > 0 only) description 261986          251566            96.0                   4.63              10.59
+            pure_agent (n_ref > 0 only)        both 261986          257150            98.2                   4.85              11.51
+Title                  Agent  top 5: fix 74,467, add 67,376, refactor 16,077, improv 11,171, remov 9,323
+Description            Agent  top 5: add 191,731, creat 150,063, chang 111,421, fix 91,158, remov 74,338
+Title and Description  Agent  top 5: add 201,219, creat 150,437, fix 116,195, chang 111,663, remov 75,238
 5000 PRs searched (exact)
 10000 PRs searched (exact)
 15000 PRs searched (exact)
@@ -124,14 +125,15 @@ Title and Description  Agent  top 5: add 197,466, creat 147,883, fix 114,056, ch
 245000 PRs searched (exact)
 250000 PRs searched (exact)
 255000 PRs searched (exact)
+260000 PRs searched (exact)
 
 main vs exact matching:
      label       field    PRs  pct_with_match_main  pct_with_match_exact  avg_distinct_keywords_main  avg_distinct_keywords_exact  avg_total_matches_main  avg_total_matches_exact
-pure_agent       title 257227                 70.2                  69.9                        0.91                         0.88                    0.93                     0.89
-pure_agent description 257227                 96.0                  95.7                        4.62                         4.45                   10.57                     9.50
-pure_agent        both 257227                 98.2                  98.0                        4.85                         4.68                   11.50                    10.40
-exact Title                  Agent  top 5: fix 72,781, add 63,993, refactor 15,378, improv 10,684, remov 8,226
-exact Description            Agent  top 5: add 177,349, creat 142,634, chang 107,707, fix 86,806, remov 67,447
-exact Title and Description  Agent  top 5: add 187,496, creat 143,014, fix 111,840, chang 107,941, remov 68,349
+pure_agent       title 261986                 70.2                  69.9                        0.91                         0.88                    0.93                     0.89
+pure_agent description 261986                 96.0                  95.7                        4.63                         4.45                   10.59                     9.51
+pure_agent        both 261986                 98.2                  98.0                        4.85                         4.68                   11.51                    10.41
+exact Title                  Agent  top 5: fix 74,090, add 65,184, refactor 15,651, improv 10,866, remov 8,429
+exact Description            Agent  top 5: add 180,763, creat 145,063, chang 109,703, fix 88,489, remov 68,889
+exact Title and Description  Agent  top 5: add 191,081, creat 145,449, fix 113,944, chang 109,942, remov 69,814
 
 written to /mmfs1/home/vsanghra/aidev-v5-dataset/RQ1 : rq1_analysed_prs.csv, rq1_pr_matches.csv, rq1_keyword_hits.csv, rq1_summary.csv, rq1_keyword_pr_counts.csv, rq1_keyword_table.html, rq1_keyword_table.csv, rq1_pr_matches_exact.csv, rq1_summary_exact.csv, rq1_keyword_pr_counts_exact.csv, rq1_summary_main_vs_exact.csv

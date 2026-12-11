@@ -4,16 +4,19 @@ Same rules as the v3 RQ4 script (rq4_run_all.py), with only the outputs that do 
 Population: selected=1, analysed=1, status in (ok,partial), pure_agent, merge_status = merged, n_ref > 0.
 Data: GitHub GraphQL, fetched by rq4_fetch_v5.py (PR details), rq4_fetch2_v5.py (review requests), rq4_fetch3_v5.py (comment/review authors).
 Metrics (per PR, same definitions as v3):
-  Time_To_Merge_h        merged_at - created_at (hours); GitHub mergedAt where the database has no merged_at
+  Time_To_Merge_h        merged_at - created_at (hours), both from GitHub (createdAt, mergedAt as fetched). PRs that GitHub reports as not merged are left out
+                         (their GitHub record no longer matches the AIDev PR: rq4_github_not_merged.csv). PRs whose GitHub createdAt is after mergedAt
+                         get no Time_To_Merge (rq4_negative_merge_time.csv); their other metrics are kept
   Description_Length     len(PR body) chars
   Commits, Changed_Files, Additions, Deletions   GitHub PR-level values; Code_Churn = Additions + Deletions
   Review_Iterations      submitted reviews (state != PENDING) by accounts other than the PR author that are not bots
   Total_Comments         issue comments + inline review comments by accounts other than the PR author that are not bots
   Reviewer_Responsiveness_h  avg over those reviews of (review time - latest earlier review request for that reviewer, else PR creation)
 Outputs (in --out): rq4_table.csv/.html (Min, Q1, Median, Mean, Q3, Max, n per metric), rq4_pr_metrics.csv, rq4_top_logins.csv,
-  rq4_no_independent_review.csv, rq4_by_churn_quartile.csv, rq4_by_agent.csv.
+  rq4_no_independent_review.csv, rq4_by_churn_quartile.csv, rq4_by_agent.csv (agents with fewer than 100 PRs flagged),
+  rq4_single_review_accounts.csv (non-bot accounts that left exactly one review on each of 100+ PRs: possible automated approvals).
 Left out (they compare Agent with Human, and v5 has no Human group): Mann-Whitney p-values, Holm, Cliff's delta, magnitude.
-Run from ~/aidev-v5-dataset:  python3 RQ4/rq4_v5.py --out RQ4
+Run from the Aidev-v5-dataset folder:  python3 RQ4/rq4_v5.py --out RQ4
 """
 import argparse, glob, json, os, sqlite3, sys
 import numpy as np, pandas as pd
@@ -24,6 +27,8 @@ ap.add_argument("--fetched", default="RQ4/rq4_fetch", help="dir with rq4_*of*.js
 ap.add_argument("--events", default="RQ4/rq4_events", help="dir with rq4ev_*of*.jsonl from rq4_fetch2_v5.py")
 ap.add_argument("--authors", default="RQ4/rq4_fetch3", help="dir with rq4c_*of*.jsonl from rq4_fetch3_v5.py")
 ap.add_argument("--out", default="RQ4")
+ap.add_argument("--extra-bots", default="", help="comma-separated logins to treat as bots in addition to BOT_LOGINS")
+ap.add_argument("--single-review-min", type=int, default=100, help="list non-bot accounts with exactly one review on each of at least this many PRs")
 a = ap.parse_args()
 os.makedirs(a.out, exist_ok=True)
 
@@ -53,10 +58,22 @@ if len(miss): print(f"{len(miss)} fetched PRs have no author data and are left o
 pop = pop[pop.pr_id.isin(recs) & pop.pr_id.isin(au)].copy()
 print("analysed (fetched):", len(pop))
 if not len(pop): sys.exit("no fetched PRs yet - run the three fetches first")
+# GitHub dates (createdAt, mergedAt). A PR that GitHub reports as not merged is left out: its GitHub record no longer matches the AIDev PR
+# (for example the repository was recreated and the PR number reused), so its review data would belong to another PR.
+nm = pop[[not recs[p].get("merged_at") for p in pop.pr_id]].copy()
+nm["github_created_at"] = [recs[p].get("created_at") for p in nm.pr_id]
+nm[["pr_id", "repo", "pr_number", "created_at", "merged_at", "github_created_at"]].rename(columns={"created_at": "aidev_created_at", "merged_at": "aidev_merged_at"}).to_csv(f"{a.out}/rq4_github_not_merged.csv", index=False)
+print("left out: GitHub reports the PR as not merged (record does not match the AIDev PR):", len(nm))
+pop = pop[~pop.pr_id.isin(nm.pr_id)].copy()
+pop["created_at"] = [recs[p]["created_at"] for p in pop.pr_id]
+pop["merged_at"] = [recs[p]["merged_at"] for p in pop.pr_id]
 pop["created"] = pd.to_datetime(pop.created_at, utc=True, errors="coerce")
-pop["merged_at"] = [m if isinstance(m, str) and m else recs[p].get("merged_at") for m, p in zip(pop.merged_at, pop.pr_id)]
 pop["merged"] = pd.to_datetime(pop.merged_at, utc=True, errors="coerce")
 pop["Time_To_Merge_h"] = (pop.merged - pop.created).dt.total_seconds() / 3600
+ng = pop[pop.Time_To_Merge_h < 0]
+ng[["pr_id", "repo", "pr_number", "created_at", "merged_at", "Time_To_Merge_h"]].to_csv(f"{a.out}/rq4_negative_merge_time.csv", index=False)
+print("GitHub createdAt after mergedAt (no Time_To_Merge, other metrics kept):", len(ng))
+pop.loc[pop.Time_To_Merge_h < 0, "Time_To_Merge_h"] = np.nan
 R = pop.pr_id.map(recs)
 pop["Description_Length"] = [r["body_len"] for r in R]
 pop["Commits"] = [r["commits"] for r in R]
@@ -71,7 +88,9 @@ for j in au.values():
     for k in ("issue_comments", "inline_comments", "reviews"):
         for u, t in j[k]:
             if u and t: ATYPE[u] = t
-BOT_LOGINS = {"copilot", "copilot-pull-request-reviewer", "coderabbitai", "claassistant", "wolfssl-bot", "lightdash-bot", "botberry", "owidbot"}
+BOT_LOGINS = {"copilot", "copilot-pull-request-reviewer", "coderabbitai", "claassistant", "wolfssl-bot", "lightdash-bot", "botberry", "owidbot",
+              "codecov-commenter"}   # codecov-commenter: GitHub type "User", but it is the Codecov bot
+BOT_LOGINS |= {x.strip().lower() for x in a.extra_bots.split(",") if x.strip()}
 def BOT(u): return not u or u.endswith("[bot]") or u.lower() in BOT_LOGINS or ATYPE.get(u) == "Bot"
 def human_reviews(r):
     return [x for x in r["reviews"] if (x[0] or "").upper() != "PENDING" and x[2] != r["author"] and not BOT(x[2])]
@@ -121,6 +140,20 @@ if len(L): L = L.sort_values(["kind", "Agent_items"], ascending=[True, False])
 L.to_csv(f"{a.out}/rq4_top_logins.csv", index=False)
 if len(L): print(L.groupby("kind").head(15).to_string(index=False))
 
+# ---- accounts that left exactly one review on each of many PRs (possible automated approvals, e.g. henrylkirk)
+rv = {}
+for r in R:
+    c = {}
+    for x in r["reviews"]:
+        if (x[0] or "").upper() != "PENDING" and x[2] and x[2] != r["author"]: c[x[2]] = c.get(x[2], 0) + 1
+    for u, n in c.items():
+        e = rv.setdefault(u, [0, 0]); e[0] += 1; e[1] += (n == 1)
+SR = pd.DataFrame([{"login": u, "account_type": ATYPE.get(u), "treated_as_bot": BOT(u), "PRs_reviewed": e[0], "PRs_with_exactly_one_review": e[1]}
+                   for u, e in rv.items() if e[0] >= a.single_review_min and e[1] == e[0] and not BOT(u)],
+                  columns=["login", "account_type", "treated_as_bot", "PRs_reviewed", "PRs_with_exactly_one_review"]).sort_values("PRs_reviewed", ascending=False)
+SR.to_csv(f"{a.out}/rq4_single_review_accounts.csv", index=False)
+print(f"\nnon-bot accounts with exactly one review on each of {a.single_review_min}+ PRs (check whether automated):"); print(SR.to_string(index=False) if len(SR) else "none")
+
 # ---- table: descriptive statistics per metric (Agent)
 METRICS = [("Time_To_Merge_h", "Time_To_Merge (Hours)"), ("Description_Length", "Description_Length (Char)"),
            ("Commits", "Commits"), ("Changed_Files", "Changed_Files"), ("Additions", "Additions"),
@@ -162,7 +195,7 @@ print("\nwithin code-churn quartiles"); print(QR.to_string(index=False))
 ar = []
 for name in sorted(pop.agent.fillna("(unknown)").unique()):
     d = pop[pop.agent.fillna("(unknown)") == name]
-    r = {"Group": name, "PRs": len(d), "No_independent_review_percent": share(d)}
+    r = {"Group": name, "PRs": len(d), "small_sample": "yes" if len(d) < 100 else "no", "No_independent_review_percent": share(d)}
     for k, lab in QM: r[f"{lab}_median"] = round(d[k].median(), 2) if d[k].notna().any() else np.nan
     ar.append(r)
 AR = pd.DataFrame(ar); AR.to_csv(f"{a.out}/rq4_by_agent.csv", index=False)

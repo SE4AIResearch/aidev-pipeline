@@ -6,22 +6,21 @@ distinct repositories (repo_id). PRs that are in no classification file count as
 This study uses the Agent PRs; the v5 database (data/refminer_v5.db) holds only those, so this table is computed from the
 raw AIDev v5 files instead of the database (the other v5 tables come from the database, see make_tables_v5.py).
 
-Run on Jarvis (about 30 GB of memory), from ~/aidev-v5-run:
-  sbatch --mem=32G --time=01:00:00 --wrap="~/aidev/.venv/bin/python3 table_01_dataset_split.py OUT.csv"
+Run from the Aidev-v5-dataset folder (about 30 GB of memory):
+  AIDEV_V5_RAW=<AIDev v5 folder> AIDEV_V5_LABELS=<classification output> python3 tables/table_01_dataset_split.py OUT.csv
+  (defaults: data/aidev_v5 and data/classify_out, the same as pipeline/prep_v5.py)
 """
 import glob, os, re, sys
 import pandas as pd
 import pyarrow.parquet as pq
 
 out = sys.argv[1] if len(sys.argv) > 1 else "table_01_dataset_split.csv"
-ns = {"os": os}                                   # the folders H (AIDev v5) and C (classification files), as prep_v5.py sets them
-for line in open(os.path.expanduser("~/aidev-v5-run/prep_v5.py")).read().splitlines():
-    if re.match(r"^(H|C)\s*=", line):
-        exec(line, ns)
+ns = {"H": os.path.join(os.environ.get("AIDEV_V5_RAW", "data/aidev_v5"), ""),       # the same folders as pipeline/prep_v5.py
+      "C": os.path.join(os.environ.get("AIDEV_V5_LABELS", "data/classify_out"), "")}
 lab = pd.concat(ch for f in sorted(glob.glob(ns["C"] + "g*_classified.csv"))
                 for ch in pd.read_csv(f, usecols=["pr_id", "category"], dtype=str, chunksize=1000000)).drop_duplicates("pr_id")
 lab["pr_id"] = lab["pr_id"].astype("int64")
-pr = pq.read_table(os.path.expanduser("~/aidev/v5/all_pull_request.parquet"), columns=["id", "merged_at", "repo_id"]).to_pandas().rename(columns={"id": "pr_id"})
+pr = pq.read_table(ns["H"] + "all_pull_request.parquet", columns=["id", "merged_at", "repo_id"]).to_pandas().rename(columns={"id": "pr_id"})
 df = pr.merge(lab, on="pr_id", how="left")
 df["category"] = df["category"].fillna("unclassified")
 df["m"] = df["merged_at"].notna()

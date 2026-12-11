@@ -1,6 +1,6 @@
 """RQ2 for AIDev v5 (Agent PRs only). Same rules as the v3 RQ2 script (rq2_run_all.py): same PR set (from RQ1:
 analysed, n_ref > 0, one record per PR), same text and GitHub-filled text, same cleaning, same quality-attribute and
-code-smell lists and matching. Only the Human side is removed (v5 has Agent PRs only). Run from ~/aidev-v5-dataset."""
+code-smell lists and matching. Only the Human side is removed (v5 has Agent PRs only). Run from the Aidev-v5-dataset folder."""
 import argparse, csv, html, os, re
 from collections import Counter
 import pandas as pd

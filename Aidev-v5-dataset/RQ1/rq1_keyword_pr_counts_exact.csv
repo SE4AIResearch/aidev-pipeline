@@ -1,262 +1,264 @@
 keyword,Agent title,Agent description,Agent both,Agent title %,Agent description %,Agent both %
-add,63993,177349,187496,24.9,68.9,72.9
-creat,3938,142634,143014,1.5,55.5,55.6
-fix,72781,86806,111840,28.3,33.7,43.5
-chang,1715,107707,107941,0.7,41.9,42.0
-remov,8226,67447,68349,3.2,26.2,26.6
-replac,6632,63341,64751,2.6,24.6,25.2
-improv,10684,48852,52357,4.2,19.0,20.4
-enhanc,7974,38707,40719,3.1,15.0,15.8
-modif,235,35032,35074,0.1,13.6,13.6
-refactor,15378,30054,34931,6.0,11.7,13.6
-extract,4115,33819,34505,1.6,13.1,13.4
-reduc,1801,27081,27561,0.7,10.5,10.7
-mov,2330,26533,27047,0.9,10.3,10.5
-clean,1209,25450,25893,0.5,9.9,10.1
-migrat,5448,21902,22925,2.1,8.5,8.9
-extend,620,18660,18861,0.2,7.3,7.3
-introduc,310,18340,18466,0.1,7.1,7.2
-cleanup,1610,15635,16284,0.6,6.1,6.3
-inlin,844,15761,15863,0.3,6.1,6.2
-merg,1874,14945,15185,0.7,5.8,5.9
-split,1336,11893,12195,0.5,4.6,4.7
-simplif,1441,11593,11991,0.6,4.5,4.7
-renam,1559,10340,10581,0.6,4.0,4.1
-efficien,390,9322,9430,0.2,3.6,3.7
-organiz,709,9188,9331,0.3,3.6,3.6
-code quality,969,6895,7265,0.4,2.7,2.8
-code review,911,6510,6790,0.4,2.5,2.6
-rewrit,575,6022,6198,0.2,2.3,2.4
-removed unused,0,4952,4952,0.0,1.9,1.9
-redesign,1698,3834,4420,0.7,1.5,1.7
-customiz,420,3699,3795,0.2,1.4,1.5
-polish,786,3130,3472,0.3,1.2,1.3
-refin,561,3097,3364,0.2,1.2,1.3
-cleaned up,4,3098,3102,0.0,1.2,1.2
-restructur,545,2725,2986,0.2,1.1,1.2
-separation of concern,53,2792,2810,0.0,1.1,1.1
-reorder,248,2001,2044,0.1,0.8,0.8
-reorganiz,510,1738,1965,0.2,0.7,0.8
-removed redundant,0,1809,1809,0.0,0.7,0.7
-rewrot,0,1802,1802,0.0,0.7,0.7
-encapsulat,87,1690,1707,0.0,0.7,0.7
-remove unused,492,1152,1560,0.2,0.4,0.6
-code organization,74,1421,1451,0.0,0.6,0.6
-code style,20,1162,1173,0.0,0.5,0.5
-decompos,138,963,1017,0.1,0.4,0.4
-cleans up,0,899,899,0.0,0.3,0.3
-rework,169,754,829,0.1,0.3,0.3
-code cleanup,147,704,806,0.1,0.3,0.3
-code formatting,46,724,747,0.0,0.3,0.3
-remove redundant,276,467,714,0.1,0.2,0.3
-clean code,42,668,691,0.0,0.3,0.3
-modulariz,205,571,685,0.1,0.2,0.3
-improve code quality,227,368,584,0.1,0.1,0.2
-improved code,13,548,558,0.0,0.2,0.2
-effectiveness,13,546,548,0.0,0.2,0.2
-improves code,0,541,541,0.0,0.2,0.2
-refactor code,366,178,524,0.1,0.1,0.2
-improving code,0,483,483,0.0,0.2,0.2
-reformat,19,398,405,0.0,0.2,0.2
-code clarity,19,349,366,0.0,0.1,0.1
-replace it with,0,356,356,0.0,0.1,0.1
-easier to maintain,0,350,350,0.0,0.1,0.1
-refactored code,4,295,298,0.0,0.1,0.1
-removing unused,11,287,297,0.0,0.1,0.1
-maintain consistency,0,291,291,0.0,0.1,0.1
-improving code quality,1,290,290,0.0,0.1,0.1
-code refactor,31,256,286,0.0,0.1,0.1
-major refactor,14,269,280,0.0,0.1,0.1
-removing redundant,30,211,238,0.0,0.1,0.1
-structure change,7,231,236,0.0,0.1,0.1
-code modification,1,187,188,0.0,0.1,0.1
-structural chang,1,179,180,0.0,0.1,0.1
-code clean,1,157,158,0.0,0.1,0.1
-code improvement,20,139,156,0.0,0.1,0.1
-improved code quality,13,140,152,0.0,0.1,0.1
-housekeeping,12,140,144,0.0,0.1,0.1
-removed dependency,0,138,138,0.0,0.1,0.1
+add,65184,180763,191081,24.9,69.0,72.9
+creat,3998,145063,145449,1.5,55.4,55.5
+fix,74090,88489,113944,28.3,33.8,43.5
+chang,1743,109703,109942,0.7,41.9,42.0
+remov,8429,68889,69814,3.2,26.3,26.6
+replac,6757,64565,65997,2.6,24.6,25.2
+improv,10866,49707,53281,4.1,19.0,20.3
+enhanc,8139,39417,41484,3.1,15.0,15.8
+modif,241,35616,35660,0.1,13.6,13.6
+refactor,15651,30608,35562,6.0,11.7,13.6
+extract,4191,34387,35087,1.6,13.1,13.4
+reduc,1837,27578,28067,0.7,10.5,10.7
+mov,2376,27114,27637,0.9,10.3,10.5
+clean,1230,25936,26386,0.5,9.9,10.1
+migrat,5569,22408,23461,2.1,8.6,9.0
+extend,639,19093,19306,0.2,7.3,7.4
+introduc,320,18696,18824,0.1,7.1,7.2
+cleanup,1640,15935,16596,0.6,6.1,6.3
+inlin,860,16202,16307,0.3,6.2,6.2
+merg,1966,15296,15553,0.8,5.8,5.9
+split,1363,12146,12452,0.5,4.6,4.8
+simplif,1466,11849,12255,0.6,4.5,4.7
+renam,1602,10564,10810,0.6,4.0,4.1
+efficien,395,9517,9626,0.2,3.6,3.7
+organiz,728,9404,9549,0.3,3.6,3.6
+code quality,988,7024,7404,0.4,2.7,2.8
+code review,916,6624,6904,0.3,2.5,2.6
+rewrit,590,6165,6345,0.2,2.4,2.4
+removed unused,0,5027,5027,0.0,1.9,1.9
+redesign,1754,3957,4566,0.7,1.5,1.7
+customiz,434,3801,3900,0.2,1.5,1.5
+polish,805,3200,3553,0.3,1.2,1.4
+refin,581,3183,3460,0.2,1.2,1.3
+cleaned up,4,3185,3189,0.0,1.2,1.2
+restructur,558,2786,3053,0.2,1.1,1.2
+separation of concern,53,2853,2871,0.0,1.1,1.1
+reorder,259,2066,2111,0.1,0.8,0.8
+reorganiz,517,1771,2000,0.2,0.7,0.8
+removed redundant,0,1846,1846,0.0,0.7,0.7
+rewrot,0,1831,1831,0.0,0.7,0.7
+encapsulat,88,1711,1729,0.0,0.7,0.7
+remove unused,495,1164,1575,0.2,0.4,0.6
+code organization,75,1454,1485,0.0,0.6,0.6
+code style,21,1192,1203,0.0,0.5,0.5
+decompos,141,979,1035,0.1,0.4,0.4
+cleans up,0,920,920,0.0,0.4,0.4
+rework,170,777,852,0.1,0.3,0.3
+code cleanup,149,719,823,0.1,0.3,0.3
+code formatting,50,741,766,0.0,0.3,0.3
+remove redundant,285,472,727,0.1,0.2,0.3
+modulariz,224,591,716,0.1,0.2,0.3
+clean code,43,676,699,0.0,0.3,0.3
+improve code quality,227,375,591,0.1,0.1,0.2
+improved code,14,558,568,0.0,0.2,0.2
+effectiveness,13,555,557,0.0,0.2,0.2
+improves code,0,553,553,0.0,0.2,0.2
+refactor code,371,182,533,0.1,0.1,0.2
+improving code,0,491,491,0.0,0.2,0.2
+reformat,19,403,410,0.0,0.2,0.2
+code clarity,19,352,369,0.0,0.1,0.1
+replace it with,0,363,363,0.0,0.1,0.1
+easier to maintain,0,360,360,0.0,0.1,0.1
+refactored code,4,299,302,0.0,0.1,0.1
+removing unused,11,292,302,0.0,0.1,0.1
+maintain consistency,0,296,296,0.0,0.1,0.1
+improving code quality,1,294,294,0.0,0.1,0.1
+code refactor,31,263,293,0.0,0.1,0.1
+major refactor,14,281,292,0.0,0.1,0.1
+structure change,7,236,241,0.0,0.1,0.1
+removing redundant,30,213,240,0.0,0.1,0.1
+code modification,1,191,192,0.0,0.1,0.1
+structural chang,1,184,185,0.0,0.1,0.1
+code clean,1,160,161,0.0,0.1,0.1
+code improvement,21,139,157,0.0,0.1,0.1
+improved code quality,13,143,155,0.0,0.1,0.1
+housekeeping,13,143,147,0.0,0.1,0.1
+removed dependency,0,139,139,0.0,0.1,0.1
 get rid of,0,135,135,0.0,0.1,0.1
-removes unused,1,131,132,0.0,0.1,0.1
-improves code quality,0,132,132,0.0,0.1,0.1
-easy to understand,1,110,110,0.0,0.0,0.0
+removes unused,1,132,133,0.0,0.1,0.1
+improves code quality,0,133,133,0.0,0.1,0.1
+easy to understand,1,114,114,0.0,0.0,0.0
 code optimization,20,89,105,0.0,0.0,0.0
-cleanliness,7,98,103,0.0,0.0,0.0
-removes redundant,0,102,102,0.0,0.0,0.0
-customis,7,94,97,0.0,0.0,0.0
-improve code clarity,12,82,93,0.0,0.0,0.0
-clean up code,68,24,91,0.0,0.0,0.0
-cleanup code,18,71,89,0.0,0.0,0.0
+removes redundant,0,104,104,0.0,0.0,0.0
+cleanliness,7,99,104,0.0,0.0,0.0
+customis,7,97,100,0.0,0.0,0.0
+improve code clarity,12,83,94,0.0,0.0,0.0
+clean up code,70,24,93,0.0,0.0,0.0
+cleanup code,19,71,90,0.0,0.0,0.0
 code simplification,4,81,83,0.0,0.0,0.0
-fixed formatting,0,73,73,0.0,0.0,0.0
-removed dependenc,0,68,68,0.0,0.0,0.0
-less code,0,68,68,0.0,0.0,0.0
+fixed formatting,0,74,74,0.0,0.0,0.0
+less code,0,71,71,0.0,0.0,0.0
+removed dependenc,0,70,70,0.0,0.0,0.0
 easy to read,0,64,64,0.0,0.0,0.0
 simplify the code,0,63,63,0.0,0.0,0.0
-remove dependency,4,56,59,0.0,0.0,0.0
-clean-up,4,53,57,0.0,0.0,0.0
+remove dependency,4,57,60,0.0,0.0,0.0
+clean-up,5,53,58,0.0,0.0,0.0
 code cleanliness,1,55,55,0.0,0.0,0.0
+fix formatting,23,31,53,0.0,0.0,0.0
 minor refactor,0,53,53,0.0,0.0,0.0
-fix formatting,23,30,52,0.0,0.0,0.0
 simplify code,31,22,52,0.0,0.0,0.0
 improved consistency,1,51,51,0.0,0.0,0.0
-improve consistency,4,46,49,0.0,0.0,0.0
-re-writ,0,49,49,0.0,0.0,0.0
-easy to maintain,0,46,46,0.0,0.0,0.0
+re-writ,0,51,51,0.0,0.0,0.0
+improve consistency,4,47,50,0.0,0.0,0.0
+easy to maintain,0,49,49,0.0,0.0,0.0
+full customization,2,44,45,0.0,0.0,0.0
 removed unused dependencies,0,44,44,0.0,0.0,0.0
 remove redundant code,15,28,42,0.0,0.0,0.0
-full customization,2,39,40,0.0,0.0,0.0
-extensive refactoring,0,40,40,0.0,0.0,0.0
+extensive refactoring,0,42,42,0.0,0.0,0.0
+refactoring code,3,36,39,0.0,0.0,0.0
 fix regression,19,20,38,0.0,0.0,0.0
-refactoring code,2,35,37,0.0,0.0,0.0
+beautify,13,26,37,0.0,0.0,0.0
+renamed package,0,36,36,0.0,0.0,0.0
 rename package,26,13,36,0.0,0.0,0.0
-beautify,12,25,36,0.0,0.0,0.0
 change the name,0,35,35,0.0,0.0,0.0
-renamed package,0,35,35,0.0,0.0,0.0
-improves consistency,0,33,33,0.0,0.0,0.0
+fixed regression,0,35,35,0.0,0.0,0.0
+improves consistency,0,34,34,0.0,0.0,0.0
+improving consistency,0,33,33,0.0,0.0,0.0
+removed redundant code,0,32,32,0.0,0.0,0.0
+removes dependency,0,32,32,0.0,0.0,0.0
 pushdown,6,28,32,0.0,0.0,0.0
-fixed regression,0,32,32,0.0,0.0,0.0
-improving consistency,0,32,32,0.0,0.0,0.0
-fixed naming,0,31,31,0.0,0.0,0.0
 remove unused dependencies,9,23,31,0.0,0.0,0.0
+fixed naming,0,31,31,0.0,0.0,0.0
+cleaned up code,0,31,31,0.0,0.0,0.0
 code restructur,1,30,31,0.0,0.0,0.0
-removed redundant code,0,31,31,0.0,0.0,0.0
-removes dependency,0,30,30,0.0,0.0,0.0
 restructure code,24,6,30,0.0,0.0,0.0
+enhanced architecture,4,26,30,0.0,0.0,0.0
 improve quality,12,18,30,0.0,0.0,0.0
 reorganize project structure,29,1,30,0.0,0.0,0.0
-cleaned up code,0,29,29,0.0,0.0,0.0
-enhanced architecture,4,24,28,0.0,0.0,0.0
-fix naming,20,9,28,0.0,0.0,0.0
+fix naming,20,10,29,0.0,0.0,0.0
 remove dependenc,0,26,26,0.0,0.0,0.0
 code style improv,1,25,25,0.0,0.0,0.0
 small refactor,1,23,24,0.0,0.0,0.0
+naming improvement,0,23,23,0.0,0.0,0.0
 better name,0,22,22,0.0,0.0,0.0
-naming improvement,0,22,22,0.0,0.0,0.0
-code adjustment,0,21,21,0.0,0.0,0.0
 removing dependenc,1,21,21,0.0,0.0,0.0
+code adjustment,0,21,21,0.0,0.0,0.0
 change package,3,17,20,0.0,0.0,0.0
-modularize the code,1,17,18,0.0,0.0,0.0
-pullup,0,18,18,0.0,0.0,0.0
+modularize the code,1,19,20,0.0,0.0,0.0
+pullup,0,19,19,0.0,0.0,0.0
+removing unused dependencies,0,16,16,0.0,0.0,0.0
 maintain quality,0,16,16,0.0,0.0,0.0
 restructured code,0,16,16,0.0,0.0,0.0
-refactor out,7,9,15,0.0,0.0,0.0
+changed package,0,15,15,0.0,0.0,0.0
 fix code style,9,6,15,0.0,0.0,0.0
-removing unused dependencies,0,15,15,0.0,0.0,0.0
 cosmetic change,0,15,15,0.0,0.0,0.0
-changed package,0,14,14,0.0,0.0,0.0
+renamed for consistency,0,15,15,0.0,0.0,0.0
+refactor out,7,9,15,0.0,0.0,0.0
 massive refactor,0,14,14,0.0,0.0,0.0
 repackag,1,14,14,0.0,0.0,0.0
-renamed for consistency,0,13,13,0.0,0.0,0.0
-pulled up,0,13,13,0.0,0.0,0.0
 pulling up,0,13,13,0.0,0.0,0.0
+pulled up,0,13,13,0.0,0.0,0.0
 code enhancement,0,12,12,0.0,0.0,0.0
 some refactor,0,12,12,0.0,0.0,0.0
-architecture enhanc,3,11,12,0.0,0.0,0.0
 removing dependency,0,12,12,0.0,0.0,0.0
+architecture enhanc,3,11,12,0.0,0.0,0.0
+removing redundant code,0,12,12,0.0,0.0,0.0
 factored out,0,11,11,0.0,0.0,0.0
+cleaned code,0,11,11,0.0,0.0,0.0
 fix code smell,9,3,11,0.0,0.0,0.0
-removing redundant code,0,11,11,0.0,0.0,0.0
+modularizing the code,0,10,10,0.0,0.0,0.0
 fix naming convention,6,4,10,0.0,0.0,0.0
-cleaned code,0,10,10,0.0,0.0,0.0
-removes redundant code,0,9,9,0.0,0.0,0.0
-modularizing the code,0,9,9,0.0,0.0,0.0
-fix technical debt,9,0,9,0.0,0.0,0.0
+big refactor,0,10,10,0.0,0.0,0.0
 heavy refactor,0,9,9,0.0,0.0,0.0
-big refactor,0,9,9,0.0,0.0,0.0
-fixed naming convention,0,8,8,0.0,0.0,0.0
-fixes formatting,0,8,8,0.0,0.0,0.0
-restructure package,5,3,8,0.0,0.0,0.0
+fixed naming convention,0,9,9,0.0,0.0,0.0
+removes redundant code,0,9,9,0.0,0.0,0.0
+fix technical debt,9,0,9,0.0,0.0,0.0
+restructure package,5,4,9,0.0,0.0,0.0
 cleaned out,0,8,8,0.0,0.0,0.0
-re-organiz,0,7,7,0.0,0.0,0.0
+fixes formatting,0,8,8,0.0,0.0,0.0
+restructuring code,0,7,7,0.0,0.0,0.0
+changed name,0,7,7,0.0,0.0,0.0
 push down,0,7,7,0.0,0.0,0.0
 removes dependenc,0,7,7,0.0,0.0,0.0
-changed name,0,7,7,0.0,0.0,0.0
+cleaning up code,0,7,7,0.0,0.0,0.0
+re-organiz,0,7,7,0.0,0.0,0.0
 improve naming consistency,0,7,7,0.0,0.0,0.0
-making maintenance easier,0,6,6,0.0,0.0,0.0
-restructuring code,0,6,6,0.0,0.0,0.0
-re-design,0,6,6,0.0,0.0,0.0
-cleaning up code,0,6,6,0.0,0.0,0.0
-code clean up,0,6,6,0.0,0.0,0.0
-improve code style,2,5,6,0.0,0.0,0.0
-fixing regression,0,6,6,0.0,0.0,0.0
 changing package,2,4,6,0.0,0.0,0.0
-reorganizes project structure,0,5,5,0.0,0.0,0.0
+fixing regression,0,6,6,0.0,0.0,0.0
+making maintenance easier,0,6,6,0.0,0.0,0.0
+major structural chang,0,6,6,0.0,0.0,0.0
+improve code style,2,5,6,0.0,0.0,0.0
+code clean up,0,6,6,0.0,0.0,0.0
+re-design,0,6,6,0.0,0.0,0.0
 restructures code,0,5,5,0.0,0.0,0.0
-code rewrit,0,5,5,0.0,0.0,0.0
-remove unused class,2,3,5,0.0,0.0,0.0
-fixes regression,0,5,5,0.0,0.0,0.0
-major structural chang,0,5,5,0.0,0.0,0.0
 improving code style,0,5,5,0.0,0.0,0.0
-name cleanup,0,4,4,0.0,0.0,0.0
+removes unused dependencies,0,5,5,0.0,0.0,0.0
+remove unused class,2,3,5,0.0,0.0,0.0
+code rewrit,0,5,5,0.0,0.0,0.0
+reorganizes project structure,0,5,5,0.0,0.0,0.0
+fixes regression,0,5,5,0.0,0.0,0.0
+enhance architecture,1,3,4,0.0,0.0,0.0
 improved code style,0,4,4,0.0,0.0,0.0
 simpler nam,0,4,4,0.0,0.0,0.0
+cleaningup,0,4,4,0.0,0.0,0.0
+name cleanup,0,4,4,0.0,0.0,0.0
 changes name,0,4,4,0.0,0.0,0.0
 change design,0,4,4,0.0,0.0,0.0
-enhance architecture,1,3,4,0.0,0.0,0.0
-cleaningup,0,4,4,0.0,0.0,0.0
-removes unused dependencies,0,4,4,0.0,0.0,0.0
-re-packag,0,3,3,0.0,0.0,0.0
-fixing naming,0,3,3,0.0,0.0,0.0
-renames package,0,3,3,0.0,0.0,0.0
-clean up unnecessary code,0,3,3,0.0,0.0,0.0
 changed the name,0,3,3,0.0,0.0,0.0
-code unification,0,3,3,0.0,0.0,0.0
-cleaning code,0,3,3,0.0,0.0,0.0
-a bit of refactor,0,3,3,0.0,0.0,0.0
-fixing formatting,0,3,3,0.0,0.0,0.0
-improved naming consistency,0,3,3,0.0,0.0,0.0
-hierarchy clean,1,2,3,0.0,0.0,0.0
-easy to reuse,0,3,3,0.0,0.0,0.0
 changed method name,0,3,3,0.0,0.0,0.0
+fixing naming,0,3,3,0.0,0.0,0.0
+fixing formatting,0,3,3,0.0,0.0,0.0
 fixed module structure,0,3,3,0.0,0.0,0.0
-tidyup,0,2,2,0.0,0.0,0.0
-code revision,0,2,2,0.0,0.0,0.0
+hierarchy clean,1,2,3,0.0,0.0,0.0
+cleaning code,0,3,3,0.0,0.0,0.0
+renames package,0,3,3,0.0,0.0,0.0
+improved naming consistency,0,3,3,0.0,0.0,0.0
+clean up unnecessary code,0,3,3,0.0,0.0,0.0
+easy to reuse,0,3,3,0.0,0.0,0.0
+code unification,0,3,3,0.0,0.0,0.0
+re-packag,0,3,3,0.0,0.0,0.0
+a bit of refactor,0,3,3,0.0,0.0,0.0
 little refactor,0,2,2,0.0,0.0,0.0
-massive cleanup,1,1,2,0.0,0.0,0.0
-remove the useless,0,2,2,0.0,0.0,0.0
-rename for consistency,0,2,2,0.0,0.0,0.0
-changes design,0,2,2,0.0,0.0,0.0
 big cleanup,0,2,2,0.0,0.0,0.0
-changing the name,0,2,2,0.0,0.0,0.0
+changes design,0,2,2,0.0,0.0,0.0
 changing design,0,2,2,0.0,0.0,0.0
-factoring out,0,2,2,0.0,0.0,0.0
-codesmell,0,2,2,0.0,0.0,0.0
-shotgun surgery,0,2,2,0.0,0.0,0.0
-simplify future maintenance,0,2,2,0.0,0.0,0.0
-concern separation,0,2,2,0.0,0.0,0.0
+rename for consistency,0,2,2,0.0,0.0,0.0
+code revision,0,2,2,0.0,0.0,0.0
+tidyup,0,2,2,0.0,0.0,0.0
+remove the useless,0,2,2,0.0,0.0,0.0
 more refactor,0,2,2,0.0,0.0,0.0
+concern separation,0,2,2,0.0,0.0,0.0
+codesmell,0,2,2,0.0,0.0,0.0
+massive cleanup,1,1,2,0.0,0.0,0.0
+simplify future maintenance,0,2,2,0.0,0.0,0.0
+improvement of code quality,0,2,2,0.0,0.0,0.0
+shotgun surgery,0,2,2,0.0,0.0,0.0
+changing the name,0,2,2,0.0,0.0,0.0
+factoring out,0,2,2,0.0,0.0,0.0
+beautify code,0,1,1,0.0,0.0,0.0
 aggregates code,0,1,1,0.0,0.0,0.0
-aggregate code,0,1,1,0.0,0.0,0.0
-fixed code smell,0,1,1,0.0,0.0,0.0
-make maintenance easier,0,1,1,0.0,0.0,0.0
-minor simplification,0,1,1,0.0,0.0,0.0
+aggregating code,0,1,1,0.0,0.0,0.0
+changing method name,0,1,1,0.0,0.0,0.0
+changes the name,0,1,1,0.0,0.0,0.0
+changed the package name,0,1,1,0.0,0.0,0.0
+changed code style,0,1,1,0.0,0.0,0.0
+change the package name,0,1,1,0.0,0.0,0.0
+change package structure,1,0,1,0.0,0.0,0.0
 fix module structure,1,0,1,0.0,0.0,0.0
 makes maintenance easier,0,1,1,0.0,0.0,0.0
-lot of refactor,0,1,1,0.0,0.0,0.0
 maintain naming consistency,0,1,1,0.0,0.0,0.0
-major rename,0,1,1,0.0,0.0,0.0
-improving naming consistency,0,1,1,0.0,0.0,0.0
 improves code style,0,1,1,0.0,0.0,0.0
-improvement of code quality,0,1,1,0.0,0.0,0.0
-aggregating code,0,1,1,0.0,0.0,0.0
 changing the package name,0,1,1,0.0,0.0,0.0
-changing method name,0,1,1,0.0,0.0,0.0
-reorganized project structure,0,1,1,0.0,0.0,0.0
 renaming package,0,1,1,0.0,0.0,0.0
-changed the package name,0,1,1,0.0,0.0,0.0
-change package structure,1,0,1,0.0,0.0,0.0
-change the package name,0,1,1,0.0,0.0,0.0
-beautify code,0,1,1,0.0,0.0,0.0
-fixing naming convention,0,1,1,0.0,0.0,0.0
+reorganized project structure,0,1,1,0.0,0.0,0.0
+lot of refactor,0,1,1,0.0,0.0,0.0
+improving naming consistency,0,1,1,0.0,0.0,0.0
+fixed code smell,0,1,1,0.0,0.0,0.0
 minor structural chang,0,1,1,0.0,0.0,0.0
+minor simplification,0,1,1,0.0,0.0,0.0
+fixing naming convention,0,1,1,0.0,0.0,0.0
+major rename,0,1,1,0.0,0.0,0.0
+make maintenance easier,0,1,1,0.0,0.0,0.0
 module structure change,0,1,1,0.0,0.0,0.0
 polishing code,0,1,1,0.0,0.0,0.0
 re packag,0,1,1,0.0,0.0,0.0
-code polishing,0,1,1,0.0,0.0,0.0
-cleanup formatting,0,1,1,0.0,0.0,0.0
 fix bad merg,1,0,1,0.0,0.0,0.0
 code reformatting,0,1,1,0.0,0.0,0.0
+cleanup formatting,0,1,1,0.0,0.0,0.0
+code polishing,0,1,1,0.0,0.0,0.0
 removing the useless,0,1,1,0.0,0.0,0.0
 removing unused class,0,1,1,0.0,0.0,0.0
+aggregate code,0,1,1,0.0,0.0,0.0
 typo in method name,0,1,1,0.0,0.0,0.0

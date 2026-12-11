@@ -1,0 +1,7 @@
+agent,PRs,small_sample,mean_R,median_R,mean_D,refactorings_per_commit
+Copilot,198137,no,17.23,3.0,2.72,4.025
+Jules,49538,no,11.07,3.0,2.95,6.391
+Devin,13364,no,13.7,4.0,3.01,3.16
+Cursor,840,no,11.29,3.0,3.02,4.545
+Codegen,96,yes,12.03,3.5,2.6,5.156
+Claude_Code,11,yes,3.82,1.0,2.55,0.808

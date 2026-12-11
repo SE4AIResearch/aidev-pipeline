@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """v5 version of rq4_fetch3.py (same GitHub GraphQL query and fields) for the v5 RQ4 PRs: Agent PRs, analysed, n_ref > 0, merge_status = merged.
-Run from ~/aidev-v5-dataset. Sharded, one token per shard, resumable."""
+Run from the Aidev-v5-dataset folder. Sharded, one token per shard, resumable."""
 """RQ4 pass 3: author of every issue comment, every inline review comment and every review, for the PRs fetched by rq4_fetch.py.
 Tokens: ~/.gh_tokens (one per line, never printed). Sharded (one token per shard), resumable.
   python3 rq4_fetch3.py --out rq4_fetch3 --fetched rq4_fetch --token-index K --shard K --of N
@@ -108,6 +108,13 @@ def main():
             try: j = json.loads(l)
             except Exception: continue
             if j.get("status") == "ok": ids.add(str(j["pr_id"]))
+    import glob as _g
+    for _f in _g.glob(os.path.join(a.out, '*.jsonl')):   # PRs fetched by any earlier part are done too
+        if os.path.abspath(_f) == os.path.abspath(path): continue
+        for l in open(_f):
+            try: j = json.loads(l)
+            except Exception: continue
+            if j.get('status') in ("ok",): done.add(str(j['pr_id']))
     con = sqlite3.connect(a.db)
     rows = [r for r in con.execute("select pr_id,repo,pr_number from pull_requests order by pr_id").fetchall() if str(r[0]) in ids]
     rows = [r for i, r in enumerate(rows) if i % a.of == a.shard and str(r[0]) not in done]

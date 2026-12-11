@@ -1,86 +1,86 @@
-population (merged Agent PRs with at least one refactoring): 189154
-fetched ok: 188487 of 189154
-author data fetched for 188479 of 188487 fetched PRs
+population (merged Agent PRs with at least one refactoring): 192695
+fetched ok: 192018 of 192695
+author data fetched for 192010 of 192018 fetched PRs
 8 fetched PRs have no author data and are left out
-analysed (fetched): 188479
-review-request events available for 188479 of 188479 analysed PRs
+analysed (fetched): 192010
+review-request events available for 192010 of 192010 analysed PRs
 PRs with more than 100 reviews (only the first 100 are counted): 3
 PRs whose issue comments were not all fetched: 0
           kind                              login account_type  treated_as_bot  Agent_items  Agent_prs  items_by_pr_author
-inline_comment      copilot-pull-request-reviewer          Bot            True       202566      32525                   0
-inline_comment                  copilot-swe-agent          Bot            True        36836       8127               36835
-inline_comment               devin-ai-integration          Bot            True         5704        946                5556
-inline_comment                       coderabbitai          Bot            True         3677        539                   0
-inline_comment           github-advanced-security          Bot            True         2797        713                   0
-inline_comment            chatgpt-codex-connector          Bot            True         2528       1588                   0
-inline_comment                  google-labs-jules          Bot            True         2319        689                2319
-inline_comment                 gemini-code-assist          Bot            True         1661        415                   0
+inline_comment      copilot-pull-request-reviewer          Bot            True       206797      33150                   0
+inline_comment                  copilot-swe-agent          Bot            True        38046       8397               38045
+inline_comment               devin-ai-integration          Bot            True         5930        961                5782
+inline_comment                       coderabbitai          Bot            True         3833        555                   0
+inline_comment           github-advanced-security          Bot            True         2874        729                   0
+inline_comment            chatgpt-codex-connector          Bot            True         2581       1616                   0
+inline_comment                  google-labs-jules          Bot            True         2333        690                2333
+inline_comment                 gemini-code-assist          Bot            True         1695        425                   0
 inline_comment                     dvargasfuertes         User           False         1215        339                   0
-inline_comment                              ykzts         User           False         1182        228                   0
-inline_comment                       cubic-dev-ai          Bot            True          907        181                   0
-inline_comment                             cursor          Bot            True          748        394                  20
-inline_comment                      greptile-apps          Bot            True          671        129                   0
+inline_comment                              ykzts         User           False         1195        230                   0
+inline_comment                       cubic-dev-ai          Bot            True          908        182                   0
+inline_comment                             cursor          Bot            True          752        398                  20
+inline_comment                      greptile-apps          Bot            True          727        135                   0
 inline_comment                        YKDBontekoe         User           False          668          9                   0
-inline_comment                      timowestnosto         User           False          493         64                   0
- issue_comment                  copilot-swe-agent          Bot            True        79033      31981               78998
- issue_comment                  google-labs-jules          Bot            True        32534      28139               32534
- issue_comment                             vercel          Bot            True        21651      20759                   0
- issue_comment                     github-actions          Bot            True        14359       5428                   0
- issue_comment               devin-ai-integration          Bot            True         9273       7812                9273
- issue_comment                       coderabbitai          Bot            True         7375       5345                   0
+inline_comment                      timowestnosto         User           False          569         72                   0
+ issue_comment                  copilot-swe-agent          Bot            True        81784      32792               81749
+ issue_comment                  google-labs-jules          Bot            True        32957      28521               32957
+ issue_comment                             vercel          Bot            True        22062      21163                   0
+ issue_comment                     github-actions          Bot            True        14682       5564                   0
+ issue_comment               devin-ai-integration          Bot            True         9405       7929                9405
+ issue_comment                       coderabbitai          Bot            True         7513       5448                   0
  issue_comment                        YKDBontekoe         User           False         5906        154                   0
- issue_comment            chatgpt-codex-connector          Bot            True         4815       4751                   0
- issue_comment                            netlify          Bot            True         3736       3350                   0
- issue_comment       cloudflare-workers-and-pages          Bot            True         3149       2645                   0
+ issue_comment            chatgpt-codex-connector          Bot            True         4886       4821                   0
+ issue_comment                            netlify          Bot            True         3825       3434                   0
+ issue_comment       cloudflare-workers-and-pages          Bot            True         3280       2720                   0
  issue_comment                               arii         User           False         2486        154                   0
- issue_comment                   qodo-code-review          Bot            True         2205       1091                   0
- issue_comment                     sonarqubecloud          Bot            True         1460       1244                   0
- issue_comment qodo-free-for-open-source-projects          Bot            True         1316        563                   0
+ issue_comment                   qodo-code-review          Bot            True         2277       1128                   0
+ issue_comment                     sonarqubecloud          Bot            True         1489       1262                   0
+ issue_comment qodo-free-for-open-source-projects          Bot            True         1346        577                   0
  issue_comment            robinandreeklund-collab         User           False         1079         97                   0
-        review      copilot-pull-request-reviewer          Bot            True        41679      38399                   0
-        review                  copilot-swe-agent          Bot            True        36836       8127               36835
-        review               devin-ai-integration          Bot            True         5089       1223                4925
-        review                  google-labs-jules          Bot            True         2244        687                2244
-        review            chatgpt-codex-connector          Bot            True         2075       1862                   0
-        review                       coderabbitai          Bot            True         1769        744                   0
+        review      copilot-pull-request-reviewer          Bot            True        42487      39122                   0
+        review                  copilot-swe-agent          Bot            True        38046       8397               38045
+        review               devin-ai-integration          Bot            True         5278       1238                5114
+        review                  google-labs-jules          Bot            True         2258        688                2258
+        review            chatgpt-codex-connector          Bot            True         2115       1898                   0
+        review                       coderabbitai          Bot            True         1804        763                   0
         review                     dvargasfuertes         User           False         1108        507                   0
-        review                              ykzts         User           False         1054        290                   0
-        review           github-advanced-security          Bot            True         1011        747                   0
+        review                              ykzts         User           False         1062        292                   0
+        review           github-advanced-security          Bot            True         1034        764                   0
         review           codescene-delta-analysis          Bot            True          977        141                   0
-        review               jasonheldman-creator         User           False          759        218                   0
-        review                 gemini-code-assist          Bot            True          611        447                   0
-        review                            tfritzy         User           False          538        213                   0
-        review                             cursor          Bot            True          481        433                  51
-        review                            cat2151         User           False          454        429                   0
+        review               jasonheldman-creator         User           False          760        219                   0
+        review                 gemini-code-assist          Bot            True          622        457                   0
+        review                            tfritzy         User           False          554        220                   0
+        review                             cursor          Bot            True          487        438                  53
+        review                       GregorGullwi         User           False          476        215                   0
                          Metric  Agent Min  Agent Q1  Agent Median  Agent Mean  Agent Q3  Agent Max  Agent n
-          Time_To_Merge (Hours)      -0.85      0.24          0.51       11.55      1.90    6405.67   188479
-      Description_Length (Char)       0.00   1514.00       2666.00     3592.00   4829.00  175859.00   188479
-                        Commits       1.00      2.00          3.00        3.80      5.00    1529.00   188479
-                  Changed_Files       0.00      3.00          5.00       16.08     10.00   89806.00   188479
-                      Additions       0.00     80.00        263.00     1690.36    837.00 5619231.00   188479
-                      Deletions       0.00      8.00         28.00      862.64     94.00 8925075.00   188479
-                     Code_Churn       0.00    115.00        349.00     2553.00   1036.00 8925534.00   188479
-              Review_Iterations       0.00      0.00          0.00        0.39      1.00      60.00   188479
-                 Total_Comments       0.00      0.00          0.00        0.68      0.00    2348.00   188479
-Reviewer_Responsiveness (Hours)       0.00      0.09          0.36       14.56      2.24    6424.91    47693
+          Time_To_Merge (Hours)      -0.85      0.24          0.51       11.57      1.92    6405.67   192010
+      Description_Length (Char)       0.00   1519.00       2669.00     3597.21   4835.00  175859.00   192010
+                        Commits       1.00      2.00          3.00        3.82      5.00    1529.00   192010
+                  Changed_Files       0.00      3.00          5.00       17.54     11.00   89806.00   192010
+                      Additions       0.00     81.00        267.00     1848.89    848.00 7114163.00   192010
+                      Deletions       0.00      8.00         28.00      987.09     95.00 8925075.00   192010
+                     Code_Churn       0.00    117.00        354.00     2835.98   1050.00 8925534.00   192010
+              Review_Iterations       0.00      0.00          0.00        0.40      1.00      60.00   192010
+                 Total_Comments       0.00      0.00          0.00        0.69      0.00    2348.00   192010
+Reviewer_Responsiveness (Hours)       0.00      0.09          0.37       14.52      2.25    6424.91    48612
 
 merged without independent review (no review and no comment by a non-author, non-bot account)
 Group  Merged_PRs  Merged_without_independent_review  Share_percent
-Agent      188479                             117359           62.3
+Agent      192010                             119448           62.2
 
 within code-churn quartiles
 Churn_quartile  Churn_min  Churn_max  Agent_n  Agent_no_independent_review_percent  Time_To_Merge_Agent_median  Review_Iterations_Agent_median  Total_Comments_Agent_median  Reviewer_Responsiveness_Agent_median
-            Q1          0        115    47253                                 66.9                        0.31                             0.0                          0.0                                  0.24
-            Q2        116        349    46991                                 65.5                        0.42                             0.0                          0.0                                  0.33
-            Q3        350       1036    47139                                 61.7                        0.55                             0.0                          0.0                                  0.41
-            Q4       1037    8925534    47096                                 55.1                        0.83                             0.0                          0.0                                  0.54
+            Q1          0        117    48323                                 66.9                        0.31                             0.0                          0.0                                  0.24
+            Q2        118        354    47749                                 65.4                        0.42                             0.0                          0.0                                  0.33
+            Q3        355       1050    47959                                 61.5                        0.55                             0.0                          0.0                                  0.42
+            Q4       1051    8925534    47979                                 55.1                        0.84                             0.0                          0.0                                  0.55
 
 per-agent medians
       Group    PRs  No_independent_review_percent  Time_To_Merge_median  Review_Iterations_median  Total_Comments_median  Reviewer_Responsiveness_median
 Claude_Code      5                           20.0                  9.35                       5.0                   14.0                            1.92
     Codegen     69                           79.7                  0.14                       0.0                    0.0                            0.14
-    Copilot 149738                           56.8                  0.55                       0.0                    0.0                            0.34
-     Cursor    323                           84.8                  0.22                       0.0                    0.0                            1.00
-      Devin   7894                           73.4                  0.44                       0.0                    0.0                            1.24
-      Jules  30450                           86.1                  0.18                       0.0                    0.0                            0.46
+    Copilot 152726                           56.7                  0.55                       0.0                    0.0                            0.34
+     Cursor    330                           84.2                  0.23                       0.0                    0.0                            1.15
+      Devin   8011                           73.6                  0.44                       0.0                    0.0                            1.24
+      Jules  30869                           86.1                  0.18                       0.0                    0.0                            0.46
 done -> RQ4
