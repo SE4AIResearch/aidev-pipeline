@@ -3,7 +3,7 @@
 Reproduce every published result of the AIDev v3 study: **Agent vs Human pull requests (PRs)**, the refactorings
 detected by **RefactoringMiner 3.1.6**, **Tables 1–12** and the research questions **RQ1–RQ4**.
 
-**Website:** https://aidev-v3.onrender.com (Replication Package tab)
+**Website:** https://agentic-refactoring.onrender.com (Replication Package tab)
 
 ---
 
@@ -26,7 +26,7 @@ detected by **RefactoringMiner 3.1.6**, **Tables 1–12** and the research quest
 Reproduce and check all published results with one script (no GitHub account needed):
 
 ```bash
-curl -L -o run_route_a.sh https://aidev-v3.onrender.com/code/files/run_route_a.sh
+curl -L -o run_route_a.sh https://agentic-refactoring.onrender.com/code/files/run_route_a.sh
 bash run_route_a.sh
 ```
 
@@ -74,9 +74,9 @@ pip install -r requirements.txt
 
 | File | Contents | Download |
 |---|---|---|
-| `aidev-v3-code.zip` | All scripts, this guide (`Guide.md`), `run_route_a.sh`, `requirements.txt`, `SHA256SUMS.txt`, and the published outputs in `reference/` | [aidev-v3-code.zip](https://aidev-v3.onrender.com/code/aidev-v3-code.zip) · [checksum](https://aidev-v3.onrender.com/code/files/aidev-v3-code.zip.sha256) |
-| `v3_full.db.gz` | The **full** study database: all 939,409 AIDev v3 PRs, their labels, the RefactoringMiner runs, commits and 199,084 refactorings | [v3_full.db.gz](https://aidev-v3.onrender.com/download/v3_full.db.gz) |
-| `aidev_github_data.zip` | The frozen GitHub data used in the paper (PR size, PR details and reviews, review-request events, comment and review authors) | [aidev_github_data.zip](https://aidev-v3.onrender.com/code/files/data/aidev_github_data.zip) |
+| `aidev-v3-code.zip` | All scripts, this guide (`Guide.md`), `run_route_a.sh`, `requirements.txt`, `SHA256SUMS.txt`, and the published outputs in `reference/` | [aidev-v3-code.zip](https://agentic-refactoring.onrender.com/code/aidev-v3-code.zip) · [checksum](https://agentic-refactoring.onrender.com/code/files/aidev-v3-code.zip.sha256) |
+| `v3_full.db.gz` | The **full** study database: all 939,409 AIDev v3 PRs, their labels, the RefactoringMiner runs, commits and 199,084 refactorings | [v3_full.db.gz](https://agentic-refactoring.onrender.com/download/v3_full.db.gz) |
+| `aidev_github_data.zip` | The frozen GitHub data used in the paper (PR size, PR details and reviews, review-request events, comment and review authors) | [aidev_github_data.zip](https://agentic-refactoring.onrender.com/code/files/data/aidev_github_data.zip) |
 | `all_pull_request.parquet`<br>`human_pull_request.parquet` | PR titles and descriptions from the AIDev dataset (Hugging Face `hao-li/AIDev`, revision `68ed5f4b80d27a9e057fc57567f38bd322ac73ec`) | [Hugging Face](https://huggingface.co/datasets/hao-li/AIDev/tree/68ed5f4b80d27a9e057fc57567f38bd322ac73ec) |
 
 **Which database?** Use the **full database** (`v3_full.db.gz`) for every route. The filtered databases on the website
@@ -87,7 +87,7 @@ population, so they cannot reproduce the totals of Tables 1–12.
 commit parquet) are not needed.
 
 **Checksums.** The SHA-256 of `aidev-v3-code.zip` is published next to its download button and in
-[`aidev-v3-code.zip.sha256`](https://aidev-v3.onrender.com/code/files/aidev-v3-code.zip.sha256) (a zip cannot contain its own
+[`aidev-v3-code.zip.sha256`](https://agentic-refactoring.onrender.com/code/files/aidev-v3-code.zip.sha256) (a zip cannot contain its own
 checksum). Inside the zip, `SHA256SUMS.txt` lists the SHA-256 of every other input file (the database, the GitHub data
 and the two AIDev files). `run_route_a.sh` checks all of them automatically.
 
@@ -117,7 +117,7 @@ mkdir -p $R $V $G $O/rq1 $O/rq2 $O/authorship $O/rq3 $O/rq4 $O/tables
 
 ```bash
 cd $R
-SITE=https://aidev-v3.onrender.com
+SITE=https://agentic-refactoring.onrender.com
 HF=https://huggingface.co/datasets/hao-li/AIDev/resolve/68ed5f4b80d27a9e057fc57567f38bd322ac73ec
 
 curl -L -o aidev-v3-code.zip      $SITE/code/aidev-v3-code.zip

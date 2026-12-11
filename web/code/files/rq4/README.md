@@ -17,7 +17,7 @@ Metrics and statistics follow the replication scripts `get_pr_metrics.py` and `c
 - `output/` : `rq4_table.csv`, `rq4_table.html` (the table in the template layout), `rq4_pr_metrics.csv` (per-PR metrics), `rq4_top_logins.csv` (every reviewer and commenter login with counts per group, account type and whether it was treated as a bot), `rq4_v2_run.log` (log of the run with the author filter), `rq4_no_independent_review.csv` (share of merged PRs with no review and no comment by a non-author, non-bot account), `rq4_by_churn_quartile.csv` (Agent vs Human within quartiles of Code_Churn), `rq4_by_agent.csv` (medians per agent)
 
 ## Run
-Follow Guide.md (in the code zip, and at https://aidev-v3.onrender.com/code/files/Guide.md):
+Follow Guide.md (in the code zip, and at https://agentic-refactoring.onrender.com/code/files/Guide.md):
 - Reproduce the published RQ4 results from the frozen GitHub data (`github_data/` in the code zip): route A, steps 6 and 8.
 - Re-collect the GitHub data yourself (results may differ slightly from the paper): route B.
 

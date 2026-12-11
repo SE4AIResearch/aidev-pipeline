@@ -36,7 +36,7 @@ RQ1, RQ2 and RQ3 use one population: the **11,348 PRs** (10,207 Agent, 1,141 Hum
 
 ## Reproducing the results
 Follow `Guide.md`. The full database (`v3_full.db.gz`), the frozen GitHub data and all the code can be downloaded from the
-website's Replication Package tab (https://aidev-v3.onrender.com). The RefactoringMiner run files (`runs/shard_*.jsonl`) are not part of the release.
+website's Replication Package tab (https://agentic-refactoring.onrender.com). The RefactoringMiner run files (`runs/shard_*.jsonl`) are not part of the release.
 
 ## Working checks (top level, not needed to reproduce the results)
 These one-off checks were used while building the dataset. `Guide.md` does not use them.

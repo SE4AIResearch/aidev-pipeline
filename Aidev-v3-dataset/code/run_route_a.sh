@@ -4,7 +4,7 @@
 set -euo pipefail
 R=${R:-$HOME/aidev-v3-replication}            # everything goes here
 PY=${PY:-python3}                             # Python 3.11+ (tested on 3.13) with requirements.txt installed
-SITE=${SITE:-https://aidev-v3.onrender.com}   # project website
+SITE=${SITE:-https://agentic-refactoring.onrender.com}   # project website
 HF=${HF:-https://huggingface.co/datasets/hao-li/AIDev/resolve/68ed5f4b80d27a9e057fc57567f38bd322ac73ec}  # AIDev release used in the study
 C=$R/code; V=$R/aidev_v3; DB=$R/v3_full.db; G=$R/github_data; O=$R/out
 mkdir -p "$R" "$V" "$G" "$O"/rq1 "$O"/rq2 "$O"/authorship "$O"/rq3 "$O"/rq4 "$O"/tables
