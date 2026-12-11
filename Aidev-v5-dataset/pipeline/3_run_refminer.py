@@ -6,8 +6,8 @@ Nothing here derives commits from today's default-branch history, merge-base or 
 
 Per commit the runner verifies: the SHA exists in the clone, its parent count equals the snapshot's, the output is valid JSON, contains exactly that commit and reports no error.
 PR status written to data/runs/shard_K.jsonl:
-  ok                     every expected commit analysed, valid output          (the only status counted as analysed)
-  partial                some commits analysed, some failed / invalid / missing
+  ok                     every expected commit analysed, valid output          (counted as analysed)
+  partial                some commits analysed, some failed / invalid / missing (counted as analysed if at least one commit loaded)
   error                  clone / fetch failed or no commit could be analysed
   timeout                the PR exceeded --timeout seconds
   skipped                more than --max-commits contributed commits

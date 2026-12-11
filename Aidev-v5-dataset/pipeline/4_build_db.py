@@ -1,6 +1,6 @@
 """Step 4: merge the shard status files and read the RefactoringMiner results into the snapshot database.
 Rebuilds runs / commits / refactorings. A stored result is loaded only if its commit SHAs equal the snapshot's measurement set (table rm_commits) exactly; otherwise the PR is
-recorded as membership_inconsistent and not counted as analysed. Sets per PR: attempted, rm_complete (status ok), analysed (ok AND every expected commit loaded)."""
+recorded as membership_inconsistent and not counted as analysed. Sets per PR: attempted, rm_complete (status ok), analysed (ok with every expected commit loaded, OR partial with at least one commit loaded)."""
 import json
 from common import EXT_LANGUAGE, RAW, RUNS, connect
 
@@ -97,7 +97,7 @@ def main():
     counts = {s: n for s, n in con.execute("SELECT status, COUNT(*) FROM runs GROUP BY 1")}
     sel = con.execute("SELECT COUNT(*), SUM(attempted), SUM(rm_complete), SUM(analysed) FROM pull_requests WHERE selected = 1").fetchone()
     print(f"Runs: {counts}")
-    print(f"selected {sel[0]:,} | attempted {sel[1]:,} | complete (status ok) {sel[2]:,} | analysed (every measurement commit loaded) {sel[3]:,}")
+    print(f"selected {sel[0]:,} | attempted {sel[1]:,} | complete (status ok) {sel[2]:,} | analysed (ok, or partial with at least one commit loaded) {sel[3]:,}")
     print(f"Left out {EXCLUDED[0]:,} refactorings in files of other languages")
     print(f"Loaded {total:,} refactorings from {files:,} PRs into {con.execute('PRAGMA database_list').fetchone()[2]}")
 

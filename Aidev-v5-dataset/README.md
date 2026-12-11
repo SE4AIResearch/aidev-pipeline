@@ -9,7 +9,7 @@ AIDev v5 has **7,685,281 PRs**. v5 has no Human group, so this study covers Agen
 | AIDev v5, all PRs | 7,685,281 |
 | Classified Agent (`pure_agent`) / Hybrid / Unclassified | 1,448,890 / 4,782,279 / 1,454,112 |
 | Selected for RefactoringMiner (Table 9) | 908,542 |
-| Analysed (status ok, or partial with every eligible commit loaded) | 901,743 |
+| Analysed (status ok, or partial with at least one commit analysed) | 901,743 |
 | RQ1, RQ2, RQ3: analysed PRs with at least one refactoring | 261,986 |
 | RQ4: the merged PRs of that set with GitHub review data | 192,004 |
 
@@ -18,7 +18,7 @@ Selected means: classified Agent with subtype `agent_primary_authored`, complete
 | RefactoringMiner status | PRs |
 |---|---|
 | ok | 892,043 |
-| partial (some commits failed; counted when every eligible commit loaded) | 9,700 |
+| partial (some commits failed; included if at least one commit was analysed, see `RQ3/rq3_sensitivity_no_partial.csv` for results without them) | 9,700 |
 | error | 5,536 |
 | timeout (still running, left out of this release) | 1,262 |
 | skipped | 1 |
