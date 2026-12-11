@@ -34,7 +34,6 @@ echo "== code"
 rm -rf "$STAGE/code"; mkdir -p "$STAGE/code/files"
 LIST=$(find . \( -name "*.py" -o -name "*.sql" -o -name "*.sh" -o -name "*.sbatch" \) -not -path "./data/*" -not -path "*/tools/*" -not -path "*__pycache__*" -not -path "./tables/output/*" -not -path "./site/*" | sed 's|^\./||' | sort)
 LIST="$LIST
-$(find pipeline/web -type f -not -name ".DS_Store" | sort)
 RQ1/rq1_filled_text.csv"
 echo "$LIST" | zip -q -X "$STAGE/code/aidev-v5-code.zip" -@
 echo "$LIST" | while read -r f; do mkdir -p "$STAGE/code/files/$(dirname "$f")"; cp "$f" "$STAGE/code/files/$f"; done
