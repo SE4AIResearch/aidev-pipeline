@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Stream-compare AIDev v3 vs v5 (read-only, low memory: never loads body/title).
-usage: python3 tools/compare_v3_v5.py --v3 ~/aidev/v3 --v5 ~/aidev/v5 --out ~/compare_v3_v5"""
+usage: python3 tools/compare_v3_v5.py --v3 aidev_v3 --v5 aidev_v5 --out compare_v3_v5"""
 import argparse, os, pandas as pd, pyarrow.parquet as pq
 ap = argparse.ArgumentParser(); ap.add_argument("--v3", required=True); ap.add_argument("--v5", required=True); ap.add_argument("--out", default="compare_v3_v5"); a = ap.parse_args()
 os.makedirs(a.out, exist_ok=True); L = []

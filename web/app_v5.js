@@ -779,7 +779,7 @@
                   ['4', 'RQ4/rq4_v5.py', 'Computes the review-effort measures and tables.']] };
       var RUN = {
         t: ['', 'python3 tables/make_tables_v5.py v5_full.db tables/output', ''],
-        x: ['', 'python3 extract_text.py', 'Run it from the folder that holds data/refminer_v5.db; it reads ~/aidev/v5/all_pull_request.parquet.'],
+        x: ['', 'python3 extract_text.py', 'Run it from the folder that holds data/refminer_v5.db; it reads data/aidev_v5/all_pull_request.parquet (or the folder in AIDEV_V5_RAW).'],
         '1': ['put rq1_filled_text.csv in the output folder and run ', 'python3 RQ1/rq1_v5.py --db v5_full.db --text data/v5_pr_text.parquet --out RQ1 --no-github', 'It writes every RQ1 result file to the output folder.'],
         '2': ['run RQ1 first, then run ', 'python3 RQ2/rq2_v5.py --text data/v5_pr_text.parquet --rq1 RQ1 --out RQ2', 'It writes every RQ2 result file to the output folder.'],
         '3': ['fetch the sizes (GitHub tokens in ~/.gh_tokens), then run ', 'python3 RQ3/rq3_v5.py --db v5_full.db --size-dirs RQ3/rq3_size --out RQ3', 'It writes every RQ3 result file to the output folder.'],

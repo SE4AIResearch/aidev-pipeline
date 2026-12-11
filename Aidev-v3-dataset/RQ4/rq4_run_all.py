@@ -20,11 +20,11 @@ import numpy as np, pandas as pd, pyarrow.parquet as pq
 from scipy.stats import mannwhitneyu
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--db", default=os.path.expanduser("~/aidev-v6/pipeline/data/refminer_v3.db"))
-ap.add_argument("--v3", default=os.path.expanduser("~/aidev/v3"))
-ap.add_argument("--events", default=os.path.expanduser("~/aidev-v6/rq4/rq4_events"), help="dir with rq4ev_*of*.jsonl from rq4_fetch2.py (review_requested events)")
-ap.add_argument("--fetched", default=os.path.expanduser("~/aidev-v6/rq4/rq4_fetch"), help="dir with rq4_*of*.jsonl from rq4_fetch.py")
-ap.add_argument("--authors", default=os.path.expanduser("~/aidev-v6/rq4/rq4_fetch3"), help="dir with rq4c_*of*.jsonl from rq4_fetch3.py (author of every comment and review)")
+ap.add_argument("--db", default="v3_full.db")
+ap.add_argument("--v3", default="aidev_v3")
+ap.add_argument("--events", default="github_data/rq4_events", help="dir with rq4ev_*of*.jsonl from rq4_fetch2.py (review_requested events)")
+ap.add_argument("--fetched", default="github_data/rq4_fetch", help="dir with rq4_*of*.jsonl from rq4_fetch.py")
+ap.add_argument("--authors", default="github_data/rq4_fetch3", help="dir with rq4c_*of*.jsonl from rq4_fetch3.py (author of every comment and review)")
 ap.add_argument("--human-ids", default="", help="CSV with a pr_id column; if given, the Human group is limited to these PRs")
 ap.add_argument("--out", default="rq4_out")
 a = ap.parse_args()

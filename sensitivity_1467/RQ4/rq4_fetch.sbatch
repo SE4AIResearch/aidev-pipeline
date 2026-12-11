@@ -8,5 +8,5 @@
 #SBATCH --output=%x_%A_%a.log
 # One worker per GitHub token (line k+1 of ~/.gh_tokens). N must equal the number of tokens. Resumable: resubmit if a job ends.
 N=${N:-16}
-cd $HOME/aidev-v6/rq4 || exit 1
+cd "${SLURM_SUBMIT_DIR:-.}" || exit 1   # submit from the rq4 folder
 python3 rq4_fetch.py --out rq4_fetch --token-index $SLURM_ARRAY_TASK_ID --shard $SLURM_ARRAY_TASK_ID --of $N

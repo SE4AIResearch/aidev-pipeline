@@ -3,7 +3,7 @@
 #   V = folder with the AIDev parquet files, N = number of shards/tokens, W = work folder.
 # Every step is resumable: if a step is interrupted just run the script again.
 set -euo pipefail
-V=${V:-$HOME/aidev-v3-data}; N=${N:-9}; W=${W:-$HOME/labels_v4_work}; mkdir -p "$W"
+V=${V:-$PWD/aidev_v3}; N=${N:-9}; W=${W:-$PWD/work}; mkdir -p "$W"
 python3 ../tests/test_cases.py && python3 ../tests/test_verifier.py                         # 0. rule tests and verifier negative tests must all pass
 python3 prep_input.py "$V" "$W/prs.csv.gz"                                                  # 1. all PRs, FULL bodies
 python3 export_dataset_commits.py "$V" "$W/pr_commits.csv.gz"                               # 1b. dataset fallback table (never used as complete evidence)

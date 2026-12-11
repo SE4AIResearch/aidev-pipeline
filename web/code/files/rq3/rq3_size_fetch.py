@@ -2,7 +2,7 @@
 """RQ3 PR-size fetch: additions, deletions, changed files and commit count (GitHub GraphQL) for the analysed Agent/Human PRs.
 PRs already fetched for RQ4 (rq4_fetch/*.jsonl) are skipped: their size is read from there.
 Tokens: ~/.gh_tokens (one per line, never printed). Sharded (one token per shard), resumable.
-  python3 rq3_size_fetch.py --out rq3_size --skip ~/aidev-v6/rq4/rq4_fetch --token-index K --shard K --of N"""
+  python3 rq3_size_fetch.py --out rq3_size --skip github_data/rq4_fetch --token-index K --shard K --of N"""
 import argparse, json, os, sqlite3, sys, time, urllib.request, urllib.error
 
 def log(*a): print(time.strftime("%H:%M:%S"), *a, file=sys.stderr, flush=True)
@@ -36,8 +36,8 @@ class Gh:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--db", default=os.path.expanduser("~/aidev-v6/pipeline/data/refminer_v3.db"))
-    ap.add_argument("--out", default="rq3_size"); ap.add_argument("--skip", default=os.path.expanduser("~/aidev-v6/rq4/rq4_fetch")); ap.add_argument("--tokens", default=os.path.expanduser("~/.gh_tokens"))
+    ap.add_argument("--db", default="v3_full.db")
+    ap.add_argument("--out", default="rq3_size"); ap.add_argument("--skip", default="github_data/rq4_fetch"); ap.add_argument("--tokens", default=os.path.expanduser("~/.gh_tokens"))
     ap.add_argument("--token-index", type=int, default=0); ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--of", type=int, default=1); ap.add_argument("--batch", type=int, default=20); ap.add_argument("--limit", type=int, default=0)
     a = ap.parse_args()

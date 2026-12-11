@@ -1,6 +1,6 @@
 """Merge-commit check for the professor: how often do agent-opened PRs contain merge commits, who authors them, and does counting them change the label?
 Reads only the collected records (works while the fetch is still running).
-  python3 merge_cases.py --fetched ~/labels_v4_work/out_v2 --input ~/labels_v4_work/prs.csv.gz --samples 12 --out merge_cases.txt
+  python3 merge_cases.py --fetched work/out_v2 --input work/prs.csv.gz --samples 12 --out merge_cases.txt
 """
 import argparse, collections, csv, glob, gzip, json, random, re, sys
 from identity import Resolver, norm

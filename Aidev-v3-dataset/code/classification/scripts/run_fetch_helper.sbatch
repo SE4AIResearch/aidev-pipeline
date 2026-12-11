@@ -5,6 +5,6 @@
 #SBATCH --mem=24G
 #SBATCH --time=2-00:00:00
 #SBATCH --output=helper_%j.log
-W=$HOME/labels_v5_work
-cd $HOME/aidev-v6/labels/scripts || exit 1
+W=${W:-$PWD/work}
+cd "${SLURM_SUBMIT_DIR:-.}" || exit 1   # submit from the scripts folder
 python3 fetch_commits.py --input $W/prs.csv.gz --out $W/out_v2 --token-index $TOKEN --shard $SHARD --of 16 --scope all --batch 5 --part $PART --parts $PARTS --suffix _h$PART

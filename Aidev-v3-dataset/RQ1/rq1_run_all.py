@@ -541,7 +541,7 @@ PAT = {k: re.compile(r"(?<![a-z0-9])" + re.escape(k)) for k in KW}
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--db", default="pipeline/data/refminer_v3.db")
-ap.add_argument("--v3", default=os.environ.get("AIDEV_V3", "data/aidev_v3/"))
+ap.add_argument("--v3", default=os.environ.get("AIDEV_V3", "aidev_v3/"))
 ap.add_argument("--out", default=".")
 ap.add_argument("--no-exact", action="store_true", help="skip the exact-matching sensitivity version (step 5)")
 ap.add_argument('--all-prs', action='store_true', help='use all analysed PRs instead of only those with n_ref > 0 (sensitivity run)')

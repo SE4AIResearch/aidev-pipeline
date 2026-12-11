@@ -1,6 +1,6 @@
 """Independent check of Tables 9-12: recomputes every cell with pandas from the classification file, runs/commits of the
 database (read-only) and the selection rule, then compares with the CSVs written by build_tables.py.
-  python3 verify_tables_9_12.py --labels ~/labels_v4_work/v3_classified_merge.csv --db ~/aidev-v3-pipeline/data/refminer_v3.db --tables-dir ~/labels_v4_work/tables_v5_final
+  python3 verify_tables_9_12.py --labels work/v3_classified_merge.csv --db v3_full.db --tables-dir work/tables_v5_final
 """
 import argparse, csv, glob, json, sqlite3, sys
 import pandas as pd

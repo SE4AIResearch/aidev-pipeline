@@ -1,7 +1,7 @@
 import os, re, sqlite3
 import pandas as pd
 import pyarrow.parquet as pq
-v3 = os.path.expanduser("~/aidev/v3")
+v3 = "aidev_v3"
 con = sqlite3.connect("pipeline/data/refminer_v3.db")
 CLEAN = "human-associated opener, complete commit evidence, no detectable AI-production evidence"
 W = "selected=1 and analysed=1 and status in ('ok','partial') and n_ref>0"

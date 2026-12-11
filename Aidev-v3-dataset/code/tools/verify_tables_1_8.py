@@ -1,6 +1,6 @@
 """Independent check of Tables 1-8: recomputes every cell with pandas from the classification file and the ORIGINAL database
 (opened read-only), then compares with the CSVs written by build_tables.py.
-  python3 verify_tables_1_8.py --labels ~/labels_v4_work/v3_classified_merge.csv --db ~/aidev-v3-pipeline/data/refminer_v3.db --tables-dir ~/labels_v4_work/tables_v5
+  python3 verify_tables_1_8.py --labels work/v3_classified_merge.csv --db v3_full.db --tables-dir work/tables_v5
 """
 import argparse, csv, glob, sqlite3, sys
 import pandas as pd

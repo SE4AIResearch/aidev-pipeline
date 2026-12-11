@@ -82,7 +82,7 @@ def build(gh, repo, num, pr):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--db", default=os.path.expanduser("~/aidev-v6/pipeline/data/refminer_v3.db"))
+    ap.add_argument("--db", default="v3_full.db")
     ap.add_argument("--fetched", default="rq4_fetch", help="dir with rq4_*of*.jsonl from rq4_fetch.py (the PRs to fetch)")
     ap.add_argument("--out", default="rq4_fetch3"); ap.add_argument("--tokens", default=os.path.expanduser("~/.gh_tokens"))
     ap.add_argument("--token-index", type=int, default=0); ap.add_argument("--shard", type=int, default=0)

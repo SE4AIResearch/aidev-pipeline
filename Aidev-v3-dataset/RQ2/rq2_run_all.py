@@ -93,7 +93,7 @@ _rx = lambda t: re.escape(t) if t in OPEN else re.escape(t) + "(?:s|es)?(?![a-z0
 PAT = {(g, lab): re.compile("(?<![a-z0-9])(?:" + "|".join(_rx(t) for t in terms) + ")") for g, lab, terms in ENTRIES}
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--v3", default=os.environ.get("AIDEV_V3", "data/aidev_v3/"))
+ap.add_argument("--v3", default=os.environ.get("AIDEV_V3", "aidev_v3/"))
 ap.add_argument("--rq1", default=".", help="folder with rq1_analysed_prs.csv and rq1_filled_text.csv")
 ap.add_argument("--out", default=".")
 ap.add_argument('--all-prs', action='store_true', help='use all analysed PRs instead of only those with n_ref > 0 (sensitivity run)')

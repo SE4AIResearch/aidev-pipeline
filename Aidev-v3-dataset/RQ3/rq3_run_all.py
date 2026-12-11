@@ -40,9 +40,9 @@ import pandas as pd
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--db", default="pipeline/data/refminer_v3.db")
-ap.add_argument("--v3", default=os.environ.get("AIDEV_V3", "data/aidev_v3/"))
+ap.add_argument("--v3", default=os.environ.get("AIDEV_V3", "aidev_v3/"))
 ap.add_argument("--out", default=".")
-ap.add_argument("--size-dirs", default="~/aidev-v6/rq4/rq4_fetch,~/aidev-v6/rq3/rq3_size", help="folders with fetched PR size (additions, deletions, changed_files, commits)")
+ap.add_argument("--size-dirs", default="github_data/rq4_fetch,github_data/rq3_size", help="folders with fetched PR size (additions, deletions, changed_files, commits)")
 ap.add_argument("--human-ids", default="", help="CSV with a pr_id column; if given, the Human group is limited to these PRs")
 ap.add_argument("--boot", type=int, default=5000)
 ap.add_argument("--seed", type=int, default=42)

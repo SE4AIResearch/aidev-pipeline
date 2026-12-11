@@ -10,6 +10,6 @@
 # N MUST equal the number of tokens (distinct accounts) and the array size. Resumable: finished PRs are skipped, so resubmit if a job ends.
 # Never change N after the first run (output files are named by shard count).
 N=${N:-20}
-W=$HOME/labels_v5_work
-cd $HOME/aidev-v6/labels/scripts || exit 1
+W=${W:-$PWD/work}
+cd "${SLURM_SUBMIT_DIR:-.}" || exit 1   # submit from the scripts folder
 python3 fetch_commits.py --input $W/prs.csv.gz --out $W/out_v2 --token-index $SLURM_ARRAY_TASK_ID --shard $SLURM_ARRAY_TASK_ID --of $N --scope all
