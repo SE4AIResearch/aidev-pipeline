@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# v3 version of the classification run. For AIDev v5 use run_labels_v5.sh.
 # Full strict run on the ENTIRE dataset. Run from labels/scripts. Tokens in ~/.gh_tokens (one per line, >= N lines recommended).
 #   V = folder with the AIDev parquet files, N = number of shards/tokens, W = work folder.
 # Every step is resumable: if a step is interrupted just run the script again.
