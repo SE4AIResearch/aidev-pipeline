@@ -4,3 +4,6 @@ __pycache__/
 *.db
 pipeline/data/*
 results/v3_classified_merge.csv
+
+# local RefactoringMiner install (2_setup_refminer.sh downloads it)
+**/tools/RefactoringMiner
