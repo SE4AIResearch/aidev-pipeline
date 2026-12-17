@@ -10,9 +10,9 @@ This repository holds the study of refactorings in pull requests (PRs) written b
 |---|---|---|
 | PRs in the release | 939,409 | 7,685,281 |
 | Compared | Agent vs Human PRs | Agent PRs |
-| Selected for RefactoringMiner / analysed | 40,431 / 40,239 | 908,542 / 901,743 |
-| RQ1–RQ3 population | 11,348 PRs (10,207 Agent, 1,141 Human) | 261,986 PRs |
-| RQ4 population (merged PRs) | 7,107 | 192,004 |
+| Selected for RefactoringMiner / analysed | 40,431 / 40,239 | 908,542 / 902,933 |
+| RQ1–RQ3 population | 11,348 PRs (10,207 Agent, 1,141 Human) | 262,402 PRs |
+| RQ4 population (merged PRs) | 7,107 | 192,380 |
 | Details | [`Aidev-v3-dataset/README.md`](Aidev-v3-dataset/README.md), [`Guide.md`](Aidev-v3-dataset/Guide.md) | [`Aidev-v5-dataset/README.md`](Aidev-v5-dataset/README.md) |
 
 AIDev v5 is a later and larger release (7,685,281 PRs) that includes most of the PRs in AIDev v3 (731,087 of 939,409, 77.8%); we therefore treat it as a second execution of the pipeline on an extended dataset, not as an independent sample.
