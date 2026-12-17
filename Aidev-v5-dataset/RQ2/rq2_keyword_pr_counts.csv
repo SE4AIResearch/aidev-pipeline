@@ -1,52 +1,52 @@
 group,keyword,terms,Agent title,Agent title %,Agent description,Agent description %,Agent both,Agent both %
-Internal Quality Attribute,inheritance,inheritance,131,0.1,1022,0.4,1054,0.4
-Internal Quality Attribute,abstraction,abstraction,284,0.1,2206,0.8,2276,0.9
-Internal Quality Attribute,complexity,complexity,335,0.1,5344,2.0,5385,2.1
-Internal Quality Attribute,composition,composition,122,0.0,1773,0.7,1797,0.7
-Internal Quality Attribute,coupling,coupling,48,0.0,1157,0.4,1174,0.4
-Internal Quality Attribute,encapsulation,encapsulation,52,0.0,474,0.2,487,0.2
+Internal Quality Attribute,inheritance,inheritance,131,0.0,1024,0.4,1056,0.4
+Internal Quality Attribute,abstraction,abstraction,284,0.1,2207,0.8,2277,0.9
+Internal Quality Attribute,complexity,complexity,335,0.1,5370,2.0,5411,2.1
+Internal Quality Attribute,composition,composition,122,0.0,1774,0.7,1798,0.7
+Internal Quality Attribute,coupling,coupling,48,0.0,1160,0.4,1177,0.4
+Internal Quality Attribute,encapsulation,encapsulation,52,0.0,475,0.2,488,0.2
 Internal Quality Attribute,design size,design size,0,0.0,0,0.0,0,0.0
 Internal Quality Attribute,polymorphism,polymorphism,7,0.0,68,0.0,71,0.0
-Internal Quality Attribute,cohesion,cohesion,13,0.0,168,0.1,171,0.1
-Internal Quality Attribute,dependency,dependency | dependencies,2589,1.0,35881,13.7,36246,13.8
-Internal Quality Attribute,messaging,messaging,371,0.1,3832,1.5,3936,1.5
-Internal Quality Attribute,size,size,979,0.4,26221,10.0,26331,10.1
-External Quality Attribute,compatibility,compatibility | compatib,2243,0.9,41872,16.0,42490,16.2
-External Quality Attribute,performance,performance,3983,1.5,27329,10.4,28126,10.7
-External Quality Attribute,readability,readability | readab,400,0.2,7968,3.0,8105,3.1
-External Quality Attribute,stability,stability,544,0.2,4280,1.6,4517,1.7
-External Quality Attribute,usability,usability | usab,123,0.0,3185,1.2,3238,1.2
-External Quality Attribute,flexibility,flexibility | flexib,256,0.1,4962,1.9,5035,1.9
-External Quality Attribute,extensibility,extensibility | extensib,118,0.0,2407,0.9,2447,0.9
-External Quality Attribute,efficiency,efficiency | effeciency,275,0.1,3413,1.3,3510,1.3
-External Quality Attribute,accuracy,accuracy,416,0.2,4698,1.8,4855,1.9
-External Quality Attribute,accessibility,accessibility | accessib,1501,0.6,13323,5.1,13481,5.1
-External Quality Attribute,robustness,robustness,561,0.2,2858,1.1,3138,1.2
-External Quality Attribute,testability,testability | testab,104,0.0,2533,1.0,2584,1.0
-External Quality Attribute,correctness,correctness,305,0.1,4965,1.9,5122,2.0
-External Quality Attribute,scalability,scalability | scalab,142,0.1,3242,1.2,3281,1.3
-External Quality Attribute,configurability,configurability | configurab,1548,0.6,14376,5.5,14948,5.7
+Internal Quality Attribute,cohesion,cohesion,13,0.0,169,0.1,172,0.1
+Internal Quality Attribute,dependency,dependency | dependencies,2590,1.0,35911,13.7,36276,13.8
+Internal Quality Attribute,messaging,messaging,371,0.1,3836,1.5,3940,1.5
+Internal Quality Attribute,size,size,982,0.4,26292,10.0,26402,10.1
+External Quality Attribute,compatibility,compatibility | compatib,2244,0.9,41927,16.0,42546,16.2
+External Quality Attribute,performance,performance,3990,1.5,27383,10.4,28180,10.7
+External Quality Attribute,readability,readability | readab,400,0.2,7984,3.0,8121,3.1
+External Quality Attribute,stability,stability,545,0.2,4287,1.6,4524,1.7
+External Quality Attribute,usability,usability | usab,123,0.0,3195,1.2,3248,1.2
+External Quality Attribute,flexibility,flexibility | flexib,257,0.1,4976,1.9,5050,1.9
+External Quality Attribute,extensibility,extensibility | extensib,118,0.0,2409,0.9,2449,0.9
+External Quality Attribute,efficiency,efficiency | effeciency,275,0.1,3427,1.3,3524,1.3
+External Quality Attribute,accuracy,accuracy,416,0.2,4700,1.8,4857,1.9
+External Quality Attribute,accessibility,accessibility | accessib,1505,0.6,13359,5.1,13517,5.2
+External Quality Attribute,robustness,robustness,561,0.2,2860,1.1,3140,1.2
+External Quality Attribute,testability,testability | testab,104,0.0,2539,1.0,2590,1.0
+External Quality Attribute,correctness,correctness,305,0.1,4971,1.9,5128,2.0
+External Quality Attribute,scalability,scalability | scalab,143,0.1,3259,1.2,3299,1.3
+External Quality Attribute,configurability,configurability | configurab,1550,0.6,14391,5.5,14964,5.7
 External Quality Attribute,simplicity,simplicity,20,0.0,854,0.3,867,0.3
-External Quality Attribute,reusability,reusability | reusab,384,0.1,6459,2.5,6577,2.5
-External Quality Attribute,reliability,reliability | reliab,641,0.2,10202,3.9,10433,4.0
-External Quality Attribute,modularity,modularity | modular,1380,0.5,5636,2.2,6004,2.3
-External Quality Attribute,maintainability,maintainability | maintainab,472,0.2,10853,4.1,10949,4.2
+External Quality Attribute,reusability,reusability | reusab,384,0.1,6483,2.5,6601,2.5
+External Quality Attribute,reliability,reliability | reliab,641,0.2,10222,3.9,10453,4.0
+External Quality Attribute,modularity,modularity | modular,1382,0.5,5657,2.2,6026,2.3
+External Quality Attribute,maintainability,maintainability | maintainab,473,0.2,10871,4.1,10968,4.2
 External Quality Attribute,traceability,traceability | traceab,38,0.0,676,0.3,682,0.3
 External Quality Attribute,interoperability,interoperability | interoperab,7,0.0,174,0.1,176,0.1
 External Quality Attribute,fault-tolerance,fault-tolerance | fault tolerance | fault-tolerant | fault tolerant,18,0.0,197,0.1,204,0.1
-External Quality Attribute,repeatability,repeatability | repeatab,8,0.0,242,0.1,244,0.1
+External Quality Attribute,repeatability,repeatability | repeatab,8,0.0,243,0.1,245,0.1
 External Quality Attribute,understandability,understandability | understandab,0,0.0,179,0.1,179,0.1
 External Quality Attribute,effectiveness,effectiveness | effectivesness,13,0.0,554,0.2,556,0.2
-External Quality Attribute,productivity,productivity,43,0.0,484,0.2,491,0.2
+External Quality Attribute,productivity,productivity,43,0.0,485,0.2,492,0.2
 External Quality Attribute,modifiability,modifiability | modifiab,3,0.0,54,0.0,55,0.0
-External Quality Attribute,functionality,functionality,3139,1.2,38482,14.7,39540,15.1
+External Quality Attribute,functionality,functionality,3148,1.2,38561,14.7,39620,15.1
 External Quality Attribute,reproducibility,reproducibility | reproducib,64,0.0,1392,0.5,1401,0.5
 External Quality Attribute,adaptability,adaptability | adaptab,5,0.0,117,0.0,118,0.0
-External Quality Attribute,manageability,manageability | manageab,5,0.0,360,0.1,364,0.1
-Code Smell,duplicate code,duplicate code | duplicated code | code duplication,606,0.2,3649,1.4,3795,1.4
-Code Smell,redundancy,redundancy,70,0.0,649,0.2,684,0.3
+External Quality Attribute,manageability,manageability | manageab,5,0.0,361,0.1,365,0.1
+Code Smell,duplicate code,duplicate code | duplicated code | code duplication,606,0.2,3658,1.4,3804,1.4
+Code Smell,redundancy,redundancy,70,0.0,652,0.2,687,0.3
 Code Smell,code repetition,code repetition,0,0.0,13,0.0,13,0.0
-Code Smell,dead code,dead code | unnesssary code | unnecessary code,400,0.2,1927,0.7,2110,0.8
+Code Smell,dead code,dead code | unnesssary code | unnecessary code,400,0.2,1930,0.7,2113,0.8
 Code Smell,data class,data class,14,0.0,735,0.3,737,0.3
 Code Smell,long method,long method,1,0.0,34,0.0,34,0.0
 Code Smell,switch statement,switch statement,8,0.0,297,0.1,298,0.1
@@ -57,9 +57,9 @@ Code Smell,feature envy,feature envy,1,0.0,2,0.0,2,0.0
 Code Smell,blob class,blob class,0,0.0,0,0.0,0,0.0
 Code Smell,blob operation,blob operation,1,0.0,18,0.0,18,0.0
 Code Smell,useless class,useless class,0,0.0,0,0.0,0,0.0
-Code Smell,antipattern,antipattern | anti-pattern | anti pattern,68,0.0,617,0.2,643,0.2
+Code Smell,antipattern,antipattern | anti-pattern | anti pattern,68,0.0,618,0.2,644,0.2
 Code Smell,design flaw,design flaw,3,0.0,27,0.0,28,0.0
-Code Smell,code smell,code smell,29,0.0,212,0.1,219,0.1
+Code Smell,code smell,code smell,29,0.0,213,0.1,220,0.1
 Code Smell,temporary field,temporary field,0,0.0,2,0.0,2,0.0
 Code Smell,old comment,old comment,0,0.0,8,0.0,8,0.0
 Code Smell,large class,large class,2,0.0,30,0.0,31,0.0
@@ -73,5 +73,5 @@ Code Smell,message chain,message chain,1,0.0,6,0.0,7,0.0
 Code Smell,inappropriate intimacy,inappropriate intimacy | inapproperiate intimacy,0,0.0,0,0.0,0,0.0
 Code Smell,middle man,middle man | middleman | middle-man,1,0.0,12,0.0,12,0.0
 Code Smell,incomplete library class,incomplete library class,0,0.0,0,0.0,0,0.0
-Code Smell,technical debt,technical debt,62,0.0,757,0.3,772,0.3
+Code Smell,technical debt,technical debt,62,0.0,760,0.3,775,0.3
 Code Smell,complex class,complex class,0,0.0,16,0.0,16,0.0

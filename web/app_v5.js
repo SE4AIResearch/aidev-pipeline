@@ -224,7 +224,7 @@
     function bx(xx, y, n, a, b2, w) { w = w || 118; return '<g><rect x="' + xx + '" y="' + y + '" width="' + w + '" height="62" rx="10" class="rpbox"/><circle cx="' + (xx + 16) + '" cy="' + (y + 16) + '" r="10" class="rpdot"/><text x="' + (xx + 16) + '" y="' + (y + 20) + '" text-anchor="middle" class="rpn">' + n + '</text><text x="' + (xx + w / 2) + '" y="' + (y + 40) + '" text-anchor="middle" class="rpt">' + a + '</text><text x="' + (xx + w / 2) + '" y="' + (y + 55) + '" text-anchor="middle" class="rps">' + b2 + '</text></g>'; }
     var sv = '<svg viewBox="0 0 680 222" role="img" aria-label="Pipeline from dataset to research questions"><defs><marker id="rpar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="rparr"/></marker></defs>';
     var xs = [0, 140, 280, 420, 560];
-    [['1', 'Dataset', x.dataset ? fmt(x.dataset.prs) + ' PRs' : 'AIDev v5'], ['2', 'Agent PRs', fmt(x.total.prs)], ['3', 'Select', fmt(x.selected.prs) + ' PRs'], ['4', 'RefactoringMiner', 'every commit'], ['5', 'Database', fmt(x.analysed.agent) + ' analysed']].forEach(function (b, n) { sv += bx(xs[n], 8, b[0], b[1], b[2]); if (n < 4) sv += '<line x1="' + (xs[n] + 118) + '" y1="39" x2="' + (xs[n + 1] - 2) + '" y2="39" class="rpln" marker-end="url(#rpar)"/>'; });
+    [['1', 'Dataset', x.dataset ? fmt(x.dataset.prs) + ' PRs' : 'AIDev v5'], ['2', 'Agent PRs', fmt(x.total.prs)], ['3', 'Select', fmt(x.selected.prs) + ' PRs'], ['4', 'RefactoringMiner', 'commit by commit'], ['5', 'Database', fmt(x.analysed.agent) + ' analysed']].forEach(function (b, n) { sv += bx(xs[n], 8, b[0], b[1], b[2]); if (n < 4) sv += '<line x1="' + (xs[n] + 118) + '" y1="39" x2="' + (xs[n + 1] - 2) + '" y2="39" class="rpln" marker-end="url(#rpar)"/>'; });
     var x6 = [20, 150, 280, 410, 540];
     [['6a', 'Tables', 'Statistics'], ['6b', 'RQ1', 'keywords'], ['6c', 'RQ2', 'quality, smells'], ['6d', 'RQ3', 'operations'], ['6e', 'RQ4', 'review effort']].forEach(function (b, n) { sv += '<path d="M619,70 L619,100 L' + (x6[n] + 57) + ',100 L' + (x6[n] + 57) + ',150" class="rpln" fill="none" marker-end="url(#rpar)"/>' + bx(x6[n], 152, b[0], b[1], b[2], 114); });
     sv += '</svg>';
@@ -659,9 +659,10 @@
       var hero = el('section', 'hero'); hero.append(el('h1', '', 'RQ4: Code Review Effort'),
         el('p', '', 'How much code review effort do merged refactoring PRs of AI coding agents receive? AIDev v5, Agent PRs only.')); box.append(hero);
 
-      var nA = T.length ? Number(T[0]['Agent n']) : 0, set = d.set_size || 0, miss = set - nA;
+      var nA = Math.max.apply(null, [0].concat(T.map(function (r) { return Number(r['Agent n']) || 0; }))), set = d.set_size || 0, miss = set - nA;
+      var nTm = T.length ? Number(T[0]['Agent n']) : 0;   // Time_To_Merge row: PRs with a GitHub merge time before the creation time have none
       box.append(method('Method: how RQ4 is answered', [
-        ['1. Select the PRs. ', 'The merged Agent PRs among those with at least one detected refactoring' + (set ? ' (' + fmt(set) + ' PRs). ' + (miss > 0 ? fmt(miss) + ' of them have no usable GitHub data and are left out, so the table uses ' + fmt(nA) + ' PRs.' : '') : '.')],
+        ['1. Select the PRs. ', 'The merged Agent PRs among those with at least one detected refactoring' + (set ? ' (' + fmt(set) + ' PRs). ' + (miss > 0 ? fmt(miss) + ' of them have no usable GitHub data and are left out, so the table uses ' + fmt(nA) + ' PRs.' : '') : '.') + (nTm && nA > nTm ? ' Time to merge uses ' + fmt(nTm) + ' PRs: for ' + fmt(nA - nTm) + ' PRs GitHub gives a merge time before the creation time.' : '')],
         ['2. Collect the review data. ', 'For every PR we read from GitHub its size, commits, reviews, comments and review requests, and who wrote each review and comment.'],
         ['3. Compute ten effort measures. ', 'The same measures as in v3: time to merge (merged minus created, in hours); description length (characters); code churn (additions plus deletions); review iterations (number of reviews); total comments (general plus inline review comments); reviewer responsiveness (average hours from a review request, or from the PR creation, to each review; only PRs with at least one review); and the size measures (additions, deletions, changed files, commits). Reviews and comments by the PR author and by bots are left out.'],
         ['4. Describe. ', 'For each measure we show the distribution (minimum, quartiles, mean, maximum). There is no Human group in v5, so there is no statistical test; instead we break the PRs down by agent and by code churn.']
@@ -759,12 +760,12 @@
       }
 
       var CAT = {
-        steps: [['p', 'Prepare the PRs', 'The AIDev v5 Agent PRs the pipeline runs on'], ['r', 'Run RefactoringMiner', 'Finds the refactorings in every selected commit and builds the database'], ['t', 'Tables', 'Tables 1, 5, 6, 7, 9 and 11'],
+        steps: [['p', 'Prepare the PRs', 'The AIDev v5 Agent PRs the pipeline runs on'], ['r', 'Run RefactoringMiner', 'Finds the refactorings in the selected commits and builds the database'], ['t', 'Tables', 'Tables 1, 5, 6, 7, 9 and 11'],
                 ['x', 'PR text', 'Title and description of the analysed PRs, used by RQ1 and RQ2'], ['1', 'RQ1', 'Refactoring keywords in titles and descriptions'], ['2', 'RQ2', 'Quality attributes and code smells'],
                 ['3', 'RQ3', 'Refactoring operations'], ['4', 'RQ4', 'Code review effort']],
         scripts: [['p', 'pipeline/prep_v5.py', 'Prepares the AIDev v5 Agent PRs for the RefactoringMiner run.'],
                   ['r', 'pipeline/2_setup_refminer.sh', 'Downloads RefactoringMiner 3.1.6 (needs Java 17 or newer and git).'],
-                  ['r', 'pipeline/3_run_refminer.py', 'Clones each repository and runs RefactoringMiner on every commit.'],
+                  ['r', 'pipeline/3_run_refminer.py', 'Clones each repository and runs RefactoringMiner on each selected commit. If some commits of a PR fail, the PR is kept with the commits that succeeded (partial).'],
                   ['r', 'pipeline/4_build_db.py', 'Builds the SQLite database from the RefactoringMiner results.'],
                   ['t', 'tables/make_tables_v5.py', 'Runs the table queries (the .sql files next to it) and writes one CSV per table.'],
                   ['x', 'extract_text.py', 'Reads id, title and description of the analysed PRs from all_pull_request.parquet and writes data/v5_pr_text.parquet.'],

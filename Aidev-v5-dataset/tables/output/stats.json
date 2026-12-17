@@ -1,0 +1,1079 @@
+{
+ "tables": [
+  {
+   "n": 1,
+   "title": "v5 Dataset split (classification)",
+   "cols": [
+    "Group",
+    "PRs",
+    "% of total",
+    "Merged",
+    "Unmerged",
+    "Repositories"
+   ],
+   "rows": [
+    [
+     "Agent",
+     1448890,
+     "18.9",
+     960855,
+     488035,
+     336317
+    ],
+    [
+     "Hybrid (human + agent)",
+     4782279,
+     "62.2",
+     4056774,
+     725505,
+     563131
+    ],
+    [
+     "Unclassified",
+     1454112,
+     "18.9",
+     1199163,
+     254949,
+     167463
+    ],
+    [
+     "Total",
+     7685281,
+     "100.0",
+     6216792,
+     1468489,
+     957209
+    ]
+   ],
+   "bold": [
+    3
+   ],
+   "subs": [],
+   "source": "table_01_dataset_split.csv"
+  },
+  {
+   "n": 5,
+   "title": "Agent PRs by language",
+   "cols": [
+    "Language",
+    "PRs",
+    "% of agent",
+    "Merged",
+    "Unmerged",
+    "% merged",
+    "Repositories"
+   ],
+   "rows": [
+    [
+     "TypeScript",
+     324863,
+     "22.4",
+     224895,
+     99968,
+     "69.2",
+     58313
+    ],
+    [
+     "Python",
+     284388,
+     "19.6",
+     199039,
+     85349,
+     "70.0",
+     57617
+    ],
+    [
+     "JavaScript",
+     172060,
+     "11.9",
+     121389,
+     50671,
+     "70.6",
+     38382
+    ],
+    [
+     "HTML",
+     108657,
+     "7.5",
+     74719,
+     33938,
+     "68.8",
+     25539
+    ],
+    [
+     "(unknown)",
+     92663,
+     "6.4",
+     27432,
+     65231,
+     "29.6",
+     51082
+    ],
+    [
+     "C#",
+     65662,
+     "4.5",
+     46305,
+     19357,
+     "70.5",
+     11720
+    ],
+    [
+     "Go",
+     47411,
+     "3.3",
+     32276,
+     15135,
+     "68.1",
+     8692
+    ],
+    [
+     "Java",
+     45224,
+     "3.1",
+     26702,
+     18522,
+     "59.0",
+     11491
+    ],
+    [
+     "C++",
+     41630,
+     "2.9",
+     28603,
+     13027,
+     "68.7",
+     8026
+    ],
+    [
+     "Rust",
+     39019,
+     "2.7",
+     27181,
+     11838,
+     "69.7",
+     6633
+    ],
+    [
+     "All other languages",
+     227313,
+     "15.7",
+     152314,
+     74999,
+     "67.0",
+     58822
+    ],
+    [
+     "Total",
+     1448890,
+     "100.0",
+     960855,
+     488035,
+     "66.3",
+     336317
+    ]
+   ],
+   "bold": [
+    11
+   ],
+   "subs": [],
+   "source": "table_05_agent_prs.csv"
+  },
+  {
+   "n": 6,
+   "title": "Agent PRs by number of commits",
+   "cols": [
+    "PR size / commit measure",
+    "PRs / value",
+    "% of PRs",
+    "Repositories"
+   ],
+   "rows": [
+    [
+     "1 commit",
+     245472,
+     "27.2",
+     67172
+    ],
+    [
+     "2\u20135 commits",
+     586205,
+     "64.9",
+     138529
+    ],
+    [
+     "6\u201320 commits",
+     69214,
+     "7.7",
+     28469
+    ],
+    [
+     "21\u201350 commits",
+     1779,
+     "0.2",
+     1125
+    ],
+    [
+     "Not in a size bucket",
+     263,
+     "0.0",
+     160
+    ],
+    [
+     "Total PRs",
+     902933,
+     100,
+     181594
+    ],
+    [
+     "Total commits",
+     2508128,
+     null,
+     181594
+    ],
+    [
+     "Commits per PR (mean)",
+     "2.8",
+     null,
+     null
+    ]
+   ],
+   "bold": [
+    5,
+    6
+   ],
+   "subs": [],
+   "source": "table_06_agent_prs_by_commit.csv"
+  },
+  {
+   "n": 7,
+   "title": "Agent PRs: merged vs unmerged",
+   "cols": [
+    "Status",
+    "PRs",
+    "%",
+    "Repositories"
+   ],
+   "rows": [
+    [
+     "Merged",
+     960855,
+     "66.3",
+     194216
+    ],
+    [
+     "Unmerged",
+     488035,
+     "33.7",
+     206448
+    ],
+    [
+     "Total",
+     1448890,
+     "100.0",
+     336317
+    ]
+   ],
+   "bold": [
+    2
+   ],
+   "subs": [],
+   "source": "table_07_agent_prs_merged_vs_unmerged.csv"
+  },
+  {
+   "n": 9,
+   "title": "PRs selected for RefactoringMiner",
+   "cols": [
+    "Language",
+    "Agent",
+    "Repositories"
+   ],
+   "rows": [
+    [
+     "TypeScript",
+     324823,
+     58307
+    ],
+    [
+     "Python",
+     284368,
+     57610
+    ],
+    [
+     "JavaScript",
+     172056,
+     38381
+    ],
+    [
+     "Java",
+     45221,
+     11488
+    ],
+    [
+     "C++",
+     41626,
+     8025
+    ],
+    [
+     "Kotlin",
+     20649,
+     3740
+    ],
+    [
+     "C",
+     19799,
+     4592
+    ],
+    [
+     "Total",
+     908542,
+     182143
+    ]
+   ],
+   "bold": [
+    7
+   ],
+   "subs": [],
+   "source": "table_09_selected_for_refactoringminer.csv"
+  },
+  {
+   "n": 11,
+   "title": "RefactoringMiner results: Agent PRs (top 10 refactoring types per language)",
+   "cols": [
+    "Language",
+    "Total PRs",
+    "Total commits",
+    "Rank",
+    "Refactoring type",
+    "Count",
+    "% of refactorings"
+   ],
+   "rows": [
+    [
+     "Java",
+     44964,
+     129772,
+     1,
+     "Change Variable Type",
+     18773,
+     "6.3"
+    ],
+    [
+     "Java",
+     44964,
+     129772,
+     2,
+     "Move Class",
+     17844,
+     "5.9"
+    ],
+    [
+     "Java",
+     44964,
+     129772,
+     3,
+     "Rename Parameter",
+     15945,
+     "5.3"
+    ],
+    [
+     "Java",
+     44964,
+     129772,
+     4,
+     "Rename Variable",
+     15607,
+     "5.2"
+    ],
+    [
+     "Java",
+     44964,
+     129772,
+     5,
+     "Remove Method Annotation",
+     15223,
+     "5.1"
+    ],
+    [
+     "Java",
+     44964,
+     129772,
+     6,
+     "Change Parameter Type",
+     13048,
+     "4.3"
+    ],
+    [
+     "Java",
+     44964,
+     129772,
+     7,
+     "Change Attribute Type",
+     12632,
+     "4.2"
+    ],
+    [
+     "Java",
+     44964,
+     129772,
+     8,
+     "Extract Variable",
+     11964,
+     "4.0"
+    ],
+    [
+     "Java",
+     44964,
+     129772,
+     9,
+     "Add Method Annotation",
+     11532,
+     "3.8"
+    ],
+    [
+     "Java",
+     44964,
+     129772,
+     10,
+     "Change Return Type",
+     10897,
+     "3.6"
+    ],
+    [
+     "Kotlin",
+     20544,
+     57006,
+     1,
+     "Add Parameter",
+     10779,
+     "17.2"
+    ],
+    [
+     "Kotlin",
+     20544,
+     57006,
+     2,
+     "Move Code",
+     4381,
+     "7.0"
+    ],
+    [
+     "Kotlin",
+     20544,
+     57006,
+     3,
+     "Extract Variable",
+     4374,
+     "7.0"
+    ],
+    [
+     "Kotlin",
+     20544,
+     57006,
+     4,
+     "Move Class",
+     4331,
+     "6.9"
+    ],
+    [
+     "Kotlin",
+     20544,
+     57006,
+     5,
+     "Remove Parameter",
+     2775,
+     "4.4"
+    ],
+    [
+     "Kotlin",
+     20544,
+     57006,
+     6,
+     "Extract Method",
+     2750,
+     "4.4"
+    ],
+    [
+     "Kotlin",
+     20544,
+     57006,
+     7,
+     "Rename Variable",
+     2577,
+     "4.1"
+    ],
+    [
+     "Kotlin",
+     20544,
+     57006,
+     8,
+     "Move Method",
+     2393,
+     "3.8"
+    ],
+    [
+     "Kotlin",
+     20544,
+     57006,
+     9,
+     "Rename Method",
+     2182,
+     "3.5"
+    ],
+    [
+     "Kotlin",
+     20544,
+     57006,
+     10,
+     "Change Attribute Type",
+     1976,
+     "3.2"
+    ],
+    [
+     "Python",
+     283261,
+     797931,
+     1,
+     "Change Return Type",
+     102213,
+     "13.2"
+    ],
+    [
+     "Python",
+     283261,
+     797931,
+     2,
+     "Rename Variable",
+     88213,
+     "11.4"
+    ],
+    [
+     "Python",
+     283261,
+     797931,
+     3,
+     "Extract Variable",
+     86343,
+     "11.2"
+    ],
+    [
+     "Python",
+     283261,
+     797931,
+     4,
+     "Add Parameter",
+     78583,
+     "10.2"
+    ],
+    [
+     "Python",
+     283261,
+     797931,
+     5,
+     "Rename Parameter",
+     31200,
+     "4.0"
+    ],
+    [
+     "Python",
+     283261,
+     797931,
+     6,
+     "Rename Method",
+     28284,
+     "3.7"
+    ],
+    [
+     "Python",
+     283261,
+     797931,
+     7,
+     "Move Method",
+     27250,
+     "3.5"
+    ],
+    [
+     "Python",
+     283261,
+     797931,
+     8,
+     "Extract Method",
+     24839,
+     "3.2"
+    ],
+    [
+     "Python",
+     283261,
+     797931,
+     9,
+     "Inline Variable",
+     22389,
+     "2.9"
+    ],
+    [
+     "Python",
+     283261,
+     797931,
+     10,
+     "Add Method Annotation",
+     21918,
+     "2.8"
+    ],
+    [
+     "TypeScript",
+     322610,
+     888014,
+     1,
+     "Rename Parameter",
+     887740,
+     "38.3"
+    ],
+    [
+     "TypeScript",
+     322610,
+     888014,
+     2,
+     "Change Parameter Type",
+     405649,
+     "17.5"
+    ],
+    [
+     "TypeScript",
+     322610,
+     888014,
+     3,
+     "Rename Variable",
+     129206,
+     "5.6"
+    ],
+    [
+     "TypeScript",
+     322610,
+     888014,
+     4,
+     "Replace Anonymous With Lambda",
+     109317,
+     "4.7"
+    ],
+    [
+     "TypeScript",
+     322610,
+     888014,
+     5,
+     "Move Code",
+     86894,
+     "3.7"
+    ],
+    [
+     "TypeScript",
+     322610,
+     888014,
+     6,
+     "Extract Variable",
+     75413,
+     "3.3"
+    ],
+    [
+     "TypeScript",
+     322610,
+     888014,
+     7,
+     "Add Parameter",
+     62972,
+     "2.7"
+    ],
+    [
+     "TypeScript",
+     322610,
+     888014,
+     8,
+     "Change Attribute Type",
+     60447,
+     "2.6"
+    ],
+    [
+     "TypeScript",
+     322610,
+     888014,
+     9,
+     "Change Variable Type",
+     50584,
+     "2.2"
+    ],
+    [
+     "TypeScript",
+     322610,
+     888014,
+     10,
+     "Parameterize Variable",
+     48121,
+     "2.1"
+    ],
+    [
+     "JavaScript",
+     170465,
+     445060,
+     1,
+     "Rename Parameter",
+     79118,
+     "14.6"
+    ],
+    [
+     "JavaScript",
+     170465,
+     445060,
+     2,
+     "Rename Variable",
+     74881,
+     "13.9"
+    ],
+    [
+     "JavaScript",
+     170465,
+     445060,
+     3,
+     "Replace Anonymous With Lambda",
+     46111,
+     "8.5"
+    ],
+    [
+     "JavaScript",
+     170465,
+     445060,
+     4,
+     "Extract Variable",
+     42774,
+     "7.9"
+    ],
+    [
+     "JavaScript",
+     170465,
+     445060,
+     5,
+     "Rename Method",
+     34318,
+     "6.3"
+    ],
+    [
+     "JavaScript",
+     170465,
+     445060,
+     6,
+     "Move Code",
+     34168,
+     "6.3"
+    ],
+    [
+     "JavaScript",
+     170465,
+     445060,
+     7,
+     "Parameterize Variable",
+     28564,
+     "5.3"
+    ],
+    [
+     "JavaScript",
+     170465,
+     445060,
+     8,
+     "Localize Parameter",
+     24700,
+     "4.6"
+    ],
+    [
+     "JavaScript",
+     170465,
+     445060,
+     9,
+     "Add Parameter",
+     24147,
+     "4.5"
+    ],
+    [
+     "JavaScript",
+     170465,
+     445060,
+     10,
+     "Extract Method",
+     17168,
+     "3.2"
+    ],
+    [
+     "C",
+     19722,
+     61172,
+     1,
+     "Extract Variable",
+     10105,
+     "14.6"
+    ],
+    [
+     "C",
+     19722,
+     61172,
+     2,
+     "Change Parameter Type",
+     5711,
+     "8.2"
+    ],
+    [
+     "C",
+     19722,
+     61172,
+     3,
+     "Change Variable Type",
+     5498,
+     "7.9"
+    ],
+    [
+     "C",
+     19722,
+     61172,
+     4,
+     "Inline Variable",
+     5236,
+     "7.5"
+    ],
+    [
+     "C",
+     19722,
+     61172,
+     5,
+     "Add Parameter",
+     4720,
+     "6.8"
+    ],
+    [
+     "C",
+     19722,
+     61172,
+     6,
+     "Rename Variable",
+     4148,
+     "6.0"
+    ],
+    [
+     "C",
+     19722,
+     61172,
+     7,
+     "Move Method",
+     4007,
+     "5.8"
+    ],
+    [
+     "C",
+     19722,
+     61172,
+     8,
+     "Change Attribute Type",
+     3184,
+     "4.6"
+    ],
+    [
+     "C",
+     19722,
+     61172,
+     9,
+     "Move Attribute",
+     3118,
+     "4.5"
+    ],
+    [
+     "C",
+     19722,
+     61172,
+     10,
+     "Rename Method",
+     2496,
+     "3.6"
+    ],
+    [
+     "C++",
+     41367,
+     129173,
+     1,
+     "Extract Variable",
+     27462,
+     "17.9"
+    ],
+    [
+     "C++",
+     41367,
+     129173,
+     2,
+     "Change Parameter Type",
+     20642,
+     "13.5"
+    ],
+    [
+     "C++",
+     41367,
+     129173,
+     3,
+     "Change Variable Type",
+     14096,
+     "9.2"
+    ],
+    [
+     "C++",
+     41367,
+     129173,
+     4,
+     "Change Attribute Type",
+     9549,
+     "6.2"
+    ],
+    [
+     "C++",
+     41367,
+     129173,
+     5,
+     "Rename Variable",
+     8762,
+     "5.7"
+    ],
+    [
+     "C++",
+     41367,
+     129173,
+     6,
+     "Change Return Type",
+     6804,
+     "4.4"
+    ],
+    [
+     "C++",
+     41367,
+     129173,
+     7,
+     "Add Parameter",
+     6603,
+     "4.3"
+    ],
+    [
+     "C++",
+     41367,
+     129173,
+     8,
+     "Move Method",
+     6356,
+     "4.1"
+    ],
+    [
+     "C++",
+     41367,
+     129173,
+     9,
+     "Inline Variable",
+     6113,
+     "4.0"
+    ],
+    [
+     "C++",
+     41367,
+     129173,
+     10,
+     "Rename Method",
+     6052,
+     "3.9"
+    ],
+    [
+     "All languages",
+     902933,
+     2508128,
+     1,
+     "Rename Parameter",
+     1022091,
+     "24.2"
+    ],
+    [
+     "All languages",
+     902933,
+     2508128,
+     2,
+     "Change Parameter Type",
+     461774,
+     "10.9"
+    ],
+    [
+     "All languages",
+     902933,
+     2508128,
+     3,
+     "Rename Variable",
+     323394,
+     "7.7"
+    ],
+    [
+     "All languages",
+     902933,
+     2508128,
+     4,
+     "Extract Variable",
+     258435,
+     "6.1"
+    ],
+    [
+     "All languages",
+     902933,
+     2508128,
+     5,
+     "Add Parameter",
+     196412,
+     "4.7"
+    ],
+    [
+     "All languages",
+     902933,
+     2508128,
+     6,
+     "Replace Anonymous With Lambda",
+     174188,
+     "4.1"
+    ],
+    [
+     "All languages",
+     902933,
+     2508128,
+     7,
+     "Move Code",
+     148548,
+     "3.5"
+    ],
+    [
+     "All languages",
+     902933,
+     2508128,
+     8,
+     "Change Return Type",
+     143720,
+     "3.4"
+    ],
+    [
+     "All languages",
+     902933,
+     2508128,
+     9,
+     "Rename Method",
+     128441,
+     "3.0"
+    ],
+    [
+     "All languages",
+     902933,
+     2508128,
+     10,
+     "Change Variable Type",
+     105154,
+     "2.5"
+    ]
+   ],
+   "bold": [],
+   "subs": [],
+   "source": "table_11_refactoringminer_results_agent.csv"
+  }
+ ],
+ "version": "v5"
+}

@@ -9,21 +9,19 @@ AIDev v5 has **7,685,281 PRs**. v5 has no Human group, so this study covers Agen
 | AIDev v5, all PRs | 7,685,281 |
 | Classified Agent (`pure_agent`) / Hybrid / Unclassified | 1,448,890 / 4,782,279 / 1,454,112 |
 | Selected for RefactoringMiner (Table 9) | 908,542 |
-| Analysed (status ok, or partial with at least one commit analysed) | 901,743 |
-| RQ1, RQ2, RQ3: analysed PRs with at least one refactoring | 261,986 |
-| RQ4: the merged PRs of that set with GitHub review data | 192,004 |
+| Analysed (status ok, or partial with at least one commit analysed) | 902,933 |
+| RQ1, RQ2, RQ3: analysed PRs with at least one refactoring | 262,402 |
+| RQ4: the merged PRs of that set with GitHub review data | 192,380 |
 
 Selected means: classified Agent with subtype `agent_primary_authored`, complete GitHub commit evidence (schema 2, consistent snapshot), at least one eligible single-parent commit (`rm_measurement = eligible`), in Java, Kotlin, Python, TypeScript, JavaScript, C or C++.
 
 | RefactoringMiner status | PRs |
 |---|---|
-| ok | 892,043 |
-| partial (some commits failed; included if at least one commit was analysed, see `RQ3/rq3_sensitivity_no_partial.csv` for results without them) | 9,700 |
-| error | 5,536 |
-| timeout (still running, left out of this release) | 1,262 |
-| skipped | 1 |
+| ok | 892,436 |
+| partial (some commits failed; included if at least one commit was analysed, see `RQ3/rq3_sensitivity_no_partial.csv` for results without them) | 10,497 |
+| error | 5,609 |
 
-4,156,858 refactorings were loaded from the 901,743 analysed PRs. 14,646 refactorings in files of other languages are left out.
+4,219,792 refactorings were loaded from the 902,933 analysed PRs. 14,649 refactorings in files of other languages are left out.
 
 ## Which agents are in v5
 
@@ -37,14 +35,14 @@ Agents with few PRs (Claude_Code: 5 merged PRs in RQ4; Codegen: 69) are kept and
 
 - `RQ1/` refactoring keywords in the PR title and description.
 - `RQ2/` quality attributes and code smells in the title and description.
-- `RQ3/` refactoring operations: top-10 types (A), refactorings per PR and per commit (B), volume and type diversity (D), PR size (E2), and four checks: without partial PRs, per agent, repeated detections (`rq3_repeat_sensitivity.csv`: each type + description + files counted once per PR; 33.3% of detections are repeats) and the biggest PRs (`rq3_biggest_prs.csv`).
+- `RQ3/` refactoring operations: top-10 types (A), refactorings per PR and per commit (B), volume and type diversity (D), PR size (E2), and four checks: without partial PRs, per agent, repeated detections (`rq3_repeat_sensitivity.csv`: each type + description + files counted once per PR; 33.8% of detections are repeats) and the biggest PRs (`rq3_biggest_prs.csv`).
 - `RQ4/` review effort of the merged PRs (ten measures; descriptive only, since there is no Human group).
 - `results_keep_structure/` sensitivity check for RQ1 and RQ2: the same analysis on the full description, with headings and checklists kept (the main run removes them), as in v3.
 
 Left out because they compare Agent with Human: RQ3 B3, C, E1, E3, F, G and the RQ4 significance tests.
 
 ### RQ4 data notes
-- **Bots.** Reviews and comments by bots are not counted. Bots are accounts whose login ends in `[bot]`, GitHub type Bot, or a login in `BOT_LOGINS` in `RQ4/rq4_v5.py`. `codecov-commenter` (GitHub type User, but the Codecov bot, 296 PRs) is in that list.
+- **Bots.** Reviews and comments by bots are not counted. Bots are accounts whose login ends in `[bot]`, GitHub type Bot, or a login in `BOT_LOGINS` in `RQ4/rq4_v5.py`. `codecov-commenter` (GitHub type User, but the Codecov bot, 298 PRs) is in that list.
 - **Accounts with exactly one review per PR.** `RQ4/rq4_single_review_accounts.csv` lists non-bot accounts that left exactly one review on each of 100 or more PRs. There are two: henrylkirk (353 PRs, all in SimulatorLife/GMLoop) and earlb710 (159 PRs, his own repositories). Every review is an approval of a Copilot PR, given a median of 28 minutes and 3.7 hours after the PR opened, never within 2 minutes. These are repository owners approving the agent's work, not automated approvals, so they are counted as reviewers. To treat an account as a bot anyway: `python3 RQ4/rq4_v5.py --out RQ4 --extra-bots LOGIN`.
 - **Dates.** Time to merge uses GitHub's `createdAt` and `mergedAt` from the fetch. 6 PRs that GitHub reports as not merged are left out of RQ4: their GitHub record no longer matches the AIDev PR (the repository was recreated and the PR number reused), so their review data would belong to another PR (`RQ4/rq4_github_not_merged.csv`). For 3 PRs GitHub itself gives a creation time 30 to 50 minutes after the merge time. They have no time to merge, and their other measures are kept (`RQ4/rq4_negative_merge_time.csv`).
 

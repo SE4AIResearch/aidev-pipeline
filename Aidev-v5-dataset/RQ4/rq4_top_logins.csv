@@ -1,20 +1,20 @@
 kind,login,account_type,treated_as_bot,Agent_items,Agent_prs,items_by_pr_author
-inline_comment,copilot-pull-request-reviewer,Bot,True,206797,33150,0
-inline_comment,copilot-swe-agent,Bot,True,38045,8396,38044
-inline_comment,devin-ai-integration,Bot,True,5930,961,5782
+inline_comment,copilot-pull-request-reviewer,Bot,True,207380,33242,0
+inline_comment,copilot-swe-agent,Bot,True,38301,8446,38300
+inline_comment,devin-ai-integration,Bot,True,6052,986,5782
 inline_comment,coderabbitai,Bot,True,3833,555,0
 inline_comment,github-advanced-security,Bot,True,2874,729,0
-inline_comment,chatgpt-codex-connector,Bot,True,2581,1616,0
+inline_comment,chatgpt-codex-connector,Bot,True,2589,1620,0
 inline_comment,google-labs-jules,Bot,True,2333,690,2333
-inline_comment,gemini-code-assist,Bot,True,1695,425,0
+inline_comment,gemini-code-assist,Bot,True,1705,429,0
 inline_comment,dvargasfuertes,User,False,1215,339,0
 inline_comment,ykzts,User,False,1195,230,0
 inline_comment,cubic-dev-ai,Bot,True,908,182,0
-inline_comment,cursor,Bot,True,752,398,20
+inline_comment,cursor,Bot,True,753,399,20
 inline_comment,greptile-apps,Bot,True,727,135,0
+inline_comment,GregorGullwi,User,False,700,168,0
 inline_comment,YKDBontekoe,User,False,668,9,0
 inline_comment,timowestnosto,User,False,569,72,0
-inline_comment,GregorGullwi,User,False,515,131,0
 inline_comment,llamapreview,Bot,True,479,112,0
 inline_comment,codescene-delta-analysis,Bot,True,448,98,0
 inline_comment,github-code-quality,Bot,True,420,112,0
@@ -777,6 +777,7 @@ inline_comment,starostin13,User,False,8,4,0
 inline_comment,TimurManjosov,User,False,8,1,0
 inline_comment,agentydragon,User,False,8,2,0
 inline_comment,kellijohnson-NOAA,User,False,8,2,0
+inline_comment,codingjoe,User,False,8,3,0
 inline_comment,megglos,User,False,8,2,0
 inline_comment,DaanV2,User,False,8,3,0
 inline_comment,kaustubh-tr,User,False,8,1,0
@@ -874,7 +875,6 @@ inline_comment,YYC-Cube,User,False,7,1,0
 inline_comment,CodyCBakerPhD,User,False,7,3,0
 inline_comment,lukaspanni,User,False,7,4,0
 inline_comment,zsy056,User,False,7,1,0
-inline_comment,codingjoe,User,False,7,2,0
 inline_comment,moreal,User,False,7,2,0
 inline_comment,fitzn,User,False,7,1,0
 inline_comment,marswong,User,False,7,1,0
@@ -3486,22 +3486,22 @@ inline_comment,djw8605,User,False,1,1,0
 inline_comment,sanatheswarb,User,False,1,1,0
 inline_comment,audioboxer217,User,False,1,1,0
 inline_comment,rzhao271,User,False,1,1,0
-issue_comment,copilot-swe-agent,Bot,True,81782,32790,81747
-issue_comment,google-labs-jules,Bot,True,32957,28521,32957
-issue_comment,vercel,Bot,True,22062,21163,0
-issue_comment,github-actions,Bot,True,14682,5564,0
-issue_comment,devin-ai-integration,Bot,True,9405,7929,9405
-issue_comment,coderabbitai,Bot,True,7513,5448,0
+issue_comment,copilot-swe-agent,Bot,True,82187,32912,82152
+issue_comment,google-labs-jules,Bot,True,32976,28540,32976
+issue_comment,vercel,Bot,True,22179,21263,0
+issue_comment,github-actions,Bot,True,14697,5579,0
+issue_comment,devin-ai-integration,Bot,True,9406,7930,9406
+issue_comment,coderabbitai,Bot,True,7514,5449,0
 issue_comment,YKDBontekoe,User,False,5906,154,0
-issue_comment,chatgpt-codex-connector,Bot,True,4886,4821,0
-issue_comment,netlify,Bot,True,3825,3434,0
-issue_comment,cloudflare-workers-and-pages,Bot,True,3280,2720,0
+issue_comment,chatgpt-codex-connector,Bot,True,4899,4834,0
+issue_comment,netlify,Bot,True,3834,3443,0
+issue_comment,cloudflare-workers-and-pages,Bot,True,3287,2724,0
 issue_comment,arii,User,False,2486,154,0
 issue_comment,qodo-code-review,Bot,True,2277,1128,0
 issue_comment,sonarqubecloud,Bot,True,1489,1262,0
 issue_comment,qodo-free-for-open-source-projects,Bot,True,1346,577,0
 issue_comment,robinandreeklund-collab,User,False,1079,97,0
-issue_comment,codecov,Bot,True,1041,1027,0
+issue_comment,codecov,Bot,True,1042,1028,0
 issue_comment,litlfred,User,False,886,120,0
 issue_comment,earlb710,User,False,860,128,0
 issue_comment,johnbros,User,False,851,332,0
@@ -3511,6 +3511,7 @@ issue_comment,makr-code,User,False,511,157,0
 issue_comment,pethers,User,False,505,109,0
 issue_comment,cat2151,User,False,491,339,0
 issue_comment,florinzgz,User,False,485,34,0
+issue_comment,GregorGullwi,User,False,460,178,0
 issue_comment,viperx1,User,False,434,96,0
 issue_comment,ludovit-scholtz,User,False,428,74,0
 issue_comment,mbaetiong,User,False,427,94,0
@@ -3519,10 +3520,9 @@ issue_comment,endomorphosis,User,False,418,109,0
 issue_comment,musicmonk42,User,False,417,164,0
 issue_comment,0xrinegade,User,False,416,25,0
 issue_comment,deepsource-io,Bot,True,395,394,0
-issue_comment,GregorGullwi,User,False,388,141,0
 issue_comment,maorun,User,False,372,145,0
 issue_comment,anicolao,User,False,353,96,0
-issue_comment,supabase,Bot,True,336,330,0
+issue_comment,supabase,Bot,True,338,332,0
 issue_comment,jacksonloper,User,False,324,69,0
 issue_comment,acmarsnik,User,False,317,86,0
 issue_comment,R00S,User,False,310,18,0
@@ -3530,6 +3530,7 @@ issue_comment,changeset-bot,Bot,True,307,307,0
 issue_comment,codecov-commenter,User,True,306,298,0
 issue_comment,macery12,User,False,296,49,0
 issue_comment,Tigro14,User,False,294,38,0
+issue_comment,A2152225,User,False,292,117,0
 issue_comment,carstenartur,User,False,291,131,0
 issue_comment,feileberlin,User,False,290,87,0
 issue_comment,Gameaday,User,False,288,56,0
@@ -3538,7 +3539,6 @@ issue_comment,AbhayRathi,User,False,282,54,0
 issue_comment,maniator,User,False,281,52,0
 issue_comment,claude,Bot,True,278,165,21
 issue_comment,rrobetti,User,False,278,54,0
-issue_comment,A2152225,User,False,268,106,0
 issue_comment,voku,User,False,260,70,0
 issue_comment,riddo9906,User,False,258,22,0
 issue_comment,ayanimea,User,False,257,25,0
@@ -3552,10 +3552,11 @@ issue_comment,greptile-apps,Bot,True,229,179,0
 issue_comment,dmccoystephenson,User,False,226,58,0
 issue_comment,JustAGhosT,User,False,222,69,0
 issue_comment,SkBlaz,User,False,221,87,0
+issue_comment,Yorisounai20,User,False,212,21,0
 issue_comment,starseeker,User,False,206,77,0
 issue_comment,clps935419,User,False,205,43,0
+issue_comment,BarbourSmith,User,False,201,58,0
 issue_comment,ivana-meshed,User,False,200,35,0
-issue_comment,BarbourSmith,User,False,199,57,0
 issue_comment,teetee971,User,False,199,36,0
 issue_comment,ankitsinghrawat-1,User,False,193,19,0
 issue_comment,archubbuck,User,False,193,114,0
@@ -3568,6 +3569,7 @@ issue_comment,codacy-production,Bot,True,182,142,0
 issue_comment,kubestellar-prow,Bot,True,176,74,0
 issue_comment,hamtoy,User,False,175,50,0
 issue_comment,icebear74,User,False,172,26,0
+issue_comment,ogosh557-max,User,False,171,13,0
 issue_comment,iandennismiller,User,False,169,45,0
 issue_comment,Bet-Zero,User,False,167,58,0
 issue_comment,deveydtj,User,False,167,48,0
@@ -3588,7 +3590,6 @@ issue_comment,kobenguyent,User,False,143,43,0
 issue_comment,satvikOS,User,False,142,18,0
 issue_comment,alexisml,User,False,141,27,0
 issue_comment,danmarshall,User,False,139,28,0
-issue_comment,Yorisounai20,User,False,139,12,0
 issue_comment,pkg-pr-new,Bot,True,138,131,0
 issue_comment,WCLondon,User,False,138,23,0
 issue_comment,cursor,Bot,True,137,126,61
@@ -3629,6 +3630,7 @@ issue_comment,fruch,User,False,117,38,0
 issue_comment,sourcery-ai,Bot,True,116,115,0
 issue_comment,GiulioRossetti,User,False,115,18,0
 issue_comment,dgita24,User,False,114,18,0
+issue_comment,ShiroNairobi,User,False,114,10,0
 issue_comment,petrroll,User,False,113,16,0
 issue_comment,charlieduzstuf,User,False,113,8,0
 issue_comment,Softhook,User,False,113,62,0
@@ -3655,6 +3657,7 @@ issue_comment,dotnetappdev,User,False,100,24,0
 issue_comment,ismaelloveexcel,User,False,100,23,0
 issue_comment,hihumanzone,User,False,99,25,0
 issue_comment,marcosavalos8,User,False,99,39,0
+issue_comment,ralphschuler,User,False,99,81,0
 issue_comment,Gardene-el,User,False,98,29,0
 issue_comment,kayodebristol,User,False,98,16,0
 issue_comment,Papyszoo,User,False,97,31,0
@@ -3666,14 +3669,13 @@ issue_comment,hustcc,User,False,95,26,0
 issue_comment,timowestnosto,User,False,94,40,0
 issue_comment,realharry,User,False,94,15,0
 issue_comment,Hexagon,User,False,94,38,0
-issue_comment,ralphschuler,User,False,94,76,0
 issue_comment,elliotttmiller,User,False,93,49,0
 issue_comment,tugraskan,User,False,93,13,0
 issue_comment,sedarged,User,False,92,64,0
 issue_comment,rontavious999,User,False,91,35,0
 issue_comment,statikfintechllc,User,False,91,17,0
 issue_comment,kswhitlock9493-jpg,User,False,91,86,0
-issue_comment,ogosh557-max,User,False,91,6,0
+issue_comment,ewentling,User,False,91,34,0
 issue_comment,IDAbbott,User,False,91,11,0
 issue_comment,min3rd,User,False,90,35,0
 issue_comment,TOPOSV,User,False,90,3,0
@@ -3684,7 +3686,6 @@ issue_comment,RayBen445,User,False,86,17,0
 issue_comment,shuffleandsync,User,False,86,29,0
 issue_comment,cloudbyday90,User,False,86,45,0
 issue_comment,enufacas,User,False,85,40,0
-issue_comment,ewentling,User,False,85,31,0
 issue_comment,vtrofin29-lab,User,False,85,2,0
 issue_comment,the-ride-never-ends,User,False,83,10,0
 issue_comment,nijel,User,False,82,30,0
@@ -3715,7 +3716,6 @@ issue_comment,SMSDAO,User,False,75,29,0
 issue_comment,dimensionalwellnessai-lang,User,False,75,50,0
 issue_comment,MeirKlemp,User,False,75,16,0
 issue_comment,QMIQIUQ,User,False,74,5,0
-issue_comment,ShiroNairobi,User,False,74,6,0
 issue_comment,Arrogance-H,User,False,73,31,0
 issue_comment,lifeafter619,User,False,73,20,0
 issue_comment,aliassar,User,False,73,18,0
@@ -4028,6 +4028,7 @@ issue_comment,Enferlain,User,False,33,15,0
 issue_comment,aayushmaan123,User,False,33,2,0
 issue_comment,NilsBaumgartner1994,User,False,33,22,0
 issue_comment,code-cop-by-vellum,Bot,True,32,32,0
+issue_comment,aloc23,User,False,32,23,0
 issue_comment,mnechromancer,User,False,32,4,0
 issue_comment,BarbellDwarf,User,False,32,3,0
 issue_comment,sinnaj,User,False,32,8,0
@@ -4141,6 +4142,7 @@ issue_comment,bradhawkins85,User,False,27,22,0
 issue_comment,markp07,User,False,27,11,0
 issue_comment,jezinka,User,False,27,3,0
 issue_comment,yesoreyeram,User,False,27,5,0
+issue_comment,egirard,User,False,27,17,0
 issue_comment,MinecraftFuns,User,False,27,11,0
 issue_comment,augmentcode,Bot,True,27,27,0
 issue_comment,karlokarate,User,False,27,18,0
@@ -4242,6 +4244,7 @@ issue_comment,rffe80354-spec,User,False,24,14,0
 issue_comment,giulianods,User,False,24,2,0
 issue_comment,kcrt,User,False,24,10,0
 issue_comment,kagawagao,User,False,24,3,0
+issue_comment,ItsJustFuture,User,False,24,24,0
 issue_comment,p-o-ke-nae,User,False,24,4,0
 issue_comment,sarveshgupte,User,False,24,18,0
 issue_comment,burkeholland,User,False,24,2,0
@@ -4281,6 +4284,7 @@ issue_comment,okikio,User,False,23,9,0
 issue_comment,harrydbarnes,User,False,23,3,0
 issue_comment,mersahin,User,False,23,1,0
 issue_comment,harupy,User,False,22,14,0
+issue_comment,alzatin,User,False,22,12,0
 issue_comment,bito-code-review,Bot,True,22,11,0
 issue_comment,weidongxu-microsoft,User,False,22,15,0
 issue_comment,TakuyaFukumura,User,False,22,14,0
@@ -4347,7 +4351,6 @@ issue_comment,oharato,User,False,21,7,0
 issue_comment,alshyra,User,False,21,6,0
 issue_comment,ernurreen-rgb,User,False,21,10,0
 issue_comment,snootched,User,False,21,14,0
-issue_comment,egirard,User,False,21,12,0
 issue_comment,kimmandoo,User,False,21,4,0
 issue_comment,KevinHekert,User,False,21,12,0
 issue_comment,SrClauss,User,False,21,4,0
@@ -4371,7 +4374,6 @@ issue_comment,alex-monroe,User,False,21,6,0
 issue_comment,tomanizer,User,False,21,15,0
 issue_comment,dimitriosg,User,False,21,9,0
 issue_comment,kishore446,User,False,21,19,0
-issue_comment,alzatin,User,False,20,11,0
 issue_comment,Samuel3,User,False,20,4,0
 issue_comment,tdorsey,User,False,20,11,0
 issue_comment,nwoolr20,User,False,20,14,0
@@ -4462,7 +4464,6 @@ issue_comment,tackandr,User,False,19,6,0
 issue_comment,blackwhitehere,User,False,18,6,0
 issue_comment,auditoryx,User,False,18,13,0
 issue_comment,socra710,User,False,18,11,0
-issue_comment,aloc23,User,False,18,11,0
 issue_comment,stnguyen90,User,False,18,7,0
 issue_comment,BobEditorDev,User,False,18,3,0
 issue_comment,nayutalienx,User,False,18,1,0
@@ -4701,7 +4702,6 @@ issue_comment,guptesmita1108,User,False,15,9,0
 issue_comment,ThomasBerthaud,User,False,15,10,0
 issue_comment,alexandru,User,False,15,4,0
 issue_comment,NovaMoonX,User,False,15,9,0
-issue_comment,ItsJustFuture,User,False,15,15,0
 issue_comment,dynodevv,User,False,15,6,0
 issue_comment,SunriseSummer,User,False,15,8,0
 issue_comment,jeromevde,User,False,15,3,0
@@ -5017,6 +5017,7 @@ issue_comment,halfsohappy,User,False,12,7,0
 issue_comment,dciangot,User,False,12,1,0
 issue_comment,touchaponk,User,False,11,3,0
 issue_comment,kamrankhan78694,User,False,11,7,0
+issue_comment,jeroenterheerdt,User,False,11,5,0
 issue_comment,javiertoledo,User,False,11,5,0
 issue_comment,brunoborges,User,False,11,9,0
 issue_comment,Fu-Jie,User,False,11,6,0
@@ -5642,6 +5643,7 @@ issue_comment,podhmo,User,False,8,5,0
 issue_comment,Asion001,User,False,8,3,0
 issue_comment,aaaaaaayush-no,User,False,8,2,0
 issue_comment,EmericHo,User,False,8,5,0
+issue_comment,codingjoe,User,False,8,6,0
 issue_comment,masterofmagic999,User,False,8,4,0
 issue_comment,eparkinson,User,False,8,5,0
 issue_comment,AnatoliBu,User,False,8,6,0
@@ -5794,6 +5796,7 @@ issue_comment,pmharquet,User,False,7,4,0
 issue_comment,Snozxyx,User,False,7,7,0
 issue_comment,clentfort,User,False,7,3,0
 issue_comment,k4ml,User,False,7,1,0
+issue_comment,CommsLRSD,User,False,7,5,0
 issue_comment,ianlewis,User,False,7,4,0
 issue_comment,DeJeune,User,False,7,2,0
 issue_comment,chriz133,User,False,7,1,0
@@ -6318,6 +6321,7 @@ issue_comment,ChALkeR,User,False,6,3,0
 issue_comment,willadamskeane,User,False,6,1,0
 issue_comment,nicknameniko21,User,False,6,1,0
 issue_comment,Anilkumarputta,User,False,6,1,0
+issue_comment,jrieken,User,False,6,5,0
 issue_comment,brendan-m-murphy,User,False,6,3,0
 issue_comment,Valorith,User,False,6,3,0
 issue_comment,anyulled,User,False,6,4,0
@@ -6541,7 +6545,6 @@ issue_comment,F-loat,User,False,5,1,0
 issue_comment,mojisejr,User,False,5,3,0
 issue_comment,ajprice16,User,False,5,2,0
 issue_comment,TheusHen,User,False,5,1,0
-issue_comment,CommsLRSD,User,False,5,4,0
 issue_comment,manuzhang,User,False,5,1,0
 issue_comment,Vibe-coding-nvm-delete-repo,User,False,5,4,0
 issue_comment,noahtigner,User,False,5,3,0
@@ -6820,7 +6823,6 @@ issue_comment,tk1573-sys,User,False,5,1,0
 issue_comment,UstDoesTech,User,False,5,4,0
 issue_comment,monperrus,User,False,5,2,0
 issue_comment,Pixyde,User,False,5,1,0
-issue_comment,codingjoe,User,False,5,5,0
 issue_comment,zeyuyaoy,User,False,5,1,0
 issue_comment,deviantintegral,User,False,5,4,0
 issue_comment,kumalg,User,False,5,1,0
@@ -6970,7 +6972,6 @@ issue_comment,MasaruFukazawa,User,False,4,1,0
 issue_comment,heddendorp,User,False,4,2,0
 issue_comment,dwharve,User,False,4,2,0
 issue_comment,toppermitz,User,False,4,1,0
-issue_comment,jeroenterheerdt,User,False,4,3,0
 issue_comment,SonnyS10,User,False,4,2,0
 issue_comment,drmaniac,User,False,4,3,0
 issue_comment,thkara123,User,False,4,4,0
@@ -7451,7 +7452,6 @@ issue_comment,125jdavis,User,False,4,1,0
 issue_comment,binaricat,User,False,4,3,0
 issue_comment,hfu,User,False,4,3,0
 issue_comment,eodenyire,User,False,4,1,0
-issue_comment,jrieken,User,False,4,4,0
 issue_comment,Marcogn,User,False,4,2,0
 issue_comment,FlorianBx,User,False,4,1,0
 issue_comment,ePlurisrep,User,False,4,1,0
@@ -9506,6 +9506,7 @@ issue_comment,mcmeeking,User,False,2,1,0
 issue_comment,process-failed-successfully,User,False,2,1,0
 issue_comment,sprchuoi,User,False,2,1,0
 issue_comment,marcelmbn,User,False,2,1,0
+issue_comment,cod87,User,False,2,2,0
 issue_comment,cmalpass,User,False,2,1,0
 issue_comment,kupolak,User,False,2,1,0
 issue_comment,thatusualguy,User,False,2,1,0
@@ -11836,6 +11837,7 @@ issue_comment,j9t,User,False,1,1,0
 issue_comment,xin1201946,User,False,1,1,0
 issue_comment,yukihonhk,User,False,1,1,0
 issue_comment,lee-t,User,False,1,1,0
+issue_comment,ScottGuymer,User,False,1,1,0
 issue_comment,ulrikandersen,User,False,1,1,0
 issue_comment,j-jayes,User,False,1,1,0
 issue_comment,Jorgito091,User,False,1,1,0
@@ -12315,7 +12317,6 @@ issue_comment,dvelazquez1976,User,False,1,1,0
 issue_comment,TurcanS,User,False,1,1,0
 issue_comment,eolivier,User,False,1,1,0
 issue_comment,brahim404,User,False,1,1,0
-issue_comment,cod87,User,False,1,1,0
 issue_comment,Shironex,User,False,1,1,0
 issue_comment,Krizsan0596,User,False,1,1,0
 issue_comment,Romany21,User,False,1,1,0
@@ -12791,6 +12792,7 @@ issue_comment,stretch07,User,False,1,1,0
 issue_comment,dwhswenson,User,False,1,1,0
 issue_comment,vaehaaland,User,False,1,1,0
 issue_comment,morenoaj,User,False,1,1,0
+issue_comment,transcental,User,False,1,1,0
 issue_comment,24981a0558-joel,User,False,1,1,0
 issue_comment,kamwanasamwel,User,False,1,1,0
 issue_comment,Eeymoo,User,False,1,1,0
@@ -14920,21 +14922,21 @@ issue_comment,amasick,User,False,1,1,0
 issue_comment,sajan-gohil,User,False,1,1,0
 issue_comment,A13Xg,User,False,1,1,0
 issue_comment,FlorianPfaff,User,False,1,1,0
-review,copilot-pull-request-reviewer,Bot,True,42487,39122,0
-review,copilot-swe-agent,Bot,True,38045,8396,38044
-review,devin-ai-integration,Bot,True,5278,1238,5114
+review,copilot-pull-request-reviewer,Bot,True,42585,39220,0
+review,copilot-swe-agent,Bot,True,38301,8446,38300
+review,devin-ai-integration,Bot,True,5403,1275,5114
 review,google-labs-jules,Bot,True,2258,688,2258
-review,chatgpt-codex-connector,Bot,True,2115,1898,0
+review,chatgpt-codex-connector,Bot,True,2119,1902,0
 review,coderabbitai,Bot,True,1804,763,0
 review,dvargasfuertes,User,False,1108,507,0
 review,ykzts,User,False,1062,292,0
 review,github-advanced-security,Bot,True,1034,764,0
 review,codescene-delta-analysis,Bot,True,977,141,0
 review,jasonheldman-creator,User,False,760,219,0
-review,gemini-code-assist,Bot,True,622,457,0
+review,gemini-code-assist,Bot,True,629,463,0
+review,GregorGullwi,User,False,603,266,0
 review,tfritzy,User,False,554,220,0
-review,cursor,Bot,True,487,438,53
-review,GregorGullwi,User,False,476,215,0
+review,cursor,Bot,True,488,439,53
 review,cat2151,User,False,469,442,0
 review,timowestnosto,User,False,427,77,0
 review,desertaxle,User,False,404,236,0
@@ -14961,6 +14963,7 @@ review,A2152225,User,False,181,179,0
 review,github-code-quality,Bot,True,179,112,0
 review,elliotttmiller,User,False,175,120,0
 review,harupy,User,False,174,91,0
+review,egirard,User,False,171,88,0
 review,florinzgz,User,False,169,119,0
 review,andorthehood,User,False,166,76,0
 review,earlb710,User,False,159,159,0
@@ -14987,7 +14990,6 @@ review,mkobit,User,False,119,69,0
 review,ramiz4,User,False,115,52,0
 review,yusay1498,User,False,115,27,0
 review,gcolon75,User,False,112,102,0
-review,egirard,User,False,112,69,0
 review,Blackmvmba88,User,False,112,66,0
 review,Softhook,User,False,112,49,0
 review,makr-code,User,False,109,63,0
@@ -15338,6 +15340,7 @@ review,endomorphosis,User,False,28,16,0
 review,merlinbecker,User,False,28,25,0
 review,angra8410,User,False,28,28,0
 review,jesuslcorominas,User,False,28,18,0
+review,cod87,User,False,28,10,0
 review,sondreb,User,False,28,28,0
 review,inur93,User,False,28,15,0
 review,kishan-gau,User,False,28,26,0
@@ -15427,6 +15430,7 @@ review,canstralian,User,False,23,14,0
 review,NandoJans,User,False,23,22,0
 review,cjmalloy,User,False,23,12,0
 review,jango-blockchained,User,False,23,17,0
+review,CommsLRSD,User,False,23,10,0
 review,transilvlad,User,False,23,12,0
 review,multi-agent-development-platform,Bot,True,23,2,0
 review,NekoyaJolly,User,False,23,6,0
@@ -15453,7 +15457,6 @@ review,sininspira2,User,False,22,5,0
 review,domeafavour,User,False,22,8,0
 review,apkarthik1986,User,False,22,21,0
 review,Jamie-BitFlight,User,False,22,6,0
-review,cod87,User,False,22,5,0
 review,brandonlacoste9-tech,User,False,22,22,0
 review,CatOfJupit3r,User,False,22,20,0
 review,bsteinbock,User,False,22,19,0
@@ -16288,6 +16291,7 @@ review,deleonio,User,False,10,4,0
 review,mhamp1,User,False,10,10,0
 review,Kadxy,User,False,10,3,0
 review,ncsound919,User,False,10,5,0
+review,selfapplied,User,False,10,8,0
 review,zouharvi,User,False,10,2,0
 review,thani-sh,User,False,10,6,0
 review,hzhangxyz,User,False,10,5,0
@@ -16394,7 +16398,6 @@ review,Squazel,User,False,9,4,0
 review,Ghippax,User,False,9,1,0
 review,svvald,User,False,9,9,0
 review,njeirath,User,False,9,7,0
-review,CommsLRSD,User,False,9,7,0
 review,benlachman,User,False,9,4,0
 review,Mic92,User,False,9,2,0
 review,MarkLimmage,User,False,9,7,0
@@ -16404,6 +16407,7 @@ review,kagelump,User,False,9,8,0
 review,ksksrbiz-arch,User,False,9,4,0
 review,siddhant61,User,False,9,9,0
 review,phall2020-ui,User,False,9,9,0
+review,jrieken,User,False,9,7,0
 review,zonca,User,False,9,5,0
 review,armselig,User,False,9,4,0
 review,41343112,User,False,9,9,0
@@ -16438,7 +16442,6 @@ review,paulpv,User,False,9,4,0
 review,Midorias93,User,False,9,9,0
 review,teoat,User,False,9,6,0
 review,dmitrivMS,User,False,9,8,0
-review,selfapplied,User,False,9,7,0
 review,William-Fernandes252,User,False,9,4,0
 review,VladimirKhil,User,False,9,7,0
 review,BukeLy,User,False,9,4,0
@@ -16805,6 +16808,7 @@ review,CjieSun,User,False,7,7,0
 review,Tonypsilon,User,False,7,3,0
 review,Ljzd-PRO,User,False,7,7,0
 review,michael-braun,User,False,7,4,0
+review,aloc23,User,False,7,6,0
 review,mPaella,User,False,7,1,0
 review,OPS-PIvers,User,False,7,5,0
 review,JacobCallahan,User,False,7,3,0
@@ -16893,7 +16897,6 @@ review,20niship,User,False,7,4,0
 review,ring00,User,False,7,4,0
 review,ktdiedrich,User,False,7,6,0
 review,mj-nehme,User,False,7,6,0
-review,jrieken,User,False,7,6,0
 review,shiguri-01,User,False,7,2,0
 review,jmillar0046,User,False,7,6,0
 review,3000Studios,User,False,7,4,0
@@ -16963,6 +16966,7 @@ review,Flohhhhh,User,False,7,6,0
 review,mattwise-42,User,False,7,4,0
 review,djredman99,User,False,7,4,0
 review,neverbiasu,User,False,7,4,0
+review,codingjoe,User,False,7,5,0
 review,faccomichele,User,False,7,5,0
 review,agarctfi,User,False,7,2,0
 review,ArthurCRodrigues,User,False,7,2,0
@@ -17094,7 +17098,6 @@ review,sigsegved,User,False,6,4,0
 review,patrick11514,User,False,6,2,0
 review,julien-sobczak,User,False,6,5,0
 review,emily-shen,User,False,6,1,0
-review,aloc23,User,False,6,5,0
 review,slnntk,User,False,6,6,0
 review,bradmarnold,User,False,6,6,0
 review,bradleyayers,User,False,6,2,0
@@ -17772,7 +17775,6 @@ review,BaseMax,User,False,5,4,0
 review,A-Infor,User,False,5,3,0
 review,Koriebonx98,User,False,5,5,0
 review,Reyansh-Niranjan,User,False,5,4,0
-review,codingjoe,User,False,5,4,0
 review,becdetat,User,False,5,3,0
 review,Takarkiz,User,False,5,2,0
 review,maciejbuchert,User,False,5,1,0
@@ -18242,6 +18244,7 @@ review,rohitranjan1812,User,False,4,2,0
 review,penalosa,User,False,4,1,0
 review,mentatbot,Bot,True,4,1,0
 review,hediet,User,False,4,4,0
+review,zedrdave,User,False,4,4,0
 review,cy6erskunk,User,False,4,3,0
 review,Cabeda,User,False,4,4,0
 review,theshadow76,User,False,4,4,0
@@ -18990,6 +18993,7 @@ review,ljwoods2,User,False,3,1,0
 review,zhukovvlad,User,False,3,2,0
 review,dthaler,User,False,3,2,0
 review,auditoryx,User,False,3,2,0
+review,toyfer,User,False,3,3,0
 review,ogkalu2,User,False,3,2,0
 review,Galjoentopper,User,False,3,3,0
 review,m-feliciano,User,False,3,1,0
@@ -19201,7 +19205,6 @@ review,kristofer,User,False,3,3,0
 review,JMcCumberIO,User,False,3,2,0
 review,wax911,User,False,3,2,0
 review,pontusrekonnect,User,False,3,1,0
-review,zedrdave,User,False,3,3,0
 review,wurstgulasch,User,False,3,2,0
 review,antbrogame-a11y,User,False,3,2,0
 review,kmsull,User,False,3,2,0
@@ -20395,7 +20398,6 @@ review,kheal,User,False,2,2,0
 review,RAWx18,User,False,2,2,0
 review,Yash-Kavaiya,User,False,2,2,0
 review,herrbenesch,User,False,2,2,0
-review,toyfer,User,False,2,2,0
 review,4darsh-Dev,User,False,2,2,0
 review,brenocq,User,False,2,1,0
 review,prajesh-dutta,User,False,2,1,0
@@ -21555,6 +21557,7 @@ review,AviSimkin,User,False,2,1,0
 review,senushidinara,User,False,2,2,0
 review,beerda,User,False,2,2,0
 review,TiksGanesh,User,False,2,1,0
+review,ramanauday1561,User,False,2,2,0
 review,dertder25t-png,User,False,2,2,0
 review,davidraehles,User,False,2,1,0
 review,ms-dontenwill,User,False,2,1,0
@@ -25322,6 +25325,7 @@ review,JasonMarechal25,User,False,1,1,0
 review,Orynnx,User,False,1,1,0
 review,emilylcowie,User,False,1,1,0
 review,yukihonhk,User,False,1,1,0
+review,haisher,User,False,1,1,0
 review,WidoMartinez,User,False,1,1,0
 review,kareemostyle,User,False,1,1,0
 review,ulrikandersen,User,False,1,1,0
@@ -29500,7 +29504,6 @@ review,kunori-kiku,User,False,1,1,0
 review,stewartjarod,User,False,1,1,0
 review,Waldo000000,User,False,1,1,0
 review,rafadlis,User,False,1,1,0
-review,ramanauday1561,User,False,1,1,0
 review,lipnelz,User,False,1,1,0
 review,Hariprasad78,User,False,1,1,0
 review,adrian05-ms,User,False,1,1,0
@@ -29972,6 +29975,7 @@ review,yamadakou,User,False,1,1,0
 review,QUBITABHAY,User,False,1,1,0
 review,Hor911,User,False,1,1,0
 review,KikuchiMakoto,User,False,1,1,0
+review,chrmarti,User,False,1,1,0
 review,Moyowalker,User,False,1,1,0
 review,bcostaaa01,User,False,1,1,0
 review,atheistmantis,User,False,1,1,0

@@ -7,6 +7,16 @@ db, out = sys.argv[1], sys.argv[2]
 here = os.path.dirname(os.path.abspath(__file__))
 con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
 os.makedirs(out, exist_ok=True)
+
+# Count repositories by repo_id, as Table 1 does. The repo column holds owner/name, and one repository can have two names.
+import pyarrow.parquet as pq
+raw = os.environ.get("AIDEV_V5_RAW", "data/aidev_v5")
+ids = pq.read_table(os.path.join(raw, "all_pull_request.parquet"), columns=["id", "repo_id"])
+con.execute("CREATE TEMP TABLE repo_ids (pr_id INTEGER PRIMARY KEY, repo_id INTEGER)")
+con.executemany("INSERT INTO repo_ids VALUES (?,?)", zip(ids["id"].to_pylist(), ids["repo_id"].to_pylist()))
+cols = [r[1] for r in con.execute("PRAGMA main.table_info(pull_requests)") if r[1] != "repo"]
+con.execute("CREATE TEMP VIEW pull_requests AS SELECT " + ", ".join(f'p."{c}"' for c in cols)
+            + ", i.repo_id AS repo FROM main.pull_requests p LEFT JOIN repo_ids i ON i.pr_id = p.pr_id")
 for f in sorted(glob.glob(os.path.join(here, "table_*.sql"))):
     cur = con.execute(open(f, encoding="utf-8").read())
     rows = cur.fetchall()

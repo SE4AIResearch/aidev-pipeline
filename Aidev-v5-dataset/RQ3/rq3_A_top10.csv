@@ -11,68 +11,68 @@ Java,Agent,9,Add Method Annotation,11532
 Java,Agent,10,Change Return Type,10897
 Java,Agent,Others,Others,156727
 Kotlin,Agent,1,Add Parameter,10779
-Kotlin,Agent,2,Extract Variable,4373
-Kotlin,Agent,3,Move Class,4331
-Kotlin,Agent,4,Move Code,4331
+Kotlin,Agent,2,Move Code,4381
+Kotlin,Agent,3,Extract Variable,4374
+Kotlin,Agent,4,Move Class,4331
 Kotlin,Agent,5,Remove Parameter,2775
-Kotlin,Agent,6,Extract Method,2747
-Kotlin,Agent,7,Rename Variable,2576
+Kotlin,Agent,6,Extract Method,2750
+Kotlin,Agent,7,Rename Variable,2577
 Kotlin,Agent,8,Move Method,2393
 Kotlin,Agent,9,Rename Method,2182
 Kotlin,Agent,10,Change Attribute Type,1976
-Kotlin,Agent,Others,Others,24056
-Python,Agent,1,Change Return Type,102210
-Python,Agent,2,Rename Variable,88201
-Python,Agent,3,Extract Variable,86320
-Python,Agent,4,Add Parameter,78570
-Python,Agent,5,Rename Parameter,31199
+Kotlin,Agent,Others,Others,24100
+Python,Agent,1,Change Return Type,102213
+Python,Agent,2,Rename Variable,88213
+Python,Agent,3,Extract Variable,86343
+Python,Agent,4,Add Parameter,78583
+Python,Agent,5,Rename Parameter,31200
 Python,Agent,6,Rename Method,28284
-Python,Agent,7,Move Method,27249
-Python,Agent,8,Extract Method,24838
+Python,Agent,7,Move Method,27250
+Python,Agent,8,Extract Method,24839
 Python,Agent,9,Inline Variable,22389
 Python,Agent,10,Add Method Annotation,21918
-Python,Agent,Others,Others,262795
-TypeScript,Agent,1,Rename Parameter,878127
-TypeScript,Agent,2,Change Parameter Type,405355
-TypeScript,Agent,3,Rename Variable,125993
-TypeScript,Agent,4,Replace Anonymous With Lambda,106726
-TypeScript,Agent,5,Move Code,79480
-TypeScript,Agent,6,Extract Variable,73137
-TypeScript,Agent,7,Add Parameter,62817
-TypeScript,Agent,8,Change Attribute Type,60395
-TypeScript,Agent,9,Change Variable Type,50258
-TypeScript,Agent,10,Parameterize Variable,47185
-TypeScript,Agent,Others,Others,398246
-JavaScript,Agent,1,Rename Parameter,78057
-JavaScript,Agent,2,Rename Variable,73484
-JavaScript,Agent,3,Replace Anonymous With Lambda,44472
-JavaScript,Agent,4,Extract Variable,42536
-JavaScript,Agent,5,Rename Method,33897
-JavaScript,Agent,6,Move Code,32928
-JavaScript,Agent,7,Add Parameter,24001
-JavaScript,Agent,8,Parameterize Variable,19924
-JavaScript,Agent,9,Extract Method,17129
-JavaScript,Agent,10,Localize Parameter,16372
-JavaScript,Agent,Others,Others,132845
+Python,Agent,Others,Others,262802
+TypeScript,Agent,1,Rename Parameter,887740
+TypeScript,Agent,2,Change Parameter Type,405649
+TypeScript,Agent,3,Rename Variable,129206
+TypeScript,Agent,4,Replace Anonymous With Lambda,109317
+TypeScript,Agent,5,Move Code,86894
+TypeScript,Agent,6,Extract Variable,75413
+TypeScript,Agent,7,Add Parameter,62972
+TypeScript,Agent,8,Change Attribute Type,60447
+TypeScript,Agent,9,Change Variable Type,50584
+TypeScript,Agent,10,Parameterize Variable,48121
+TypeScript,Agent,Others,Others,403332
+JavaScript,Agent,1,Rename Parameter,79118
+JavaScript,Agent,2,Rename Variable,74881
+JavaScript,Agent,3,Replace Anonymous With Lambda,46111
+JavaScript,Agent,4,Extract Variable,42774
+JavaScript,Agent,5,Rename Method,34318
+JavaScript,Agent,6,Move Code,34168
+JavaScript,Agent,7,Parameterize Variable,28564
+JavaScript,Agent,8,Localize Parameter,24700
+JavaScript,Agent,9,Add Parameter,24147
+JavaScript,Agent,10,Extract Method,17168
+JavaScript,Agent,Others,Others,134634
 C,Agent,1,Extract Variable,10105
 C,Agent,2,Change Parameter Type,5711
 C,Agent,3,Change Variable Type,5498
 C,Agent,4,Inline Variable,5236
-C,Agent,5,Rename Variable,4148
-C,Agent,6,Move Method,4007
-C,Agent,7,Add Parameter,3964
+C,Agent,5,Add Parameter,4720
+C,Agent,6,Rename Variable,4148
+C,Agent,7,Move Method,4007
 C,Agent,8,Change Attribute Type,3184
 C,Agent,9,Move Attribute,3118
 C,Agent,10,Rename Method,2496
-C,Agent,Others,Others,20481
-C++,Agent,1,Extract Variable,26549
-C++,Agent,2,Change Parameter Type,20622
-C++,Agent,3,Change Variable Type,13895
-C++,Agent,4,Change Attribute Type,9526
-C++,Agent,5,Rename Variable,8664
-C++,Agent,6,Change Return Type,6782
-C++,Agent,7,Add Parameter,6589
-C++,Agent,8,Rename Method,5930
-C++,Agent,9,Inline Variable,5670
-C++,Agent,10,Move Method,5555
-C++,Agent,Others,Others,39080
+C,Agent,Others,Others,21206
+C++,Agent,1,Extract Variable,27462
+C++,Agent,2,Change Parameter Type,20642
+C++,Agent,3,Change Variable Type,14096
+C++,Agent,4,Change Attribute Type,9549
+C++,Agent,5,Rename Variable,8762
+C++,Agent,6,Change Return Type,6804
+C++,Agent,7,Add Parameter,6603
+C++,Agent,8,Move Method,6356
+C++,Agent,9,Inline Variable,6113
+C++,Agent,10,Rename Method,6052
+C++,Agent,Others,Others,40822
