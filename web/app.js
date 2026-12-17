@@ -558,6 +558,44 @@
 
   // ---------------------------------------------------------------- RQ3: refactoring operations (analyses A to G)
   var rq3Loaded = false;
+  // RQ3 "Others": the operations beyond the top 10, read from rq3_A_others.csv and shown under a clickable Others row
+  function parseCsv(t) {
+    var rows = [], row = [], f = '', q = false; t = t || '';
+    for (var i = 0; i < t.length; i++) { var c = t[i];
+      if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+      else if (c === '"') q = true; else if (c === ',') { row.push(f); f = ''; }
+      else if (c === '\n') { row.push(f.replace(/\r$/, '')); rows.push(row); row = []; f = ''; } else f += c; }
+    if (f || row.length) { row.push(f); rows.push(row); }
+    var h = rows.shift() || [];
+    return rows.filter(function (r) { return r.length === h.length; }).map(function (r) { var o = {}; h.forEach(function (k, j) { o[k] = r[j]; }); return o; });
+  }
+  var _others = null;
+  function loadOthers(base) {
+    if (!_others) _others = fetch(base + '/rq3/rq3_A_others.csv').then(function (r) { return r.ok ? r.text() : ''; }).then(parseCsv).catch(function () { return []; });
+    return _others;
+  }
+  // tr: the Others row; lists: [[rows of group 1], [rows of group 2]] -> one or two operation/count column pairs
+  function othersToggle(tr, labelCell, lists) {
+    var n = Math.max.apply(null, lists.map(function (l) { return l.length; }));
+    if (!n) return;
+    var counts = lists.map(function (l) { return l.length; }).join(' / ');
+    labelCell.textContent = 'Others \u25B8';
+    tr.classList.add('othtoggle'); tr.tabIndex = 0; tr.setAttribute('role', 'button'); tr.setAttribute('aria-expanded', 'false');
+    tr.title = 'Show every operation counted under Others';
+    var added = [];
+    function toggle() {
+      if (added.length) { added.forEach(function (x) { x.remove(); }); added = []; labelCell.textContent = 'Others \u25B8'; tr.setAttribute('aria-expanded', 'false'); return; }
+      var after = tr;
+      for (var i = 0; i < n; i++) {
+        var r = el('tr', 'othrow'), rank = (lists[0][i] || lists[1] && lists[1][i] || {}).rank;
+        r.append(el('td', '', rank || ''));
+        lists.forEach(function (l, k) { var x = l[i] || {}; r.append(el('td', k ? 'kwd' : '', x.operation || ''), el('td', 'num', x.count ? fmt(Number(x.count)) : '')); });
+        after.after(r); after = r; added.push(r); }
+      labelCell.textContent = 'Others \u25BE'; tr.setAttribute('aria-expanded', 'true');
+    }
+    tr.addEventListener('click', toggle);
+    tr.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  }
   function showRq3() {
     if (rq3Loaded) return;
     var box = $('#stats-rq3');
@@ -610,8 +648,12 @@
         ['Rank', 'Human PRs: operation', 'Count', 'Agent PRs: operation', 'Count'].forEach(function (x, i) { var th = el('th', i === 3 ? 'kwd' : (i === 2 || i === 4 ? 'num' : ''), x); hh.append(th); }); tb.append(hh);
         for (var i = 0; i < H.length; i++) {
           var tr = el('tr'); var a = H[i] || {}, b = A[i] || {};
-          tr.append(el('td', '', a.rank === 'Others' ? '' : a.rank), el('td', '', a.operation || ''), el('td', 'num', a.count ? fmt(a.count) : ''), el('td', 'kwd', b.operation || ''), el('td', 'num', b.count ? fmt(b.count) : ''));
-          tb.append(tr); }
+          var op3 = el('td', '', a.operation || '');
+          tr.append(el('td', '', a.rank === 'Others' ? '' : a.rank), op3, el('td', 'num', a.count ? fmt(a.count) : ''), el('td', 'kwd', b.operation || ''), el('td', 'num', b.count ? fmt(b.count) : ''));
+          tb.append(tr);
+          if (a.rank === 'Others') (function (tr, op3, L) { loadOthers('').then(function (all) {
+            var f = function (g) { return all.filter(function (x) { return x.language === L && x.group === g; }); };
+            othersToggle(tr, op3, [f('Human'), f('Agent')]); }); })(tr, op3, L); }
         wrap.append(tb); cA.append(wrap); });
       box.append(cA);
 

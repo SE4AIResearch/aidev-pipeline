@@ -1,0 +1,627 @@
+language,group,rank,operation,count
+Java,Human,11,Rename Variable,70
+Java,Human,12,Change Return Type,59
+Java,Human,13,Change Method Access Modifier,59
+Java,Human,14,Change Variable Type,56
+Java,Human,15,Extract Variable,49
+Java,Human,16,Extract And Move Method,42
+Java,Human,17,Extract Method,39
+Java,Human,18,Remove Parameter,32
+Java,Human,19,Change Attribute Type,25
+Java,Human,20,Change Class Access Modifier,23
+Java,Human,21,Remove Variable Modifier,20
+Java,Human,22,Move Method,18
+Java,Human,23,Inline Method,17
+Java,Human,24,Add Parameter Annotation,17
+Java,Human,25,Localize Parameter,17
+Java,Human,26,Add Parameter Modifier,17
+Java,Human,27,Rename Attribute,15
+Java,Human,28,Remove Method Annotation,13
+Java,Human,29,Rename Class,13
+Java,Human,30,Parameterize Variable,11
+Java,Human,31,Remove Attribute Modifier,11
+Java,Human,32,Add Attribute Modifier,11
+Java,Human,33,Add Variable Annotation,10
+Java,Human,34,Split Parameter,9
+Java,Human,35,Remove Method Modifier,8
+Java,Human,36,Replace Anonymous With Lambda,8
+Java,Human,37,Remove Thrown Exception Type,8
+Java,Human,38,Replace Conditional With Ternary,4
+Java,Human,39,Replace Variable With Attribute,4
+Java,Human,40,Add Variable Modifier,4
+Java,Human,41,Add Thrown Exception Type,3
+Java,Human,42,Move And Rename Method,2
+Java,Human,43,Add Class Annotation,2
+Java,Human,44,Invert Condition,2
+Java,Human,45,Add Class Modifier,2
+Java,Human,46,Add Method Modifier,2
+Java,Human,47,Move And Rename Class,2
+Java,Human,48,Split Conditional,1
+Java,Human,49,Move Class,1
+Java,Human,50,Encapsulate Attribute,1
+Java,Human,51,Move Code,1
+Java,Human,52,Merge Conditional,1
+Java,Human,53,Remove Class Annotation,1
+Java,Human,54,Change Attribute Access Modifier,1
+Java,Human,55,Replace Attribute With Variable,1
+Java,Human,56,Split Attribute,1
+Java,Human,57,Merge Method,1
+Java,Human,58,Extract Interface,1
+Java,Agent,11,Remove Class Annotation,256
+Java,Agent,12,Add Parameter,235
+Java,Agent,13,Extract Method,233
+Java,Agent,14,Change Parameter Type,224
+Java,Agent,15,Move Method,219
+Java,Agent,16,Add Class Annotation,206
+Java,Agent,17,Add Attribute Modifier,205
+Java,Agent,18,Rename Method,194
+Java,Agent,19,Change Attribute Access Modifier,192
+Java,Agent,20,Change Method Access Modifier,191
+Java,Agent,21,Move Class,191
+Java,Agent,22,Encapsulate Attribute,191
+Java,Agent,23,Move And Rename Method,134
+Java,Agent,24,Add Parameter Annotation,130
+Java,Agent,25,Remove Parameter,129
+Java,Agent,26,Invert Condition,119
+Java,Agent,27,Rename Parameter,110
+Java,Agent,28,Remove Parameter Annotation,106
+Java,Agent,29,Extract And Move Method,81
+Java,Agent,30,Modify Method Annotation,77
+Java,Agent,31,Inline Variable,72
+Java,Agent,32,Rename Attribute,63
+Java,Agent,33,Modify Attribute Annotation,48
+Java,Agent,34,Change Class Access Modifier,40
+Java,Agent,35,Modify Class Annotation,39
+Java,Agent,36,Replace Variable With Attribute,38
+Java,Agent,37,Extract Attribute,37
+Java,Agent,38,Replace Conditional With Ternary,37
+Java,Agent,39,Extract Class,34
+Java,Agent,40,Replace Attribute With Variable,34
+Java,Agent,41,Move Code,31
+Java,Agent,42,Move And Inline Method,28
+Java,Agent,43,Remove Thrown Exception Type,26
+Java,Agent,44,Extract Interface,21
+Java,Agent,45,Parameterize Variable,19
+Java,Agent,46,Remove Method Modifier,19
+Java,Agent,47,Assert Throws,19
+Java,Agent,48,Move Package,18
+Java,Agent,49,Merge Conditional,18
+Java,Agent,50,Move And Rename Class,17
+Java,Agent,51,Localize Parameter,17
+Java,Agent,52,Add Thrown Exception Type,15
+Java,Agent,53,Inline Method,14
+Java,Agent,54,Remove Attribute Modifier,13
+Java,Agent,55,Add Method Modifier,13
+Java,Agent,56,Split Conditional,13
+Java,Agent,57,Remove Variable Modifier,11
+Java,Agent,58,Add Variable Modifier,11
+Java,Agent,59,Rename Class,10
+Java,Agent,60,Change Type Declaration Kind,9
+Java,Agent,61,Extract Fixture,8
+Java,Agent,62,Split Method,7
+Java,Agent,63,Merge Method,6
+Java,Agent,64,Try With Resources,6
+Java,Agent,65,Pull Up Attribute,6
+Java,Agent,66,Extract Superclass,5
+Java,Agent,67,Remove Class Modifier,4
+Java,Agent,68,Merge Parameter,4
+Java,Agent,69,Replace Anonymous With Lambda,4
+Java,Agent,70,Merge Variable,4
+Java,Agent,71,Split Parameter,3
+Java,Agent,72,Move Source Folder,3
+Java,Agent,73,Pull Up Method,3
+Java,Agent,74,Replace Generic With Diamond,3
+Java,Agent,75,Remove Parameter Modifier,2
+Java,Agent,76,Replace Loop With Pipeline,2
+Java,Agent,77,Replace Pipeline With Loop,2
+Java,Agent,78,Modify Parameter Annotation,2
+Java,Agent,79,Parameterize Attribute,2
+Java,Agent,80,Replace Anonymous With Class,2
+Java,Agent,81,Add Variable Annotation,1
+Java,Agent,82,Split Attribute,1
+Java,Agent,83,Rename Package,1
+Java,Agent,84,Add Parameter Modifier,1
+Java,Agent,85,Merge Class,1
+Java,Agent,86,Merge Package,1
+Java,Agent,87,Inline Attribute,1
+Java,Agent,88,Change Thrown Exception Type,1
+Kotlin,Human,11,Rename Method,2
+Kotlin,Human,12,Move Method,2
+Kotlin,Human,13,Add Method Annotation,2
+Kotlin,Human,14,Change Method Access Modifier,2
+Kotlin,Human,15,Move Code,2
+Kotlin,Human,16,Add Class Annotation,1
+Kotlin,Human,17,Extract Method,1
+Kotlin,Human,18,Extract And Move Method,1
+Kotlin,Human,19,Change Parameter Type,1
+Kotlin,Human,20,Rename Attribute,1
+Kotlin,Agent,11,Extract Method,74
+Kotlin,Agent,12,Move Attribute,72
+Kotlin,Agent,13,Rename Attribute,59
+Kotlin,Agent,14,Change Parameter Type,57
+Kotlin,Agent,15,Change Variable Type,49
+Kotlin,Agent,16,Remove Method Annotation,41
+Kotlin,Agent,17,Add Class Annotation,41
+Kotlin,Agent,18,Inline Variable,40
+Kotlin,Agent,19,Change Return Type,38
+Kotlin,Agent,20,Rename Parameter,37
+Kotlin,Agent,21,Add Method Annotation,30
+Kotlin,Agent,22,Remove Class Annotation,29
+Kotlin,Agent,23,Remove Attribute Annotation,27
+Kotlin,Agent,24,Extract Class,24
+Kotlin,Agent,25,Add Attribute Annotation,22
+Kotlin,Agent,26,Replace Attribute With Variable,21
+Kotlin,Agent,27,Inline Method,20
+Kotlin,Agent,28,Extract Fixture,20
+Kotlin,Agent,29,Change Attribute Access Modifier,17
+Kotlin,Agent,30,Rename Class,17
+Kotlin,Agent,31,Change Type Declaration Kind,13
+Kotlin,Agent,32,Move And Rename Method,12
+Kotlin,Agent,33,Change Method Access Modifier,10
+Kotlin,Agent,34,Extract Attribute,10
+Kotlin,Agent,35,Parameterize Variable,10
+Kotlin,Agent,36,Move And Rename Class,9
+Kotlin,Agent,37,Localize Parameter,8
+Kotlin,Agent,38,Extract Interface,7
+Kotlin,Agent,39,Pull Up Attribute,6
+Kotlin,Agent,40,Pull Up Method,6
+Kotlin,Agent,41,Rename Package,5
+Kotlin,Agent,42,Extract Superclass,5
+Kotlin,Agent,43,Move And Inline Method,4
+Kotlin,Agent,44,Add Parameter Annotation,4
+Kotlin,Agent,45,Remove Parameter Annotation,4
+Kotlin,Agent,46,Replace Pipeline With Loop,3
+Kotlin,Agent,47,Move And Rename Attribute,3
+Kotlin,Agent,48,Replace Variable With Attribute,2
+Kotlin,Agent,49,Inline Attribute,2
+Kotlin,Agent,50,Move Package,2
+Kotlin,Agent,51,Move Source Folder,2
+Kotlin,Agent,52,Move Annotation,2
+Kotlin,Agent,53,Add Variable Annotation,2
+Kotlin,Agent,54,Encapsulate Attribute,2
+Kotlin,Agent,55,Merge Package,1
+Kotlin,Agent,56,Remove Method Modifier,1
+Kotlin,Agent,57,Invert Condition,1
+Kotlin,Agent,58,Push Down Attribute,1
+Kotlin,Agent,59,Extract Subclass,1
+Python,Human,11,Add Method Annotation,340
+Python,Human,12,Move Class,286
+Python,Human,13,Change Parameter Type,274
+Python,Human,14,Rename Class,245
+Python,Human,15,Move Method,217
+Python,Human,16,Inline Variable,197
+Python,Human,17,Move Code,147
+Python,Human,18,Change Method Access Modifier,146
+Python,Human,19,Extract Method,104
+Python,Human,20,Add Method Modifier,90
+Python,Human,21,Change Attribute Type,67
+Python,Human,22,Rename Attribute,63
+Python,Human,23,Move And Rename Method,58
+Python,Human,24,Parameterize Variable,58
+Python,Human,25,Move Attribute,58
+Python,Human,26,Extract And Move Method,50
+Python,Human,27,Invert Condition,43
+Python,Human,28,Remove Method Modifier,40
+Python,Human,29,Move And Rename Class,38
+Python,Human,30,Localize Parameter,36
+Python,Human,31,Extract Class,30
+Python,Human,32,Extract Attribute,29
+Python,Human,33,Merge Conditional,26
+Python,Human,34,Replace Conditional With Ternary,22
+Python,Human,35,Reorder Parameter,22
+Python,Human,36,Remove Class Annotation,19
+Python,Human,37,Split Conditional,18
+Python,Human,38,Replace Variable With Attribute,17
+Python,Human,39,Inline Method,17
+Python,Human,40,Merge Method,17
+Python,Human,41,Extract Superclass,15
+Python,Human,42,Pull Up Method,15
+Python,Human,43,Replace Attribute With Variable,12
+Python,Human,44,Move And Rename Attribute,8
+Python,Human,45,Split Parameter,8
+Python,Human,46,Add Class Annotation,8
+Python,Human,47,Push Down Method,8
+Python,Human,48,Move And Inline Method,5
+Python,Human,49,Modify Class Annotation,5
+Python,Human,50,Pull Up Attribute,5
+Python,Human,51,Try With Resources,5
+Python,Human,52,Merge Variable,5
+Python,Human,53,Rename Package,4
+Python,Human,54,Parameterize Attribute,4
+Python,Human,55,Inline Attribute,4
+Python,Human,56,Remove Class Modifier,3
+Python,Human,57,Split Class,3
+Python,Human,58,Merge Parameter,3
+Python,Human,59,Split Attribute,3
+Python,Human,60,Add Class Modifier,3
+Python,Human,61,Split Method,2
+Python,Human,62,Move Source Folder,2
+Python,Human,63,Extract Subclass,2
+Python,Human,64,Change Attribute Access Modifier,2
+Python,Human,65,Encapsulate Attribute,2
+Python,Human,66,Change Type Declaration Kind,1
+Python,Human,67,Merge Class,1
+Python,Human,68,Push Down Attribute,1
+Python,Agent,11,Move Method,744
+Python,Agent,12,Move Class,743
+Python,Agent,13,Inline Variable,652
+Python,Agent,14,Remove Method Annotation,642
+Python,Agent,15,Move Code,623
+Python,Agent,16,Move Attribute,476
+Python,Agent,17,Change Variable Type,444
+Python,Agent,18,Change Attribute Type,369
+Python,Agent,19,Extract And Move Method,356
+Python,Agent,20,Rename Attribute,345
+Python,Agent,21,Parameterize Variable,272
+Python,Agent,22,Move And Rename Method,214
+Python,Agent,23,Invert Condition,181
+Python,Agent,24,Replace Variable With Attribute,174
+Python,Agent,25,Extract Class,167
+Python,Agent,26,Remove Method Modifier,164
+Python,Agent,27,Change Method Access Modifier,162
+Python,Agent,28,Replace Anonymous With Lambda,158
+Python,Agent,29,Inline Method,142
+Python,Agent,30,Replace Attribute With Variable,141
+Python,Agent,31,Split Conditional,137
+Python,Agent,32,Merge Conditional,129
+Python,Agent,33,Add Method Modifier,127
+Python,Agent,34,Extract Attribute,121
+Python,Agent,35,Localize Parameter,121
+Python,Agent,36,Replace Conditional With Ternary,120
+Python,Agent,37,Change Parameter Type,102
+Python,Agent,38,Rename Class,101
+Python,Agent,39,Try With Resources,71
+Python,Agent,40,Move And Rename Class,68
+Python,Agent,41,Pull Up Attribute,61
+Python,Agent,42,Add Class Annotation,54
+Python,Agent,43,Move And Inline Method,40
+Python,Agent,44,Reorder Parameter,37
+Python,Agent,45,Pull Up Method,36
+Python,Agent,46,Extract Superclass,33
+Python,Agent,47,Move Source Folder,32
+Python,Agent,48,Merge Variable,23
+Python,Agent,49,Push Down Attribute,23
+Python,Agent,50,Change Type Declaration Kind,22
+Python,Agent,51,Change Class Access Modifier,21
+Python,Agent,52,Add Attribute Annotation,21
+Python,Agent,53,Push Down Method,19
+Python,Agent,54,Remove Attribute Annotation,15
+Python,Agent,55,Split Parameter,15
+Python,Agent,56,Encapsulate Attribute,13
+Python,Agent,57,Split Class,13
+Python,Agent,58,Remove Class Annotation,9
+Python,Agent,59,Rename Package,7
+Python,Agent,60,Extract Subclass,7
+Python,Agent,61,Parameterize Attribute,7
+Python,Agent,62,Split Method,5
+Python,Agent,63,Merge Parameter,5
+Python,Agent,64,Modify Class Annotation,5
+Python,Agent,65,Add Class Modifier,5
+Python,Agent,66,Merge Method,4
+Python,Agent,67,Move And Rename Attribute,4
+Python,Agent,68,Remove Attribute Modifier,4
+Python,Agent,69,Remove Class Modifier,3
+Python,Agent,70,Split Variable,3
+Python,Agent,71,Inline Attribute,3
+Python,Agent,72,Merge Class,3
+Python,Agent,73,Replace Loop With Pipeline,2
+Python,Agent,74,Split Attribute,2
+Python,Agent,75,Replace Pipeline With Loop,1
+Python,Agent,76,Change Attribute Access Modifier,1
+Python,Agent,77,Assert Throws,1
+Python,Agent,78,Replace Attribute,1
+Python,Agent,79,Move Package,1
+TypeScript,Human,11,Extract Variable,561
+TypeScript,Human,12,Change Return Type,543
+TypeScript,Human,13,Move Class,511
+TypeScript,Human,14,Move Attribute,496
+TypeScript,Human,15,Remove Parameter,439
+TypeScript,Human,16,Parameterize Variable,270
+TypeScript,Human,17,Extract And Move Method,194
+TypeScript,Human,18,Extract Method,193
+TypeScript,Human,19,Localize Parameter,185
+TypeScript,Human,20,Rename Attribute,182
+TypeScript,Human,21,Change Method Access Modifier,176
+TypeScript,Human,22,Inline Variable,150
+TypeScript,Human,23,Change Class Access Modifier,119
+TypeScript,Human,24,Rename Class,113
+TypeScript,Human,25,Move And Rename Class,104
+TypeScript,Human,26,Invert Condition,98
+TypeScript,Human,27,Move Source Folder,96
+TypeScript,Human,28,Change Type Declaration Kind,96
+TypeScript,Human,29,Move And Rename Method,95
+TypeScript,Human,30,Merge Conditional,94
+TypeScript,Human,31,Extract Class,65
+TypeScript,Human,32,Change Attribute Access Modifier,47
+TypeScript,Human,33,Split Conditional,45
+TypeScript,Human,34,Replace Attribute With Variable,32
+TypeScript,Human,35,Move And Inline Method,29
+TypeScript,Human,36,Replace Variable With Attribute,29
+TypeScript,Human,37,Split Class,27
+TypeScript,Human,38,Replace Conditional With Ternary,25
+TypeScript,Human,39,Replace Anonymous With Class,21
+TypeScript,Human,40,Merge Variable,17
+TypeScript,Human,41,Merge Parameter,17
+TypeScript,Human,42,Inline Method,15
+TypeScript,Human,43,Extract Attribute,15
+TypeScript,Human,44,Reorder Parameter,9
+TypeScript,Human,45,Move And Rename Attribute,8
+TypeScript,Human,46,Replace Pipeline With Loop,7
+TypeScript,Human,47,Rename Package,5
+TypeScript,Human,48,Parameterize Attribute,5
+TypeScript,Human,49,Merge Method,4
+TypeScript,Human,50,Pull Up Method,3
+TypeScript,Human,51,Replace Loop With Pipeline,3
+TypeScript,Human,52,Pull Up Attribute,3
+TypeScript,Human,53,Extract Superclass,2
+TypeScript,Human,54,Merge Class,2
+TypeScript,Human,55,Add Class Annotation,2
+TypeScript,Human,56,Inline Attribute,2
+TypeScript,Human,57,Split Parameter,2
+TypeScript,Human,58,Merge Package,1
+TypeScript,Human,59,Encapsulate Attribute,1
+TypeScript,Human,60,Push Down Method,1
+TypeScript,Human,61,Split Method,1
+TypeScript,Human,62,Split Variable,1
+TypeScript,Agent,11,Change Return Type,1470
+TypeScript,Agent,12,Move Method,1470
+TypeScript,Agent,13,Rename Class,1395
+TypeScript,Agent,14,Move Attribute,1272
+TypeScript,Agent,15,Move Class,1236
+TypeScript,Agent,16,Extract And Move Method,1139
+TypeScript,Agent,17,Remove Parameter,1066
+TypeScript,Agent,18,Change Type Declaration Kind,944
+TypeScript,Agent,19,Inline Variable,843
+TypeScript,Agent,20,Move And Rename Class,743
+TypeScript,Agent,21,Extract Method,720
+TypeScript,Agent,22,Parameterize Variable,694
+TypeScript,Agent,23,Change Class Access Modifier,501
+TypeScript,Agent,24,Rename Attribute,477
+TypeScript,Agent,25,Change Method Access Modifier,459
+TypeScript,Agent,26,Localize Parameter,442
+TypeScript,Agent,27,Invert Condition,301
+TypeScript,Agent,28,Move Source Folder,208
+TypeScript,Agent,29,Replace Attribute With Variable,178
+TypeScript,Agent,30,Split Class,170
+TypeScript,Agent,31,Change Attribute Access Modifier,167
+TypeScript,Agent,32,Parameterize Attribute,158
+TypeScript,Agent,33,Move And Rename Method,154
+TypeScript,Agent,34,Extract Class,146
+TypeScript,Agent,35,Split Conditional,140
+TypeScript,Agent,36,Replace Conditional With Ternary,126
+TypeScript,Agent,37,Pull Up Attribute,107
+TypeScript,Agent,38,Move And Inline Method,101
+TypeScript,Agent,39,Merge Conditional,95
+TypeScript,Agent,40,Inline Method,91
+TypeScript,Agent,41,Replace Variable With Attribute,78
+TypeScript,Agent,42,Extract Attribute,61
+TypeScript,Agent,43,Modify Method Annotation,60
+TypeScript,Agent,44,Add Method Annotation,58
+TypeScript,Agent,45,Merge Variable,51
+TypeScript,Agent,46,Merge Class,47
+TypeScript,Agent,47,Replace Loop With Pipeline,37
+TypeScript,Agent,48,Replace Pipeline With Loop,33
+TypeScript,Agent,49,Replace Anonymous With Class,32
+TypeScript,Agent,50,Add Attribute Annotation,32
+TypeScript,Agent,51,Pull Up Method,28
+TypeScript,Agent,52,Remove Method Annotation,25
+TypeScript,Agent,53,Encapsulate Attribute,25
+TypeScript,Agent,54,Move And Rename Attribute,21
+TypeScript,Agent,55,Inline Attribute,15
+TypeScript,Agent,56,Reorder Parameter,14
+TypeScript,Agent,57,Merge Parameter,14
+TypeScript,Agent,58,Merge Method,12
+TypeScript,Agent,59,Add Class Annotation,9
+TypeScript,Agent,60,Split Method,6
+TypeScript,Agent,61,Extract Superclass,6
+TypeScript,Agent,62,Try With Resources,5
+TypeScript,Agent,63,Add Class Modifier,4
+TypeScript,Agent,64,Rename Package,4
+TypeScript,Agent,65,Add Parameter Annotation,3
+TypeScript,Agent,66,Split Variable,3
+TypeScript,Agent,67,Add Method Modifier,2
+TypeScript,Agent,68,Merge Attribute,2
+TypeScript,Agent,69,Split Package,2
+TypeScript,Agent,70,Push Down Method,2
+TypeScript,Agent,71,Push Down Attribute,2
+TypeScript,Agent,72,Modify Class Annotation,1
+TypeScript,Agent,73,Remove Class Annotation,1
+TypeScript,Agent,74,Remove Attribute Annotation,1
+TypeScript,Agent,75,Remove Variable Annotation,1
+TypeScript,Agent,76,Remove Parameter Annotation,1
+TypeScript,Agent,77,Add Variable Annotation,1
+TypeScript,Agent,78,Move Package,1
+TypeScript,Agent,79,Merge Package,1
+TypeScript,Agent,80,Extract Subclass,1
+TypeScript,Agent,81,Split Parameter,1
+JavaScript,Human,11,Remove Parameter,7
+JavaScript,Human,12,Rename Attribute,7
+JavaScript,Human,13,Change Type Declaration Kind,6
+JavaScript,Human,14,Localize Parameter,6
+JavaScript,Human,15,Move Method,6
+JavaScript,Human,16,Move Code,5
+JavaScript,Human,17,Change Parameter Type,5
+JavaScript,Human,18,Change Variable Type,5
+JavaScript,Human,19,Move Class,4
+JavaScript,Human,20,Parameterize Variable,4
+JavaScript,Human,21,Replace Pipeline With Loop,3
+JavaScript,Human,22,Replace Conditional With Ternary,3
+JavaScript,Human,23,Replace Variable With Attribute,2
+JavaScript,Human,24,Rename Class,2
+JavaScript,Human,25,Split Conditional,2
+JavaScript,Human,26,Change Return Type,1
+JavaScript,Human,27,Extract Attribute,1
+JavaScript,Human,28,Reorder Parameter,1
+JavaScript,Human,29,Move Attribute,1
+JavaScript,Human,30,Replace Anonymous With Class,1
+JavaScript,Human,31,Invert Condition,1
+JavaScript,Human,32,Extract And Move Method,1
+JavaScript,Human,33,Change Method Access Modifier,1
+JavaScript,Human,34,Inline Attribute,1
+JavaScript,Agent,11,Change Attribute Type,392
+JavaScript,Agent,12,Move Class,334
+JavaScript,Agent,13,Extract Method,328
+JavaScript,Agent,14,Extract And Move Method,325
+JavaScript,Agent,15,Remove Parameter,275
+JavaScript,Agent,16,Inline Variable,273
+JavaScript,Agent,17,Move Attribute,235
+JavaScript,Agent,18,Change Return Type,179
+JavaScript,Agent,19,Rename Attribute,173
+JavaScript,Agent,20,Change Variable Type,159
+JavaScript,Agent,21,Localize Parameter,154
+JavaScript,Agent,22,Invert Condition,97
+JavaScript,Agent,23,Change Method Access Modifier,93
+JavaScript,Agent,24,Rename Class,64
+JavaScript,Agent,25,Move And Rename Method,62
+JavaScript,Agent,26,Extract Class,60
+JavaScript,Agent,27,Split Conditional,60
+JavaScript,Agent,28,Move And Inline Method,57
+JavaScript,Agent,29,Replace Attribute With Variable,55
+JavaScript,Agent,30,Add Method Annotation,54
+JavaScript,Agent,31,Remove Method Annotation,44
+JavaScript,Agent,32,Extract Attribute,41
+JavaScript,Agent,33,Change Type Declaration Kind,38
+JavaScript,Agent,34,Change Class Access Modifier,36
+JavaScript,Agent,35,Replace Variable With Attribute,35
+JavaScript,Agent,36,Move And Rename Class,35
+JavaScript,Agent,37,Replace Conditional With Ternary,34
+JavaScript,Agent,38,Modify Method Annotation,34
+JavaScript,Agent,39,Merge Conditional,30
+JavaScript,Agent,40,Merge Variable,27
+JavaScript,Agent,41,Inline Method,24
+JavaScript,Agent,42,Replace Loop With Pipeline,21
+JavaScript,Agent,43,Move Source Folder,14
+JavaScript,Agent,44,Replace Anonymous With Class,13
+JavaScript,Agent,45,Split Class,11
+JavaScript,Agent,46,Replace Pipeline With Loop,10
+JavaScript,Agent,47,Remove Method Modifier,9
+JavaScript,Agent,48,Reorder Parameter,8
+JavaScript,Agent,49,Modify Class Annotation,8
+JavaScript,Agent,50,Remove Attribute Annotation,7
+JavaScript,Agent,51,Add Parameter Annotation,5
+JavaScript,Agent,52,Add Attribute Annotation,5
+JavaScript,Agent,53,Change Attribute Access Modifier,4
+JavaScript,Agent,54,Remove Class Annotation,4
+JavaScript,Agent,55,Add Method Modifier,4
+JavaScript,Agent,56,Modify Attribute Annotation,4
+JavaScript,Agent,57,Encapsulate Attribute,3
+JavaScript,Agent,58,Merge Class,3
+JavaScript,Agent,59,Pull Up Method,3
+JavaScript,Agent,60,Try With Resources,3
+JavaScript,Agent,61,Parameterize Attribute,2
+JavaScript,Agent,62,Move And Rename Attribute,2
+JavaScript,Agent,63,Inline Attribute,2
+JavaScript,Agent,64,Pull Up Attribute,1
+JavaScript,Agent,65,Split Variable,1
+JavaScript,Agent,66,Merge Parameter,1
+JavaScript,Agent,67,Split Method,1
+JavaScript,Agent,68,Replace Attribute,1
+JavaScript,Agent,69,Add Class Annotation,1
+C,Human,11,Rename Method,1
+C,Human,12,Change Variable Type,1
+C,Human,13,Remove Parameter,1
+C,Human,14,Change Attribute Type,1
+C,Human,15,Move Attribute,1
+C,Agent,11,Extract Method,43
+C,Agent,12,Remove Method Modifier,38
+C,Agent,13,Change Attribute Type,30
+C,Agent,14,Add Method Modifier,27
+C,Agent,15,Move Code,27
+C,Agent,16,Move Attribute,24
+C,Agent,17,Move And Rename Method,23
+C,Agent,18,Rename Class,21
+C,Agent,19,Remove Parameter,21
+C,Agent,20,Move Source Folder,14
+C,Agent,21,Invert Condition,13
+C,Agent,22,Split Conditional,8
+C,Agent,23,Rename Attribute,7
+C,Agent,24,Extract And Move Method,7
+C,Agent,25,Parameterize Variable,6
+C,Agent,26,Extract Class,3
+C,Agent,27,Move Class,3
+C,Agent,28,Localize Parameter,2
+C,Agent,29,Merge Conditional,2
+C,Agent,30,Merge Class,2
+C,Agent,31,Move And Inline Method,2
+C,Agent,32,Inline Method,1
+C,Agent,33,Replace Attribute With Variable,1
+C,Agent,34,Change Method Access Modifier,1
+C,Agent,35,Move And Rename Attribute,1
+C++,Human,11,Remove Parameter,31
+C++,Human,12,Change Variable Type,25
+C++,Human,13,Rename Parameter,21
+C++,Human,14,Inline Variable,19
+C++,Human,15,Parameterize Variable,17
+C++,Human,16,Extract Method,16
+C++,Human,17,Extract And Move Method,11
+C++,Human,18,Change Method Access Modifier,10
+C++,Human,19,Rename Class,9
+C++,Human,20,Rename Attribute,9
+C++,Human,21,Invert Condition,8
+C++,Human,22,Change Attribute Access Modifier,8
+C++,Human,23,Extract Class,8
+C++,Human,24,Merge Conditional,5
+C++,Human,25,Replace Conditional With Ternary,5
+C++,Human,26,Move Code,4
+C++,Human,27,Split Conditional,3
+C++,Human,28,Move And Inline Method,2
+C++,Human,29,Move And Rename Class,2
+C++,Human,30,Add Method Modifier,2
+C++,Human,31,Replace Variable With Attribute,2
+C++,Human,32,Change Class Access Modifier,1
+C++,Human,33,Add Method Annotation,1
+C++,Human,34,Remove Method Annotation,1
+C++,Human,35,Localize Parameter,1
+C++,Human,36,Inline Method,1
+C++,Human,37,Remove Method Modifier,1
+C++,Human,38,Merge Class,1
+C++,Human,39,Move And Rename Method,1
+C++,Agent,11,Extract Method,145
+C++,Agent,12,Move Code,113
+C++,Agent,13,Change Method Access Modifier,86
+C++,Agent,14,Inline Variable,83
+C++,Agent,15,Move Method,70
+C++,Agent,16,Change Attribute Access Modifier,65
+C++,Agent,17,Invert Condition,61
+C++,Agent,18,Extract And Move Method,56
+C++,Agent,19,Replace Variable With Attribute,56
+C++,Agent,20,Merge Conditional,53
+C++,Agent,21,Move Class,44
+C++,Agent,22,Encapsulate Attribute,39
+C++,Agent,23,Rename Attribute,38
+C++,Agent,24,Move And Rename Method,38
+C++,Agent,25,Split Conditional,37
+C++,Agent,26,Move Attribute,32
+C++,Agent,27,Move And Inline Method,31
+C++,Agent,28,Parameterize Variable,24
+C++,Agent,29,Rename Class,23
+C++,Agent,30,Localize Parameter,14
+C++,Agent,31,Extract Class,12
+C++,Agent,32,Remove Method Modifier,11
+C++,Agent,33,Inline Method,11
+C++,Agent,34,Pull Up Method,9
+C++,Agent,35,Pull Up Attribute,8
+C++,Agent,36,Add Class Modifier,8
+C++,Agent,37,Remove Class Annotation,6
+C++,Agent,38,Replace Attribute With Variable,5
+C++,Agent,39,Move Source Folder,4
+C++,Agent,40,Replace Conditional With Ternary,4
+C++,Agent,41,Change Type Declaration Kind,3
+C++,Agent,42,Merge Variable,3
+C++,Agent,43,Change Class Access Modifier,3
+C++,Agent,44,Add Class Annotation,3
+C++,Agent,45,Extract Superclass,2
+C++,Agent,46,Split Method,2
+C++,Agent,47,Split Class,2
+C++,Agent,48,Merge Attribute,2
+C++,Agent,49,Replace Anonymous With Lambda,2
+C++,Agent,50,Merge Method,2
+C++,Agent,51,Extract Attribute,2
+C++,Agent,52,Push Down Method,2
+C++,Agent,53,Move And Rename Class,1
+C++,Agent,54,Replace Pipeline With Loop,1
+C++,Agent,55,Reorder Parameter,1
+C++,Agent,56,Add Method Modifier,1
+C++,Agent,57,Merge Class,1
+C++,Agent,58,Merge Parameter,1
+C++,Agent,59,Replace Attribute,1

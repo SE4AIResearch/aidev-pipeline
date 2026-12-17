@@ -441,6 +441,44 @@
     rows.forEach(function (r) { var tr = el('tr', r.cls || ''); (r.v || r).forEach(function (v, j) { tr.append(el('td', j >= numFrom ? 'num' : '', String(v === undefined || v === null ? '' : v))); }); tb.append(tr); });
     wrap.append(tb); return wrap;
   }
+  // RQ3 "Others": the operations beyond the top 10, read from rq3_A_others.csv and shown under a clickable Others row
+  function parseCsv(t) {
+    var rows = [], row = [], f = '', q = false; t = t || '';
+    for (var i = 0; i < t.length; i++) { var c = t[i];
+      if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+      else if (c === '"') q = true; else if (c === ',') { row.push(f); f = ''; }
+      else if (c === '\n') { row.push(f.replace(/\r$/, '')); rows.push(row); row = []; f = ''; } else f += c; }
+    if (f || row.length) { row.push(f); rows.push(row); }
+    var h = rows.shift() || [];
+    return rows.filter(function (r) { return r.length === h.length; }).map(function (r) { var o = {}; h.forEach(function (k, j) { o[k] = r[j]; }); return o; });
+  }
+  var _others = null;
+  function loadOthers(base) {
+    if (!_others) _others = fetch(base + '/rq3/rq3_A_others.csv').then(function (r) { return r.ok ? r.text() : ''; }).then(parseCsv).catch(function () { return []; });
+    return _others;
+  }
+  // tr: the Others row; lists: [[rows of group 1], [rows of group 2]] -> one or two operation/count column pairs
+  function othersToggle(tr, labelCell, lists) {
+    var n = Math.max.apply(null, lists.map(function (l) { return l.length; }));
+    if (!n) return;
+    var counts = lists.map(function (l) { return l.length; }).join(' / ');
+    labelCell.textContent = 'Others \u25B8';
+    tr.classList.add('othtoggle'); tr.tabIndex = 0; tr.setAttribute('role', 'button'); tr.setAttribute('aria-expanded', 'false');
+    tr.title = 'Show every operation counted under Others';
+    var added = [];
+    function toggle() {
+      if (added.length) { added.forEach(function (x) { x.remove(); }); added = []; labelCell.textContent = 'Others \u25B8'; tr.setAttribute('aria-expanded', 'false'); return; }
+      var after = tr;
+      for (var i = 0; i < n; i++) {
+        var r = el('tr', 'othrow'), rank = (lists[0][i] || lists[1] && lists[1][i] || {}).rank;
+        r.append(el('td', '', rank || ''));
+        lists.forEach(function (l, k) { var x = l[i] || {}; r.append(el('td', k ? 'kwd' : '', x.operation || ''), el('td', 'num', x.count ? fmt(Number(x.count)) : '')); });
+        after.after(r); after = r; added.push(r); }
+      labelCell.textContent = 'Others \u25BE'; tr.setAttribute('aria-expanded', 'true');
+    }
+    tr.addEventListener('click', toggle);
+    tr.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  }
   function openLink(text, href) { var a = el('a', 'btn', text); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; }
   function dlCard(n, d, what) {
     var c4 = dashCard(what || 'Download the scripts and the results');
@@ -608,7 +646,14 @@
         var rows = d.top10.filter(function (r) { return r.language === L && r.group === 'Agent'; });
         if (!rows.length) return;
         var cell = el('div', ''); cell.append(el('h4', 'rq3lang', L));
-        cell.append(simpleTable(['Rank', 'Operation', 'Count'], rows.map(function (r) { return [r.rank === 'Others' ? '' : r.rank, r.operation, fmt(r.count)]; }), 2));
+        var wrapA = el('div', 'twrap'), tbA = el('table', 'ttab'), hA = el('tr');
+        ['Rank', 'Operation', 'Count'].forEach(function (x, i) { hA.append(el('th', i === 2 ? 'num' : '', x)); }); tbA.append(hA);
+        rows.forEach(function (r) {
+          var tr = el('tr'), op = el('td', '', r.operation);
+          tr.append(el('td', '', r.rank === 'Others' ? '' : r.rank), op, el('td', 'num', fmt(r.count))); tbA.append(tr);
+          if (r.rank === 'Others') loadOthers(B).then(function (all) { othersToggle(tr, op, [all.filter(function (x) { return x.language === L && x.group === 'Agent'; })]); });
+        });
+        wrapA.append(tbA); cell.append(wrapA);
         gA.append(cell); });
       cA.append(gA); box.append(cA);
 

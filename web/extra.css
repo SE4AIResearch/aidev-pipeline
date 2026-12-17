@@ -310,3 +310,12 @@ body { background-image: radial-gradient(900px 340px at 50% -80px, rgba(94,164,1
 @keyframes lnspin { to { transform: rotate(360deg); } }
 
 .hero p.hero-note { max-width: 900px; margin: -10px auto 18px; font-size: 14px; font-style: italic; }
+
+/* RQ3 Analysis A: long operation names wrap so the Count column stays visible; clickable Others rows */
+.rq3grid { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.rq3grid .ttab th, .rq3grid .ttab td { padding: 7px 8px; }
+.rq3grid .ttab td:nth-child(2) { white-space: normal; overflow-wrap: anywhere; }
+tr.othtoggle { cursor: pointer; }
+tr.othtoggle td:nth-child(2) { color: var(--teal); font-weight: 600; }
+tr.othtoggle:focus-visible { outline: 2px solid var(--teal); outline-offset: -2px; }
+tr.othrow td { font-size: 13px; color: var(--muted); }
