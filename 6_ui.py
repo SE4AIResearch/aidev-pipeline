@@ -119,7 +119,62 @@ V5_PORT = int(os.environ.get("AIDEV_V5_PORT", "8105"))   # the v5 server listens
 RM_VERSION = "3.1.6"                         # shown once, top right
 NOTREC = "Not recorded"                      # the bucket for PRs whose agent / language is empty, so every filter adds up to its total
 MAX_LIMIT = 5000                             # the page's "Max" option shows up to this many PRs at once
-IDX = {"key": None, "con": None, "ready": False, "building": False, "lock": threading.RLock(), "meta": None}
+IDX = {"key": None, "con": None, "ready": False, "building": False, "lock": threading.RLock(), "meta": None, "aux": None}
+DEFAULT_SCOPE = "repo,file,desc"
+
+
+def _aux_sql(src):
+    """Two small tables that keep Browse fast on a cold disk: tcube pre-counts the refactoring-type list for every
+    attribute filter, and rslim holds only the PRs that have refactorings (the only PRs a type filter can match)."""
+    return f"""
+      CREATE TABLE tcube AS SELECT pt.type, p.label, p.agent, p.language, p.an, p.n_ref, COUNT(*) AS n
+                            FROM {src}ptype pt JOIN {src}slim p ON p.pr_id = pt.pr_id GROUP BY 1,2,3,4,5,6;
+      CREATE TABLE rslim(pr_id INTEGER PRIMARY KEY, label TEXT, agent TEXT, language TEXT, an INTEGER, n_ref INTEGER,
+                         n_commits INTEGER, repo TEXT, pr_number INTEGER, cot INTEGER);
+      INSERT INTO rslim SELECT pr_id, label, agent, language, an, n_ref, n_commits, repo, pr_number, cot
+                        FROM {src}slim WHERE pr_id IN (SELECT pr_id FROM {src}ptype);
+    """
+
+
+def build_aux(ifile, skey):
+    """Build (once) or open the aux tables. v5 keeps them in a file next to the index, so a redeploy opens them at once."""
+    try:
+        t0 = time.time()
+        if not ifile:                                                   # v3: the index is in memory, so are the aux tables
+            with IDX["lock"]:
+                m = IDX["con"]
+                m.executescript(_aux_sql(""))
+                IDX["aux"] = ""
+        else:
+            afile = ifile + ".aux"
+            ok = False
+            if Path(afile).exists():
+                try:
+                    c = sqlite3.connect(f"file:{afile}?mode=ro", uri=True)
+                    ok = c.execute("SELECT v FROM aux_key").fetchone()[0] == skey
+                    c.close()
+                except Exception:
+                    ok = False
+            if not ok:
+                tmpf = afile + ".building"
+                if os.path.exists(tmpf):
+                    os.remove(tmpf)
+                w = sqlite3.connect(f"file:{tmpf}", uri=True)
+                w.execute("PRAGMA journal_mode=OFF"); w.execute("PRAGMA synchronous=OFF")
+                w.execute("ATTACH DATABASE ? AS ix", (f"file:{ifile}?mode=ro",))
+                w.executescript(_aux_sql("ix."))
+                w.execute("CREATE TABLE aux_key(v TEXT)"); w.execute("INSERT INTO aux_key VALUES (?)", (skey,)); w.commit()
+                w.execute("DETACH DATABASE ix"); w.close()
+                os.replace(tmpf, afile)
+            with IDX["lock"]:
+                IDX["con"].execute("ATTACH DATABASE ? AS aux", (f"file:{afile}?mode=ro",))
+                IDX["aux"] = "aux."
+        with IDX["lock"]:
+            _SEARCH.clear()
+        print("browse aux tables ready in %.1fs" % (time.time() - t0), file=sys.stderr, flush=True)
+    except Exception as e:                    # without them Browse still works, only slower
+        IDX["aux"] = None
+        print("browse aux tables not built:", repr(e), file=sys.stderr, flush=True)
 
 
 def index_meta(m):
@@ -156,7 +211,7 @@ def build_index(db):
                         else:
                             con = connect(db); IDX["meta"] = meta(con, db); con.close()
                         old = IDX["con"]; _TK.clear(); _SEARCH.clear()
-                        IDX.update(key=key, con=m, ready=True)
+                        IDX.update(key=key, con=m, ready=True, aux=None, ifile=ifile, skey=skey)
                         if old is not None:
                             old.close()
                         print("search index opened from", ifile, file=sys.stderr, flush=True)
@@ -207,7 +262,7 @@ def build_index(db):
                 con.close()
             old = IDX["con"]
             _TK.clear(); _SEARCH.clear()
-            IDX.update(key=key, con=m, ready=True)
+            IDX.update(key=key, con=m, ready=True, aux=None, ifile=ifile, skey=skey)
             if old is not None:
                 old.close()
             print("search index ready in %.1fs" % (time.time() - t0), file=sys.stderr, flush=True)
@@ -252,14 +307,25 @@ def _fcond(qs, skip=None):
     return conds, args
 
 
-_TK = {}          # (word, scope) -> temp table of matching pr_ids; a word is scanned once, then reused by every later search
+_TK = {}          # (word, scope) or (types) -> temp table of matching pr_ids; scanned once, then reused by every later search
+
+
+def _keep_tk(m, key, name):
+    while len(_TK) >= 24:                                            # keep memory bounded: drop the least recently used set
+        k0 = next(iter(_TK)); m.execute(f"DROP TABLE IF EXISTS temp.{_TK.pop(k0)}")
+    _TK[key] = name
+    return name
+
+
+def _new_tk():
+    return "tk%d" % (len(_TK) + int(time.time() * 1000) % 100000000)
 
 
 def _tok_table(m, tok, scope):
     key = (tok, tuple(sorted(scope & {"repo", "file", "desc"})))
     name = _TK.pop(key, None)
     if name is None:
-        name = "tk%d" % (len(_TK) + int(time.time() * 1000) % 100000000)
+        name = _new_tk()
         u, ua = [], []
         if "repo" in scope:
             u.append("SELECT pr_id FROM slim WHERE instr(lo, ?) > 0"); ua.append(tok)
@@ -270,57 +336,66 @@ def _tok_table(m, tok, scope):
             u, ua = ["SELECT pr_id FROM slim WHERE 0"], []
         m.execute(f"CREATE TEMP TABLE {name}(pr_id INTEGER PRIMARY KEY)")
         m.execute(f"INSERT OR IGNORE INTO {name} " + " UNION ".join(u), ua)
-        while len(_TK) >= 24:                                        # keep memory bounded: drop the least recently used word
-            k0 = next(iter(_TK)); m.execute(f"DROP TABLE IF EXISTS temp.{_TK.pop(k0)}")
-    _TK[key] = name
-    return name
+    return _keep_tk(m, key, name)
+
+
+def _type_table(m, types):
+    """PRs with at least one of the chosen refactoring types, read from the (type, pr_id) index: no scan of the PR table."""
+    key = ("\x00type",) + tuple(sorted(types))
+    name = _TK.pop(key, None)
+    if name is None:
+        name = _new_tk()
+        m.execute(f"CREATE TEMP TABLE {name}(pr_id INTEGER PRIMARY KEY)")
+        m.execute(f"INSERT OR IGNORE INTO {name} SELECT pr_id FROM ptype WHERE type IN ({','.join('?' * len(types))})", list(types))
+    return _keep_tk(m, key, name)
 
 
 def _fast(qs):
     m = IDX["con"]
-    scope = set(qs.get("in", "repo,file,desc").split(","))
+    aux = IDX.get("aux")                                             # None until the aux tables are ready
+    scope = set(qs.get("in", DEFAULT_SCOPE).split(","))
     toks = [t for t in qs.get("q", "").strip().lower().split() if t][:6]
     types = csv_set(qs, "type")
     with IDX["lock"]:
-        if toks:                                                     # PRs whose repo/title, files or descriptions contain every word
-            names = [_tok_table(m, tok, scope) for tok in toks]
-            if len(names) == 1:                                      # one word: its cached table is already the match set
+        names = [_tok_table(m, tok, scope) for tok in toks]          # PRs whose repo/title, files or descriptions contain every word
+        if types:
+            names.append(_type_table(m, types))                      # ... and that have one of the chosen refactoring types
+        matched = bool(names)
+        if matched:
+            if len(names) == 1:                                      # one set: its cached table is already the match set
                 mtn = names[0]
             else:
                 mtn = "mt"
                 m.execute("DROP TABLE IF EXISTS temp.mt")
                 m.execute("CREATE TEMP TABLE mt(pr_id INTEGER PRIMARY KEY)")
                 m.execute("INSERT OR IGNORE INTO mt " + " INTERSECT ".join(f"SELECT pr_id FROM {n}" for n in names))
-        extra = [f"p.pr_id IN (SELECT pr_id FROM {mtn})"] if toks else []
-        simple = not toks and not types                              # attribute filters only: answered from the small pre-counted cube
+            # the matched PRs, copied once, so every count and the result page below scan only them. A PR with a refactoring
+            # type is always in the small rslim table, so a type-only search never touches the big PR table.
+            base = f"{aux}rslim" if (aux is not None and types and not toks) else "slim"
+            m.execute("DROP TABLE IF EXISTS temp.ms")
+            m.execute(f"CREATE TEMP TABLE ms AS SELECT p.pr_id, p.label, p.agent, p.language, p.an, p.n_ref, p.n_commits, p.repo, p.pr_number, p.cot "
+                      f"FROM {mtn} t CROSS JOIN {base} p ON p.pr_id = t.pr_id")
+        simple = not matched                                         # attribute filters only: answered from the small pre-counted cube
 
-        def where(skip=None, use_type=True, ms=False):
+        def where(skip=None):
             c, a = _fcond(qs, skip)
-            c = c + ([] if ms else extra)
-            if types and skip != "type" and use_type:
-                c.append(f"p.pr_id IN (SELECT pr_id FROM ptype WHERE type IN ({','.join('?' * len(types))}))"); a = a + types
             return (" WHERE " + " AND ".join(c)) if c else "", a
 
-        src_t = "cube" if simple else ("ms" if toks else "slim")
-        if toks:                                                     # the matched PRs, copied once, so every count below scans only them
-            m.execute("DROP TABLE IF EXISTS temp.ms")
-            m.execute(f"CREATE TEMP TABLE ms AS SELECT p.pr_id, p.label, p.agent, p.language, p.an, p.n_ref FROM slim p JOIN {mtn} t ON t.pr_id = p.pr_id")
-        msf = bool(toks)
-        cnt = "SUM(n)" if simple else "COUNT(*)"
+        src_t = "ms" if matched else "cube"
+        cnt = "COUNT(*)" if matched else "SUM(n)"
 
         def group(key, skip=None):
-            w, a = where(skip, ms=msf)                              # every count is taken inside the current result, so each filter adds up to the total; skip=key leaves that filter out (multi-select)
+            w, a = where(skip)                                       # every count is taken inside the current result, so each filter adds up to the total; skip=key leaves that filter out (multi-select)
             return {r[0]: r[1] for r in m.execute(f"SELECT p.{key}, {cnt} FROM {src_t} p{w} GROUP BY 1", a)}
 
-        w, a = where(ms=msf)
+        w, a = where()
         total = m.execute(f"SELECT COALESCE({cnt}, 0) FROM {src_t} p{w}", a).fetchone()[0]
         sort = qs.get("sort", "ref")
         order = {"commits": "p.n_commits DESC, p.repo, p.pr_number", "repo": "p.repo, p.pr_number"}.get(sort, "p.n_ref DESC, p.repo, p.pr_number")
         limit = max(1, min(MAX_LIMIT, int(qs.get("limit", 15) or 15)))
         off = max(0, int(qs.get("offset", 0) or 0))
-        sw, sa = where()
         base = [dict(r) for r in m.execute(
-            f"SELECT p.pr_id, p.label, p.agent, p.repo, p.pr_number, p.language, p.an, p.n_ref, p.n_commits, p.cot FROM slim p{sw} ORDER BY {order} LIMIT ? OFFSET ?", sa + [limit, off])]
+            f"SELECT p.pr_id, p.label, p.agent, p.repo, p.pr_number, p.language, p.an, p.n_ref, p.n_commits, p.cot FROM {'ms' if matched else 'slim'} p{w} ORDER BY {order} LIMIT ? OFFSET ?", a + [limit, off])]
         ids = [r["pr_id"] for r in base]
         titles, top = {}, defaultdict(list)
         for i in range(0, len(ids), 500):                            # in chunks, so "Max" (thousands of PRs) stays under SQLite's variable limit
@@ -354,17 +429,22 @@ def _fast(qs):
         rest = sum(n for k, n in ranked) - sum(n for k, n in keep)
         if rest > 0:
             lang_items.append({"name": "Other languages", "n": rest, "static": True})
-        w, a = where(None, ms=msf)
-        n_an, n_all = m.execute(f"SELECT COALESCE(SUM(CASE WHEN p.an = 1 THEN {'n' if simple else '1'} ELSE 0 END), 0), COALESCE({cnt}, 0) FROM {src_t} p{w}", a).fetchone()
-        status_items = [{"name": "analysed", "n": n_an}, {"name": "not analysed", "n": n_all - n_an}]
         w, a = where(None)
-        tc = {r[0]: r[1] for r in m.execute(
-            f"SELECT pt.type, COUNT(*) FROM ptype pt JOIN slim p ON p.pr_id = pt.pr_id{w} GROUP BY 1 ORDER BY 2 DESC LIMIT 80", a)}
+        n_an, n_all = m.execute(f"SELECT COALESCE(SUM(CASE WHEN p.an = 1 THEN {'1' if matched else 'n'} ELSE 0 END), 0), COALESCE({cnt}, 0) FROM {src_t} p{w}", a).fetchone()
+        status_items = [{"name": "analysed", "n": n_an}, {"name": "not analysed", "n": n_all - n_an}]
+        if matched:                                                  # types inside the matched PRs: start from them, never from the PR table
+            tq = f"SELECT pt.type, COUNT(*) FROM ms p CROSS JOIN ptype pt ON pt.pr_id = p.pr_id{w} GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 80"
+        elif aux is not None:                                        # attribute filters only: the pre-counted type cube
+            tq = f"SELECT p.type, SUM(p.n) FROM {aux}tcube p{w} GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 80"
+        else:                                                        # aux tables not built yet (first start after an update)
+            tq = f"SELECT pt.type, COUNT(*) FROM ptype pt JOIN slim p ON p.pr_id = pt.pr_id{w} GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 80"
+        tc = {r[0]: r[1] for r in m.execute(tq, a)}
         for v in chosen["type"]:
             tc.setdefault(v, 0)
         type_items = [{"name": k, "n": n} for k, n in sorted(tc.items(), key=lambda kv: (-kv[1], kv[0]))]
-        if toks:
+        if matched:
             m.execute("DROP TABLE IF EXISTS temp.mt")
+            m.execute("DROP TABLE IF EXISTS temp.ms")
     return dict(total=total, offset=off, limit=limit, meta=IDX["meta"], rows=rows,
                 facets=dict(label=label_items, agent=agent_items, language=lang_items, status=status_items, type=type_items))
 
@@ -372,8 +452,34 @@ def _fast(qs):
 _SEARCH = {}
 
 
+def _norm(qs):
+    """The same search always gets the same cache key, however the page spells it (empty values, default scope, sort, offset)."""
+    out = {}
+    q = " ".join(qs.get("q", "").split())
+    if q:
+        out["q"] = q
+        out["in"] = qs.get("in", DEFAULT_SCOPE)
+    for k in ("label", "agent", "language", "status", "type"):
+        v = "|".join(sorted(csv_set(qs, k)))
+        if v:
+            out[k] = v
+    for k in ("min", "max"):
+        v = qs.get(k, "").strip()
+        if v.isdigit() and not (k == "min" and int(v) == 0):
+            out[k] = str(int(v))
+    if qs.get("sort", "ref") in ("commits", "repo"):
+        out["sort"] = qs["sort"]
+    lim = qs.get("limit", "15") or "15"
+    out["limit"] = lim if lim.isdigit() else "15"
+    off = qs.get("offset", "0") or "0"
+    if off.isdigit() and int(off) > 0:
+        out["offset"] = str(int(off))
+    return out
+
+
 def search(qs, db):
     """Cached wrapper: a repeated query (including the default page) is answered instantly."""
+    qs = _norm(qs)
     key = (tuple(sorted(qs.items())), Path(db).stat().st_mtime)
     if key in _SEARCH:
         return _SEARCH[key]
@@ -385,6 +491,20 @@ def search(qs, db):
         _SEARCH.pop(next(iter(_SEARCH)))
     _SEARCH[key] = val
     return val
+
+
+WARM = [{}, {"limit": "1", "label": "pure_agent"}, {"label": "pure_agent"}]    # the default Browse page and the agent chart
+
+
+def warm_all(db):
+    """At start-up: open (or build) the index, answer the default page, build the aux tables once, then answer it again."""
+    if not build_index(db):
+        return
+    for q in WARM:
+        search(q, db)
+    build_aux(IDX.get("ifile"), IDX.get("skey"))
+    for q in WARM:
+        search(q, db)
 
 
 def _search(qs, db):
@@ -1014,7 +1134,7 @@ def main():
     srv = ThreadingHTTPServer((host, port), make_handler(a.db))
     url = f"http://{host if host != '0.0.0.0' else '127.0.0.1'}:{port}"
     print(f"Results browser running at {url}  (Ctrl+C to stop)")
-    threading.Thread(target=lambda: (build_index(a.db), search({"limit": "15"}, a.db)), daemon=True).start()     # build the in-memory index, then warm the default page
+    threading.Thread(target=warm_all, args=(a.db,), daemon=True).start()     # build the index, warm the default page, then build the aux tables
     if not V5:
         start_v5(a.db)
     if not a.no_browser and not hosted and host == "127.0.0.1":
